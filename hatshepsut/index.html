@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
     <title>هتشپسوت — زنی که فرعون شد</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,40 +14,24 @@
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
 
       :root{
-        --bg:#edeae4;
-        --bg-2:#e3ded2;
-        --surface:#f7f4ee;
-        --surface-2:#efe9dd;
-        --ink:#221809;
-        --ink-soft:#57492f;
-        --muted:#7d6f52;
-        --gold:#a97a1f;
-        --gold-bright:#c9973f;
-        --line:#d5cbb4;
+        --bg:#14100b;
+        --bg-2:#1a140a;
+        --surface:#1e170d;
+        --surface-2:#261c0f;
+        --ink:#f1e7d2;
+        --ink-soft:#dccdaa;
+        --muted:#ab9264;
+        --gold:#d9a441;
+        --gold-bright:#eebd63;
+        --gold-deep:#b88727;
+        --line:#3a2c15;
+        --line-soft:#2b2010;
         --hero-ink:#f7ecd2;
-        --chip-bg:rgba(20,12,2,.55);
-        --shadow:0 18px 40px rgba(60,42,8,.16);
-        --fact:#2e6b34;
-        --myth:#a02c22;
-        --unknown:#8a6d1c;
-      }
-      @media (prefers-color-scheme: dark){
-        :root{
-          --bg:#14100a;
-          --bg-2:#1b150d;
-          --surface:#20180e;
-          --surface-2:#271d10;
-          --ink:#f0e6cf;
-          --ink-soft:#d8c9a4;
-          --muted:#a68f5f;
-          --gold:#d9a441;
-          --gold-bright:#eebd63;
-          --line:#3d2f18;
-          --shadow:0 18px 40px rgba(0,0,0,.5);
-          --fact:#7fc98a;
-          --myth:#ef9a8d;
-          --unknown:#e3c56a;
-        }
+        --chip-bg:rgba(16,10,2,.55);
+        --shadow:0 18px 44px rgba(0,0,0,.5);
+        --fact:#8fd694;
+        --myth:#f2a79b;
+        --unknown:#e8cd76;
       }
       *{ box-sizing:border-box; }
       html{ scroll-behavior:smooth; }
@@ -56,13 +40,19 @@
         font-family:"Vazirmatn", system-ui, sans-serif;
         background:var(--bg);
         color:var(--ink);
-        line-height:1.9;
-        font-size:17px;
+        line-height:1.95;
+        font-size:17.5px;
         overflow-x:hidden;
       }
+      ::selection{ background:rgba(217,164,65,.38); color:#fff6dd; }
+      :focus-visible{ outline:2px solid var(--gold-bright); outline-offset:3px; border-radius:4px; }
       img{ max-width:100%; display:block; }
-      a{ color:var(--gold); }
+      a{ color:var(--gold-bright); }
       .wrap{ max-width:1060px; margin:0 auto; padding:0 20px; }
+
+      /* reading progress */
+      .progress{ position:fixed; top:0; inset-inline:0; height:3px; z-index:60; }
+      .progress i{ display:block; height:100%; width:0; background:linear-gradient(to left, var(--gold-deep), var(--gold-bright)); }
 
       /* ---------- HERO ---------- */
       .hero{
@@ -81,12 +71,12 @@
       }
       .hero-shade{
         position:absolute; inset:0;
-        background:linear-gradient(to top, rgba(10,6,1,.92) 0%, rgba(10,6,1,.45) 42%, rgba(10,6,1,.12) 70%, rgba(10,6,1,.25) 100%);
+        background:linear-gradient(to top, #14100b 0%, rgba(13,9,3,.88) 20%, rgba(13,9,3,.42) 50%, rgba(13,9,3,.10) 74%, rgba(13,9,3,.30) 100%);
       }
       .hero-inner{
         position:relative; z-index:2;
         width:100%;
-        padding:120px 20px 56px;
+        padding:120px 20px 54px;
         max-width:1060px; margin:0 auto;
         color:var(--hero-ink);
       }
@@ -114,6 +104,7 @@
       .hero-sub{
         max-width:640px;
         font-size:1.08rem;
+        line-height:2;
         color:#efe3c2;
         margin:0 0 26px;
       }
@@ -128,20 +119,76 @@
       }
       .hero-meta b{ color:var(--gold-bright); font-weight:800; }
       .scroll-hint{
-        margin-top:34px;
-        font-size:.9rem; color:#cdb87f;
-        display:flex; align-items:center; gap:10px;
+        margin-top:36px;
+        font-size:.95rem; font-weight:700; color:#e9cf96;
+        display:inline-flex; align-items:center; gap:12px;
+        text-decoration:none;
       }
       .scroll-hint::after{
         content:""; width:1px; height:44px;
         background:linear-gradient(var(--gold-bright), transparent);
         animation:drip 2.2s ease-in-out infinite;
       }
+      .scroll-hint:hover{ color:var(--gold-bright); }
       @keyframes drip{ 0%,100%{ transform:scaleY(.4); transform-origin:top; opacity:.4;} 50%{ transform:scaleY(1); opacity:1;} }
 
+      /* ---------- TABLE OF CONTENTS ---------- */
+      .toc{
+        margin-top:46px;
+        background:var(--surface);
+        border:1px solid var(--line);
+        border-radius:18px;
+        padding:26px 28px 18px;
+        box-shadow:var(--shadow);
+      }
+      .toc h2{ font-size:1.35rem; margin:0 0 4px; }
+      .toc > p{ margin:0 0 10px; font-size:.95rem; }
+      .toc ol{
+        list-style:none; margin:0; padding:0;
+        display:grid; grid-template-columns:1fr 1fr; gap:0 30px;
+      }
+      @media (max-width:680px){ .toc ol{ grid-template-columns:1fr; } .toc{ padding:22px 20px 12px; } }
+      .toc li a{
+        display:flex; align-items:baseline; gap:11px;
+        padding:9px 14px;
+        margin:5px 0;
+        color:var(--ink-soft); text-decoration:none;
+        font-size:1rem; line-height:1.7;
+        background:linear-gradient(to bottom, var(--surface-2), var(--surface) 55%, #191207);
+        border:1px solid var(--line);
+        border-radius:12px;
+        box-shadow:
+          inset 0 1px 0 rgba(241,231,210,.14),
+          inset 0 -2px 4px rgba(0,0,0,.35),
+          0 2px 4px rgba(0,0,0,.35),
+          0 7px 16px rgba(0,0,0,.45);
+        transition:transform .08s ease, box-shadow .08s ease, color .15s ease;
+      }
+      .toc li a:hover{
+        color:var(--gold-bright);
+        transform:translateY(-1px);
+        box-shadow:
+          inset 0 1px 0 rgba(241,231,210,.2),
+          inset 0 -2px 4px rgba(0,0,0,.3),
+          0 3px 6px rgba(0,0,0,.4),
+          0 10px 20px rgba(0,0,0,.5);
+      }
+      .toc li a:active{
+        transform:translateY(2px);
+        box-shadow:
+          inset 0 1px 0 rgba(241,231,210,.08),
+          inset 0 3px 8px rgba(0,0,0,.5),
+          0 1px 2px rgba(0,0,0,.4);
+      }
+      .toc .n{
+        color:var(--gold); font-weight:800; font-size:.85rem;
+        min-width:1.5em; text-align:center; flex:0 0 auto;
+      }
+
       /* ---------- SECTIONS ---------- */
-      section{ padding:64px 0 8px; }
-      .sec-head{ margin-bottom:22px; }
+      section{ padding:58px 0 8px; }
+      section[id]{ scroll-margin-top:18px; }
+      .sec-head{ margin-bottom:22px; max-width:700px; }
       .sec-num{
         font-size:.95rem; font-weight:800; color:var(--gold);
         display:flex; align-items:center; gap:12px;
@@ -153,10 +200,32 @@
         margin:6px 0 8px;
       }
       h3{ font-size:1.25rem; font-weight:800; margin:26px 0 8px; }
-      p{ margin:0 0 14px; color:var(--ink-soft); }
+      p{ margin:0 0 14px; color:var(--ink-soft); line-height:2.05; }
       p strong, li strong{ color:var(--ink); }
       .lead{ font-size:1.15rem; color:var(--ink-soft); }
       .lead strong{ color:var(--ink); }
+      /* comfortable reading measure for flowing text */
+      section > p, section > h3, section > ul.clean, section > .tl,
+      section > .note-box, section > .table-scroll{ max-width:700px; }
+
+      /* gold diamond divider */
+      .divider{
+        display:flex; align-items:center; gap:16px;
+        max-width:480px; margin:66px auto 0;
+      }
+      .divider::before, .divider::after{ content:""; flex:1; height:1px; }
+      .divider::before{ background:linear-gradient(to right, transparent, var(--gold)); }
+      .divider::after{ background:linear-gradient(to left, transparent, var(--gold)); }
+      .divider span{ color:var(--gold); font-size:.8rem; line-height:1; }
+
+      /* pull quote */
+      .pull{ max-width:700px; margin:46px auto 12px; text-align:center; padding:6px 10px; }
+      .pull .dm{ display:block; color:var(--gold); font-size:.85rem; margin-bottom:16px; line-height:1; }
+      .pull p{
+        font-size:clamp(1.3rem, 4.6vw, 1.75rem);
+        font-weight:800; line-height:1.95;
+        color:var(--ink); margin:0;
+      }
 
       .card{
         background:var(--surface);
@@ -171,12 +240,12 @@
 
       figure{ margin:0; }
       figure img{ border-radius:16px; box-shadow:var(--shadow); width:100%; height:100%; object-fit:cover; }
-      figcaption{ font-size:.88rem; color:var(--muted); margin-top:10px; line-height:1.7; }
+      figcaption{ font-size:.88rem; color:var(--muted); margin-top:10px; line-height:1.8; }
 
       .tag{
         display:inline-block; font-size:.8rem; font-weight:700;
         padding:1px 12px; border-radius:999px; margin-inline-end:6px;
-        border:1px solid currentColor;
+        border:1px solid currentColor; line-height:1.9;
       }
       .tag.ok{ color:var(--fact); }
       .tag.warn{ color:var(--unknown); }
@@ -184,16 +253,17 @@
 
       ul.clean{ list-style:none; padding:0; margin:0; }
       ul.clean li{
-        padding:10px 0 10px 0;
+        padding:11px 0;
         border-bottom:1px dashed var(--line);
         color:var(--ink-soft);
+        line-height:2;
       }
       ul.clean li:last-child{ border-bottom:none; }
 
       /* numbers strip */
       .nums{
         display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
-        margin:34px 0 6px;
+        margin:36px 0 8px;
       }
       @media (max-width:760px){ .nums{ grid-template-columns:repeat(2,1fr); } }
       .num{
@@ -201,13 +271,13 @@
         border:1px solid var(--line);
         border-radius:16px;
         text-align:center;
-        padding:20px 10px 14px;
+        padding:22px 10px 16px;
       }
       .num .v{
-        font-size:2.3rem; font-weight:900; color:var(--gold);
+        font-size:2.4rem; font-weight:900; color:var(--gold-bright);
         line-height:1.2; font-variant-numeric:tabular-nums;
       }
-      .num .l{ font-size:.92rem; color:var(--ink-soft); }
+      .num .l{ font-size:.92rem; color:var(--ink-soft); line-height:1.8; }
 
       /* timeline */
       .tl{ position:relative; margin:10px 0 0; padding:0; list-style:none; }
@@ -218,7 +288,7 @@
       }
       .tl li{
         position:relative;
-        padding:0 44px 26px 0;
+        padding:0 44px 28px 0;
       }
       .tl li::before{
         content:""; position:absolute; top:10px;
@@ -227,7 +297,7 @@
         background:var(--bg);
         border:3px solid var(--gold);
       }
-      .tl .when{ font-weight:900; color:var(--gold); font-size:1.05rem; }
+      .tl .when{ font-weight:900; color:var(--gold-bright); font-size:1.05rem; }
       .tl p{ margin:2px 0 0; }
 
       /* titulary table */
@@ -239,9 +309,22 @@
       tr:last-child td{ border-bottom:none; }
       td.ltr{ direction:ltr; text-align:left; font-style:italic; }
       @media (max-width:640px){
-        table{ min-width:0; }
-        th,td{ padding:10px 10px; font-size:.92rem; }
-        td.ltr{ overflow-wrap:anywhere; }
+        /* stack the titulary rows — no sideways scrolling */
+        .table-scroll{ overflow:visible; border:none; border-radius:0; }
+        table{ min-width:0; background:transparent; }
+        table, tbody, tr, td{ display:block; width:100%; }
+        thead{ display:none; }
+        tr{
+          background:var(--surface);
+          border:1px solid var(--line);
+          border-radius:14px;
+          margin-bottom:12px;
+          padding:6px 16px;
+        }
+        td{ border-bottom:1px dashed var(--line-soft); padding:9px 0; font-size:.95rem; }
+        tr td:last-child{ border-bottom:none; }
+        td:first-child{ font-weight:800; color:var(--gold-bright); }
+        td.ltr{ text-align:right; overflow-wrap:anywhere; }
       }
 
       /* myth quiz */
@@ -254,22 +337,45 @@
         padding:22px;
         display:flex; flex-direction:column; gap:12px;
       }
-      .qcard .q{ font-weight:800; font-size:1.08rem; color:var(--ink); line-height:1.8; }
+      .qcard .q{ font-weight:800; font-size:1.08rem; color:var(--ink); line-height:1.9; }
       .qcard button{
         align-self:flex-start;
-        font-family:inherit; font-size:.95rem; font-weight:700;
-        background:var(--gold); color:#fff8e7;
-        border:none; border-radius:10px;
+        font-family:inherit; font-size:.95rem; font-weight:800;
+        background:linear-gradient(to bottom, var(--gold-bright), var(--gold) 55%, var(--gold-deep));
+        color:#241703;
+        border:1px solid #8a641c; border-radius:10px;
         padding:8px 20px; cursor:pointer;
         min-height:2.5rem;
+        box-shadow:
+          inset 0 1px 0 rgba(255,244,214,.8),
+          inset 0 -2px 4px rgba(90,60,10,.35),
+          0 2px 4px rgba(0,0,0,.35),
+          0 7px 16px rgba(0,0,0,.5);
+        transition:transform .08s ease, box-shadow .08s ease, background .15s ease;
       }
-      .qcard button:hover{ background:var(--gold-bright); }
+      .qcard button:hover{
+        background:linear-gradient(to bottom, #f6d488, var(--gold-bright) 55%, var(--gold));
+        transform:translateY(-1px);
+        box-shadow:
+          inset 0 1px 0 rgba(255,248,224,.9),
+          inset 0 -2px 4px rgba(90,60,10,.3),
+          0 3px 6px rgba(0,0,0,.4),
+          0 10px 20px rgba(0,0,0,.55);
+      }
+      .qcard button:active{
+        transform:translateY(2px);
+        box-shadow:
+          inset 0 1px 0 rgba(255,244,214,.35),
+          inset 0 3px 8px rgba(90,60,10,.45),
+          0 1px 2px rgba(0,0,0,.4);
+      }
       .qcard .a{
         display:none;
         border-top:1px dashed var(--line);
         padding-top:12px;
         color:var(--ink-soft);
         font-size:.97rem;
+        line-height:2;
       }
       .qcard.open .a{ display:block; animation:fadein .45s ease both; }
       .verdict{ font-weight:900; }
@@ -285,16 +391,11 @@
         border-radius:16px;
         padding:22px;
       }
-      .world-card h3{ margin-top:0; color:var(--gold); }
+      .world-card h3{ margin-top:0; color:var(--gold-bright); }
+      .world-card p{ margin-bottom:0; }
 
       /* sections are always visible; motion lives in the hero, counters and quiz */
       .rv{ opacity:1; transform:none; }
-      @media (prefers-reduced-motion: reduce){
-        html{ scroll-behavior:auto; }
-        .rv{ opacity:1; transform:none; transition:none; }
-        .scroll-hint::after{ animation:none; }
-        .qcard.open .a{ animation:none; }
-      }
 
       /* documentation figures */
       .figblock{ margin:26px 0 6px; }
@@ -323,14 +424,16 @@
       .gallery figcaption{ font-size:.8rem; margin-top:7px; }
 
       footer{
-        margin-top:70px;
+        margin-top:76px;
         border-top:1px solid var(--line);
-        padding:34px 0 10px;
+        padding:36px 0 12px;
         color:var(--muted);
         font-size:.92rem;
       }
+      footer p{ color:var(--muted); }
+      footer strong{ color:var(--ink-soft); }
       footer ul{ padding-inline-start:20px; }
-      footer li{ margin-bottom:4px; word-break:break-word; }
+      footer li{ margin-bottom:5px; word-break:break-word; line-height:1.9; }
       .note-box{
         background:var(--surface-2);
         border:1px solid var(--line);
@@ -338,10 +441,60 @@
         padding:18px 22px;
         font-size:.97rem;
         color:var(--ink-soft);
+        line-height:2;
+      }
+      .note-box strong{ color:var(--ink); }
+
+      /* back to top */
+      .totop{
+        position:fixed; z-index:50;
+        inset-inline-end:18px;
+        bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width:48px; height:48px; border-radius:50%;
+        border:1px solid var(--gold-deep);
+        background:linear-gradient(to bottom, #332613, #1e170d 55%, #120d05);
+        color:var(--gold-bright);
+        display:flex; align-items:center; justify-content:center;
+        cursor:pointer;
+        box-shadow:
+          inset 0 1px 0 rgba(241,231,210,.22),
+          inset 0 -3px 6px rgba(0,0,0,.5),
+          0 3px 6px rgba(0,0,0,.45),
+          0 10px 22px rgba(0,0,0,.55);
+        transition:transform .08s ease, box-shadow .08s ease;
+        opacity:1; pointer-events:auto;
+      }
+      .totop:hover{
+        transform:translateY(-1px);
+        box-shadow:
+          inset 0 1px 0 rgba(241,231,210,.3),
+          inset 0 -3px 6px rgba(0,0,0,.45),
+          0 4px 8px rgba(0,0,0,.5),
+          0 13px 26px rgba(0,0,0,.6);
+      }
+      .totop:active{
+        transform:translateY(2px);
+        box-shadow:
+          inset 0 1px 0 rgba(241,231,210,.1),
+          inset 0 4px 10px rgba(0,0,0,.6),
+          0 1px 3px rgba(0,0,0,.45);
+      }
+      .totop svg{ width:20px; height:20px; }
+
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        .rv{ opacity:1; transform:none; transition:none; }
+        .scroll-hint::after{ animation:none; }
+        .qcard.open .a{ animation:none; }
+        .totop{ transition:none; }
+        .qcard button, .toc li a{ transition:none; }
+        .qcard button:hover, .toc li a:hover, .totop:hover{ transform:none; }
+        .qcard button:active, .toc li a:active, .totop:active{ transform:none; }
       }
     </style>
   </head>
   <body>
+    <div class="progress" aria-hidden="true"><i id="readProgress"></i></div>
 
     <!-- ================= HERO ================= -->
     <header class="hero">
@@ -360,14 +513,35 @@
           <span>دودمان: <b>هجدهم، پادشاهی نوین</b></span>
           <span>نام تختی: <b>ماآت‌کارع</b></span>
         </div>
-        <div class="scroll-hint">داستانش را از اول بخوان</div>
+        <a class="scroll-hint" href="#glance">داستانش را از اول بخوان</a>
       </div>
     </header>
 
     <main class="wrap">
 
+      <!-- ================= CONTENTS ================= -->
+      <nav class="toc" aria-label="فهرست گزارش">
+        <h2>در این گزارش</h2>
+        <p>روی هر بخش بزن تا مستقیم همان‌جا بروی؛ گزارش از آغاز تا منابع، یک‌نفس خوانده می‌شود.</p>
+        <ol>
+          <li><a href="#glance"><span class="n">◆</span>داستان در یک نگاه</a></li>
+          <li><a href="#timeline"><span class="n">◆</span>خط زمانی</a></li>
+          <li><a href="#throne"><span class="n">۱</span>راه رسیدن به تخت</a></li>
+          <li><a href="#punt"><span class="n">۲</span>سفر پونت</a></li>
+          <li><a href="#senenmut"><span class="n">۳</span>معبد دیرالبحری و مردِ سایه‌ها: سننموت</a></li>
+          <li><a href="#obelisks"><span class="n">۴</span>سنگ‌هایی که به آسمان رسیدند</a></li>
+          <li><a href="#thutmose"><span class="n">۵</span>تحتمس سوم — و پاک‌سازیِ دیرهنگام</a></li>
+          <li><a href="#death"><span class="n">۶</span>مرگ، مقبره و مومیاییِ جنجالی</a></li>
+          <li><a href="#quiz"><span class="n">◆</span>حقیقت یا افسانه؟</a></li>
+          <li><a href="#world"><span class="n">◆</span>همان زمان در جهان</a></li>
+          <li><a href="#known"><span class="n">◆</span>چه می‌دانیم، و چه را هنوز نمی‌دانیم؟</a></li>
+          <li><a href="#sources"><span class="n">◆</span>منابع نخستین — سنگ‌ها چه می‌گویند</a></li>
+          <li><a href="#archive"><span class="n">◆</span>آرشیو مستندات</a></li>
+        </ol>
+      </nav>
+
       <!-- ================= SUMMARY ================= -->
-      <section class="rv">
+      <section class="rv" id="glance">
         <div class="sec-head">
           <div class="sec-num">داستان در یک نگاه</div>
           <h2>ملکه‌ای که تاجِ شاه را برداشت</h2>
@@ -397,8 +571,10 @@
         </p>
       </section>
 
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
       <!-- ================= TIMELINE ================= -->
-      <section class="rv">
+      <section class="rv" id="timeline">
         <div class="sec-head">
           <div class="sec-num">خط زمانی</div>
           <h2>از گهواره تا پاک‌شدن از دیوارها</h2>
@@ -435,8 +611,10 @@
         </ol>
       </section>
 
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
       <!-- ================= 1. PATH TO THRONE ================= -->
-      <section class="rv">
+      <section class="rv" id="throne">
         <div class="sec-head">
           <div class="sec-num">بخش یکم</div>
           <h2>راه رسیدن به تخت</h2>
@@ -521,8 +699,10 @@
         </div>
       </section>
 
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
       <!-- ================= 2. PUNT ================= -->
-      <section class="rv">
+      <section class="rv" id="punt">
         <div class="sec-head">
           <div class="sec-num">بخش دوم</div>
           <h2>سفر پونت — مشهورترین سفر دریایی مصر باستان</h2>
@@ -601,8 +781,10 @@
         </p>
       </section>
 
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
       <!-- ================= 3. TEMPLE & SENENMUT ================= -->
-      <section class="rv">
+      <section class="rv" id="senenmut">
         <div class="sec-head">
           <div class="sec-num">بخش سوم</div>
           <h2>معبد دیرالبحری و مردِ سایه‌ها: سننموت</h2>
@@ -658,10 +840,17 @@
             </div>
           </div>
         </div>
+
+        <blockquote class="pull">
+          <span class="dm" aria-hidden="true">◆</span>
+          <p>«نیرومندترین مرد دربار او پس از شاه — اما این‌که معشوقش هم بود یا نه، سنگ‌ها هرگز نمی‌گویند.»</p>
+        </blockquote>
       </section>
 
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
       <!-- ================= 4. OBELISKS & TRADE ================= -->
-      <section class="rv">
+      <section class="rv" id="obelisks">
         <div class="sec-head">
           <div class="sec-num">بخش چهارم</div>
           <h2>سنگ‌هایی که به آسمان رسیدند</h2>
@@ -717,10 +906,17 @@
             <figcaption>نیایشگاه سرخ (Chapelle Rouge) در کارناک — زیارتگاه قایق آمون از کوارتزیت سرخ که بعدها برچیده شد و امروز از بلوک‌های بازیافتی‌اش دوباره برپاست.</figcaption>
           </figure>
         </div>
+
+        <blockquote class="pull">
+          <span class="dm" aria-hidden="true">◆</span>
+          <p>«نامش را با کشتی و سنگ ساخت، نه با محاصره»</p>
+        </blockquote>
       </section>
 
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
       <!-- ================= 5. THUTMOSE III & PROSCRIPTION ================= -->
-      <section class="rv">
+      <section class="rv" id="thutmose">
         <div class="sec-head">
           <div class="sec-num">بخش پنجم</div>
           <h2>تحتمس سوم — و پاک‌سازیِ دیرهنگام</h2>
@@ -769,8 +965,10 @@
         </ul>
       </section>
 
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
       <!-- ================= 6. DEATH ================= -->
-      <section class="rv">
+      <section class="rv" id="death">
         <div class="sec-head">
           <div class="sec-num">بخش ششم</div>
           <h2>مرگ، مقبره و مومیاییِ جنجالی</h2>
@@ -830,8 +1028,10 @@
         </div>
       </section>
 
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
       <!-- ================= QUIZ ================= -->
-      <section class="rv">
+      <section class="rv" id="quiz">
         <div class="sec-head">
           <div class="sec-num">سنجش</div>
           <h2>حقیقت یا افسانه؟</h2>
@@ -861,8 +1061,10 @@
         </div>
       </section>
 
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
       <!-- ================= WORLD ================= -->
-      <section class="rv">
+      <section class="rv" id="world">
         <div class="sec-head">
           <div class="sec-num">همان زمان در جهان</div>
           <h2>وقتی هتشپسوت حکومت می‌کرد، بقیه‌ی جهان چه می‌کرد؟</h2>
@@ -900,8 +1102,10 @@
         </div>
       </section>
 
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
       <!-- ================= CONSENSUS VS DISPUTED ================= -->
-      <section class="rv">
+      <section class="rv" id="known">
         <div class="sec-head">
           <div class="sec-num">جمع‌بندی پژوهش</div>
           <h2>چه می‌دانیم، و چه را هنوز نمی‌دانیم؟</h2>
@@ -942,8 +1146,10 @@
         </div>
       </section>
 
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
       <!-- ================= PRIMARY SOURCES ================= -->
-      <section class="rv">
+      <section class="rv" id="sources">
         <div class="sec-head">
           <div class="sec-num">منابع نخستین</div>
           <h2>سنگ‌ها چه می‌گویند — و ما چه بر آن‌ها افزوده‌ایم؟</h2>
@@ -968,8 +1174,10 @@
         </p>
       </section>
 
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
       <!-- ================= VISUAL ARCHIVE ================= -->
-      <section class="rv">
+      <section class="rv" id="archive">
         <div class="sec-head">
           <div class="sec-num">آرشیو مستندات</div>
           <h2>همه‌ی تصاویر و اسناد تصویری این قسمت، یک‌جا</h2>
@@ -1065,6 +1273,10 @@
       </footer>
     </main>
 
+    <button type="button" class="totop" id="toTop" aria-label="بازگشت به بالای صفحه">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+
     <script>
       // Parallax hero (disabled for reduced motion)
       (function(){
@@ -1123,6 +1335,32 @@
             btn.textContent = open ? 'پاسخ را ببند' : 'پاسخ را ببین';
           });
         });
+      })();
+
+      // Reading progress bar + back-to-top
+      (function(){
+        var bar = document.getElementById('readProgress');
+        var top = document.getElementById('toTop');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var ticking = false;
+        function update(){
+          var doc = document.documentElement;
+          var max = doc.scrollHeight - doc.clientHeight;
+          var y = window.scrollY || 0;
+          if (bar) bar.style.width = (max > 0 ? Math.min(y / max, 1) * 100 : 0) + '%';
+          if (top) top.classList.toggle('show', y > 600);
+          ticking = false;
+        }
+        window.addEventListener('scroll', function(){
+          if (!ticking){ ticking = true; requestAnimationFrame(update); }
+        }, { passive:true });
+        window.addEventListener('resize', update, { passive:true });
+        if (top){
+          top.addEventListener('click', function(){
+            window.scrollTo({ top:0, behavior: reduce ? 'auto' : 'smooth' });
+          });
+        }
+        update();
       })();
     </script>
   </body>
