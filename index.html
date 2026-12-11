@@ -5,26 +5,113 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>یه روز در گذشته — A Day in the Past</title>
     <style>
-      body { margin: 0; background: #14100b; color: #f1e7d2; font-family: Tahoma, sans-serif; text-align: center; }
-      main { max-width: 640px; margin: 0 auto; padding: 72px 24px; }
-      h1 { color: #d9a441; font-size: 2.4em; margin: 0 0 8px; }
-      .en { color: #b9a06a; letter-spacing: 2px; font-size: 0.85em; text-transform: uppercase; margin: 0 0 32px; }
-      p.intro { font-size: 1.1em; line-height: 2; margin: 0 0 40px; }
-      a.card { display: block; border: 1px solid #d9a441; border-radius: 12px; padding: 24px; color: #f1e7d2; text-decoration: none; }
-      a.card:hover { background: #241c12; }
-      a.card h2 { color: #d9a441; margin: 0 0 8px; font-size: 1.3em; }
-      a.card span { font-size: 0.95em; line-height: 1.9; }
+      :root { --gold: #d9a441; --gold-dim: #b9a06a; --bg: #14100b; --card: #1d1710; --cream: #f1e7d2; --muted: #8a7a5c; --line: #3a2f1e; }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: var(--bg); color: var(--cream); font-family: Tahoma, sans-serif; }
+      nav { position: sticky; top: 0; z-index: 10; background: rgba(20, 16, 11, 0.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+      nav .inner { max-width: 720px; margin: 0 auto; padding: 12px 20px; display: flex; gap: 20px; justify-content: center; }
+      nav a { color: var(--gold); text-decoration: none; font-size: 0.95em; padding: 4px 2px; }
+      nav a:hover { color: var(--cream); }
+      header.hero { max-width: 720px; margin: 0 auto; padding: 64px 20px 24px; text-align: center; }
+      header.hero h1 { color: var(--gold); font-size: 2.6em; margin: 0 0 10px; line-height: 1.3; }
+      header.hero .en { color: var(--gold-dim); letter-spacing: 3px; font-size: 0.8em; text-transform: uppercase; margin: 0 0 20px; }
+      .divider { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 0 0 20px; color: var(--gold); }
+      .divider::before, .divider::after { content: ""; height: 1px; width: 90px; background: var(--gold); }
+      header.hero p.intro { font-size: 1.12em; line-height: 2.1; margin: 0 0 10px; }
+      header.hero p.rule { color: var(--gold-dim); font-size: 0.95em; line-height: 1.9; margin: 0; }
+      main { max-width: 720px; margin: 0 auto; padding: 16px 20px 72px; }
+      section.season { margin: 0 0 56px; scroll-margin-top: 64px; }
+      .season-head { text-align: center; margin: 0 0 22px; }
+      .season-head .num { color: var(--gold-dim); font-size: 0.85em; letter-spacing: 2px; }
+      .season-head h2 { color: var(--gold); font-size: 1.55em; margin: 6px 0 4px; }
+      .season-head p { color: var(--gold-dim); font-size: 0.95em; margin: 0; }
+      a.card, div.card { display: flex; align-items: center; gap: 16px; border: 1px solid var(--gold); border-radius: 14px; padding: 18px 20px; margin: 0 0 12px; color: var(--cream); text-decoration: none; background: linear-gradient(180deg, #2b2214, #1d1710); box-shadow: inset 0 1px 0 rgba(241, 231, 210, 0.12), 0 8px 18px rgba(0, 0, 0, 0.5), 0 2px 0 rgba(217, 164, 65, 0.4); transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease; }
+      a.card:hover { background: linear-gradient(180deg, #332813, #221a0e); transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(241, 231, 210, 0.16), 0 12px 24px rgba(0, 0, 0, 0.55), 0 3px 0 rgba(217, 164, 65, 0.5); }
+      a.card:active { transform: translateY(1px); box-shadow: inset 0 1px 0 rgba(241, 231, 210, 0.1), 0 3px 8px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(217, 164, 65, 0.35); }
+      a.card .ep, div.card .ep { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 0.95em; background: radial-gradient(circle at 50% 30%, #2e2517, #1d1710); box-shadow: inset 0 1px 0 rgba(241, 231, 210, 0.15), 0 3px 8px rgba(0, 0, 0, 0.45); }
+      a.card .body, div.card .body { flex: 1 1 auto; min-width: 0; text-align: right; }
+      a.card h3, div.card h3 { color: var(--gold); margin: 0 0 4px; font-size: 1.12em; }
+      a.card span, div.card span { font-size: 0.93em; line-height: 1.8; color: var(--cream); }
+      .badge { flex: 0 0 auto; font-size: 0.78em; border: 1px solid var(--gold); color: var(--gold); border-radius: 20px; padding: 3px 10px; white-space: nowrap; }
+      .chev { flex: 0 0 auto; color: var(--gold); font-size: 1.3em; }
+      div.card { border-color: var(--line); opacity: 0.6; background: linear-gradient(180deg, #221b12, #171208); box-shadow: inset 0 1px 0 rgba(241, 231, 210, 0.06), 0 5px 12px rgba(0, 0, 0, 0.4), 0 2px 0 rgba(90, 74, 51, 0.6); }
+      div.card h3 { color: var(--gold-dim); }
+      div.card .ep { border-color: var(--muted); color: var(--gold-dim); }
+      div.card .badge { border-color: var(--muted); color: var(--gold-dim); }
+      footer { text-align: center; color: var(--gold-dim); font-size: 0.88em; line-height: 2; padding: 0 20px 48px; }
+      footer .en { letter-spacing: 2px; font-size: 0.8em; text-transform: uppercase; }
     </style>
   </head>
   <body>
-    <main>
+    <nav>
+      <div class="inner">
+        <a href="#paleo">پارینه‌سنگی</a>
+        <a href="#neo">نوسنگی</a>
+        <a href="#bronze">برنز</a>
+      </div>
+    </nav>
+
+    <header class="hero">
       <h1>یه روز در گذشته</h1>
       <p class="en">A Day in the Past</p>
+      <div class="divider">◆</div>
       <p class="intro">سفری به دنیای باستان — هر قسمت، یک روز از گذشته را زندگی می‌کنیم.</p>
-      <a class="card" href="hatshepsut/">
-        <h2>گزارش هتشپسوت — زنی که فرعون شد</h2>
-        <span>داستان کامل هتشپسوت، با منابع و جزئیات</span>
-      </a>
+      <p class="rule">گزارش هر قسمت، همه‌ی تصاویر و مستندات همون قسمت رو داره — با منابع.</p>
+    </header>
+
+    <main>
+      <section class="season" id="paleo">
+        <div class="season-head">
+          <div class="num">فصل ۱</div>
+          <h2>پارینه‌سنگی</h2>
+          <p>از نخستین سنگ تا نخستین شکار</p>
+        </div>
+        <div class="card"><div class="ep">م</div><div class="body"><h3>مقدمه — معرفی فصل</h3><span>نمای کلی فصل پارینه‌سنگی</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۱</div><div class="body"><h3>ابزار سنگی</h3><span>نخستین ابزارهای انسان</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۲</div><div class="body"><h3>آتش</h3><span>تسخیر آتش</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۳</div><div class="body"><h3>شکار ماموت</h3><span>شکار بزرگ‌ترین جانور عصر یخبندان</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۴</div><div class="body"><h3>نئاندرتال‌ها در برابر انسان خردمند</h3><span>برخورد دو انسان</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۵</div><div class="body"><h3>هنر غار</h3><span>نخستین نقاشی‌های انسان</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۶</div><div class="body"><h3>تدفین</h3><span>نخستین آیین‌های خاکسپاری</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۷</div><div class="body"><h3>مهاجرت بزرگ</h3><span>سفر انسان به سراسر جهان</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۸</div><div class="body"><h3>زبان</h3><span>از اشاره تا سخن</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۹</div><div class="body"><h3>ماهیگیری</h3><span>ماهیگیری و ابزارهای استخوانی</span></div><span class="badge">به‌زودی</span></div>
+      </section>
+
+      <section class="season" id="neo">
+        <div class="season-head">
+          <div class="num">فصل ۲</div>
+          <h2>نوسنگی</h2>
+          <p>از نخستین روستا تا نخستین شهر</p>
+        </div>
+        <div class="card"><div class="ep">۱</div><div class="body"><h3>یخ‌ها عقب می‌نشینند</h3><span>از پایان عصر یخبندان تا ناتوفی‌ها</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۲</div><div class="body"><h3>نخستین بناهای بزرگ</h3><span>گوبکلی‌تپه و اریحا</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۳</div><div class="body"><h3>دانه‌هایی که ماندند</h3><span>از برداشت غلات وحشی تا هشت گیاه بنیان‌گذار</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۴</div><div class="body"><h3>نخستین گله‌ها</h3><span>سگ نخست آمد — همراه، نه دام</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۵</div><div class="body"><h3>نخستین روستاها</h3><span>از خانه‌ی گرد تا شهری بدون خیابان</span></div><span class="badge">به‌زودی</span></div>
+      </section>
+
+      <section class="season" id="bronze">
+        <div class="season-head">
+          <div class="num">فصل ۳</div>
+          <h2>برنز</h2>
+          <p>از سومر تا مصرِ پادشاهی نوین</p>
+        </div>
+        <div class="card"><div class="ep">۷</div><div class="body"><h3>سارگون</h3><span>نخستین امپراتوری</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۸</div><div class="body"><h3>اور-نامو</h3><span>بازسازی سومر</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۹</div><div class="body"><h3>سقوط اور</h3><span>پایان یک دوران</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۱۰</div><div class="body"><h3>ایسین-لارسا</h3><span>پس از سقوط اور</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۱۱</div><div class="body"><h3>حمورابی</h3><span>قدرت از راه قانون</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۱۲</div><div class="body"><h3>سامسو-ایلونا</h3><span>امپراتوری پس از حمورابی</span></div><span class="badge">به‌زودی</span></div>
+        <div class="card"><div class="ep">۱۳</div><div class="body"><h3>آزادی مصر</h3><span>احمس و آزادی مصر</span></div><span class="badge">به‌زودی</span></div>
+        <a class="card" href="hatshepsut/"><div class="ep">۱۴</div><div class="body"><h3>هتشپسوت</h3><span>زنی که فرعون شد — داستان کامل، با منابع و جزئیات</span></div><span class="badge">گزارش آماده‌ست</span><span class="chev">‹</span></a>
+      </section>
     </main>
+
+    <footer>
+      گزارش‌های تازه به‌مرور اضافه می‌شن.
+      <br /><span class="en">A Day in the Past</span>
+    </footer>
   </body>
 </html>
