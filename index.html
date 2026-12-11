@@ -13,20 +13,27 @@
       nav .inner { max-width: 720px; margin: 0 auto; padding: 12px 20px; display: flex; gap: 20px; justify-content: center; }
       nav a { color: var(--gold); text-decoration: none; font-size: 0.95em; padding: 4px 2px; }
       nav a:hover { color: var(--cream); }
-      header.hero { max-width: 720px; margin: 0 auto; padding: 64px 20px 24px; text-align: center; }
-      header.hero h1 { color: var(--gold); font-size: 2.6em; margin: 0 0 10px; line-height: 1.3; }
-      header.hero .en { color: var(--gold-dim); letter-spacing: 3px; font-size: 0.8em; text-transform: uppercase; margin: 0 0 20px; }
-      .divider { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 0 0 20px; color: var(--gold); }
-      .divider::before, .divider::after { content: ""; height: 1px; width: 90px; background: var(--gold); }
-      header.hero p.intro { font-size: 1.12em; line-height: 2.1; margin: 0 0 10px; }
-      header.hero p.rule { color: var(--gold-dim); font-size: 0.95em; line-height: 1.9; margin: 0; }
-      main { max-width: 720px; margin: 0 auto; padding: 16px 20px 72px; }
+      header.hero { position: relative; height: 92svh; min-height: 560px; overflow: hidden; }
+      header.hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block; }
+      header.hero .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 16, 11, 0.55) 0%, rgba(20, 16, 11, 0.05) 35%, rgba(20, 16, 11, 0.18) 55%, rgba(20, 16, 11, 0.9) 100%); }
+      header.hero .content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; padding: 0 20px 44px; }
+      header.hero h1 { color: var(--gold); font-size: 2.7em; margin: 0 0 10px; line-height: 1.3; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.9); }
+      header.hero .en { color: var(--cream); letter-spacing: 3px; font-size: 0.82em; text-transform: uppercase; margin: 0 0 18px; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9); }
+      .divider { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 0 0 18px; color: var(--gold); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
+      .divider::before, .divider::after { content: ""; height: 1px; width: 90px; background: var(--gold); box-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
+      header.hero p.intro { font-size: 1.14em; line-height: 2.1; margin: 0 0 8px; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95); }
+      header.hero p.rule { color: var(--gold-dim); font-size: 0.95em; line-height: 1.9; margin: 0 0 26px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95); }
+      header.hero a.scroll { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; color: var(--gold); text-decoration: none; font-size: 0.9em; border: 1px solid var(--gold); border-radius: 24px; padding: 8px 18px; background: rgba(20, 16, 11, 0.55); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(241, 231, 210, 0.15); }
+      header.hero a.scroll span.arrow { font-size: 1.1em; line-height: 1; }
+      main { max-width: 720px; margin: 0 auto; padding: 40px 20px 72px; }
       section.season { margin: 0 0 56px; scroll-margin-top: 64px; }
-      .season-head { text-align: center; margin: 0 0 22px; }
-      .season-head .num { color: var(--gold-dim); font-size: 0.85em; letter-spacing: 2px; }
-      .season-head h2 { color: var(--gold); font-size: 1.55em; margin: 6px 0 4px; }
-      .season-head p { color: var(--gold-dim); font-size: 0.95em; margin: 0; }
-      a.card, div.card { display: flex; align-items: center; gap: 16px; border: 1px solid var(--gold); border-radius: 14px; padding: 18px 20px; margin: 0 0 12px; color: var(--cream); text-decoration: none; background: linear-gradient(180deg, #2b2214, #1d1710); box-shadow: inset 0 1px 0 rgba(241, 231, 210, 0.12), 0 8px 18px rgba(0, 0, 0, 0.5), 0 2px 0 rgba(217, 164, 65, 0.4); transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease; }
+      .season-banner { position: relative; border-radius: 18px; overflow: hidden; margin: 0 0 22px; height: 210px; border: 1px solid rgba(217, 164, 65, 0.45); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 2px 0 rgba(217, 164, 65, 0.35); }
+      .season-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .season-banner .label { position: absolute; inset: auto 0 0 0; padding: 52px 20px 16px; background: linear-gradient(180deg, transparent, rgba(20, 16, 11, 0.94)); text-align: center; }
+      .season-banner .num { color: var(--gold-dim); font-size: 0.85em; letter-spacing: 2px; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9); }
+      .season-banner h2 { color: var(--gold); font-size: 1.55em; margin: 6px 0 4px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9); }
+      .season-banner p { color: var(--cream); font-size: 0.95em; margin: 0; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95); }
+      a.card, div.card { display: flex; align-items: center; gap: 16px; border: 1px solid var(--gold); border-radius: 14px; padding: 20px; margin: 0 0 14px; color: var(--cream); text-decoration: none; background: linear-gradient(180deg, #2b2214, #1d1710); box-shadow: inset 0 1px 0 rgba(241, 231, 210, 0.12), 0 8px 18px rgba(0, 0, 0, 0.5), 0 2px 0 rgba(217, 164, 65, 0.4); transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease; }
       a.card:hover { background: linear-gradient(180deg, #332813, #221a0e); transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(241, 231, 210, 0.16), 0 12px 24px rgba(0, 0, 0, 0.55), 0 3px 0 rgba(217, 164, 65, 0.5); }
       a.card:active { transform: translateY(1px); box-shadow: inset 0 1px 0 rgba(241, 231, 210, 0.1), 0 3px 8px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(217, 164, 65, 0.35); }
       a.card .ep, div.card .ep { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 0.95em; background: radial-gradient(circle at 50% 30%, #2e2517, #1d1710); box-shadow: inset 0 1px 0 rgba(241, 231, 210, 0.15), 0 3px 8px rgba(0, 0, 0, 0.45); }
@@ -53,19 +60,27 @@
     </nav>
 
     <header class="hero">
-      <h1>یه روز در گذشته</h1>
-      <p class="en">A Day in the Past</p>
-      <div class="divider">◆</div>
-      <p class="intro">سفری به دنیای باستان — هر قسمت، یک روز از گذشته را زندگی می‌کنیم.</p>
-      <p class="rule">گزارش هر قسمت، همه‌ی تصاویر و مستندات همون قسمت رو داره — با منابع.</p>
+      <img class="bg" src="images/hero.jpg" alt="خانواده‌ای در دهانه‌ی غار، دور آتش، در غروب کوهستان" />
+      <div class="scrim"></div>
+      <div class="content">
+        <h1>یه روز در گذشته</h1>
+        <p class="en">A Day in the Past</p>
+        <div class="divider">◆</div>
+        <p class="intro">سفری به دنیای باستان — هر قسمت، یک روز از گذشته را زندگی می‌کنیم.</p>
+        <p class="rule">گزارش هر قسمت، همه‌ی تصاویر و مستندات همون قسمت رو داره — با منابع.</p>
+        <a class="scroll" href="#paleo"><span>گزارش‌ها رو ببین</span><span class="arrow">↓</span></a>
+      </div>
     </header>
 
     <main>
       <section class="season" id="paleo">
-        <div class="season-head">
-          <div class="num">فصل ۱</div>
-          <h2>پارینه‌سنگی</h2>
-          <p>از نخستین سنگ تا نخستین شکار</p>
+        <div class="season-banner">
+          <img src="images/banner-paleo.jpg" alt="شکارچیانی با نیزه در دشت، در تعقیب شکار" />
+          <div class="label">
+            <div class="num">فصل ۱</div>
+            <h2>پارینه‌سنگی</h2>
+            <p>از نخستین سنگ تا نخستین شکار</p>
+          </div>
         </div>
         <div class="card"><div class="ep">م</div><div class="body"><h3>مقدمه — معرفی فصل</h3><span>نمای کلی فصل پارینه‌سنگی</span></div><span class="badge">به‌زودی</span></div>
         <div class="card"><div class="ep">۱</div><div class="body"><h3>ابزار سنگی</h3><span>نخستین ابزارهای انسان</span></div><span class="badge">به‌زودی</span></div>
@@ -80,10 +95,13 @@
       </section>
 
       <section class="season" id="neo">
-        <div class="season-head">
-          <div class="num">فصل ۲</div>
-          <h2>نوسنگی</h2>
-          <p>از نخستین روستا تا نخستین شهر</p>
+        <div class="season-banner">
+          <img src="images/banner-neo.jpg" alt="ستون‌های سنگی گوبکلی‌تپه با نقش حیوانات" />
+          <div class="label">
+            <div class="num">فصل ۲</div>
+            <h2>نوسنگی</h2>
+            <p>از نخستین روستا تا نخستین شهر</p>
+          </div>
         </div>
         <div class="card"><div class="ep">۱</div><div class="body"><h3>یخ‌ها عقب می‌نشینند</h3><span>از پایان عصر یخبندان تا ناتوفی‌ها</span></div><span class="badge">به‌زودی</span></div>
         <div class="card"><div class="ep">۲</div><div class="body"><h3>نخستین بناهای بزرگ</h3><span>گوبکلی‌تپه و اریحا</span></div><span class="badge">به‌زودی</span></div>
@@ -98,10 +116,13 @@
       </section>
 
       <section class="season" id="bronze">
-        <div class="season-head">
-          <div class="num">فصل ۳</div>
-          <h2>برنز</h2>
-          <p>از سومر تا مصرِ پادشاهی نوین</p>
+        <div class="season-banner">
+          <img src="images/banner-bronze.jpg" alt="شهر تبس در کنار نیل، با قایق‌ها در غروب" />
+          <div class="label">
+            <div class="num">فصل ۳</div>
+            <h2>برنز</h2>
+            <p>از سومر تا مصرِ پادشاهی نوین</p>
+          </div>
         </div>
         <div class="card"><div class="ep">۱</div><div class="body"><h3>سومر</h3><span>نخستین شهرها</span></div><span class="badge">به‌زودی</span></div>
         <div class="card"><div class="ep">۲</div><div class="body"><h3>اوروک</h3><span>نخستین شهر بزرگ</span></div><span class="badge">به‌زودی</span></div>
