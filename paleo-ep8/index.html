@@ -485,7 +485,8 @@ body{overflow:hidden}
 }
 
 /* ===== v6 museum front: stone hall, torch, pedestal, hide parchment, nastaliq titles ===== */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+body,.wrap p,.wrap li,.wrap td{font-family:'Noto Naskh Arabic',serif!important}
 .book-stage{position:relative;background:
  radial-gradient(ellipse 46% 60% at 6% 46%,rgba(255,150,40,.34),transparent 62%),
  radial-gradient(ellipse 70% 46% at 50% 0%,rgba(120,100,70,.20),transparent 64%),
@@ -523,6 +524,30 @@ body{overflow:hidden}
 .book-cover-title{font-size:clamp(44px,8vw,74px)}
 .wrap>section h2,.wrap>.toc h2{font-size:clamp(30px,4.6vw,44px)}
 @media (max-width:680px){.book-stage::before{left:1.5%;top:30%;width:18px;height:84px}}
+
+/* ===== v7 museum glass case: era artifact inside glass vitrine, opens and turns ===== */
+.book-stage{background:
+ radial-gradient(ellipse 46% 60% at 6% 46%,rgba(255,150,40,.30),transparent 62%),
+ radial-gradient(ellipse 80% 50% at 50% 0%,rgba(150,170,200,.14),transparent 64%),
+ repeating-linear-gradient(0deg,rgba(0,0,0,.42) 0 3px,transparent 3px 92px),
+ repeating-linear-gradient(90deg,rgba(0,0,0,.36) 0 3px,transparent 3px 148px),
+ linear-gradient(180deg,#201913,#140e08 58%,#0b0705)}
+.book-object{padding:26px 30px 64px;border-radius:10px;position:relative;
+ background:linear-gradient(115deg,rgba(210,235,255,.14) 0%,rgba(210,235,255,.03) 28%,transparent 42%,rgba(210,235,255,.10) 62%,transparent 78%);
+ border:3px solid rgba(190,215,235,.42);
+ box-shadow:inset 0 0 0 2px rgba(120,90,40,.55),inset 0 0 70px rgba(170,210,240,.10),
+ 0 30px 60px rgba(0,0,0,.8),0 0 0 6px rgba(60,44,24,.85)}
+.book-object::before{content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;z-index:6;
+ background:linear-gradient(118deg,transparent 18%,rgba(255,255,255,.16) 30%,transparent 42%),
+ linear-gradient(118deg,transparent 58%,rgba(255,255,255,.10) 68%,transparent 80%)}
+.book-object::after{content:"موزه‌ی یه روز در گذشته ◆ vitrine";position:absolute;left:50%;bottom:14px;
+ transform:translateX(-50%);z-index:7;white-space:nowrap;padding:6px 22px;border-radius:4px;
+ background:linear-gradient(180deg,#8a6a34,#5d451f);color:#f7e8c4;font-size:14px;letter-spacing:.4px;
+ box-shadow:inset 0 1px 0 rgba(255,240,200,.6),0 4px 10px rgba(0,0,0,.6)}
+.book-cover{animation:caseOpen 1.1s ease both;transform-origin:right center}
+@keyframes caseOpen{from{transform:perspective(1400px) rotateY(-16deg) scale(.965);opacity:.4}
+ to{transform:perspective(1400px) rotateY(0) scale(1);opacity:1}}
+@media (max-width:680px){.book-object{padding:16px 12px 58px}}
 
 </style></head>
 <body><div class="yekrooz-home-bar"><a class="brand" href="../"><img src="../images/logo-watermark.png" alt="یه روز در گذشته — A Day in the Past"></a><a class="home-link" href="../">صفحه‌ی اصلی ‹</a></div>
@@ -919,6 +944,10 @@ body{overflow:hidden}
   });
 })();
 </script>
+
+
+
+
 
 
 
