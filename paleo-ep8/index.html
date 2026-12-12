@@ -572,6 +572,12 @@ body,.wrap p,.wrap li,.wrap td{font-family:Vazirmatn,Tahoma,sans-serif!important
 .book-cover img{width:150px;height:auto;mix-blend-mode:screen;filter:drop-shadow(0 10px 24px rgba(0,0,0,.7))}
 .book-count{width:auto!important;min-width:118px;padding:10px 20px!important;border-radius:999px!important;white-space:nowrap}
 
+/* v11 photographic vitrine backdrop */
+.book-stage{background:url(../images/case-paleo.jpg) center/cover no-repeat!important;padding:9vh 16vw 12vh}
+.book-object{background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;max-width:820px}
+.book-object::before,.book-object::after{display:none!important}
+@media (max-width:680px){.book-stage{padding:12vh 9vw 14vh}}
+
 </style></head>
 <body><div class="yekrooz-home-bar"><a class="brand" href="../"><img src="../images/logo-watermark.png" alt="یه روز در گذشته — A Day in the Past"></a><a class="home-link" href="../">صفحه‌ی اصلی ‹</a></div>
 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
@@ -967,6 +973,8 @@ body,.wrap p,.wrap li,.wrap td{font-family:Vazirmatn,Tahoma,sans-serif!important
   });
 })();
 </script>
+
+
 
 
 
