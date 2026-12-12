@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>یه روز در گذشته — A Day in the Past</title>
 <meta name="description" content="سفری به اعماق تاریخ بشر — گزارش‌های تصویری و مستند هر قسمت، با منابع." />
+<meta name="theme-color" content="#0B0907" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:site_name" content="یه روز در گذشته" />
+<meta property="og:title" content="یه روز در گذشته — A Day in the Past" />
+<meta property="og:description" content="موزه‌ی دیجیتال تاریخ بشر؛ سفری دوره‌به‌دوره از پارینه‌سنگی تا جهان معاصر." />
+<meta property="og:url" content="https://yekrooz-dar-gozashteh.github.io/" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;700;800;900&family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -24,6 +32,14 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahom
 h1,h2,h3,.display{font-family:Estedad,Vazirmatn,Tahoma,sans-serif}
 img{display:block;max-width:100%}
 a{color:inherit}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.lib-search{display:block;width:min(100%,560px);margin:0 auto 12px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(23,18,8,.88);color:var(--text);font:inherit;text-align:right}
+.lib-search::placeholder{color:var(--muted)}
+.lib-search:focus{border-color:var(--gold);outline:2px solid rgba(212,175,55,.25);outline-offset:2px}
+.search-status{text-align:center;color:var(--muted);min-height:1.8em;margin:0 0 18px;font-size:.9em}
+#library .lib-card[hidden]{display:none!important}
+@media(max-width:600px){.lib-search{font-size:16px}}
 /* ---------- depth layers ---------- */
 .layer{position:fixed;inset:0;pointer-events:none}
 .layer-bg{z-index:0;background:
@@ -635,6 +651,9 @@ footer .fdiv{color:var(--gold);margin-bottom:8px}
       <h2>کتابخانه و منابع</h2>
       <p>آرشیو پژوهشی هر قسمت — همه‌ی منابع، تصاویر و مستندات، در گزارش همان قسمت.</p>
     </div>
+    <label class="sr-only" for="archiveSearch">جست‌وجو در گزارش‌های تاریخی</label>
+    <input id="archiveSearch" class="lib-search" type="search" placeholder="جست‌وجو در گزارش‌ها؛ مثلاً پارینه‌سنگی، سومر..." autocomplete="off" />
+    <p id="archiveSearchStatus" class="search-status" aria-live="polite"></p>
     <div class="lib-grid">
       <div class="lib-card reveal">
         <div class="ic">◆</div>
@@ -859,6 +878,28 @@ footer .fdiv{color:var(--gold);margin-bottom:8px}
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  /* ---------- searchable report archive ---------- */
+  var archiveSearch = document.getElementById('archiveSearch');
+  var archiveStatus = document.getElementById('archiveSearchStatus');
+  if (archiveSearch) {
+    var reportCards = document.querySelectorAll('#library .lib-card.report');
+    archiveSearch.addEventListener('input', function () {
+      var query = archiveSearch.value.trim().toLocaleLowerCase('fa');
+      var visible = 0;
+      reportCards.forEach(function (card) {
+        var text = (card.innerText || card.textContent || '').toLocaleLowerCase('fa');
+        var match = !query || text.indexOf(query) !== -1;
+        card.hidden = !match;
+        if (match) visible++;
+      });
+      if (archiveStatus) {
+        archiveStatus.textContent = query
+          ? (visible ? visible + ' گزارش پیدا شد.' : 'گزارشی با این عبارت پیدا نشد.')
+          : 'برای یافتن گزارش، عنوان یا موضوع تاریخی را جست‌وجو کن.';
+      }
+    });
+  }
 
   /* ---------- reveal on scroll: fade + depth, never sudden ---------- */
   var items = document.querySelectorAll('.reveal');
