@@ -170,6 +170,84 @@ footer p{color:var(--muted);font-size:13.5px;margin-top:6px}
 @media (max-width:1080px){.menu a{padding:7px 10px;font-size:15px}.era-ic{height:70px}.era-ic img{max-height:70px}.era-track::before{top:78px}.era-track::after{top:74px}}
 @media (max-width:900px){.menu{display:none}.feat-grid{grid-template-columns:1fr}.era-track{display:flex;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}.era-track::-webkit-scrollbar{display:none}.era{flex:0 0 128px}.era-arrow{display:none}.strip-in{grid-template-columns:repeat(2,1fr);row-gap:16px}.strip-in>div+div{border-inline-start:none}}
 @media (max-width:560px){.grid{grid-template-columns:1fr}.logo small{display:none}.lang{display:none}.hero-center{padding-top:110px}}
+
+/* ===== full-color system (mockup palette, not black/gold only) ===== */
+body{background:
+ radial-gradient(ellipse 60% 34% at 88% -4%,rgba(47,179,166,.16),transparent 62%),
+ radial-gradient(ellipse 55% 30% at 6% 2%,rgba(255,154,60,.13),transparent 62%),
+ radial-gradient(ellipse 70% 40% at 50% 108%,rgba(94,120,232,.10),transparent 65%),
+ linear-gradient(180deg,#070b16,#06070d 40%,#080610)}
+#progress{background:linear-gradient(90deg,#8fe3f7,#f28a94,#c4a3ec,#a9c8f5,#57d8c9,#f0a05a,#9ed66e,#ffb347);box-shadow:0 0 14px rgba(140,200,255,.8)}
+.medallion{background:radial-gradient(circle at 32% 26%,#7a4a12,#2a1607 58%,#0b1c22);border-color:#e8b45a;
+ box-shadow:0 0 24px rgba(255,170,70,.5),0 0 34px rgba(47,179,166,.35),inset 0 0 14px rgba(87,216,201,.4);color:#ffd98a}
+.menu a::after{background:linear-gradient(90deg,transparent,#ffb347,#57d8c9,transparent);box-shadow:0 0 12px rgba(87,216,201,.85)}
+.menu a:hover,.menu a.on{color:#ffd98a}
+.lang b{color:#57d8c9}
+.hero-veil{background:
+ radial-gradient(ellipse 46% 52% at 84% 34%,rgba(47,160,200,.20),transparent 64%),
+ radial-gradient(ellipse 42% 50% at 12% 40%,rgba(255,140,50,.16),transparent 64%),
+ radial-gradient(ellipse 58% 42% at 50% 40%,rgba(4,2,0,.08),rgba(4,2,0,.58) 80%),
+ linear-gradient(180deg,rgba(4,2,0,.5),transparent 24%,transparent 52%,rgba(6,7,13,.9) 88%,#06070d 100%)}
+.hero h1{background:linear-gradient(100deg,#b97e1e,#ffd98a 24%,#fff3d0 44%,#ffc46b 62%,#ff9a5c 82%,#b97e1e);background-size:220% 100%;
+ -webkit-background-clip:text;background-clip:text}
+.hero-en{color:#cfeef5;text-shadow:0 3px 18px rgba(0,40,60,.9)}
+.orn{color:#57d8c9}
+.orn i{background:linear-gradient(90deg,transparent,#ffb347,#57d8c9,transparent)}
+.orn .col{text-shadow:0 0 14px rgba(87,216,201,.95)}
+.hero-sub small{color:#a8d8e2}
+.cta{color:#ffe2ae;border-color:transparent;
+ background:linear-gradient(rgba(12,8,4,.82),rgba(12,8,4,.82)) padding-box,linear-gradient(100deg,#ffb347,#ff7e5c,#57d8c9) border-box;
+ box-shadow:0 12px 38px rgba(0,0,0,.7),0 0 30px rgba(255,150,70,.35),0 0 44px rgba(47,179,166,.25)}
+.cta:hover{background:linear-gradient(100deg,#ffc46b,#ff8a5c 55%,#3ec6b8);color:#241203}
+.scroll-chev{border-color:rgba(87,216,201,.65);color:#8fe3f7;box-shadow:0 0 20px rgba(62,198,232,.4)}
+/* era band: each era its own color */
+.era-track::before{background:linear-gradient(90deg,transparent,#8fe3f7 8%,#f28a94 20%,#c4a3ec 33%,#a9c8f5 46%,#57d8c9 59%,#f0a05a 72%,#9ed66e 85%,#ffb347 96%,transparent);
+ box-shadow:0 0 18px rgba(140,200,255,.65),0 0 46px rgba(255,170,90,.35)}
+.era-dot{background:radial-gradient(circle at 35% 30%,#ffffff,var(--ec) 62%,rgba(0,0,0,.35));box-shadow:0 0 16px var(--ec),0 0 30px var(--ec)}
+.era-range{color:var(--ec)}
+.era-ic img{filter:drop-shadow(0 10px 18px rgba(0,0,0,.85)) drop-shadow(0 0 16px var(--ec))}
+a.era:hover .era-ic img{filter:drop-shadow(0 16px 24px rgba(0,0,0,.9)) drop-shadow(0 0 30px var(--ec))}
+a.era:hover .era-fa{color:var(--ec)}
+.era-soon{border-color:var(--ec);color:var(--ec)}
+.era-arrow{border-color:rgba(140,200,255,.55);color:#a8dcf5;box-shadow:0 0 20px rgba(94,168,232,.4)}
+/* feature cards: own accent each */
+.fcard{--fc:#ffb347;border-color:var(--fc)}
+.fcard.f-teal{--fc:#3ec6b8}.fcard.f-sky{--fc:#5ea8e8}
+.fcard::after{border-color:var(--fc);opacity:.55}
+.fcard .k{color:var(--fc)}
+.fcard .go{border-color:var(--fc);color:var(--fc)}
+.fcard:hover{border-color:var(--fc);box-shadow:inset 0 0 0 1px var(--fc),0 26px 56px rgba(0,0,0,.72),0 0 42px var(--fc)}
+.fcard:hover .go{background:var(--fc);color:#160f04;box-shadow:0 0 28px var(--fc)}
+.feat{background:radial-gradient(ellipse 50% 80% at 82% 0%,rgba(255,154,60,.10),transparent 62%),radial-gradient(ellipse 50% 80% at 18% 0%,rgba(94,168,232,.10),transparent 62%)}
+/* footer strip colors */
+.strip-in .st-teal{color:#57d8c9}.strip-in .st-green{color:#9ed66e}
+.strip-in .st-violet{color:#c4a3ec}.strip-in .st-rose{color:#f28a94}
+.strip-in .mark{color:#ffd98a}
+/* seasons: color identity per season */
+.s-paleo{--acc:#ffb347;--acc2:#ff7e5c;--tint:rgba(255,140,60,.07)}
+.s-neo{--acc:#9ed66e;--acc2:#57c98a;--tint:rgba(120,200,90,.07)}
+.s-bronze{--acc:#3ec6b8;--acc2:#f0a05a;--tint:rgba(47,179,166,.08)}
+.s-lib{--acc:#5ea8e8;--acc2:#9b6dd6;--tint:rgba(94,168,232,.08)}
+.season::before{background:radial-gradient(ellipse 72% 42% at 50% 0%,var(--tint),transparent 66%)}
+.library{background:radial-gradient(ellipse 76% 44% at 50% 0%,var(--tint),transparent 64%)}
+.season-label{color:var(--acc)}
+.season-head h2{background:linear-gradient(95deg,#fff6e0,var(--acc) 58%,var(--acc2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--acc)}
+.season-range{color:var(--acc)}
+.head-rule{color:var(--acc)}
+.head-rule i{background:linear-gradient(90deg,transparent,var(--acc),var(--acc2),transparent)}
+.card{border-color:rgba(255,255,255,.13)}
+a.card:hover{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc),0 26px 52px rgba(0,0,0,.7),0 0 34px var(--tint),0 0 26px var(--acc)}
+.card-num{background:radial-gradient(circle at 35% 28%,#ffffff,var(--acc) 58%,var(--acc2));color:#1c1206;box-shadow:0 6px 18px rgba(0,0,0,.65),0 0 20px var(--acc)}
+.card-date{color:var(--acc)}
+.pill.ready{background:linear-gradient(95deg,var(--acc),var(--acc2));color:#1c1206;box-shadow:0 6px 20px var(--tint),0 0 18px var(--acc)}
+.pill.soon{border-color:var(--acc);color:var(--acc);opacity:.85}
+.search-box input{border-color:rgba(94,168,232,.55)}
+.search-box input:focus{border-color:#5ea8e8;box-shadow:0 0 0 4px rgba(94,168,232,.18),0 0 32px rgba(94,168,232,.5)}
+.search-box svg{color:#8fc4f5}
+footer .mark{color:#ffd98a}
+#toTop{border-color:#57d8c9;color:#8fe3f7}
+#toTop:hover{box-shadow:0 0 30px rgba(62,198,232,.75)}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -217,14 +295,14 @@ footer p{color:var(--muted);font-size:13.5px;margin-top:6px}
     <div class="era-inner">
       <span class="era-arrow" aria-hidden="true">›</span>
       <div class="era-track">
-          <a class="era active" href="#paleo"><span class="era-ic"><img src="images/era-paleo.png" alt="پارینه‌سنگی"></span><span class="era-dot"></span><span class="era-fa">پارینه‌سنگی</span><span class="era-en">Paleolithic</span><span class="era-range">۲٫۶ میلیون تا ۱۰ هزار سال پیش</span></a>
-          <a class="era active" href="#neo"><span class="era-ic"><img src="images/era-neo.png" alt="نوسنگی"></span><span class="era-dot"></span><span class="era-fa">نوسنگی</span><span class="era-en">Neolithic</span><span class="era-range">۱۰ هزار تا ۳ هزار پیش از میلاد</span></a>
-          <a class="era active" href="#bronze"><span class="era-ic"><img src="images/era-bronze.png" alt="عصر برنز"></span><span class="era-dot"></span><span class="era-fa">عصر برنز</span><span class="era-en">Bronze Age</span><span class="era-range">۳ هزار تا ۱٫۲ هزار پیش از میلاد</span></a>
-          <div class="era soon"><span class="era-ic"><img src="images/era-ancient.png" alt="دوره‌های باستانی"></span><span class="era-dot"></span><span class="era-fa">دوره‌های باستانی</span><span class="era-en">Ancient Era</span><span class="era-range">۱٫۲ هزار پیش از میلاد تا ۴۷۶ میلادی</span><span class="era-soon">به‌زودی</span></div>
-          <div class="era soon"><span class="era-ic"><img src="images/era-classic.png" alt="دوران کلاسیک"></span><span class="era-dot"></span><span class="era-fa">دوران کلاسیک</span><span class="era-en">Classical Age</span><span class="era-range">۴۷۶ پیش از میلاد تا ۴۷۶ میلادی</span><span class="era-soon">به‌زودی</span></div>
-          <div class="era soon"><span class="era-ic"><img src="images/era-medieval.png" alt="دوران میانه"></span><span class="era-dot"></span><span class="era-fa">دوران میانه</span><span class="era-en">Middle Ages</span><span class="era-range">۴۷۶ تا ۱۴۹۲ میلادی</span><span class="era-soon">به‌زودی</span></div>
-          <div class="era soon"><span class="era-ic"><img src="images/era-modern.png" alt="دوران جدید"></span><span class="era-dot"></span><span class="era-fa">دوران جدید</span><span class="era-en">Modern Age</span><span class="era-range">۱۴۹۲ تا ۱۹۴۵ میلادی</span><span class="era-soon">به‌زودی</span></div>
-          <div class="era soon"><span class="era-ic"><img src="images/era-contemp.png" alt="دنیای معاصر"></span><span class="era-dot"></span><span class="era-fa">دنیای معاصر</span><span class="era-en">Contemporary Era</span><span class="era-range">۱۹۴۵ تا امروز</span><span class="era-soon">به‌زودی</span></div>
+          <a class="era active" href="#paleo" style="--ec:#ffb347"><span class="era-ic"><img src="images/era-paleo.png" alt="پارینه‌سنگی"></span><span class="era-dot"></span><span class="era-fa">پارینه‌سنگی</span><span class="era-en">Paleolithic</span><span class="era-range">۲٫۶ میلیون تا ۱۰ هزار سال پیش</span></a>
+          <a class="era active" href="#neo" style="--ec:#9ed66e"><span class="era-ic"><img src="images/era-neo.png" alt="نوسنگی"></span><span class="era-dot"></span><span class="era-fa">نوسنگی</span><span class="era-en">Neolithic</span><span class="era-range">۱۰ هزار تا ۳ هزار پیش از میلاد</span></a>
+          <a class="era active" href="#bronze" style="--ec:#f0a05a"><span class="era-ic"><img src="images/era-bronze.png" alt="عصر برنز"></span><span class="era-dot"></span><span class="era-fa">عصر برنز</span><span class="era-en">Bronze Age</span><span class="era-range">۳ هزار تا ۱٫۲ هزار پیش از میلاد</span></a>
+          <div class="era soon" style="--ec:#57d8c9"><span class="era-ic"><img src="images/era-ancient.png" alt="دوره‌های باستانی"></span><span class="era-dot"></span><span class="era-fa">دوره‌های باستانی</span><span class="era-en">Ancient Era</span><span class="era-range">۱٫۲ هزار پیش از میلاد تا ۴۷۶ میلادی</span><span class="era-soon">به‌زودی</span></div>
+          <div class="era soon" style="--ec:#a9c8f5"><span class="era-ic"><img src="images/era-classic.png" alt="دوران کلاسیک"></span><span class="era-dot"></span><span class="era-fa">دوران کلاسیک</span><span class="era-en">Classical Age</span><span class="era-range">۴۷۶ پیش از میلاد تا ۴۷۶ میلادی</span><span class="era-soon">به‌زودی</span></div>
+          <div class="era soon" style="--ec:#c4a3ec"><span class="era-ic"><img src="images/era-medieval.png" alt="دوران میانه"></span><span class="era-dot"></span><span class="era-fa">دوران میانه</span><span class="era-en">Middle Ages</span><span class="era-range">۴۷۶ تا ۱۴۹۲ میلادی</span><span class="era-soon">به‌زودی</span></div>
+          <div class="era soon" style="--ec:#f28a94"><span class="era-ic"><img src="images/era-modern.png" alt="دوران جدید"></span><span class="era-dot"></span><span class="era-fa">دوران جدید</span><span class="era-en">Modern Age</span><span class="era-range">۱۴۹۲ تا ۱۹۴۵ میلادی</span><span class="era-soon">به‌زودی</span></div>
+          <div class="era soon" style="--ec:#8fe3f7"><span class="era-ic"><img src="images/era-contemp.png" alt="دنیای معاصر"></span><span class="era-dot"></span><span class="era-fa">دنیای معاصر</span><span class="era-en">Contemporary Era</span><span class="era-range">۱۹۴۵ تا امروز</span><span class="era-soon">به‌زودی</span></div>
       </div>
       <span class="era-arrow" aria-hidden="true">‹</span>
     </div>
@@ -234,7 +312,7 @@ footer p{color:var(--muted);font-size:13.5px;margin-top:6px}
 <section class="feat" id="feat">
   <div class="wrap">
     <div class="feat-grid">
-      <a class="fcard reveal" href="three-kings/">
+      <a class="fcard f-amber reveal" href="three-kings/">
         <img loading="eager" src="images/feat-egypt.jpg" alt="اهرام مصر و نیل در غروب">
         <span class="fcard-in">
           <span class="k">آخرین روایت‌ها<small>Latest Stories</small></span>
@@ -243,7 +321,7 @@ footer p{color:var(--muted);font-size:13.5px;margin-top:6px}
           <span class="go">مطالعه‌ی گزارش ‹</span>
         </span>
       </a>
-      <a class="fcard reveal" href="#library">
+      <a class="fcard f-teal reveal" href="#library">
         <img loading="eager" src="images/feat-library.jpg" alt="کتابخانه تاریخی با لوح‌های میخی">
         <span class="fcard-in">
           <span class="k">کتابخانه تاریخی<small>History Library</small></span>
@@ -252,7 +330,7 @@ footer p{color:var(--muted);font-size:13.5px;margin-top:6px}
           <span class="go">ورود به کتابخانه ‹</span>
         </span>
       </a>
-      <a class="fcard reveal" href="#eras">
+      <a class="fcard f-sky reveal" href="#eras">
         <img src="images/hero-museum.jpg" alt="لاماسو در تالار موزه" style="object-position:16% center">
         <span class="fcard-in">
           <span class="k">خط زمانی تعاملی<small>Interactive Timeline</small></span>
@@ -267,16 +345,16 @@ footer p{color:var(--muted);font-size:13.5px;margin-top:6px}
 
 <div class="strip" id="about">
   <div class="strip-in">
-    <div>دانش معتبر تاریخی<small>Based on Reliable Sources</small></div>
-    <div>دسترسی دوزبانه<small>Bilingual Content</small></div>
+    <div class="st-teal">دانش معتبر تاریخی<small>Based on Reliable Sources</small></div>
+    <div class="st-green">دسترسی دوزبانه<small>Bilingual Content</small></div>
     <div class="mark">◆ یه روز در گذشته ◆<small>A Day in the Past</small></div>
-    <div>محتوای غنی و جامع<small>Rich Content</small></div>
-    <div>با ما همراه باشید<small>Join Our Journey</small></div>
+    <div class="st-violet">محتوای غنی و جامع<small>Rich Content</small></div>
+    <div class="st-rose">با ما همراه باشید<small>Join Our Journey</small></div>
   </div>
 </div>
 
 <main id="main-content">
-  <section class="season" id="paleo">
+  <section class="season s-paleo" id="paleo">
     <div class="wrap">
       <header class="season-head reveal">
         <span class="season-label">فصل ۱</span>
@@ -299,7 +377,7 @@ footer p{color:var(--muted);font-size:13.5px;margin-top:6px}
       </div>
     </div>
   </section>
-  <section class="season" id="neo">
+  <section class="season s-neo" id="neo">
     <div class="wrap">
       <header class="season-head reveal">
         <span class="season-label">فصل ۲</span>
@@ -322,7 +400,7 @@ footer p{color:var(--muted);font-size:13.5px;margin-top:6px}
       </div>
     </div>
   </section>
-  <section class="season" id="bronze">
+  <section class="season s-bronze" id="bronze">
     <div class="wrap">
       <header class="season-head reveal">
         <span class="season-label">فصل ۳</span>
@@ -353,7 +431,7 @@ footer p{color:var(--muted);font-size:13.5px;margin-top:6px}
     </div>
   </section>
 
-  <section class="library" id="library">
+  <section class="library s-lib" id="library">
     <div class="wrap">
       <header class="season-head reveal">
         <span class="season-label">آرشیو پژوهشی</span>
