@@ -368,6 +368,63 @@ body{overflow:hidden}
  .book-nav{bottom:14px}.book-nav .bn-btn{width:46px;height:46px}
 }
 
+/* ===== real open book v4: leather cover, two pages, spine, page edges ===== */
+.book-viewport{display:none!important}
+.book-stage{position:fixed;inset:64px 0 0 0;display:flex;align-items:center;justify-content:center;overflow:hidden;
+ background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,122,40,.30),transparent 62%),radial-gradient(ellipse 70% 55% at 85% 110%,rgba(201,79,46,.24),transparent 60%),
+ linear-gradient(180deg,#171208,#0d0a06 55%,#080604);padding:18px 14px 86px;box-sizing:border-box}
+.book-object{position:relative;width:min(1260px,97vw);height:min(830px,calc(100dvh - 176px));
+ filter:drop-shadow(0 42px 54px rgba(0,0,0,.78))}
+.book-object.closed{width:min(640px,94vw)}
+.book-board{position:absolute;inset:0;border-radius:12px 20px 20px 12px;padding:15px;box-sizing:border-box;
+ background:repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 3px,transparent 3px 7px),
+ repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 3px,transparent 3px 7px),
+ linear-gradient(150deg,#3d1608,#1c0b04 74%);
+ box-shadow:inset 0 0 0 2px rgba(255,170,90,.6),inset 0 0 70px rgba(0,0,0,.62)}
+.book-spread{position:relative;display:flex;direction:rtl;width:100%;height:100%;perspective:2400px}
+.book-leaf{position:relative;flex:1 1 50%;min-width:0;height:100%;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;
+ padding:34px 38px 54px;scrollbar-width:thin;scrollbar-color:#c08a4e transparent;
+ background:radial-gradient(ellipse 75% 45% at 50% 0%,rgba(255,252,238,.95),transparent 60%),
+ repeating-linear-gradient(0deg,rgba(120,90,40,.028) 0 2px,transparent 2px 6px),
+ linear-gradient(158deg,#f8ecd4,#f1ddba 48%,#e8cf9f)}
+.book-leaf.right{border-radius:4px 12px 12px 4px;
+ box-shadow:inset 34px 0 44px rgba(100,68,26,.42),inset -3px 0 0 rgba(255,252,240,.55)}
+.book-leaf.left{border-radius:12px 4px 4px 12px;
+ box-shadow:inset -34px 0 44px rgba(100,68,26,.42),inset 3px 0 0 rgba(255,252,240,.55)}
+.book-leaf::before{content:"";position:absolute;top:0;bottom:0;width:9px;pointer-events:none;z-index:3;
+ background:repeating-linear-gradient(90deg,#e9d9ae 0 1.6px,#c9ab72 1.6px 3px)}
+.book-leaf.right::before{right:0;border-radius:0 10px 10px 0}
+.book-leaf.left::before{left:0;border-radius:10px 0 0 10px}
+.book-spine{position:absolute;top:8px;bottom:8px;left:50%;width:56px;transform:translateX(-50%);z-index:4;pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(74,48,16,.38) 38%,rgba(40,24,6,.62) 50%,rgba(74,48,16,.38) 62%,transparent)}
+.book-spine::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);
+ background:linear-gradient(180deg,transparent,rgba(30,18,4,.85),transparent)}
+.book-leaf .wrap{max-width:none;margin:0;padding:0}
+.book-leaf .wrap>section,.book-leaf .wrap>.toc,.book-leaf .wrap>.nums,.book-leaf footer{
+ margin:0;min-height:0;padding:6px 4px;border:none;border-radius:0;background:transparent;box-shadow:none}
+.book-leaf .hero{min-height:0;border-radius:8px;overflow:hidden;position:relative}
+.book-leaf .hero-inner{padding:30px 22px}
+.book-leaf footer{display:block;text-align:center}
+.book-pageno{position:absolute;bottom:16px;z-index:5;font-family:Estedad,Vazirmatn,sans-serif;font-weight:800;
+ color:#7a5a28;font-size:.92rem;text-shadow:0 1px 0 rgba(255,251,238,.8)}
+.book-leaf.right .book-pageno{right:34px}
+.book-leaf.left .book-pageno{left:34px}
+.book-flip{position:absolute;top:15px;bottom:15px;left:50%;width:calc(50% - 15px);z-index:8;pointer-events:none;
+ transform-origin:right center;background:linear-gradient(270deg,#e8cf9f,#f8ecd4 55%,#f1ddba);
+ box-shadow:-24px 0 38px rgba(60,40,10,.4);display:none}
+.book-flip.go{display:block;animation:leafTurn .68s cubic-bezier(.3,.6,.3,1) forwards}
+@keyframes leafTurn{0%{transform:rotateY(0deg)}100%{transform:rotateY(180deg)}}
+.book-object .book-cover{max-width:none;min-height:0;height:100%;margin:0}
+@media (max-width:680px){
+ .book-stage{inset:56px 0 0 0;padding:10px 6px 80px}
+ .book-object{width:98vw;height:calc(100dvh - 152px)}
+ .book-object.closed{width:94vw}
+ .book-board{padding:9px}
+ .book-leaf{padding:20px 16px 46px}
+ .book-leaf .wrap>section p,.book-leaf .wrap>section li{font-size:.98rem;line-height:1.95}
+ .book-spine{width:34px}
+}
+
 </style></head>
 <body><div class="yekrooz-home-bar"><a class="brand" href="../"><img src="../images/logo-watermark.png" alt="یه روز در گذشته — A Day in the Past"></a><a class="home-link" href="../">صفحه‌ی اصلی ‹</a></div>
 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
@@ -770,14 +827,16 @@ body{overflow:hidden}
 
 
 
+
+
 <script id="book-mode">
 (function(){
  var fa=function(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d];});};
  var hero=document.querySelector('header.hero');
  var main=document.querySelector('main.wrap');
  var footer=document.querySelector('footer');
- var footerInMain=!!(footer&&main&&main.contains(footer));
  if(!hero||!main)return;
+ var footerInMain=!!(footer&&main.contains(footer));
  var titleEl=hero.querySelector('h1');
  var subEl=hero.querySelector('.lead,.sub,.hero-sub,p');
  var cover=document.createElement('div');
@@ -788,25 +847,26 @@ body{overflow:hidden}
   '<div class="cov-hint">برای باز کردن کتاب، ورق بزن ←</div>';
  cover.querySelector('h1').textContent=titleEl?titleEl.textContent.trim():document.title;
  if(subEl)cover.querySelector('.cov-sub').textContent=subEl.textContent.trim();
- var pages=[];
- function addPage(node,wrapIt){
-   var pg=document.createElement('div');pg.className='book-page';
-   if(wrapIt){var w=document.createElement('div');w.className='wrap';w.appendChild(node);pg.appendChild(w);}
-   else pg.appendChild(node);
-   pages.push(pg);return pg;
+ var leaves=[];
+ function addLeaf(node,wrapIt){
+   var d=document.createElement('div');
+   if(wrapIt){var w=document.createElement('div');w.className='wrap';w.appendChild(node);d.appendChild(w);}
+   else d.appendChild(node);
+   leaves.push(d);return d;
  }
- addPage(cover,false);
- addPage(hero,false);
+ addLeaf(hero,false);
  Array.prototype.slice.call(main.children).forEach(function(ch){
    if(ch.classList&&(ch.classList.contains('divider')||ch.tagName==='HR'))return;
    if(!ch.textContent.trim()&&!ch.querySelector('img,table,button'))return;
-   addPage(ch,true);
+   addLeaf(ch,true);
  });
- if(footer&&!footerInMain)addPage(footer,false);
- var vp=document.createElement('div');vp.className='book-viewport';vp.id='bookViewport';
- pages.forEach(function(p){vp.appendChild(p);});
- document.body.appendChild(vp);
+ if(footer&&!footerInMain)addLeaf(footer,false);
  if(main.parentNode)main.parentNode.removeChild(main);
+ var stage=document.createElement('div');stage.className='book-stage';
+ stage.innerHTML='<div class="book-object closed" id="bookObject"><div class="book-board">'+
+  '<div class="book-spread" id="bookSpread"></div></div><div class="book-flip" id="bookFlip"></div></div>';
+ document.body.appendChild(stage);
+ var obj=document.getElementById('bookObject'),spread=document.getElementById('bookSpread'),flip=document.getElementById('bookFlip');
  var nav=document.createElement('div');nav.className='book-nav';
  nav.style.left='50%';nav.style.transform='translateX(-50%)';
  nav.innerHTML='<button class="bn-btn" id="bnPrev" aria-label="ورق قبل">→</button>'+
@@ -815,43 +875,71 @@ body{overflow:hidden}
  document.body.appendChild(nav);
  var prev=document.getElementById('bnPrev'),next=document.getElementById('bnNext'),count=document.getElementById('bnCount');
  var bar=document.getElementById('bar');
- var idx=0;
- function go(i){
-   idx=Math.max(0,Math.min(pages.length-1,i));
-   vp.scrollTo({left:pages[idx].offsetLeft,behavior:'smooth'});
-   update();
+ var spreads=Math.ceil(leaves.length/2);
+ var state=-1; /* -1 closed cover, 0..spreads-1 open spreads */
+ function leafEl(i,side){
+   var el=document.createElement('div');el.className='book-leaf '+side;
+   if(i<leaves.length){
+     el.appendChild(leaves[i]);
+     var pn=document.createElement('div');pn.className='book-pageno';pn.textContent=fa(i+1);el.appendChild(pn);
+   }
+   return el;
  }
- function update(){
-   count.textContent='ورق '+fa(idx+1)+' از '+fa(pages.length);
-   prev.disabled=idx===0;next.disabled=idx===pages.length-1;
-   if(bar)bar.style.width=((idx+1)/pages.length*100)+'%';
+ function render(){
+   spread.innerHTML='';
+   if(state<0){
+     obj.classList.add('closed');
+     var c=document.createElement('div');c.style.cssText='width:100%;height:100%';
+     c.appendChild(cover);spread.appendChild(c);
+     count.textContent='جلد کتاب';
+     prev.disabled=true;next.disabled=false;
+     if(bar)bar.style.width='2%';
+     return;
+   }
+   obj.classList.remove('closed');
+   spread.appendChild(leafEl(state*2,'right'));
+   var spine=document.createElement('div');spine.className='book-spine';spread.appendChild(spine);
+   spread.appendChild(leafEl(state*2+1,'left'));
+   var a=state*2+1,b=Math.min(state*2+2,leaves.length);
+   count.textContent='ورق '+fa(a)+(b>a?' و '+fa(b):'')+' از '+fa(leaves.length);
+   prev.disabled=false;next.disabled=state>=spreads-1;
+   if(bar)bar.style.width=((state+1)/(spreads+1)*100)+'%';
  }
- prev.addEventListener('click',function(){go(idx-1);});
- next.addEventListener('click',function(){go(idx+1);});
+ function go(s){
+   s=Math.max(-1,Math.min(spreads-1,s));
+   if(s===state)return;
+   if(state>=0&&s>=0){
+     flip.classList.remove('go');void flip.offsetWidth;flip.classList.add('go');
+     setTimeout(function(){state=s;render();},300);
+     setTimeout(function(){flip.classList.remove('go');},700);
+   }else{state=s;render();}
+ }
+ prev.addEventListener('click',function(){go(state-1);});
+ next.addEventListener('click',function(){go(state+1);});
  document.addEventListener('keydown',function(e){
-   if(e.key==='ArrowLeft')go(idx+1);
-   if(e.key==='ArrowRight')go(idx-1);
+   if(e.key==='ArrowLeft')go(state+1);
+   if(e.key==='ArrowRight')go(state-1);
  });
- var tick=false;
- vp.addEventListener('scroll',function(){
-   if(tick)return;tick=true;
-   requestAnimationFrame(function(){
-     var best=0,bd=1e12;
-     pages.forEach(function(p,i){var d=Math.abs(p.offsetLeft-vp.scrollLeft);if(d<bd){bd=d;best=i;}});
-     if(best!==idx){idx=best;update();}
-     tick=false;
-   });
+ var tx=null;
+ stage.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+ stage.addEventListener('touchend',function(e){
+   if(tx===null)return;
+   var dx=e.changedTouches[0].clientX-tx;tx=null;
+   if(dx>64)go(state+1);
+   else if(dx<-64)go(state-1);
  },{passive:true});
  document.querySelectorAll('a[href^="#"]').forEach(function(a){
    a.addEventListener('click',function(e){
      var id=a.getAttribute('href').slice(1);if(!id)return;
      var t=document.getElementById(id);if(!t)return;
-     var pg=t.closest('.book-page');if(!pg)return;
-     e.preventDefault();go(pages.indexOf(pg));
-     setTimeout(function(){t.scrollIntoView({behavior:'smooth',block:'start'});},450);
+     var li=-1;
+     leaves.forEach(function(l,i){if(l.contains(t))li=i;});
+     if(li<0)return;
+     e.preventDefault();go(Math.floor(li/2));
+     setTimeout(function(){t.scrollIntoView({behavior:'smooth',block:'start'});},760);
    });
  });
- update();
+ render();
 })();
 </script>
 </body>
