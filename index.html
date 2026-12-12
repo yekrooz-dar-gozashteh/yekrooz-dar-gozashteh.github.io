@@ -3,802 +3,512 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>یه روز در گذشته — A Day in the Past</title>
-<meta name="description" content="موزه‌ی مجازی تاریخ بشر — گزارش‌های مستند هر قسمت از سری «یه روز در گذشته»، با منابع، تصاویر واقعی و مستندات موزه‌ای.">
-<link rel="icon" type="image/png" href="images/favicon.png">
-<meta property="og:title" content="یه روز در گذشته — A Day in the Past">
-<meta property="og:description" content="موزه‌ی مجازی تاریخ بشر — گزارش‌های مستند هر قسمت، با منابع، تصاویر واقعی و مستندات موزه‌ای.">
+<title>هر روز، دریچه‌ای به گذشته | یه روز در گذشته</title>
+<meta name="description" content="هر روز، دریچه‌ای به گذشته. روایتی مستند از مسیر طولانی تمدن انسان؛ از نخستین روزهای حضور بشر تا جهان امروز. گزارش پژوهشی هر قسمت با منابع و تصاویر مستند.">
+<link rel="canonical" href="https://yekrooz-dar-gozashteh.github.io/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="یه روز در گذشته">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="هر روز، دریچه‌ای به گذشته | یه روز در گذشته">
+<meta property="og:description" content="هر روز، دریچه‌ای به گذشته. روایتی مستند از مسیر طولانی تمدن انسان؛ از نخستین روزهای حضور بشر تا جهان امروز. گزارش پژوهشی هر قسمت با منابع و تصاویر مستند.">
+<meta property="og:url" content="https://yekrooz-dar-gozashteh.github.io/">
 <meta property="og:image" content="https://yekrooz-dar-gozashteh.github.io/images/hero-museum.jpg">
-<link rel="preload" as="image" href="images/hero-museum.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="هر روز، دریچه‌ای به گذشته | یه روز در گذشته">
+<meta name="twitter:description" content="هر روز، دریچه‌ای به گذشته. روایتی مستند از مسیر طولانی تمدن انسان؛ از نخستین روزهای حضور بشر تا جهان امروز. گزارش پژوهشی هر قسمت با منابع و تصاویر مستند.">
+<meta name="twitter:image" content="https://yekrooz-dar-gozashteh.github.io/images/hero-museum.jpg">
+<link rel="icon" href="images/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;700;800;900&family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#070503;--gold:#d4af37;--gold2:#f0d488;--gold3:#8a6d1f;--cream:#f4ecd9;--muted:#c2b294;--line:rgba(212,175,55,.4);--line2:rgba(212,175,55,.16)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--cream);font-family:Vazirmatn,Tahoma,sans-serif;overflow-x:hidden;line-height:1.7}
-::selection{background:var(--gold);color:#1a1206}
-::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#0d0906}
-::-webkit-scrollbar-thumb{background:linear-gradient(#8a6d1f,#d4af37);border-radius:6px}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
-#progress{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold),var(--gold2));z-index:300;box-shadow:0 0 12px rgba(212,175,55,.85)}
-/* ===== nav (transparent over hero, like mockup) ===== */
-.topnav{position:fixed;inset:0 0 auto 0;z-index:200;background:linear-gradient(180deg,rgba(5,3,1,.88),rgba(5,3,1,.38) 72%,transparent);transition:.35s}
-.topnav.scrolled{background:rgba(8,5,2,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line2);box-shadow:0 10px 34px rgba(0,0,0,.55)}
-.nav-in{max-width:1460px;margin:0 auto;padding:16px 30px;display:flex;align-items:center;gap:30px}
-.logo{display:flex;align-items:center}
-.logo-wm{height:58px;width:auto;display:block;filter:drop-shadow(0 4px 16px rgba(0,0,0,.75)) drop-shadow(0 0 18px rgba(217,164,65,.35));transition:.35s}
-.logo:hover .logo-wm{transform:translateY(-1px);filter:drop-shadow(0 6px 20px rgba(0,0,0,.8)) drop-shadow(0 0 26px rgba(87,216,201,.5))}
-.medallion{width:54px;height:54px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold2);font-size:21px;
- background:radial-gradient(circle at 35% 28%,#4a3512,#150e05 74%);box-shadow:0 0 22px rgba(212,175,55,.55),inset 0 0 14px rgba(212,175,55,.45)}
-.logo b{font-family:Estedad,Vazirmatn,sans-serif;font-weight:900;font-size:21px;color:var(--gold2);display:block;line-height:1.3;text-shadow:0 2px 12px #000}
-.logo small{font-size:11px;letter-spacing:2.6px;color:#e8dcbe;text-transform:uppercase}
-.menu{display:flex;gap:4px;margin-inline:auto}
-.menu a{padding:7px 17px;text-align:center;font-size:16.5px;font-weight:700;color:#fff;text-shadow:0 2px 10px #000;position:relative;transition:.3s}
-.menu a small{display:block;font-size:10.5px;letter-spacing:1.8px;color:var(--muted);text-transform:uppercase;font-weight:400}
-.menu a::after{content:"";position:absolute;bottom:0;right:22%;left:22%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:.3s;box-shadow:0 0 10px rgba(212,175,55,.9)}
-.menu a:hover,.menu a.on{color:var(--gold2)}
-.menu a:hover::after,.menu a.on::after{opacity:1}
-.nav-tools{display:flex;align-items:center;gap:16px}
-.lang{display:flex;gap:7px;font-size:14px;color:#e8dcbe;direction:ltr;text-shadow:0 2px 8px #000}
-.lang b{color:var(--gold2)}
-.icon-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:.3s;text-shadow:0 2px 8px #000}
-.icon-btn:hover{color:var(--gold2);transform:translateY(-1px);filter:drop-shadow(0 0 8px rgba(212,175,55,.8))}
-/* ===== hero ===== */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
-.hero-bg{position:absolute;inset:-5% 0;background:url('images/hero-museum.jpg') center 40%/cover no-repeat;animation:kenburns 40s ease-in-out infinite alternate;will-change:transform}
-@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.13) translateY(-1.6%)}}
-.hero-veil{position:absolute;inset:0;background:
- radial-gradient(ellipse 58% 42% at 50% 40%,rgba(4,2,0,.10),rgba(4,2,0,.62) 80%),
- linear-gradient(180deg,rgba(4,2,0,.55),transparent 24%,transparent 52%,rgba(7,5,3,.88) 88%,var(--bg) 100%)}
-#dust{position:absolute;inset:0;pointer-events:none}
-.hero-center{position:relative;z-index:3;text-align:center;padding:128px 20px 0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.hero h1{color:var(--gold2);font-family:Estedad,Vazirmatn,sans-serif;font-weight:900;font-size:clamp(56px,10vw,124px);line-height:1.22;
- background:linear-gradient(100deg,#9a7a24,#f6e3a1 28%,#fff6d8 50%,#e9c766 72%,#9a7a24);background-size:220% 100%;
- -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 7s linear infinite;
- filter:drop-shadow(0 8px 30px rgba(0,0,0,.9))}
-@keyframes shine{to{background-position:-220% 0}}
-.hero-en{font-size:clamp(18px,3.1vw,30px);letter-spacing:6px;color:#fff;text-shadow:0 3px 18px #000;margin-top:2px}
-.orn{display:flex;align-items:center;gap:16px;justify-content:center;margin:20px auto 14px;max-width:560px;width:100%;color:var(--gold)}
-.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:0 0 8px rgba(212,175,55,.7)}
-.orn .col{font-size:19px;text-shadow:0 0 12px rgba(212,175,55,.9)}
-.hero-sub{font-size:clamp(18px,2.7vw,25px);color:#fbf4df;text-shadow:0 3px 16px #000;font-weight:500}
-.hero-sub small{display:block;font-size:13.5px;letter-spacing:3px;color:#d9cba6;margin-top:6px;text-transform:uppercase}
-.cta{display:inline-flex;align-items:center;gap:14px;margin-top:30px;padding:14px 46px;border-radius:999px;font-family:Estedad,Vazirmatn,sans-serif;
- font-weight:800;font-size:19px;color:var(--gold2);background:rgba(10,7,3,.72);border:1.8px solid var(--gold);
- box-shadow:0 0 0 4px rgba(212,175,55,.12),0 12px 36px rgba(0,0,0,.7),inset 0 0 22px rgba(212,175,55,.22);position:relative;overflow:hidden;transition:.35s;backdrop-filter:blur(4px)}
-.cta::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.55),transparent);transform:skewX(-22deg);animation:sweep 3.8s ease-in-out infinite}
-@keyframes sweep{0%,55%{left:-60%}85%,100%{left:125%}}
-.cta:hover{background:linear-gradient(180deg,#f6e3a1,#d4af37 58%,#a9821f);color:#1d1404;transform:translateY(-3px);box-shadow:0 0 0 4px rgba(212,175,55,.2),0 18px 46px rgba(212,175,55,.5)}
-.scroll-chev{margin-top:26px;width:42px;height:42px;border-radius:50%;border:1.6px solid var(--line);display:grid;place-items:center;color:var(--gold2);
- background:rgba(8,5,2,.55);animation:bob 2.2s ease-in-out infinite;font-size:17px}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
-/* ===== era band inside hero (mockup) ===== */
-.era-band{position:relative;z-index:3;padding:22px 18px 38px;background:linear-gradient(180deg,transparent,rgba(5,3,1,.72) 34%,rgba(5,3,1,.92))}
-.era-inner{max-width:1460px;margin:0 auto;display:flex;align-items:flex-start;gap:8px}
-.era-arrow{flex:0 0 auto;width:44px;height:44px;margin-top:34px;border-radius:50%;border:1.6px solid var(--line);display:grid;place-items:center;
- color:var(--gold2);background:rgba(10,7,3,.7);font-size:20px;box-shadow:0 0 18px rgba(212,175,55,.25)}
-.era-track{position:relative;flex:1;display:grid;grid-template-columns:repeat(8,1fr)}
-.era-track::before{content:"";position:absolute;top:96px;right:3%;left:3%;height:2px;
- background:linear-gradient(90deg,transparent,var(--gold3),var(--gold) 22%,var(--gold2) 50%,var(--gold) 78%,var(--gold3),transparent);
- box-shadow:0 0 16px rgba(212,175,55,.85),0 0 42px rgba(212,175,55,.4)}
-.era-track::after{content:"";position:absolute;top:92px;right:3%;width:10px;height:10px;border-radius:50%;background:#fff3cf;
- box-shadow:0 0 18px 6px rgba(240,212,136,.95);animation:travel 10s linear infinite}
-@keyframes travel{0%{right:3%;opacity:0}7%{opacity:1}93%{opacity:1}100%{right:calc(97% - 10px);opacity:0}}
-.era{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding:0 3px}
-.era-ic{height:88px;display:flex;align-items:flex-end;justify-content:center}
-.era-ic img{max-height:88px;max-width:118px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.85)) drop-shadow(0 0 14px rgba(212,175,55,.35));transition:.4s}
-a.era:hover .era-ic img{transform:translateY(-8px) scale(1.1);filter:drop-shadow(0 16px 24px rgba(0,0,0,.9)) drop-shadow(0 0 26px rgba(240,212,136,.85))}
-.era-dot{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3cf,var(--gold) 65%,var(--gold3));
- margin:3px 0 12px;box-shadow:0 0 14px rgba(240,212,136,.95);position:relative;z-index:1}
-.era-fa{font-family:Estedad,Vazirmatn,sans-serif;font-weight:800;font-size:17px;color:#fff;text-shadow:0 2px 12px #000;line-height:1.4}
-.era-en{font-size:11px;letter-spacing:1.6px;color:#d9cba6;text-transform:uppercase;text-shadow:0 2px 8px #000}
-.era-range{font-size:12.5px;color:var(--gold2);text-shadow:0 2px 8px #000}
-.era.soon{opacity:.55}
-.era.soon .era-ic img{filter:grayscale(.35) brightness(.8) drop-shadow(0 10px 18px rgba(0,0,0,.85))}
-.era-soon{font-size:11px;color:#e8dcbe;border:1px solid var(--line);padding:1px 11px;border-radius:999px;margin-top:5px;background:rgba(8,5,2,.6)}
-/* ===== feature cards (mockup row) ===== */
-.feat{padding:30px 0 6px;background:radial-gradient(ellipse 84% 70% at 50% 0%,rgba(212,175,55,.08),transparent 62%)}
-.feat-grid{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:20px}
-.fcard{position:relative;border-radius:18px;overflow:hidden;min-height:308px;display:flex;align-items:flex-end;isolation:isolate;
- border:1.6px solid var(--line);box-shadow:inset 0 0 0 1px rgba(240,212,136,.22),0 18px 44px rgba(0,0,0,.6);transition:.45s}
-.fcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}
-.fcard::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,3,1,.05),rgba(5,3,1,.42) 48%,rgba(5,3,1,.95))}
-.fcard::after{content:"";position:absolute;inset:7px;z-index:3;border:1px solid rgba(240,212,136,.34);border-radius:13px;pointer-events:none;transition:.45s}
-.fcard:hover{transform:translateY(-7px);border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(240,212,136,.4),0 26px 56px rgba(0,0,0,.72),0 0 38px rgba(212,175,55,.4)}
-.fcard:hover img{transform:scale(1.1)}
-.fcard-in{padding:26px 28px;width:100%;position:relative;z-index:2}
-.fcard .k{color:var(--gold2);font-size:14px;font-weight:700;text-shadow:0 2px 10px #000}
-.fcard .k small{letter-spacing:1.6px;text-transform:uppercase;font-size:11px;color:#d9cba6;margin-inline-start:8px}
-.fcard h3{font-family:Estedad,Vazirmatn,sans-serif;font-weight:900;font-size:31px;line-height:1.35;margin:3px 0;text-shadow:0 3px 16px #000}
-.fcard p{color:#efe3c2;font-size:15px;text-shadow:0 2px 10px #000}
-.fcard .go{display:inline-flex;gap:9px;align-items:center;margin-top:15px;padding:9px 22px;border:1.5px solid var(--gold);border-radius:999px;
- color:var(--gold2);font-weight:700;font-size:14.5px;background:rgba(8,5,2,.55);transition:.3s;backdrop-filter:blur(3px)}
-.fcard:hover .go{background:linear-gradient(180deg,#f6e3a1,#d4af37);color:#1d1404;box-shadow:0 0 26px rgba(212,175,55,.7)}
-/* ===== footer strip (mockup) ===== */
-.strip{margin-top:26px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);background:linear-gradient(180deg,rgba(212,175,55,.05),transparent)}
-.strip-in{max-width:1460px;margin:0 auto;padding:22px 30px;display:grid;grid-template-columns:repeat(5,1fr);text-align:center}
-.strip-in>div{padding:2px 10px;color:var(--gold2);font-size:15px;font-weight:700}
-.strip-in>div+div{border-inline-start:1px solid var(--line2)}
-.strip-in small{display:block;color:var(--muted);font-size:10.5px;letter-spacing:1.9px;text-transform:uppercase;font-weight:400;margin-top:2px}
-.strip-in .mark{font-family:Estedad,Vazirmatn,sans-serif;font-weight:900;font-size:19px}
-/* ===== seasons + cards ===== */
-.season{padding:80px 0 8px;position:relative}
-.season::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(212,175,55,.07),transparent 65%);pointer-events:none}
-.season-head{text-align:center;margin-bottom:42px;position:relative}
-.season-label{color:var(--gold);letter-spacing:4px;font-size:14px}
-.season-head h2{font-family:Estedad,Vazirmatn,sans-serif;font-weight:900;font-size:clamp(38px,6vw,60px);text-shadow:0 4px 32px rgba(212,175,55,.28)}
-.season-tag{color:#e8dcbe;font-size:17px}
-.season-range{color:var(--gold2);font-size:14px;margin-top:3px}
-.head-rule{display:flex;align-items:center;gap:12px;justify-content:center;max-width:440px;margin:18px auto 0;color:var(--gold)}
-.head-rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(278px,1fr));gap:20px}
-.card{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#1d140a,#110b05);
- border:1.4px solid var(--line2);box-shadow:inset 0 0 0 1px rgba(240,212,136,.08);transition:.42s}
-a.card:hover{transform:translateY(-7px);border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(240,212,136,.3),0 26px 52px rgba(0,0,0,.7),0 0 32px rgba(212,175,55,.36)}
-.card-media{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(150deg,#3a2a16,#1d2a33)}
-.card-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.15s cubic-bezier(.2,.7,.2,1)}
-a.card:hover .card-media img{transform:scale(1.11)}
-.card-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 44%,rgba(7,4,1,.85))}
-.card-num{position:absolute;bottom:12px;inset-inline-start:14px;min-width:43px;height:43px;padding:0 8px;border-radius:50%;display:grid;place-items:center;
- font-family:Estedad,Vazirmatn,sans-serif;font-weight:900;font-size:17px;color:#1d1404;
- background:radial-gradient(circle at 35% 28%,#f6e3a1,#d4af37 62%,#9a7a24);box-shadow:0 6px 18px rgba(0,0,0,.65),0 0 18px rgba(212,175,55,.6)}
-.card-body{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px;flex:1}
-.card-date{color:var(--gold2);font-size:13px}
-.card h3{font-family:Estedad,Vazirmatn,sans-serif;font-size:19.5px;line-height:1.45}
-.card-sub{color:var(--muted);font-size:14px;flex:1}
-.pill{align-self:flex-start;margin-top:12px;padding:5px 16px;border-radius:999px;font-size:13.5px;font-weight:700;display:inline-flex;gap:6px;align-items:center}
-.pill i{font-style:normal;font-size:16px;line-height:1}
-.pill.ready{background:linear-gradient(180deg,#f0d488,#d4af37);color:#1d1404;box-shadow:0 6px 18px rgba(212,175,55,.42)}
-.pill.soon{border:1.3px solid var(--line);color:var(--muted)}
-.card.soon{opacity:.87}
-.card.soon .card-media img{filter:saturate(.72) brightness(.86)}
-/* ===== library ===== */
-.library{padding:86px 0 34px;background:radial-gradient(ellipse 76% 44% at 50% 0%,rgba(212,175,55,.09),transparent 64%)}
-.search-box{max-width:660px;margin:30px auto 8px;position:relative}
-.search-box input{width:100%;padding:16px 54px 16px 20px;border-radius:999px;border:1.6px solid var(--line);background:rgba(16,11,5,.92);
- color:var(--cream);font-family:Vazirmatn,Tahoma,sans-serif;font-size:16.5px;outline:none;transition:.3s}
-.search-box input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.16),0 0 30px rgba(212,175,55,.4)}
-.search-box svg{position:absolute;top:50%;inset-inline-start:20px;transform:translateY(-50%);color:var(--gold2)}
-#searchStatus{text-align:center;color:var(--muted);font-size:14px;min-height:24px;margin-bottom:22px}
-.hidden-card{display:none!important}
-footer{margin-top:64px;border-top:1px solid var(--line2);background:linear-gradient(180deg,transparent,rgba(212,175,55,.06));text-align:center;padding:36px 20px 40px}
-footer .mark{font-family:Estedad,Vazirmatn,sans-serif;font-weight:900;font-size:21px;color:var(--gold2)}
-footer p{color:var(--muted);font-size:13.5px;margin-top:6px}
-#toTop{position:fixed;bottom:20px;left:20px;opacity:.92;z-index:190;width:50px;height:50px;border-radius:50%;border:1.6px solid var(--gold);
- background:rgba(14,10,4,.92);color:var(--gold2);font-size:21px;cursor:pointer;opacity:0;pointer-events:none;transition:.35s;box-shadow:0 10px 26px rgba(0,0,0,.65)}
-#toTop.show{opacity:1;pointer-events:auto}
-#toTop:hover{box-shadow:0 0 28px rgba(212,175,55,.7);transform:translateY(-3px)}
-.reveal{opacity:1;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-@media (max-width:1080px){.menu a{padding:7px 10px;font-size:15px}.era-ic{height:70px}.era-ic img{max-height:70px}.era-track::before{top:78px}.era-track::after{top:74px}}
-@media (max-width:900px){.menu{display:none}.feat-grid{grid-template-columns:1fr}.era-track{display:flex;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}.era-track::-webkit-scrollbar{display:none}.era{flex:0 0 128px}.era-arrow{display:none}.strip-in{grid-template-columns:repeat(2,1fr);row-gap:16px}.strip-in>div+div{border-inline-start:none}}
-@media (max-width:560px){.grid{grid-template-columns:1fr}.logo-wm{height:44px}.lang{display:none}.hero-center{padding-top:110px}}
-
-/* ===== full-color system (mockup palette, not black/gold only) ===== */
-body{background:
- radial-gradient(ellipse 60% 34% at 88% -4%,rgba(47,179,166,.16),transparent 62%),
- radial-gradient(ellipse 55% 30% at 6% 2%,rgba(255,154,60,.13),transparent 62%),
- radial-gradient(ellipse 70% 40% at 50% 108%,rgba(94,120,232,.10),transparent 65%),
- linear-gradient(180deg,#070b16,#06070d 40%,#080610)}
-#progress{background:linear-gradient(90deg,#8fe3f7,#f28a94,#c4a3ec,#a9c8f5,#57d8c9,#f0a05a,#9ed66e,#ffb347);box-shadow:0 0 14px rgba(140,200,255,.8)}
-.medallion{background:radial-gradient(circle at 32% 26%,#7a4a12,#2a1607 58%,#0b1c22);border-color:#e8b45a;
- box-shadow:0 0 24px rgba(255,170,70,.5),0 0 34px rgba(47,179,166,.35),inset 0 0 14px rgba(87,216,201,.4);color:#ffd98a}
-.menu a::after{background:linear-gradient(90deg,transparent,#ffb347,#57d8c9,transparent);box-shadow:0 0 12px rgba(87,216,201,.85)}
-.menu a:hover,.menu a.on{color:#ffd98a}
-.lang b{color:#57d8c9}
-.hero-veil{background:
- radial-gradient(ellipse 46% 52% at 84% 34%,rgba(47,160,200,.20),transparent 64%),
- radial-gradient(ellipse 42% 50% at 12% 40%,rgba(255,140,50,.16),transparent 64%),
- radial-gradient(ellipse 58% 42% at 50% 40%,rgba(4,2,0,.08),rgba(4,2,0,.58) 80%),
- linear-gradient(180deg,rgba(4,2,0,.5),transparent 24%,transparent 52%,rgba(6,7,13,.9) 88%,#06070d 100%)}
-.hero h1{background:linear-gradient(100deg,#b97e1e,#ffd98a 24%,#fff3d0 44%,#ffc46b 62%,#ff9a5c 82%,#b97e1e);background-size:220% 100%;
- -webkit-background-clip:text;background-clip:text}
-.hero-en{color:#cfeef5;text-shadow:0 3px 18px rgba(0,40,60,.9)}
-.orn{color:#57d8c9}
-.orn i{background:linear-gradient(90deg,transparent,#ffb347,#57d8c9,transparent)}
-.orn .col{text-shadow:0 0 14px rgba(87,216,201,.95)}
-.hero-sub small{color:#a8d8e2}
-.cta{color:#ffe2ae;border-color:transparent;
- background:linear-gradient(rgba(12,8,4,.82),rgba(12,8,4,.82)) padding-box,linear-gradient(100deg,#ffb347,#ff7e5c,#57d8c9) border-box;
- box-shadow:0 12px 38px rgba(0,0,0,.7),0 0 30px rgba(255,150,70,.35),0 0 44px rgba(47,179,166,.25)}
-.cta:hover{background:linear-gradient(100deg,#ffc46b,#ff8a5c 55%,#3ec6b8);color:#241203}
-.scroll-chev{border-color:rgba(87,216,201,.65);color:#8fe3f7;box-shadow:0 0 20px rgba(62,198,232,.4)}
-/* era band: each era its own color */
-.era-track::before{background:linear-gradient(90deg,transparent,#8fe3f7 8%,#f28a94 20%,#c4a3ec 33%,#a9c8f5 46%,#57d8c9 59%,#f0a05a 72%,#9ed66e 85%,#ffb347 96%,transparent);
- box-shadow:0 0 18px rgba(140,200,255,.65),0 0 46px rgba(255,170,90,.35)}
-.era-dot{background:radial-gradient(circle at 35% 30%,#ffffff,var(--ec) 62%,rgba(0,0,0,.35));box-shadow:0 0 16px var(--ec),0 0 30px var(--ec)}
-.era-range{color:var(--ec)}
-.era-ic img{filter:drop-shadow(0 10px 18px rgba(0,0,0,.85)) drop-shadow(0 0 16px var(--ec))}
-a.era:hover .era-ic img{filter:drop-shadow(0 16px 24px rgba(0,0,0,.9)) drop-shadow(0 0 30px var(--ec))}
-a.era:hover .era-fa{color:var(--ec)}
-.era-soon{border-color:var(--ec);color:var(--ec)}
-.era-arrow{border-color:rgba(140,200,255,.55);color:#a8dcf5;box-shadow:0 0 20px rgba(94,168,232,.4)}
-/* feature cards: own accent each */
-.fcard{--fc:#ffb347;border-color:var(--fc)}
-.fcard.f-teal{--fc:#3ec6b8}.fcard.f-sky{--fc:#5ea8e8}
-.fcard::after{border-color:var(--fc);opacity:.55}
-.fcard .k{color:var(--fc)}
-.fcard .go{border-color:var(--fc);color:var(--fc)}
-.fcard:hover{border-color:var(--fc);box-shadow:inset 0 0 0 1px var(--fc),0 26px 56px rgba(0,0,0,.72),0 0 42px var(--fc)}
-.fcard:hover .go{background:var(--fc);color:#160f04;box-shadow:0 0 28px var(--fc)}
-.feat{background:radial-gradient(ellipse 50% 80% at 82% 0%,rgba(255,154,60,.10),transparent 62%),radial-gradient(ellipse 50% 80% at 18% 0%,rgba(94,168,232,.10),transparent 62%)}
-/* footer strip colors */
-.strip-in .st-teal{color:#57d8c9}.strip-in .st-green{color:#9ed66e}
-.strip-in .st-violet{color:#c4a3ec}.strip-in .st-rose{color:#f28a94}
-.strip-in .mark{color:#ffd98a}
-/* seasons: color identity per season */
-.s-paleo{--acc:#ffb347;--acc2:#ff7e5c;--tint:rgba(255,140,60,.07)}
-.s-neo{--acc:#9ed66e;--acc2:#57c98a;--tint:rgba(120,200,90,.07)}
-.s-bronze{--acc:#3ec6b8;--acc2:#f0a05a;--tint:rgba(47,179,166,.08)}
-.s-lib{--acc:#5ea8e8;--acc2:#9b6dd6;--tint:rgba(94,168,232,.08)}
-.season::before{background:radial-gradient(ellipse 72% 42% at 50% 0%,var(--tint),transparent 66%)}
-.library{background:radial-gradient(ellipse 76% 44% at 50% 0%,var(--tint),transparent 64%)}
-.season-label{color:var(--acc)}
-.season-head h2{background:linear-gradient(95deg,#fff6e0,var(--acc) 58%,var(--acc2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--acc)}
-.season-range{color:var(--acc)}
-.head-rule{color:var(--acc)}
-.head-rule i{background:linear-gradient(90deg,transparent,var(--acc),var(--acc2),transparent)}
-.card{border-color:rgba(255,255,255,.13)}
-a.card:hover{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc),0 26px 52px rgba(0,0,0,.7),0 0 34px var(--tint),0 0 26px var(--acc)}
-.card-num{background:radial-gradient(circle at 35% 28%,#ffffff,var(--acc) 58%,var(--acc2));color:#1c1206;box-shadow:0 6px 18px rgba(0,0,0,.65),0 0 20px var(--acc)}
-.card-date{color:var(--acc)}
-.pill.ready{background:linear-gradient(95deg,var(--acc),var(--acc2));color:#1c1206;box-shadow:0 6px 20px var(--tint),0 0 18px var(--acc)}
-.pill.soon{border-color:var(--acc);color:var(--acc);opacity:.85}
-.search-box input{border-color:rgba(94,168,232,.55)}
-.search-box input:focus{border-color:#5ea8e8;box-shadow:0 0 0 4px rgba(94,168,232,.18),0 0 32px rgba(94,168,232,.5)}
-.search-box svg{color:#8fc4f5}
-footer .mark{color:#ffd98a}
-#toTop{border-color:#57d8c9;color:#8fe3f7}
-#toTop:hover{box-shadow:0 0 30px rgba(62,198,232,.75)}
-
-
-/* ===== v4 functional fixes ===== */
-button{font-family:inherit;background:none;border:none;cursor:pointer;color:inherit}
-.burger{display:none}
-.mobile-menu{display:none;flex-direction:column;gap:2px;padding:10px 22px 18px;background:rgba(8,6,3,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.mobile-menu.open{display:flex}
-.mobile-menu a{padding:11px 6px;font-size:17px;font-weight:700;color:#fff;border-bottom:1px solid rgba(212,175,55,.14)}
-.mobile-menu a small{color:var(--muted);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;margin-inline-start:8px}
-.era{background:none;text-align:center}
-.era:focus-visible,.era-arrow:focus-visible,.chip-f:focus-visible{outline:2px solid #8fe3f7;outline-offset:3px;border-radius:10px}
-.era.selected .era-fa{color:var(--ec)}
-.era.selected .era-dot{transform:scale(1.45)}
-.era-panel{max-width:860px;margin:20px auto 0;padding:0 18px}
-.era-panel-in{border:1.5px solid var(--ec,#d4af37);border-radius:18px;padding:22px 28px;text-align:center;
- background:linear-gradient(180deg,rgba(10,12,20,.92),rgba(8,6,4,.95));box-shadow:0 18px 44px rgba(0,0,0,.65),0 0 34px var(--ec,#d4af37)}
-.era-panel h3{font-family:Estedad,Vazirmatn,sans-serif;font-weight:900;font-size:28px;color:var(--ec,#f0d488)}
-.era-panel-range{color:#e8dcbe;font-size:14px;margin:2px 0 8px}
-.era-panel-go{display:inline-block;margin-top:14px;padding:9px 26px;border:1.5px solid var(--ec,#d4af37);border-radius:999px;color:var(--ec,#f0d488);font-weight:700;transition:.3s}
-.era-panel-go:hover{background:var(--ec,#d4af37);color:#160f04}
-.pill.soon{border-style:dashed;cursor:default}
-.era-soon{border-style:dashed}
-.fcard .k{display:inline-block;background:rgba(5,3,1,.72);padding:3px 14px;border-radius:999px;border:1px solid var(--fc)}
-.lib-filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px}
-.chip-f{padding:8px 22px;border-radius:999px;border:1.5px solid rgba(94,168,232,.55);color:#bcd9f5;font-weight:700;font-size:14.5px;transition:.3s;background:rgba(10,14,24,.7)}
-.chip-f:hover{border-color:#5ea8e8;color:#fff}
-.chip-f.on{background:linear-gradient(95deg,#5ea8e8,#9b6dd6);color:#0c1220;border-color:transparent;box-shadow:0 0 22px rgba(94,168,232,.55)}
-.about{padding:80px 0 6px}
-.about .season-head h2{background:linear-gradient(95deg,#fff6e0,#ffd98a 55%,#57d8c9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#ffd98a}
-.about-box{max-width:840px;margin:0 auto;border:1.5px solid var(--line);border-radius:20px;padding:30px 34px;
- background:linear-gradient(180deg,rgba(20,16,10,.85),rgba(10,10,16,.9));box-shadow:inset 0 0 0 1px rgba(240,212,136,.12),0 20px 48px rgba(0,0,0,.55);font-size:16.5px;color:#efe6cf}
-.about-box p+p{margin-top:14px}
-.insta-btn{display:inline-block;padding:12px 34px;border-radius:999px;font-weight:800;font-size:17px;color:#ffe2ae;
- border:1.8px solid transparent;background:linear-gradient(rgba(12,8,4,.9),rgba(12,8,4,.9)) padding-box,linear-gradient(100deg,#ffb347,#f28a94,#9b6dd6,#5ea8e8) border-box;transition:.3s}
-.insta-btn:hover{box-shadow:0 0 32px rgba(242,138,148,.55);transform:translateY(-2px)}
-.foot-nav{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:16px 0 10px}
-.foot-nav a{color:#e8dcbe;font-weight:700;font-size:15px;transition:.3s}
-.foot-nav a:hover{color:#ffd98a}
-footer .copy{margin-top:10px;font-size:12.5px;color:#9a8c6e}
-@media (max-width:900px){
- .burger{display:grid}
- .era-arrow{display:grid;width:38px;height:38px;margin-top:26px;flex:0 0 auto}
- .era{flex:0 0 142px}
- .era-range{font-size:11.5px;line-height:1.5}
- #toTop{width:44px;height:44px;bottom:16px;inset-inline-start:16px}
- .about-box{padding:24px 20px}
-}
-
-
-/* ===== mobile = desktop composition, scaled (user law 2026-12-12) ===== */
-.burger{display:none!important}
-.mobile-menu{display:none!important}
-.menu{display:flex!important}
-@media (max-width:900px){
- .nav-in{padding:10px 12px;gap:10px}
- .logo-wm{height:clamp(32px,9.5vw,58px)}
- .menu{gap:0}
- .menu a{padding:5px clamp(4px,1.6vw,17px);font-size:clamp(10.5px,2.8vw,16.5px)}
- .menu a small{font-size:clamp(6px,1.7vw,10.5px);letter-spacing:.8px}
- .icon-btn{width:clamp(30px,8vw,42px);height:clamp(30px,8vw,42px)}
- .hero-center{padding:96px 14px 0}
- .cta{padding:11px clamp(24px,8vw,46px);font-size:clamp(15px,4.4vw,19px)}
- .era-band{padding:16px 8px 30px}
- .era-inner{gap:4px}
- .era-track{display:grid!important;grid-template-columns:repeat(8,1fr);overflow:visible;padding-bottom:0}
- .era{flex:none;padding:0 1px}
- .era-ic{height:clamp(34px,11vw,88px)}
- .era-ic img{max-height:clamp(34px,11vw,88px);max-width:100%}
- .era-track::before{top:calc(clamp(34px,11vw,88px) + 8px)}
- .era-track::after{top:calc(clamp(34px,11vw,88px) + 4px)}
- .era-arrow{display:grid!important;width:clamp(26px,7vw,44px);height:clamp(26px,7vw,44px);margin-top:clamp(14px,4vw,34px);font-size:16px}
- .era-fa{font-size:clamp(8.5px,2.4vw,17px)}
- .era-en{font-size:clamp(5.5px,1.6vw,11px);letter-spacing:.6px}
- .era-range{font-size:clamp(6.5px,1.85vw,12.5px);line-height:1.55}
- .era-soon{font-size:clamp(7px,1.9vw,11px);padding:0 7px}
- .era-dot{width:8px;height:8px;margin:2px 0 8px}
- .wrap{padding:0 clamp(10px,3vw,24px)}
- .feat-grid{grid-template-columns:1.55fr 1fr 1fr!important;gap:clamp(7px,2vw,20px)}
- .fcard{min-height:clamp(168px,45vw,308px);border-radius:14px}
- .fcard-in{padding:clamp(11px,3vw,26px)}
- .fcard .k{font-size:clamp(8.5px,2.4vw,14px);padding:2px 9px}
- .fcard .k small{display:none}
- .fcard h3{font-size:clamp(14px,4.1vw,31px)}
- .fcard p{font-size:clamp(9.5px,2.6vw,15px);line-height:1.75}
- .fcard .go{margin-top:9px;padding:6px 13px;font-size:clamp(9.5px,2.6vw,14.5px)}
- .strip-in{grid-template-columns:repeat(5,1fr)!important;padding:16px 8px;row-gap:0}
- .strip-in>div{font-size:clamp(8.5px,2.4vw,15px);padding:2px 4px;line-height:1.6}
- .strip-in>div+div{border-inline-start:1px solid var(--line2)}
- .strip-in small{font-size:clamp(5.5px,1.6vw,10.5px);letter-spacing:.7px}
- .strip-in .mark{font-size:clamp(10px,2.9vw,19px)}
- .season{padding:52px 0 6px}
- .grid{grid-template-columns:repeat(4,1fr)!important;gap:clamp(6px,1.7vw,20px)}
- .card{border-radius:12px}
- .card-body{padding:clamp(7px,2vw,18px)}
- .card h3{font-size:clamp(10px,2.85vw,19.5px);line-height:1.55}
- .card-sub{font-size:clamp(8px,2.2vw,14px);line-height:1.7}
- .card-date{font-size:clamp(7.5px,2vw,13px)}
- .card-num{min-width:clamp(22px,6vw,43px);height:clamp(22px,6vw,43px);font-size:clamp(10px,2.8vw,17px);bottom:7px;inset-inline-start:7px}
- .pill{font-size:clamp(7.5px,2.1vw,13.5px);padding:3px 9px;margin-top:8px}
- .season-tag{font-size:clamp(13px,3.8vw,17px)}
- .about{padding:52px 0 4px}
- .about-box{padding:22px 18px;font-size:15px}
- .search-box input{font-size:15px;padding:13px 46px 13px 16px}
- .chip-f{padding:7px 16px;font-size:13.5px}
- #toTop{width:42px;height:42px;bottom:14px;inset-inline-start:14px}
- .foot-nav{gap:14px}
- #toTop{left:12px;bottom:12px;width:40px;height:40px}
-}
-
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-
-/* ===== accessibility and interaction polish ===== */
-.skip-link{position:fixed;top:10px;right:10px;z-index:500;transform:translateY(-160%);padding:10px 18px;border-radius:10px;background:#fff3d0;color:#10131b;font-weight:800;box-shadow:0 8px 28px rgba(0,0,0,.45)}
-.skip-link:focus{transform:translateY(0)}
-:focus-visible{outline:2px solid #8fe3f7;outline-offset:4px}
-.topnav{padding-top:env(safe-area-inset-top)}
-.hero{isolation:isolate}
-.hero-bg,.hero-veil,#dust{pointer-events:none}
-#dust{width:100%;height:100%;z-index:2}
-.hero-center,.era-band{z-index:3}
-.card:focus-visible,.fcard:focus-visible,.cta:focus-visible,.foot-nav a:focus-visible{outline:3px solid #8fe3f7;outline-offset:4px}
-.card-media img,.fcard>img{backface-visibility:hidden}
-#archiveSearchStatus{min-height:1.6em;text-align:center;color:#cfeef5;font-size:14px;margin:10px auto 18px}
-@media(max-width:560px){
- .hero-en{letter-spacing:clamp(2px,1vw,6px)}
- .season-head{padding-inline:6px}
- .era-panel-in{padding:18px 16px}
- .era-panel h3{font-size:clamp(20px,5vw,28px)}
- .about-box{line-height:1.95}
-}
-@media(hover:none){
- .fcard:hover,.card:hover{transform:none}
- .fcard:hover img,.card:hover .card-media img{transform:none}
-}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- .hero-bg{animation:none}
-}
-
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;700;800;900&amp;family=Vazirmatn:wght@400;500;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/museum.css">
+<link rel="preload" as="image" href="images/hero-museum.jpg" fetchpriority="high">
+<link rel="alternate" hreflang="fa" href="https://yekrooz-dar-gozashteh.github.io/">
+<link rel="alternate" hreflang="en" href="https://yekrooz-dar-gozashteh.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://yekrooz-dar-gozashteh.github.io/">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "یه روز در گذشته",
+    "alternateName": "A Day in the Past",
+    "url": "https://yekrooz-dar-gozashteh.github.io/",
+    "inLanguage": "fa",
+    "description": "روایتی مستند از مسیر طولانی تمدن انسان؛ از نخستین روزهای حضور بشر تا جهان امروز."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "گزارش‌های موزه‌ی یه روز در گذشته",
+    "numberOfItems": 13,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "معرفی فصل",
+        "url": "https://yekrooz-dar-gozashteh.github.io/paleo-intro/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "ابزار سنگی",
+        "url": "https://yekrooz-dar-gozashteh.github.io/paleo-ep1/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "آتش",
+        "url": "https://yekrooz-dar-gozashteh.github.io/paleo-ep2/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "شکار ماموت",
+        "url": "https://yekrooz-dar-gozashteh.github.io/paleo-ep3/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "نئاندرتال‌ها در برابر انسان خردمند",
+        "url": "https://yekrooz-dar-gozashteh.github.io/paleo-ep4/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "هنر غار",
+        "url": "https://yekrooz-dar-gozashteh.github.io/paleo-ep5/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "تدفین",
+        "url": "https://yekrooz-dar-gozashteh.github.io/paleo-ep6/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "مهاجرت بزرگ",
+        "url": "https://yekrooz-dar-gozashteh.github.io/paleo-ep7/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "name": "زبان",
+        "url": "https://yekrooz-dar-gozashteh.github.io/paleo-ep8/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 10,
+        "name": "ماهیگیری",
+        "url": "https://yekrooz-dar-gozashteh.github.io/paleo-ep9/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 11,
+        "name": "یخ‌ها عقب می‌نشینند",
+        "url": "https://yekrooz-dar-gozashteh.github.io/neolithic-ep1/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 12,
+        "name": "سه پادشاه",
+        "url": "https://yekrooz-dar-gozashteh.github.io/three-kings/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 13,
+        "name": "هتشپسوت",
+        "url": "https://yekrooz-dar-gozashteh.github.io/hatshepsut/"
+      }
+    ]
+  }
+]
+</script>
 </head>
 <body>
-<a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
-<div id="progress"></div>
-<nav class="topnav">
-  <div class="nav-in">
-    <a class="logo" href="#top" aria-label="یه روز در گذشته">
-      <img class="logo-wm" src="images/logo-watermark.png" alt="یه روز در گذشته — A Day in the Past">
+<a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+<div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+<header class="site-nav site-header">
+  <div class="nav-inner">
+    <a class="brand nav-brand" href="./" aria-label="موزه‌ی یه روز در گذشته — خانه">
+      <img class="brand-logo" src="images/logo-watermark.png" alt="" width="52" height="52">
+      <span class="brand-text"><span class="brand-fa">یه روز در گذشته</span><small class="brand-en" lang="en">A Day in the Past</small></span>
     </a>
-    <div class="menu">
-      <a href="#top" class="on">خانه<small>Home</small></a>
-      <a href="#eras">دوره‌ها<small>Periods</small></a>
-      <a href="#library">کتابخانه<small>Library</small></a>
-      <a href="#about">درباره ما<small>About</small></a>
-      <a href="#contact">تماس با ما<small>Contact</small></a>
-    </div>
-    <div class="nav-tools">
-      <button type="button" class="icon-btn" id="navSearch" aria-label="جست‌وجو در گزارش‌ها">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-      </button>
-      <button type="button" class="icon-btn burger" id="burger" aria-label="منو" aria-expanded="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-  </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#top">خانه <small>Home</small></a>
-    <a href="#eras">دوره‌ها <small>Periods</small></a>
-    <a href="#paleo">فصل‌ها <small>Seasons</small></a>
-    <a href="#library">کتابخانه <small>Library</small></a>
-    <a href="#about">درباره ما <small>About</small></a>
-    <a href="#contact">تماس با ما <small>Contact</small></a>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="hero-bg"></div>
-  <div class="hero-veil"></div>
-  <canvas id="dust"></canvas>
-  <div class="hero-center">
-    <h1>یه روز در گذشته</h1>
-    <p class="hero-en">A Day in the Past</p>
-    <div class="orn"><i></i><span class="col">◆</span><i></i></div>
-    <p class="hero-sub">سفری شگفت‌انگیز به دل تاریخ بشر
-      <small>A Journey Through the History of Humanity</small></p>
-    <a class="cta" href="#paleo">شروع سفر <span aria-hidden="true">◂</span></a>
-    <a class="scroll-chev" href="#feat" aria-label="اسکرول به پایین">⌄</a>
-  </div>
-  <div class="era-band" id="eras">
-    <div class="era-inner">
-      <button type="button" class="era-arrow" id="eraPrev" aria-label="دوره‌های قبلی">›</button>
-      <div class="era-track">
-          <button type="button" class="era active" style="--ec:#ffb347" data-era="پارینه‌سنگی" data-range="۳٫۳ میلیون تا ۱۱٬۷۰۰ سال پیش" data-desc="از نخستین ابزار سنگی تا هنر غار و مهاجرت بزرگ؛ انسان در جهانی یخ‌زده زنده ماند و سراسر زمین را پیمود." data-href="#paleo" aria-label="پارینه‌سنگی"><span class="era-ic"><img src="images/era-paleo.png" alt="پارینه‌سنگی"></span><span class="era-dot"></span><span class="era-fa">پارینه‌سنگی</span><span class="era-en">Paleolithic</span><span class="era-range">۳٫۳ میلیون تا ۱۱٬۷۰۰ سال پیش</span></button>
-          <button type="button" class="era active" style="--ec:#9ed66e" data-era="نوسنگی" data-range="۱۴ هزار سال پیش تا ۳٫۴ هزار پیش از میلاد" data-desc="کشاورزی، اهلی‌کردن جانوران و نخستین روستاها و بناهای بزرگ؛ انسان برای نخستین بار ساکن شد." data-href="#neo" aria-label="نوسنگی"><span class="era-ic"><img src="images/era-neo.png" alt="نوسنگی"></span><span class="era-dot"></span><span class="era-fa">نوسنگی</span><span class="era-en">Neolithic</span><span class="era-range">۱۴ هزار سال پیش تا ۳٫۴ هزار پیش از میلاد</span></button>
-          <button type="button" class="era active" style="--ec:#f0a05a" data-era="عصر برنز" data-range="۴ هزار تا ۱٫۴ هزار پیش از میلاد" data-desc="شهرها، خط و نخستین امپراتوری‌ها؛ از سومر و اوروک تا مصرِ پادشاهی نوین." data-href="#bronze" aria-label="عصر برنز"><span class="era-ic"><img src="images/era-bronze.png" alt="عصر برنز"></span><span class="era-dot"></span><span class="era-fa">عصر برنز</span><span class="era-en">Bronze Age</span><span class="era-range">۴ هزار تا ۱٫۴ هزار پیش از میلاد</span></button>
-          <button type="button" class="era soon" style="--ec:#57d8c9" data-era="دوره‌های باستانی" data-range="۱٫۲ هزار تا ۵۰۰ پیش از میلاد" data-desc="عصر آهن و پادشاهی‌های بزرگ خاور نزدیک؛ آشور و بابلِ نو و در پایان، هخامنشیان." data-href="" aria-label="دوره‌های باستانی"><span class="era-ic"><img src="images/era-ancient.png" alt="دوره‌های باستانی"></span><span class="era-dot"></span><span class="era-fa">دوره‌های باستانی</span><span class="era-en">Ancient Era</span><span class="era-range">۱٫۲ هزار تا ۵۰۰ پیش از میلاد</span><span class="era-soon">به‌زودی</span></button>
-          <button type="button" class="era soon" style="--ec:#a9c8f5" data-era="دوران کلاسیک" data-range="۵۰۰ پیش از میلاد تا ۴۷۶ میلادی" data-desc="یونان و روم؛ فلسفه، دموکراسی و امپراتوری‌های مدیترانه‌ای." data-href="" aria-label="دوران کلاسیک"><span class="era-ic"><img src="images/era-classic.png" alt="دوران کلاسیک"></span><span class="era-dot"></span><span class="era-fa">دوران کلاسیک</span><span class="era-en">Classical Age</span><span class="era-range">۵۰۰ پیش از میلاد تا ۴۷۶ میلادی</span><span class="era-soon">به‌زودی</span></button>
-          <button type="button" class="era soon" style="--ec:#c4a3ec" data-era="دوران میانه" data-range="۴۷۶ تا ۱۴۹۲ میلادی" data-desc="از سقوط روم تا آستانه‌ی رنسانس؛ جهان اسلام، بیزانس و اروپای قرون وسطی." data-href="" aria-label="دوران میانه"><span class="era-ic"><img src="images/era-medieval.png" alt="دوران میانه"></span><span class="era-dot"></span><span class="era-fa">دوران میانه</span><span class="era-en">Middle Ages</span><span class="era-range">۴۷۶ تا ۱۴۹۲ میلادی</span><span class="era-soon">به‌زودی</span></button>
-          <button type="button" class="era soon" style="--ec:#f28a94" data-era="دوران جدید" data-range="۱۴۹۲ تا ۱۹۴۵ میلادی" data-desc="اکتشاف‌های بزرگ، انقلاب علمی و صنعتی و جنگ‌های جهانی." data-href="" aria-label="دوران جدید"><span class="era-ic"><img src="images/era-modern.png" alt="دوران جدید"></span><span class="era-dot"></span><span class="era-fa">دوران جدید</span><span class="era-en">Modern Age</span><span class="era-range">۱۴۹۲ تا ۱۹۴۵ میلادی</span><span class="era-soon">به‌زودی</span></button>
-          <button type="button" class="era soon" style="--ec:#8fe3f7" data-era="دنیای معاصر" data-range="۱۹۴۵ تا امروز" data-desc="از ۱۹۴۵ تا امروز؛ عصر فضا، اینترنت و جهانی‌شدن." data-href="" aria-label="دنیای معاصر"><span class="era-ic"><img src="images/era-contemp.png" alt="دنیای معاصر"></span><span class="era-dot"></span><span class="era-fa">دنیای معاصر</span><span class="era-en">Contemporary Era</span><span class="era-range">۱۹۴۵ تا امروز</span><span class="era-soon">به‌زودی</span></button>
-      </div>
-      <button type="button" class="era-arrow" id="eraNext" aria-label="دوره‌های بعدی">‹</button>
-    </div>
-    <div class="era-panel" id="eraPanel" hidden>
-      <div class="era-panel-in">
-        <h3 id="eraPanelTitle"></h3>
-        <p class="era-panel-range" id="eraPanelRange"></p>
-        <p id="eraPanelDesc"></p>
-        <a class="era-panel-go" id="eraPanelGo" href="#paleo">مشاهده‌ی فصل ‹</a>
-      </div>
+    <nav class="main-nav" aria-label="ناوبری اصلی"><ul class="nav-links"><li><a class="nav-link is-active" aria-current="page" href="./" data-nav-home>خانه</a></li><li><a class="nav-link" href="eras/">دوره‌ها</a></li><li><a class="nav-link" href="archive/">آرشیو</a></li><li><a class="nav-link" href="timeline/">خط زمانی</a></li><li><a class="nav-link" href="gallery/">گالری</a></li><li><a class="nav-link" href="sources/">منابع</a></li><li><a class="nav-link" href="about/">درباره</a></li></ul></nav>
+    <div class="nav-actions">
+      <button class="nav-search icon-btn" type="button" data-search-open aria-label="جست‌وجو در موزه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>جست‌وجو</span></button>
+      <a class="lang-toggle nav-lang" href="en/" lang="en" hreflang="en" aria-label="English version">EN</a>
+      <button class="nav-toggle menu-btn" type="button" data-menu-btn data-nav-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="باز کردن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>منو</span></button>
     </div>
   </div>
 </header>
-
-<section class="feat" id="feat">
-  <div class="wrap">
-    <div class="feat-grid">
-      <a class="fcard f-amber reveal" href="hatshepsut/">
-        <img loading="eager" src="images/feat-egypt.jpg" alt="اهرام مصر و نیل در غروب">
-        <span class="fcard-in">
-          <span class="k">تازه‌ترین گزارش<small>Latest Report</small></span>
-          <h3>هتشپسوت</h3>
-          <p>زنی که فرعون شد — داستان کامل، با منابع و مستندات موزه‌ای.</p>
-          <span class="go">مطالعه‌ی گزارش ‹</span>
-        </span>
-      </a>
-      <a class="fcard f-teal reveal" href="#library">
-        <img loading="eager" src="images/feat-library.jpg" alt="کتابخانه تاریخی با لوح‌های میخی">
-        <span class="fcard-in">
-          <span class="k">کتابخانه تاریخی<small>History Library</small></span>
-          <h3>منابع و مستندات</h3>
-          <p>منابع، مقالات و تصاویر ارزشمند هر قسمت.</p>
-          <span class="go">ورود به کتابخانه ‹</span>
-        </span>
-      </a>
-      <a class="fcard f-sky reveal" href="#eras">
-        <img src="images/hero-museum.jpg" alt="لاماسو در تالار موزه" style="object-position:16% center">
-        <span class="fcard-in">
-          <span class="k">خط زمانی تعاملی<small>Interactive Timeline</small></span>
-          <h3>سفر در زمان</h3>
-          <p>قدم‌به‌قدم، از نخستین سنگ تا دنیای امروز.</p>
-          <span class="go">مشاهده‌ی خط زمانی ‹</span>
-        </span>
-      </a>
-    </div>
+<div class="drawer-backdrop" data-drawer-backdrop aria-hidden="true"></div>
+<aside class="nav-drawer mobile-drawer" id="mobile-drawer" data-mobile-drawer aria-hidden="true" aria-label="منوی موبایل">
+  <div class="drawer-head">
+    <a class="brand nav-brand" href="./">
+      <img class="brand-logo" src="images/logo-watermark.png" alt="" width="44" height="44">
+      <span class="brand-text"><span class="brand-fa">یه روز در گذشته</span><small class="brand-en" lang="en">A Day in the Past</small></span>
+    </a>
+    <button class="icon-btn" type="button" data-drawer-close aria-label="بستن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="drawer-nav" aria-label="منوی موبایل"><a class="nav-link" href="./" data-nav-home aria-current="page">خانه</a><a class="nav-link" href="eras/">دوره‌ها</a><a class="nav-link" href="archive/">آرشیو</a><a class="nav-link" href="timeline/">خط زمانی</a><a class="nav-link" href="gallery/">گالری</a><a class="nav-link" href="sources/">منابع</a><a class="nav-link" href="about/">درباره</a></nav>
+  <div class="drawer-foot">
+    <button class="nav-search icon-btn" type="button" data-search-open aria-label="جست‌وجو در موزه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>جست‌وجو</span></button>
+    <a class="lang-toggle nav-lang" href="en/" lang="en" hreflang="en">EN</a>
+    <p>موزه‌ی یه روز در گذشته</p>
+  </div>
+</aside>
+<main id="main">
+<section class="page-hero hero">
+  <div class="hero-media"><img src="images/hero-museum.jpg" alt="تالار موزه‌ی یه روز در گذشته" fetchpriority="high"></div>
+  <div class="hero-content">
+    <p class="hero-plaque">موزه‌ی یه روز در گذشته</p>
+    <p class="hero-eyebrow hero-kicker">سفری شگفت‌انگیز به دل تاریخ بشر</p>
+    <h1 class="hero-title">هر روز، <span class="gold">دریچه‌ای به گذشته</span></h1>
+    <p class="hero-eyebrow" lang="en" dir="ltr">A Day in the Past</p>
+    <p class="hero-subtitle hero-lead">روایتی مستند از مسیر طولانی تمدن انسان؛ از نخستین روزهای حضور بشر تا جهان امروز.</p>
+    <p class="hero-actions">
+      <a class="btn btn-primary" href="archive/">ورود به موزه</a>
+      <a class="btn btn-ghost" href="timeline/">کشف خط زمانی</a>
+    </p>
   </div>
 </section>
-
-<div class="strip">
-  <div class="strip-in">
-    <div class="st-teal">دانش معتبر تاریخی<small>Based on Reliable Sources</small></div>
-    <div class="st-green">روایت فارسی، زیرنویس انگلیسی<small>Persian Narration · English Subtitles</small></div>
-    <div class="mark">◆ یه روز در گذشته ◆<small>A Day in the Past</small></div>
-    <div class="st-violet">محتوای غنی و جامع<small>Rich Content</small></div>
-    <div class="st-rose">با ما همراه باشید<small>Join Our Journey</small></div>
+<section class="section" id="intro">
+<div class="wrap">
+<div class="section-head reveal">
+  <p class="section-eyebrow">معرفی موزه</p>
+  <h2 class="section-title">یه روز در گذشته</h2>
+</div>
+<p>«یه روز در گذشته» یک سری مستند تاریخی فارسی است که تاریخ بشر را به ترتیب زمان روایت می‌کند؛ از نخستین ابزار سنگی تا دنیای امروز. هر قسمت یک داستان است، نه یک مقاله‌ی تصویری: شخصیت‌ها، مردم عادی و جهانی که هم‌زمان در آن سوی زمین جریان داشته.</p>
+<p>این سایت موزه‌ی مجازی همان سری است. برای هر قسمت، گزارش پژوهشی کاملش اینجاست: منابع، تصاویر واقعی و مستندات موزه‌ای، خط زمانی، نکته‌های مورد اختلاف میان پژوهندگان و «همزمان در جهان». هرجا تاریخ یا ادعایی مورد مناقشه است، همان‌جا مشخص شده؛ دقت تاریخی بر جذابیت مقدم است.</p>
+<p><a class="card-link" href="about/">درباره‌ی موزه بیشتر بخوانید</a></p>
+</div>
+</section>
+<nav class="era-band" aria-label="دوره‌های تاریخ"><div class="wrap">
+<div class="section-head reveal">
+  <p class="section-eyebrow">نوار دوره‌ها</p>
+  <h2 class="section-title">سفر در هشت دوره</h2>
+  <p class="section-lead">از نخستین ابزار سنگی تا دنیای معاصر؛ سه دوره‌ی نخست فعال‌اند و گزارش‌هایشان در موزه آماده است.</p>
+</div>
+<div class="era-strip">
+<a class="era-node era-paleolithic" style="--accent:#d99a3d" data-era="paleolithic" href="eras/paleolithic/"><img src="images/era-paleo.png" alt="نماد دوره‌ی پارینه‌سنگی" loading="lazy" width="64" height="64"><span class="era-node-name">پارینه‌سنگی</span><span class="era-node-range">۳٫۳ میلیون تا ۱۱٬۷۰۰ سال پیش</span><span class="chip badge">فعال</span></a>
+<a class="era-node era-neolithic" style="--accent:#7fae5a" data-era="neolithic" href="eras/neolithic/"><img src="images/era-neo.png" alt="نماد دوره‌ی نوسنگی" loading="lazy" width="64" height="64"><span class="era-node-name">نوسنگی</span><span class="era-node-range">۱۴ هزار سال پیش تا ۳٫۴ هزار پیش از میلاد</span><span class="chip badge">فعال</span></a>
+<a class="era-node era-bronze" style="--accent:#3fa7a0" data-era="bronze" href="eras/bronze/"><img src="images/era-bronze.png" alt="نماد دوره‌ی عصر برنز" loading="lazy" width="64" height="64"><span class="era-node-name">عصر برنز</span><span class="era-node-range">۴ هزار تا ۱٫۴ هزار پیش از میلاد</span><span class="chip badge">فعال</span></a>
+<span class="era-node era-ancient is-soon" style="--accent:#b07cc6" data-era="ancient" aria-label="دوره‌های باستانی — به‌زودی"><img src="images/era-ancient.png" alt="نماد دوره‌ی دوره‌های باستانی" loading="lazy" width="64" height="64"><span class="era-node-name">دوره‌های باستانی</span><span class="era-node-range">۱٫۲ هزار تا ۵۰۰ پیش از میلاد</span><span class="chip badge badge-soon">به‌زودی</span></span>
+<span class="era-node era-classical is-soon" style="--accent:#6f9fd8" data-era="classical" aria-label="دوران کلاسیک — به‌زودی"><img src="images/era-classic.png" alt="نماد دوره‌ی دوران کلاسیک" loading="lazy" width="64" height="64"><span class="era-node-name">دوران کلاسیک</span><span class="era-node-range">۵۰۰ پیش از میلاد تا ۴۷۶ میلادی</span><span class="chip badge badge-soon">به‌زودی</span></span>
+<span class="era-node era-medieval is-soon" style="--accent:#c65d4e" data-era="medieval" aria-label="دوران میانه — به‌زودی"><img src="images/era-medieval.png" alt="نماد دوره‌ی دوران میانه" loading="lazy" width="64" height="64"><span class="era-node-name">دوران میانه</span><span class="era-node-range">۴۷۶ تا ۱۴۹۲ میلادی</span><span class="chip badge badge-soon">به‌زودی</span></span>
+<span class="era-node era-modern is-soon" style="--accent:#d8c26f" data-era="modern" aria-label="دوران جدید — به‌زودی"><img src="images/era-modern.png" alt="نماد دوره‌ی دوران جدید" loading="lazy" width="64" height="64"><span class="era-node-name">دوران جدید</span><span class="era-node-range">۱۴۹۲ تا ۱۹۴۵ میلادی</span><span class="chip badge badge-soon">به‌زودی</span></span>
+<span class="era-node era-contemporary is-soon" style="--accent:#8fd0c5" data-era="contemporary" aria-label="دنیای معاصر — به‌زودی"><img src="images/era-contemp.png" alt="نماد دوره‌ی دنیای معاصر" loading="lazy" width="64" height="64"><span class="era-node-name">دنیای معاصر</span><span class="era-node-range">۱۹۴۵ تا امروز</span><span class="chip badge badge-soon">به‌زودی</span></span>
+</div>
+<p><a class="card-link" href="eras/">مشاهده‌ی همه‌ی دوره‌ها</a></p>
+</div></nav>
+<section class="section section--alt" id="featured">
+<div class="wrap">
+<div class="section-head reveal">
+  <p class="section-eyebrow">گزارش‌های برگزیده</p>
+  <h2 class="section-title">از تالارهای موزه</h2>
+</div>
+<div class="card-grid">
+<article class="report-card era-bronze reveal" data-filter-item data-era="bronze" data-season="3" data-status="published" data-title="هتشپسوت" data-order="13" data-search="هتشپسوت زنی که فرعون شد — داستان کامل، با منابع و جزئیات عصر برنز" style="--accent:#3fa7a0;--era-accent:#3fa7a0">
+    <a class="card-media report-card-media" href="hatshepsut/"><img src="images/feat-egypt.jpg" alt="تصویر گزارش «هتشپسوت» — زنی که فرعون شد — داستان کامل، با منابع و جزئیات" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۱۵</span></a>
+    <div class="card-body report-card-body">
+      <p class="card-meta"><span class="episode-label">فصل ۳ · قسمت ۱۵</span> · <span>عصر برنز</span></p>
+      <h3 class="card-title"><a href="hatshepsut/">هتشپسوت</a></h3>
+      <p class="card-subtitle" lang="fa" dir="rtl">زنی که فرعون شد — داستان کامل، با منابع و جزئیات</p>
+      <p class="card-date">۱۴۷۹–۱۴۵۸ پیش از میلاد</p>
+      <a class="card-link" href="hatshepsut/" aria-label="ورود به گزارش: هتشپسوت">ورود به گزارش</a>
+    </div>
+  </article>
+<article class="report-card era-bronze reveal" data-filter-item data-era="bronze" data-season="3" data-status="published" data-title="سه پادشاه" data-order="12" data-search="سه پادشاه آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود عصر برنز" style="--accent:#3fa7a0;--era-accent:#3fa7a0">
+    <a class="card-media report-card-media" href="three-kings/"><img src="images/card-bronze-14-kings.jpg" alt="تصویر گزارش «سه پادشاه» — آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۱۴</span></a>
+    <div class="card-body report-card-body">
+      <p class="card-meta"><span class="episode-label">فصل ۳ · قسمت ۱۴</span> · <span>عصر برنز</span></p>
+      <h3 class="card-title"><a href="three-kings/">سه پادشاه</a></h3>
+      <p class="card-subtitle" lang="fa" dir="rtl">آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود</p>
+      <p class="card-date">~۱۵۲۵–۱۴۷۹ پیش از میلاد</p>
+      <a class="card-link" href="three-kings/" aria-label="ورود به گزارش: سه پادشاه">ورود به گزارش</a>
+    </div>
+  </article>
+<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="زبان" data-order="9" data-search="زبان از اشاره تا سخن پارینه‌سنگی" style="--accent:#d99a3d;--era-accent:#d99a3d">
+    <a class="card-media report-card-media" href="paleo-ep8/"><img src="images/card-paleo-8.jpg" alt="تصویر گزارش «زبان» — از اشاره تا سخن" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۸</span></a>
+    <div class="card-body report-card-body">
+      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۸</span> · <span>پارینه‌سنگی</span></p>
+      <h3 class="card-title"><a href="paleo-ep8/">زبان</a></h3>
+      <p class="card-subtitle" lang="fa" dir="rtl">از اشاره تا سخن</p>
+      <p class="card-date">پارینه‌سنگی پسین</p>
+      <a class="card-link" href="paleo-ep8/" aria-label="ورود به گزارش: زبان">ورود به گزارش</a>
+    </div>
+  </article>
+</div>
+</div>
+</section>
+<section class="section" id="reports">
+<div class="wrap">
+<div class="section-head reveal">
+  <p class="section-eyebrow">کتابخانه‌ی موزه</p>
+  <h2 class="section-title">همه‌ی گزارش‌های آماده</h2>
+  <p class="section-lead">۱۳ گزارش پژوهشی آماده است؛ برای هر قسمت، منابع، تصاویر واقعی و مستندات موزه‌ای و «همزمان در جهان».</p>
+</div>
+<div class="card-grid">
+<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="معرفی فصل" data-order="1" data-search="معرفی فصل نمای کلی فصل پارینه‌سنگی پارینه‌سنگی" style="--accent:#d99a3d;--era-accent:#d99a3d">
+    <a class="card-media report-card-media" href="paleo-intro/"><img src="images/card-paleo-intro.jpg" alt="تصویر گزارش «معرفی فصل» — نمای کلی فصل پارینه‌سنگی" loading="lazy" width="640" height="400"><span class="chip badge">مقدمه</span></a>
+    <div class="card-body report-card-body">
+      <p class="card-meta"><span class="episode-label">فصل ۱ · مقدمه</span> · <span>پارینه‌سنگی</span></p>
+      <h3 class="card-title"><a href="paleo-intro/">معرفی فصل</a></h3>
+      <p class="card-subtitle" lang="fa" dir="rtl">نمای کلی فصل پارینه‌سنگی</p>
+      <p class="card-date">~۳٫۳ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش</p>
+      <a class="card-link" href="paleo-intro/" aria-label="ورود به گزارش: معرفی فصل">ورود به گزارش</a>
+    </div>
+  </article>
+<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="ابزار سنگی" data-order="2" data-search="ابزار سنگی نخستین ابزارهای انسان پارینه‌سنگی" style="--accent:#d99a3d;--era-accent:#d99a3d">
+    <a class="card-media report-card-media" href="paleo-ep1/"><img src="images/card-paleo-1.jpg" alt="تصویر گزارش «ابزار سنگی» — نخستین ابزارهای انسان" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۱</span></a>
+    <div class="card-body report-card-body">
+      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۱</span> · <span>پارینه‌سنگی</span></p>
+      <h3 class="card-title"><a href="paleo-ep1/">ابزار سنگی</a></h3>
+      <p class="card-subtitle" lang="fa" dir="rtl">نخستین ابزارهای انسان</p>
+      <p class="card-date">~۳٫۳ میلیون سال پیش</p>
+      <a class="card-link" href="paleo-ep1/" aria-label="ورود به گزارش: ابزار سنگی">ورود به گزارش</a>
+    </div>
+  </article>
+<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="آتش" data-order="3" data-search="آتش تسخیر آتش پارینه‌سنگی" style="--accent:#d99a3d;--era-accent:#d99a3d">
+    <a class="card-media report-card-media" href="paleo-ep2/"><img src="images/card-paleo-2.jpg" alt="تصویر گزارش «آتش» — تسخیر آتش" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۲</span></a>
+    <div class="card-body report-card-body">
+      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۲</span> · <span>پارینه‌سنگی</span></p>
+      <h3 class="card-title"><a href="paleo-ep2/">آتش</a></h3>
+      <p class="card-subtitle" lang="fa" dir="rtl">تسخیر آتش</p>
+      <p class="card-date">~۱ میلیون سال پیش</p>
+      <a class="card-link" href="paleo-ep2/" aria-label="ورود به گزارش: آتش">ورود به گزارش</a>
+    </div>
+  </article>
+<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="شکار ماموت" data-order="4" data-search="شکار ماموت شکار بزرگ‌ترین جانور عصر یخبندان پارینه‌سنگی" style="--accent:#d99a3d;--era-accent:#d99a3d">
+    <a class="card-media report-card-media" href="paleo-ep3/"><img src="images/card-paleo-3.jpg" alt="تصویر گزارش «شکار ماموت» — شکار بزرگ‌ترین جانور عصر یخبندان" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۳</span></a>
+    <div class="card-body report-card-body">
+      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۳</span> · <span>پارینه‌سنگی</span></p>
+      <h3 class="card-title"><a href="paleo-ep3/">شکار ماموت</a></h3>
+      <p class="card-subtitle" lang="fa" dir="rtl">شکار بزرگ‌ترین جانور عصر یخبندان</p>
+      <p class="card-date">~۴۵٬۰۰۰ سال پیش</p>
+      <a class="card-link" href="paleo-ep3/" aria-label="ورود به گزارش: شکار ماموت">ورود به گزارش</a>
+    </div>
+  </article>
+<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="نئاندرتال‌ها در برابر انسان خردمند" data-order="5" data-search="نئاندرتال‌ها در برابر انسان خردمند برخورد دو انسان پارینه‌سنگی" style="--accent:#d99a3d;--era-accent:#d99a3d">
+    <a class="card-media report-card-media" href="paleo-ep4/"><img src="images/card-paleo-4.jpg" alt="تصویر گزارش «نئاندرتال‌ها در برابر انسان خردمند» — برخورد دو انسان" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۴</span></a>
+    <div class="card-body report-card-body">
+      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۴</span> · <span>پارینه‌سنگی</span></p>
+      <h3 class="card-title"><a href="paleo-ep4/">نئاندرتال‌ها در برابر انسان خردمند</a></h3>
+      <p class="card-subtitle" lang="fa" dir="rtl">برخورد دو انسان</p>
+      <p class="card-date">~۴۵٬۰۰۰ سال پیش</p>
+      <a class="card-link" href="paleo-ep4/" aria-label="ورود به گزارش: نئاندرتال‌ها در برابر انسان خردمند">ورود به گزارش</a>
+    </div>
+  </article>
+<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="هنر غار" data-order="6" data-search="هنر غار نخستین نقاشی‌های انسان پارینه‌سنگی" style="--accent:#d99a3d;--era-accent:#d99a3d">
+    <a class="card-media report-card-media" href="paleo-ep5/"><img src="images/card-paleo-5.jpg" alt="تصویر گزارش «هنر غار» — نخستین نقاشی‌های انسان" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۵</span></a>
+    <div class="card-body report-card-body">
+      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۵</span> · <span>پارینه‌سنگی</span></p>
+      <h3 class="card-title"><a href="paleo-ep5/">هنر غار</a></h3>
+      <p class="card-subtitle" lang="fa" dir="rtl">نخستین نقاشی‌های انسان</p>
+      <p class="card-date">~۵۱٬۲۰۰ سال پیش</p>
+      <a class="card-link" href="paleo-ep5/" aria-label="ورود به گزارش: هنر غار">ورود به گزارش</a>
+    </div>
+  </article>
+<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="تدفین" data-order="7" data-search="تدفین نخستین آیین‌های خاکسپاری پارینه‌سنگی" style="--accent:#d99a3d;--era-accent:#d99a3d">
+    <a class="card-media report-card-media" href="paleo-ep6/"><img src="images/card-paleo-6.jpg" alt="تصویر گزارش «تدفین» — نخستین آیین‌های خاکسپاری" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۶</span></a>
+    <div class="card-body report-card-body">
+      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۶</span> · <span>پارینه‌سنگی</span></p>
+      <h3 class="card-title"><a href="paleo-ep6/">تدفین</a></h3>
+      <p class="card-subtitle" lang="fa" dir="rtl">نخستین آیین‌های خاکسپاری</p>
+      <p class="card-date">~۱۰۰٬۰۰۰ سال پیش</p>
+      <a class="card-link" href="paleo-ep6/" aria-label="ورود به گزارش: تدفین">ورود به گزارش</a>
+    </div>
+  </article>
+<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="مهاجرت بزرگ" data-order="8" data-search="مهاجرت بزرگ سفر انسان به سراسر جهان پارینه‌سنگی" style="--accent:#d99a3d;--era-accent:#d99a3d">
+    <a class="card-media report-card-media" href="paleo-ep7/"><img src="images/card-paleo-7.jpg" alt="تصویر گزارش «مهاجرت بزرگ» — سفر انسان به سراسر جهان" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۷</span></a>
+    <div class="card-body report-card-body">
+      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۷</span> · <span>پارینه‌سنگی</span></p>
+      <h3 class="card-title"><a href="paleo-ep7/">مهاجرت بزرگ</a></h3>
+      <p class="card-subtitle" lang="fa" dir="rtl">سفر انسان به سراسر جهان</p>
+      <p class="card-date">~۷۰٬۰۰۰ سال پیش</p>
+      <a class="card-link" href="paleo-ep7/" aria-label="ورود به گزارش: مهاجرت بزرگ">ورود به گزارش</a>
+    </div>
+  </article>
+<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="زبان" data-order="9" data-search="زبان از اشاره تا سخن پارینه‌سنگی" style="--accent:#d99a3d;--era-accent:#d99a3d">
+    <a class="card-media report-card-media" href="paleo-ep8/"><img src="images/card-paleo-8.jpg" alt="تصویر گزارش «زبان» — از اشاره تا سخن" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۸</span></a>
+    <div class="card-body report-card-body">
+      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۸</span> · <span>پارینه‌سنگی</span></p>
+      <h3 class="card-title"><a href="paleo-ep8/">زبان</a></h3>
+      <p class="card-subtitle" lang="fa" dir="rtl">از اشاره تا سخن</p>
+      <p class="card-date">پارینه‌سنگی پسین</p>
+      <a class="card-link" href="paleo-ep8/" aria-label="ورود به گزارش: زبان">ورود به گزارش</a>
+    </div>
+  </article>
+<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="ماهیگیری" data-order="10" data-search="ماهیگیری ماهیگیری و ابزارهای استخوانی پارینه‌سنگی" style="--accent:#d99a3d;--era-accent:#d99a3d">
+    <a class="card-media report-card-media" href="paleo-ep9/"><img src="images/card-paleo-9.jpg" alt="تصویر گزارش «ماهیگیری» — ماهیگیری و ابزارهای استخوانی" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۹</span></a>
+    <div class="card-body report-card-body">
+      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۹</span> · <span>پارینه‌سنگی</span></p>
+      <h3 class="card-title"><a href="paleo-ep9/">ماهیگیری</a></h3>
+      <p class="card-subtitle" lang="fa" dir="rtl">ماهیگیری و ابزارهای استخوانی</p>
+      <p class="card-date">~۴۲٬۰۰۰ سال پیش</p>
+      <a class="card-link" href="paleo-ep9/" aria-label="ورود به گزارش: ماهیگیری">ورود به گزارش</a>
+    </div>
+  </article>
+<article class="report-card era-neolithic reveal" data-filter-item data-era="neolithic" data-season="2" data-status="published" data-title="یخ‌ها عقب می‌نشینند" data-order="11" data-search="یخ‌ها عقب می‌نشینند از پایان عصر یخبندان تا ناتوفی‌ها نوسنگی" style="--accent:#7fae5a;--era-accent:#7fae5a">
+    <a class="card-media report-card-media" href="neolithic-ep1/"><img src="images/card-neo-1.jpg" alt="تصویر گزارش «یخ‌ها عقب می‌نشینند» — از پایان عصر یخبندان تا ناتوفی‌ها" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۱</span></a>
+    <div class="card-body report-card-body">
+      <p class="card-meta"><span class="episode-label">فصل ۲ · قسمت ۱</span> · <span>نوسنگی</span></p>
+      <h3 class="card-title"><a href="neolithic-ep1/">یخ‌ها عقب می‌نشینند</a></h3>
+      <p class="card-subtitle" lang="fa" dir="rtl">از پایان عصر یخبندان تا ناتوفی‌ها</p>
+      <p class="card-date">~۱۴٬۰۰۰ سال پیش</p>
+      <a class="card-link" href="neolithic-ep1/" aria-label="ورود به گزارش: یخ‌ها عقب می‌نشینند">ورود به گزارش</a>
+    </div>
+  </article>
+<article class="report-card era-bronze reveal" data-filter-item data-era="bronze" data-season="3" data-status="published" data-title="سه پادشاه" data-order="12" data-search="سه پادشاه آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود عصر برنز" style="--accent:#3fa7a0;--era-accent:#3fa7a0">
+    <a class="card-media report-card-media" href="three-kings/"><img src="images/card-bronze-14-kings.jpg" alt="تصویر گزارش «سه پادشاه» — آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۱۴</span></a>
+    <div class="card-body report-card-body">
+      <p class="card-meta"><span class="episode-label">فصل ۳ · قسمت ۱۴</span> · <span>عصر برنز</span></p>
+      <h3 class="card-title"><a href="three-kings/">سه پادشاه</a></h3>
+      <p class="card-subtitle" lang="fa" dir="rtl">آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود</p>
+      <p class="card-date">~۱۵۲۵–۱۴۷۹ پیش از میلاد</p>
+      <a class="card-link" href="three-kings/" aria-label="ورود به گزارش: سه پادشاه">ورود به گزارش</a>
+    </div>
+  </article>
+<article class="report-card era-bronze reveal" data-filter-item data-era="bronze" data-season="3" data-status="published" data-title="هتشپسوت" data-order="13" data-search="هتشپسوت زنی که فرعون شد — داستان کامل، با منابع و جزئیات عصر برنز" style="--accent:#3fa7a0;--era-accent:#3fa7a0">
+    <a class="card-media report-card-media" href="hatshepsut/"><img src="images/feat-egypt.jpg" alt="تصویر گزارش «هتشپسوت» — زنی که فرعون شد — داستان کامل، با منابع و جزئیات" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۱۵</span></a>
+    <div class="card-body report-card-body">
+      <p class="card-meta"><span class="episode-label">فصل ۳ · قسمت ۱۵</span> · <span>عصر برنز</span></p>
+      <h3 class="card-title"><a href="hatshepsut/">هتشپسوت</a></h3>
+      <p class="card-subtitle" lang="fa" dir="rtl">زنی که فرعون شد — داستان کامل، با منابع و جزئیات</p>
+      <p class="card-date">۱۴۷۹–۱۴۵۸ پیش از میلاد</p>
+      <a class="card-link" href="hatshepsut/" aria-label="ورود به گزارش: هتشپسوت">ورود به گزارش</a>
+    </div>
+  </article>
+</div>
+<p><a class="card-link" href="archive/">جست‌وجو و پالایش در آرشیو گزارش‌ها</a></p>
+</div>
+</section>
+<section class="section section--alt" id="halls">
+<div class="wrap">
+<div class="section-head reveal">
+  <p class="section-eyebrow">تالارهای تمدن</p>
+  <h2 class="section-title">سه فصل، سه تالار</h2>
+</div>
+<div class="card-grid hall-grid">
+<article class="report-card era-card era-paleolithic" data-era="paleolithic" style="--accent:#d99a3d">
+    <a class="card-media" href="eras/paleolithic/"><img src="images/banner-paleo.jpg" alt="بنر تالار پارینه‌سنگی — غار، سنگ، مه و آتش — از نخستین سنگ تا نخستین شکار" loading="lazy"><span class="chip badge">فصل ۱</span></a>
+    <div class="card-body">
+      <p class="card-meta"><span lang="en">Paleolithic</span> · <span class="chip badge">فعال</span></p>
+      <h3 class="card-title"><a href="eras/paleolithic/">پارینه‌سنگی</a></h3>
+      <p class="card-subtitle">غار، سنگ، مه و آتش — از نخستین سنگ تا نخستین شکار</p>
+      <p class="card-date">۳٫۳ میلیون تا ۱۱٬۷۰۰ سال پیش · ۱۰ گزارش آماده</p>
+      <a class="card-link" href="eras/paleolithic/" aria-label="ورود به تالار پارینه‌سنگی">ورود به تالار دوره</a>
+    </div>
+  </article>
+<article class="report-card era-card era-neolithic" data-era="neolithic" style="--accent:#7fae5a">
+    <a class="card-media" href="eras/neolithic/"><img src="images/banner-neo.jpg" alt="بنر تالار نوسنگی — خاک، روستا و ستون‌های سنگی — از نخستین روستا تا نخستین شهر" loading="lazy"><span class="chip badge">فصل ۲</span></a>
+    <div class="card-body">
+      <p class="card-meta"><span lang="en">Neolithic</span> · <span class="chip badge">فعال</span></p>
+      <h3 class="card-title"><a href="eras/neolithic/">نوسنگی</a></h3>
+      <p class="card-subtitle">خاک، روستا و ستون‌های سنگی — از نخستین روستا تا نخستین شهر</p>
+      <p class="card-date">۱۴ هزار سال پیش تا ۳٫۴ هزار پیش از میلاد · ۱ گزارش آماده · ۹ قسمت به‌زودی</p>
+      <a class="card-link" href="eras/neolithic/" aria-label="ورود به تالار نوسنگی">ورود به تالار دوره</a>
+    </div>
+  </article>
+<article class="report-card era-card era-bronze" data-era="bronze" style="--accent:#3fa7a0">
+    <a class="card-media" href="eras/bronze/"><img src="images/banner-bronze.jpg" alt="بنر تالار عصر برنز — خاک، ستون و نور طلایی — از سومر تا مصرِ پادشاهی نوین" loading="lazy"><span class="chip badge">فصل ۳</span></a>
+    <div class="card-body">
+      <p class="card-meta"><span lang="en">Bronze Age</span> · <span class="chip badge">فعال</span></p>
+      <h3 class="card-title"><a href="eras/bronze/">عصر برنز</a></h3>
+      <p class="card-subtitle">خاک، ستون و نور طلایی — از سومر تا مصرِ پادشاهی نوین</p>
+      <p class="card-date">۴ هزار تا ۱٫۴ هزار پیش از میلاد · ۲ گزارش آماده · ۱۵ قسمت به‌زودی</p>
+      <a class="card-link" href="eras/bronze/" aria-label="ورود به تالار عصر برنز">ورود به تالار دوره</a>
+    </div>
+  </article>
+</div>
+</div>
+</section>
+<section class="section" id="gallery">
+<div class="wrap">
+<div class="section-head reveal">
+  <p class="section-eyebrow">گالری</p>
+  <h2 class="section-title">تصاویر موزه</h2>
+</div>
+<div class="card-grid gallery-grid">
+<figure class="gallery-item report-card"><a class="card-media" href="gallery/"><img src="images/card-paleo-5.jpg" alt="هنر غار — نخستین نقاشی‌های انسان" loading="lazy"></a><figcaption class="card-body"><span class="card-subtitle">هنر غار — نخستین نقاشی‌های انسان</span></figcaption></figure>
+<figure class="gallery-item report-card"><a class="card-media" href="gallery/"><img src="images/card-paleo-3.jpg" alt="شکار ماموت — شکار بزرگ‌ترین جانور عصر یخبندان" loading="lazy"></a><figcaption class="card-body"><span class="card-subtitle">شکار ماموت — شکار بزرگ‌ترین جانور عصر یخبندان</span></figcaption></figure>
+<figure class="gallery-item report-card"><a class="card-media" href="gallery/"><img src="images/card-neo-1.jpg" alt="یخ‌ها عقب می‌نشینند — از پایان عصر یخبندان تا ناتوفی‌ها" loading="lazy"></a><figcaption class="card-body"><span class="card-subtitle">یخ‌ها عقب می‌نشینند — از پایان عصر یخبندان تا ناتوفی‌ها</span></figcaption></figure>
+<figure class="gallery-item report-card"><a class="card-media" href="gallery/"><img src="images/card-bronze-14-kings.jpg" alt="سه پادشاه — مصر امپراتوری می‌شود" loading="lazy"></a><figcaption class="card-body"><span class="card-subtitle">سه پادشاه — مصر امپراتوری می‌شود</span></figcaption></figure>
+<figure class="gallery-item report-card"><a class="card-media" href="gallery/"><img src="images/feat-egypt.jpg" alt="هتشپسوت — زنی که فرعون شد" loading="lazy"></a><figcaption class="card-body"><span class="card-subtitle">هتشپسوت — زنی که فرعون شد</span></figcaption></figure>
+<figure class="gallery-item report-card"><a class="card-media" href="gallery/"><img src="images/feat-library.jpg" alt="کتابخانه‌ی تاریخی موزه‌ی یه روز در گذشته" loading="lazy"></a><figcaption class="card-body"><span class="card-subtitle">کتابخانه‌ی تاریخی موزه‌ی یه روز در گذشته</span></figcaption></figure>
+</div>
+<p><a class="card-link" href="gallery/">مشاهده‌ی گالری کامل</a></p>
+</div>
+</section>
+<section class="section section--alt" id="sources">
+<div class="wrap">
+<div class="section-head reveal">
+  <p class="section-eyebrow">منابع و مستندات</p>
+  <h2 class="section-title">پژوهش، پیش از روایت</h2>
+  <p class="section-lead">برای هر قسمت، منابع، تصاویر واقعی و مستندات موزه‌ای، خط زمانی و نکته‌های مورد اختلاف میان پژوهندگان در گزارش آمده است؛ هرجا تاریخ یا ادعایی مورد مناقشه است، همان‌جا مشخص شده و دقت تاریخی بر جذابیت مقدم است.</p>
+</div>
+<p><a class="btn btn-ghost" href="sources/">مشاهده‌ی منابع</a></p>
+</div>
+</section>
+<section class="section" id="visit">
+<div class="wrap">
+<div class="section-head reveal">
+  <p class="section-eyebrow">دعوت به بازدید</p>
+  <h2 class="section-title">سفر را از کجا آغاز می‌کنید؟</h2>
+  <p class="section-lead">از نخستین ابزار سنگی شروع کنید، یا در خط زمانی به هر دوره‌ای که می‌خواهید سفر کنید.</p>
+</div>
+<p class="hero-actions"><a class="btn btn-primary" href="archive/">ورود به موزه</a> <a class="btn btn-ghost" href="timeline/">کشف خط زمانی</a></p>
+<p>همراه ما در اینستاگرام: <a href="https://www.instagram.com/yekrooz.dar.gozashteh/" target="_blank" rel="noopener noreferrer" dir="ltr">@yekrooz.dar.gozashteh</a></p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand nav-brand" href="./">
+        <img class="brand-logo" src="images/logo-watermark.png" alt="نشان موزه‌ی یه روز در گذشته" width="56" height="56" loading="lazy">
+        <span class="brand-text"><span class="brand-fa">موزه‌ی یه روز در گذشته</span><small class="brand-en">A Day in the Past</small></span>
+      </a>
+      <p>موزه‌ی مجازی سری مستند تاریخی فارسی؛ گزارش پژوهشی هر قسمت با منابع، تصاویر مستند و «همزمان در جهان».</p>
+    </div>
+    <nav class="footer-col" aria-label="دسترسی سریع"><h3>دسترسی سریع</h3><ul class="footer-links"><li><a href="./">خانه</a></li><li><a href="eras/">دوره‌ها</a></li><li><a href="archive/">آرشیو</a></li><li><a href="timeline/">خط زمانی</a></li><li><a href="gallery/">گالری</a></li><li><a href="sources/">منابع</a></li><li><a href="about/">درباره</a></li></ul></nav>
+    <div class="footer-col"><h3>دوره‌ها</h3><ul class="footer-links"><li><a href="eras/paleolithic/">پارینه‌سنگی</a> <span>(۳٫۳ میلیون تا ۱۱٬۷۰۰ سال پیش)</span></li><li><a href="eras/neolithic/">نوسنگی</a> <span>(۱۴ هزار سال پیش تا ۳٫۴ هزار پیش از میلاد)</span></li><li><a href="eras/bronze/">عصر برنز</a> <span>(۴ هزار تا ۱٫۴ هزار پیش از میلاد)</span></li><li>دوره‌های باستانی <span>(۱٫۲ هزار تا ۵۰۰ پیش از میلاد) — به‌زودی</span></li><li>دوران کلاسیک <span>(۵۰۰ پیش از میلاد تا ۴۷۶ میلادی) — به‌زودی</span></li><li>دوران میانه <span>(۴۷۶ تا ۱۴۹۲ میلادی) — به‌زودی</span></li><li>دوران جدید <span>(۱۴۹۲ تا ۱۹۴۵ میلادی) — به‌زودی</span></li><li>دنیای معاصر <span>(۱۹۴۵ تا امروز) — به‌زودی</span></li></ul></div>
+    <div class="footer-col"><h3>موزه</h3>
+      <p>اینستاگرام: <a href="https://www.instagram.com/yekrooz.dar.gozashteh/" target="_blank" rel="noopener noreferrer" dir="ltr">@yekrooz.dar.gozashteh</a></p>
+      <p><a href="en/" lang="en" hreflang="en">English version</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="footer-bottom-inner">
+    <span>© <span data-year>2026</span> یه روز در گذشته — موزه‌ی یه روز در گذشته</span>
+    <span>موزه‌ی یه روز در گذشته</span>
+  </div></div>
+</footer>
+<button class="back-to-top" type="button" data-back-to-top aria-label="بازگشت به بالای صفحه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+<div class="search-overlay" data-search-overlay aria-hidden="true">
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="جست‌وجو در موزه">
+    <div class="search-head"><div class="search-input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="visually-hidden" for="museum-search-input">جست‌وجو در موزه</label>
+      <input class="search-input" id="museum-search-input" type="search" data-search-input placeholder="جست‌وجو: آتش، هتشپسوت، عصر برنز…" aria-label="جست‌وجو در موزه" role="combobox" aria-expanded="true" aria-controls="museum-search-results" autocomplete="off">
+    </div><button class="icon-btn" type="button" data-search-close aria-label="بستن جست‌وجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="search-results" id="museum-search-results" data-search-results role="listbox" aria-label="نتایج جست‌وجو"></div>
+    <p class="visually-hidden" data-search-status role="status" aria-live="polite"></p>
+    <div class="search-foot"><span>↑ ↓ انتخاب</span><span>Enter باز کردن</span><span>Esc بستن</span></div>
   </div>
 </div>
-
-<main id="main-content">
-  <section class="season s-paleo" id="paleo">
-    <div class="wrap">
-      <header class="season-head reveal">
-        <span class="season-label">فصل ۱</span>
-        <h2>پارینه‌سنگی</h2>
-        <p class="season-tag">غار، سنگ، مه و آتش — از نخستین سنگ تا نخستین شکار</p>
-        <p class="season-range">~۳٫۳ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش</p>
-        <span class="head-rule"><i></i><b>◆</b><i></i></span>
-      </header>
-      <div class="grid">
-        <a class="card reveal" href="paleo-intro/" data-kw="مقدمه — معرفی فصل نمای کلی فصل پارینه‌سنگی پارینه‌سنگی ~۳٫۳ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش introduction paleolithic"><span class="card-media"><img src="images/card-paleo-intro.jpg" alt="مقدمه — معرفی فصل" loading="lazy"><span class="card-shade"></span><span class="card-num">م</span></span><span class="card-body"><span class="card-date">~۳٫۳ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش</span><h3>مقدمه — معرفی فصل</h3><span class="card-sub">نمای کلی فصل پارینه‌سنگی</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="paleo-ep1/" data-kw="ابزار سنگی نخستین ابزارهای انسان پارینه‌سنگی ~۳٫۳ میلیون سال پیش stone tools oldowan"><span class="card-media"><img src="images/card-paleo-1.jpg" alt="ابزار سنگی" loading="lazy"><span class="card-shade"></span><span class="card-num">۱</span></span><span class="card-body"><span class="card-date">~۳٫۳ میلیون سال پیش</span><h3>ابزار سنگی</h3><span class="card-sub">نخستین ابزارهای انسان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="paleo-ep2/" data-kw="آتش تسخیر آتش پارینه‌سنگی ~۱ میلیون سال پیش fire"><span class="card-media"><img src="images/card-paleo-2.jpg" alt="آتش" loading="lazy"><span class="card-shade"></span><span class="card-num">۲</span></span><span class="card-body"><span class="card-date">~۱ میلیون سال پیش</span><h3>آتش</h3><span class="card-sub">تسخیر آتش</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="paleo-ep3/" data-kw="شکار ماموت شکار بزرگ‌ترین جانور عصر یخبندان پارینه‌سنگی ~۴۵٬۰۰۰ سال پیش mammoth hunt"><span class="card-media"><img src="images/card-paleo-3.jpg" alt="شکار ماموت" loading="lazy"><span class="card-shade"></span><span class="card-num">۳</span></span><span class="card-body"><span class="card-date">~۴۵٬۰۰۰ سال پیش</span><h3>شکار ماموت</h3><span class="card-sub">شکار بزرگ‌ترین جانور عصر یخبندان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="paleo-ep4/" data-kw="نئاندرتال‌ها در برابر انسان خردمند برخورد دو انسان پارینه‌سنگی ~۴۵٬۰۰۰ سال پیش neanderthal homo sapiens"><span class="card-media"><img src="images/card-paleo-4.jpg" alt="نئاندرتال‌ها در برابر انسان خردمند" loading="lazy"><span class="card-shade"></span><span class="card-num">۴</span></span><span class="card-body"><span class="card-date">~۴۵٬۰۰۰ سال پیش</span><h3>نئاندرتال‌ها در برابر انسان خردمند</h3><span class="card-sub">برخورد دو انسان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="paleo-ep5/" data-kw="هنر غار نخستین نقاشی‌های انسان پارینه‌سنگی ~۵۱٬۲۰۰ سال پیش cave art"><span class="card-media"><img src="images/card-paleo-5.jpg" alt="هنر غار" loading="lazy"><span class="card-shade"></span><span class="card-num">۵</span></span><span class="card-body"><span class="card-date">~۵۱٬۲۰۰ سال پیش</span><h3>هنر غار</h3><span class="card-sub">نخستین نقاشی‌های انسان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="paleo-ep6/" data-kw="تدفین نخستین آیین‌های خاکسپاری پارینه‌سنگی ~۱۰۰٬۰۰۰ سال پیش burial"><span class="card-media"><img src="images/card-paleo-6.jpg" alt="تدفین" loading="lazy"><span class="card-shade"></span><span class="card-num">۶</span></span><span class="card-body"><span class="card-date">~۱۰۰٬۰۰۰ سال پیش</span><h3>تدفین</h3><span class="card-sub">نخستین آیین‌های خاکسپاری</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="paleo-ep7/" data-kw="مهاجرت بزرگ سفر انسان به سراسر جهان پارینه‌سنگی ~۷۰٬۰۰۰ سال پیش migration"><span class="card-media"><img src="images/card-paleo-7.jpg" alt="مهاجرت بزرگ" loading="lazy"><span class="card-shade"></span><span class="card-num">۷</span></span><span class="card-body"><span class="card-date">~۷۰٬۰۰۰ سال پیش</span><h3>مهاجرت بزرگ</h3><span class="card-sub">سفر انسان به سراسر جهان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="paleo-ep8/" data-kw="زبان از اشاره تا سخن پارینه‌سنگی پارینه‌سنگی پسین language"><span class="card-media"><img src="images/card-paleo-8.jpg" alt="زبان" loading="lazy"><span class="card-shade"></span><span class="card-num">۸</span></span><span class="card-body"><span class="card-date">پارینه‌سنگی پسین</span><h3>زبان</h3><span class="card-sub">از اشاره تا سخن</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="paleo-ep9/" data-kw="ماهیگیری ماهیگیری و ابزارهای استخوانی پارینه‌سنگی ~۴۲٬۰۰۰ سال پیش fishing"><span class="card-media"><img src="images/card-paleo-9.jpg" alt="ماهیگیری" loading="lazy"><span class="card-shade"></span><span class="card-num">۹</span></span><span class="card-body"><span class="card-date">~۴۲٬۰۰۰ سال پیش</span><h3>ماهیگیری</h3><span class="card-sub">ماهیگیری و ابزارهای استخوانی</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-      </div>
-    </div>
-  </section>
-  <section class="season s-neo" id="neo">
-    <div class="wrap">
-      <header class="season-head reveal">
-        <span class="season-label">فصل ۲</span>
-        <h2>نوسنگی</h2>
-        <p class="season-tag">خاک، روستا و ستون‌های سنگی — از نخستین روستا تا نخستین شهر</p>
-        <p class="season-range">~۱۴٬۰۰۰ سال پیش — ~۳٬۴۰۰ پیش از میلاد</p>
-        <span class="head-rule"><i></i><b>◆</b><i></i></span>
-      </header>
-      <div class="grid">
-        <a class="card reveal" href="neolithic-ep1/" data-kw="یخ‌ها عقب می‌نشینند از پایان عصر یخبندان تا ناتوفی‌ها نوسنگی ~۱۴٬۰۰۰ سال پیش ice age natufian"><span class="card-media"><img src="images/card-neo-1.jpg" alt="یخ‌ها عقب می‌نشینند" loading="lazy"><span class="card-shade"></span><span class="card-num">۱</span></span><span class="card-body"><span class="card-date">~۱۴٬۰۰۰ سال پیش</span><h3>یخ‌ها عقب می‌نشینند</h3><span class="card-sub">از پایان عصر یخبندان تا ناتوفی‌ها</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <div class="card soon reveal" data-kw="نخستین بناهای بزرگ گوبکلی‌تپه و اریحا نوسنگی ~۹٬۶۰۰ پیش از میلاد gobekli tepe jericho"><span class="card-media"><img src="images/card-neo-2.jpg" alt="نخستین بناهای بزرگ" loading="lazy"><span class="card-shade"></span><span class="card-num">۲</span></span><span class="card-body"><span class="card-date">~۹٬۶۰۰ پیش از میلاد</span><h3>نخستین بناهای بزرگ</h3><span class="card-sub">گوبکلی‌تپه و اریحا</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="دانه‌هایی که ماندند از برداشت غلات وحشی تا هشت گیاه بنیان‌گذار نوسنگی ~۹٬۵۰۰ پیش از میلاد farming wheat"><span class="card-media"><img src="images/card-neo-3.jpg" alt="دانه‌هایی که ماندند" loading="lazy"><span class="card-shade"></span><span class="card-num">۳</span></span><span class="card-body"><span class="card-date">~۹٬۵۰۰ پیش از میلاد</span><h3>دانه‌هایی که ماندند</h3><span class="card-sub">از برداشت غلات وحشی تا هشت گیاه بنیان‌گذار</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="نخستین گله‌ها سگ نخست آمد — همراه، نه دام نوسنگی ~۱۱٬۰۰۰ سال پیش domestication dog sheep goat"><span class="card-media"><img src="images/card-neo-4.jpg" alt="نخستین گله‌ها" loading="lazy"><span class="card-shade"></span><span class="card-num">۴</span></span><span class="card-body"><span class="card-date">~۱۱٬۰۰۰ سال پیش</span><h3>نخستین گله‌ها</h3><span class="card-sub">سگ نخست آمد — همراه، نه دام</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="نخستین روستاها از خانه‌ی گرد تا شهری بدون خیابان نوسنگی ~۸٬۸۰۰ پیش از میلاد villages catalhoyuk"><span class="card-media"><img src="images/card-neo-5.jpg" alt="نخستین روستاها" loading="lazy"><span class="card-shade"></span><span class="card-num">۵</span></span><span class="card-body"><span class="card-date">~۸٬۸۰۰ پیش از میلاد</span><h3>نخستین روستاها</h3><span class="card-sub">از خانه‌ی گرد تا شهری بدون خیابان</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="پیچیدگی مراکز مستقل کشاورزی در سراسر جهان نوسنگی ~۹٬۰۰۰–۷٬۰۰۰ پیش از میلاد agriculture centers"><span class="card-media"><img src="images/card-neo-6.jpg" alt="پیچیدگی" loading="lazy"><span class="card-shade"></span><span class="card-num">۶</span></span><span class="card-body"><span class="card-date">~۹٬۰۰۰–۷٬۰۰۰ پیش از میلاد</span><h3>پیچیدگی</h3><span class="card-sub">مراکز مستقل کشاورزی در سراسر جهان</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="جعبه‌ابزار سفال و ابزارهای تازه نوسنگی ~۷٬۰۰۰ پیش از میلاد pottery tools"><span class="card-media"><img src="images/card-neo-7.jpg" alt="جعبه‌ابزار" loading="lazy"><span class="card-shade"></span><span class="card-num">۷</span></span><span class="card-body"><span class="card-date">~۷٬۰۰۰ پیش از میلاد</span><h3>جعبه‌ابزار</h3><span class="card-sub">سفال و ابزارهای تازه</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="نوسنگی پسین — به‌سوی برنز مگالیت‌ها و نخستین شهرها نوسنگی ~۵٬۰۰۰–۳٬۴۰۰ پیش از میلاد megaliths late neolithic"><span class="card-media"><img src="images/card-neo-8.jpg" alt="نوسنگی پسین — به‌سوی برنز" loading="lazy"><span class="card-shade"></span><span class="card-num">۸</span></span><span class="card-body"><span class="card-date">~۵٬۰۰۰–۳٬۴۰۰ پیش از میلاد</span><h3>نوسنگی پسین — به‌سوی برنز</h3><span class="card-sub">مگالیت‌ها و نخستین شهرها</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="صحرا سبز وقتی صحرا سبز بود نوسنگی ~۹٬۰۰۰–۵٬۰۰۰ پیش از میلاد green sahara"><span class="card-media"><img src="images/card-neo-9.jpg" alt="صحرا سبز" loading="lazy"><span class="card-shade"></span><span class="card-num">۹</span></span><span class="card-body"><span class="card-date">~۹٬۰۰۰–۵٬۰۰۰ پیش از میلاد</span><h3>صحرا سبز</h3><span class="card-sub">وقتی صحرا سبز بود</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="کشاورزی به غرب می‌آید کشاورزی به اروپا می‌رسد نوسنگی ~۷٬۰۰۰ پیش از میلاد farming europe"><span class="card-media"><img src="images/card-neo-10.jpg" alt="کشاورزی به غرب می‌آید" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۰</span></span><span class="card-body"><span class="card-date">~۷٬۰۰۰ پیش از میلاد</span><h3>کشاورزی به غرب می‌آید</h3><span class="card-sub">کشاورزی به اروپا می‌رسد</span><span class="pill soon">به‌زودی</span></span></div>
-      </div>
-    </div>
-  </section>
-  <section class="season s-bronze" id="bronze">
-    <div class="wrap">
-      <header class="season-head reveal">
-        <span class="season-label">فصل ۳</span>
-        <h2>برنز</h2>
-        <p class="season-tag">خاک، ستون و نور طلایی — از سومر تا مصرِ پادشاهی نوین</p>
-        <p class="season-range">~۴٬۰۰۰ پیش از میلاد — ~۱۴۲۵ پیش از میلاد</p>
-        <span class="head-rule"><i></i><b>◆</b><i></i></span>
-      </header>
-      <div class="grid">
-        <div class="card soon reveal" data-kw="سومر نخستین شهرها برنز ~۴٬۰۰۰ پیش از میلاد sumer"><span class="card-media"><img src="images/card-bronze-1.jpg" alt="سومر" loading="lazy"><span class="card-shade"></span><span class="card-num">۱</span></span><span class="card-body"><span class="card-date">~۴٬۰۰۰ پیش از میلاد</span><h3>سومر</h3><span class="card-sub">نخستین شهرها</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="اوروک نخستین شهر بزرگ برنز ~۳٬۵۰۰ پیش از میلاد uruk"><span class="card-media"><img src="images/card-bronze-2.jpg" alt="اوروک" loading="lazy"><span class="card-shade"></span><span class="card-num">۲</span></span><span class="card-body"><span class="card-date">~۳٬۵۰۰ پیش از میلاد</span><h3>اوروک</h3><span class="card-sub">نخستین شهر بزرگ</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="چرخ و تجارت از چرخ سفال تا کاروان‌های بازرگانی برنز ~۳٬۵۰۰ پیش از میلاد wheel trade"><span class="card-media"><img src="images/card-bronze-3.jpg" alt="چرخ و تجارت" loading="lazy"><span class="card-shade"></span><span class="card-num">۳</span></span><span class="card-body"><span class="card-date">~۳٬۵۰۰ پیش از میلاد</span><h3>چرخ و تجارت</h3><span class="card-sub">از چرخ سفال تا کاروان‌های بازرگانی</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="برنز فلز برنز برنز ~۳٬۳۰۰ پیش از میلاد bronze"><span class="card-media"><img src="images/card-bronze-4.jpg" alt="برنز" loading="lazy"><span class="card-shade"></span><span class="card-num">۴</span></span><span class="card-body"><span class="card-date">~۳٬۳۰۰ پیش از میلاد</span><h3>برنز</h3><span class="card-sub">فلز برنز</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="گیلگمش پادشاه اوروک برنز ~۲٬۷۰۰ پیش از میلاد gilgamesh"><span class="card-media"><img src="images/card-bronze-5.jpg" alt="گیلگمش" loading="lazy"><span class="card-shade"></span><span class="card-num">۵</span></span><span class="card-body"><span class="card-date">~۲٬۷۰۰ پیش از میلاد</span><h3>گیلگمش</h3><span class="card-sub">پادشاه اوروک</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="مقبره‌های سلطنتی اور گنجینه‌های اور برنز ~۲٬۶۰۰ پیش از میلاد royal tombs ur"><span class="card-media"><img src="images/card-bronze-6.jpg" alt="مقبره‌های سلطنتی اور" loading="lazy"><span class="card-shade"></span><span class="card-num">۶</span></span><span class="card-body"><span class="card-date">~۲٬۶۰۰ پیش از میلاد</span><h3>مقبره‌های سلطنتی اور</h3><span class="card-sub">گنجینه‌های اور</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="شهر سوخته قسمت ویژه برنز ~۳٬۲۰۰–۱٬۸۰۰ پیش از میلاد shahr-e sukhteh burned city"><span class="card-media"><img src="images/card-bronze-special.jpg" alt="شهر سوخته" loading="lazy"><span class="card-shade"></span><span class="card-num">ویژه</span></span><span class="card-body"><span class="card-date">~۳٬۲۰۰–۱٬۸۰۰ پیش از میلاد</span><h3>شهر سوخته</h3><span class="card-sub">قسمت ویژه</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="سارگون نخستین امپراتوری برنز ~۲٬۳۳۴ پیش از میلاد sargon akkad empire"><span class="card-media"><img src="images/card-bronze-7.jpg" alt="سارگون" loading="lazy"><span class="card-shade"></span><span class="card-num">۷</span></span><span class="card-body"><span class="card-date">~۲٬۳۳۴ پیش از میلاد</span><h3>سارگون</h3><span class="card-sub">نخستین امپراتوری</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="اور-نامو بازسازی سومر برنز ~۲٬۱۱۲ پیش از میلاد ur-nammu ziggurat"><span class="card-media"><img src="images/card-bronze-8.jpg" alt="اور-نامو" loading="lazy"><span class="card-shade"></span><span class="card-num">۸</span></span><span class="card-body"><span class="card-date">~۲٬۱۱۲ پیش از میلاد</span><h3>اور-نامو</h3><span class="card-sub">بازسازی سومر</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="سقوط اور پایان یک دوران برنز ~۲٬۰۰۴ پیش از میلاد fall of ur"><span class="card-media"><img src="images/card-bronze-9.jpg" alt="سقوط اور" loading="lazy"><span class="card-shade"></span><span class="card-num">۹</span></span><span class="card-body"><span class="card-date">~۲٬۰۰۴ پیش از میلاد</span><h3>سقوط اور</h3><span class="card-sub">پایان یک دوران</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="ایسین-لارسا پس از سقوط اور برنز ~۲٬۰۰۰–۱۷۶۳ پیش از میلاد isin larsa"><span class="card-media"><img src="images/card-bronze-10.jpg" alt="ایسین-لارسا" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۰</span></span><span class="card-body"><span class="card-date">~۲٬۰۰۰–۱۷۶۳ پیش از میلاد</span><h3>ایسین-لارسا</h3><span class="card-sub">پس از سقوط اور</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="حمورابی قدرت از راه قانون برنز ۱۷۹۲–۱۷۵۰ پیش از میلاد hammurabi law babylon"><span class="card-media"><img src="images/card-bronze-11.jpg" alt="حمورابی" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۱</span></span><span class="card-body"><span class="card-date">۱۷۹۲–۱۷۵۰ پیش از میلاد</span><h3>حمورابی</h3><span class="card-sub">قدرت از راه قانون</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="سامسو-ایلونا امپراتوری پس از حمورابی برنز ۱۷۴۹–۱۷۱۲ پیش از میلاد samsu-iluna"><span class="card-media"><img src="images/card-bronze-12.jpg" alt="سامسو-ایلونا" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۲</span></span><span class="card-body"><span class="card-date">۱۷۴۹–۱۷۱۲ پیش از میلاد</span><h3>سامسو-ایلونا</h3><span class="card-sub">امپراتوری پس از حمورابی</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="آزادی مصر احمس و آزادی مصر برنز ~۱۵۵۰ پیش از میلاد ahmose egypt hyksos"><span class="card-media"><img src="images/card-bronze-13.jpg" alt="آزادی مصر" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۳</span></span><span class="card-body"><span class="card-date">~۱۵۵۰ پیش از میلاد</span><h3>آزادی مصر</h3><span class="card-sub">احمس و آزادی مصر</span><span class="pill soon">به‌زودی</span></span></div>
-        <a class="card reveal" href="three-kings/" data-kw="سه پادشاه آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود برنز ~۱۵۲۵–۱۴۷۹ پیش از میلاد three kings thutmose amenhotep"><span class="card-media"><img src="images/card-bronze-14-kings.jpg" alt="سه پادشاه" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۴</span></span><span class="card-body"><span class="card-date">~۱۵۲۵–۱۴۷۹ پیش از میلاد</span><h3>سه پادشاه</h3><span class="card-sub">آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="hatshepsut/" data-kw="هتشپسوت زنی که فرعون شد — داستان کامل، با منابع و جزئیات برنز ۱۴۷۹–۱۴۵۸ پیش از میلاد hatshepsut egypt queen"><span class="card-media"><img src="images/card-bronze-14.jpg" alt="هتشپسوت" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۵</span></span><span class="card-body"><span class="card-date">۱۴۷۹–۱۴۵۸ پیش از میلاد</span><h3>هتشپسوت</h3><span class="card-sub">زنی که فرعون شد — داستان کامل، با منابع و جزئیات</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <div class="card soon reveal" data-kw="تحوتموس سوم پادشاهی که با جنگ امپراتوری را ساخت برنز ۱۴۷۹–۱۴۲۵ پیش از میلاد thutmose iii"><span class="card-media"><img src="images/card-bronze-16.jpg" alt="تحوتموس سوم" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۶</span></span><span class="card-body"><span class="card-date">۱۴۷۹–۱۴۲۵ پیش از میلاد</span><h3>تحوتموس سوم</h3><span class="card-sub">پادشاهی که با جنگ امپراتوری را ساخت</span><span class="pill soon">به‌زودی</span></span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="library s-lib" id="library">
-    <div class="wrap">
-      <header class="season-head reveal">
-        <span class="season-label">آرشیو پژوهشی</span>
-        <h2>کتابخانه و منابع</h2>
-        <p class="season-tag">همه‌ی منابع، تصاویر و مستندات، در گزارش همان قسمت.</p>
-        <span class="head-rule"><i></i><b>◆</b><i></i></span>
-      </header>
-      <div class="search-box reveal">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-        <input id="archiveSearch" type="search" placeholder="جست‌وجو در گزارش‌های تاریخی…" aria-label="جست‌وجو در گزارش‌های تاریخی">
-      </div>
-      <div class="lib-filters reveal" role="group" aria-label="فیلتر فصل">
-        <button type="button" class="chip-f on" data-filter="all">همه</button>
-        <button type="button" class="chip-f" data-filter="paleo">پارینه‌سنگی</button>
-        <button type="button" class="chip-f" data-filter="neo">نوسنگی</button>
-        <button type="button" class="chip-f" data-filter="bronze">برنز</button>
-      </div>
-      <p id="archiveSearchStatus" role="status"></p>
-      <div class="grid" id="archiveGrid">
-        <a class="card archive reveal" href="paleo-intro/" data-kw="مقدمه — معرفی فصل نمای کلی فصل پارینه‌سنگی پارینه‌سنگی ~۳٫۳ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش گزارش introduction paleolithic" data-season="paleo">
-      <span class="card-media"><img src="images/card-paleo-intro.jpg" alt="مقدمه — معرفی فصل" loading="lazy"><span class="card-shade"></span><span class="card-num">م</span></span>
-      <span class="card-body"><span class="card-date">پارینه‌سنگی · ~۳٫۳ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش</span><h3>گزارش کامل — مقدمه — معرفی فصل</h3><span class="card-sub">نمای کلی فصل پارینه‌سنگی</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
-    </a>
-        <a class="card archive reveal" href="paleo-ep1/" data-kw="ابزار سنگی نخستین ابزارهای انسان پارینه‌سنگی ~۳٫۳ میلیون سال پیش گزارش stone tools oldowan" data-season="paleo">
-      <span class="card-media"><img src="images/card-paleo-1.jpg" alt="ابزار سنگی" loading="lazy"><span class="card-shade"></span><span class="card-num">۱</span></span>
-      <span class="card-body"><span class="card-date">پارینه‌سنگی · ~۳٫۳ میلیون سال پیش</span><h3>گزارش کامل — ابزار سنگی</h3><span class="card-sub">نخستین ابزارهای انسان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
-    </a>
-        <a class="card archive reveal" href="paleo-ep2/" data-kw="آتش تسخیر آتش پارینه‌سنگی ~۱ میلیون سال پیش گزارش fire" data-season="paleo">
-      <span class="card-media"><img src="images/card-paleo-2.jpg" alt="آتش" loading="lazy"><span class="card-shade"></span><span class="card-num">۲</span></span>
-      <span class="card-body"><span class="card-date">پارینه‌سنگی · ~۱ میلیون سال پیش</span><h3>گزارش کامل — آتش</h3><span class="card-sub">تسخیر آتش</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
-    </a>
-        <a class="card archive reveal" href="paleo-ep3/" data-kw="شکار ماموت شکار بزرگ‌ترین جانور عصر یخبندان پارینه‌سنگی ~۴۵٬۰۰۰ سال پیش گزارش mammoth hunt" data-season="paleo">
-      <span class="card-media"><img src="images/card-paleo-3.jpg" alt="شکار ماموت" loading="lazy"><span class="card-shade"></span><span class="card-num">۳</span></span>
-      <span class="card-body"><span class="card-date">پارینه‌سنگی · ~۴۵٬۰۰۰ سال پیش</span><h3>گزارش کامل — شکار ماموت</h3><span class="card-sub">شکار بزرگ‌ترین جانور عصر یخبندان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
-    </a>
-        <a class="card archive reveal" href="paleo-ep4/" data-kw="نئاندرتال‌ها در برابر انسان خردمند برخورد دو انسان پارینه‌سنگی ~۴۵٬۰۰۰ سال پیش گزارش neanderthal homo sapiens" data-season="paleo">
-      <span class="card-media"><img src="images/card-paleo-4.jpg" alt="نئاندرتال‌ها در برابر انسان خردمند" loading="lazy"><span class="card-shade"></span><span class="card-num">۴</span></span>
-      <span class="card-body"><span class="card-date">پارینه‌سنگی · ~۴۵٬۰۰۰ سال پیش</span><h3>گزارش کامل — نئاندرتال‌ها در برابر انسان خردمند</h3><span class="card-sub">برخورد دو انسان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
-    </a>
-        <a class="card archive reveal" href="paleo-ep5/" data-kw="هنر غار نخستین نقاشی‌های انسان پارینه‌سنگی ~۵۱٬۲۰۰ سال پیش گزارش cave art" data-season="paleo">
-      <span class="card-media"><img src="images/card-paleo-5.jpg" alt="هنر غار" loading="lazy"><span class="card-shade"></span><span class="card-num">۵</span></span>
-      <span class="card-body"><span class="card-date">پارینه‌سنگی · ~۵۱٬۲۰۰ سال پیش</span><h3>گزارش کامل — هنر غار</h3><span class="card-sub">نخستین نقاشی‌های انسان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
-    </a>
-        <a class="card archive reveal" href="paleo-ep6/" data-kw="تدفین نخستین آیین‌های خاکسپاری پارینه‌سنگی ~۱۰۰٬۰۰۰ سال پیش گزارش burial" data-season="paleo">
-      <span class="card-media"><img src="images/card-paleo-6.jpg" alt="تدفین" loading="lazy"><span class="card-shade"></span><span class="card-num">۶</span></span>
-      <span class="card-body"><span class="card-date">پارینه‌سنگی · ~۱۰۰٬۰۰۰ سال پیش</span><h3>گزارش کامل — تدفین</h3><span class="card-sub">نخستین آیین‌های خاکسپاری</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
-    </a>
-        <a class="card archive reveal" href="paleo-ep7/" data-kw="مهاجرت بزرگ سفر انسان به سراسر جهان پارینه‌سنگی ~۷۰٬۰۰۰ سال پیش گزارش migration" data-season="paleo">
-      <span class="card-media"><img src="images/card-paleo-7.jpg" alt="مهاجرت بزرگ" loading="lazy"><span class="card-shade"></span><span class="card-num">۷</span></span>
-      <span class="card-body"><span class="card-date">پارینه‌سنگی · ~۷۰٬۰۰۰ سال پیش</span><h3>گزارش کامل — مهاجرت بزرگ</h3><span class="card-sub">سفر انسان به سراسر جهان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
-    </a>
-        <a class="card archive reveal" href="paleo-ep8/" data-kw="زبان از اشاره تا سخن پارینه‌سنگی پارینه‌سنگی پسین گزارش language" data-season="paleo">
-      <span class="card-media"><img src="images/card-paleo-8.jpg" alt="زبان" loading="lazy"><span class="card-shade"></span><span class="card-num">۸</span></span>
-      <span class="card-body"><span class="card-date">پارینه‌سنگی · پارینه‌سنگی پسین</span><h3>گزارش کامل — زبان</h3><span class="card-sub">از اشاره تا سخن</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
-    </a>
-        <a class="card archive reveal" href="paleo-ep9/" data-kw="ماهیگیری ماهیگیری و ابزارهای استخوانی پارینه‌سنگی ~۴۲٬۰۰۰ سال پیش گزارش fishing" data-season="paleo">
-      <span class="card-media"><img src="images/card-paleo-9.jpg" alt="ماهیگیری" loading="lazy"><span class="card-shade"></span><span class="card-num">۹</span></span>
-      <span class="card-body"><span class="card-date">پارینه‌سنگی · ~۴۲٬۰۰۰ سال پیش</span><h3>گزارش کامل — ماهیگیری</h3><span class="card-sub">ماهیگیری و ابزارهای استخوانی</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
-    </a>
-        <a class="card archive reveal" href="neolithic-ep1/" data-kw="یخ‌ها عقب می‌نشینند از پایان عصر یخبندان تا ناتوفی‌ها نوسنگی ~۱۴٬۰۰۰ سال پیش گزارش ice age natufian" data-season="neo">
-      <span class="card-media"><img src="images/card-neo-1.jpg" alt="یخ‌ها عقب می‌نشینند" loading="lazy"><span class="card-shade"></span><span class="card-num">۱</span></span>
-      <span class="card-body"><span class="card-date">نوسنگی · ~۱۴٬۰۰۰ سال پیش</span><h3>گزارش کامل — یخ‌ها عقب می‌نشینند</h3><span class="card-sub">از پایان عصر یخبندان تا ناتوفی‌ها</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
-    </a>
-        <a class="card archive reveal" href="three-kings/" data-kw="سه پادشاه آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود برنز ~۱۵۲۵–۱۴۷۹ پیش از میلاد گزارش three kings thutmose amenhotep" data-season="bronze">
-      <span class="card-media"><img src="images/card-bronze-14-kings.jpg" alt="سه پادشاه" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۴</span></span>
-      <span class="card-body"><span class="card-date">برنز · ~۱۵۲۵–۱۴۷۹ پیش از میلاد</span><h3>گزارش کامل — سه پادشاه</h3><span class="card-sub">آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
-    </a>
-        <a class="card archive reveal" href="hatshepsut/" data-kw="هتشپسوت زنی که فرعون شد — داستان کامل، با منابع و جزئیات برنز ۱۴۷۹–۱۴۵۸ پیش از میلاد گزارش hatshepsut egypt queen" data-season="bronze">
-      <span class="card-media"><img src="images/card-bronze-14.jpg" alt="هتشپسوت" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۵</span></span>
-      <span class="card-body"><span class="card-date">برنز · ۱۴۷۹–۱۴۵۸ پیش از میلاد</span><h3>گزارش کامل — هتشپسوت</h3><span class="card-sub">زنی که فرعون شد — داستان کامل، با منابع و جزئیات</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
-    </a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<section class="about" id="about">
-  <div class="wrap">
-    <header class="season-head reveal">
-      <span class="season-label">درباره ما</span>
-      <h2>یه روز در گذشته</h2>
-      <span class="head-rule"><i></i><b>◆</b><i></i></span>
-    </header>
-    <div class="about-box reveal">
-      <p>«یه روز در گذشته» یک سری مستند تاریخی فارسی است که تاریخ بشر را به ترتیب زمان روایت می‌کند؛ از نخستین ابزار سنگی تا دنیای امروز. هر قسمت یک داستان است، نه یک مقاله‌ی تصویری: شخصیت‌ها، مردم عادی و جهانی که هم‌زمان در آن سوی زمین جریان داشته.</p>
-      <p>این سایت موزه‌ی مجازی همان سری است. برای هر قسمت، گزارش پژوهشی کاملش اینجاست: منابع، تصاویر واقعی و مستندات موزه‌ای، خط زمانی، نکته‌های مورد اختلاف میان پژوهندگان و «همزمان در جهان». هرجا تاریخ یا ادعایی مورد مناقشه است، همان‌جا مشخص شده؛ دقت تاریخی بر جذابیت مقدم است.</p>
-    </div>
-  </div>
-</section>
-
-<section class="about contact" id="contact">
-  <div class="wrap">
-    <header class="season-head reveal">
-      <span class="season-label">تماس با ما</span>
-      <h2>با ما همراه باشید</h2>
-      <span class="head-rule"><i></i><b>◆</b><i></i></span>
-    </header>
-    <div class="about-box reveal" style="text-align:center">
-      <p>قسمت‌های تازه و گزارش‌هایشان اول در اینستاگرام منتشر می‌شوند:</p>
-      <p style="margin-top:14px"><a class="insta-btn" href="https://www.instagram.com/yekrooz.dar.gozashteh/" target="_blank" rel="noopener" dir="ltr">@yekrooz.dar.gozashteh</a></p>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <p class="mark">◆ یه روز در گذشته ◆</p>
-  <nav class="foot-nav">
-    <a href="#top">خانه</a><a href="#eras">دوره‌ها</a><a href="#library">کتابخانه</a>
-    <a href="#about">درباره ما</a><a href="#contact">تماس با ما</a>
-    <a href="https://www.instagram.com/yekrooz.dar.gozashteh/" target="_blank" rel="noopener">اینستاگرام</a>
-  </nav>
-  <p>گزارش‌های تازه به‌مرور اضافه می‌شن. — A Day in the Past</p>
-  <p class="copy">© یه روز در گذشته — روایت و پژوهش تاریخی به زبان فارسی</p>
-</footer>
-<button id="toTop" aria-label="بازگشت به بالا">↑</button>
-<script>
-(function(){
- var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var bar=document.getElementById('progress'),top=document.getElementById('toTop');
- addEventListener('scroll',function(){
-   var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
-   bar.style.width=(p*100)+'%';top.classList.toggle('show',h.scrollTop>700);document.querySelector('.topnav').classList.toggle('scrolled',h.scrollTop>40);
- },{passive:true});
- top.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
- document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=((i%4)*70)+'ms';io.observe(el)});
- setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight*1.15)el.classList.add('in')})},2600);
- var bg=document.querySelector('.hero-bg');
- if(bg&&!reduce){addEventListener('scroll',function(){var y=scrollY;if(y<innerHeight*1.2)bg.style.translate='0 '+(y*.22)+'px'},{passive:true});}
- var cv=document.getElementById('dust');
- if(cv&&!reduce){
-   var ctx=cv.getContext('2d'),W,H,ps=[];
-   function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
-   size();addEventListener('resize',size);
-   for(var i=0;i<130;i++)ps.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.2,s:.12+Math.random()*.55,ph:Math.random()*6.28,drift:(Math.random()-.5)*.16});
-   (function tick(t){
-     ctx.clearRect(0,0,W,H);
-     ps.forEach(function(p){
-       p.y-=p.s/H*1.7;p.x+=Math.sin(t/1600+p.ph)*.00035+p.drift/H;
-       if(p.y<-.02){p.y=1.02;p.x=Math.random()}
-       var tw=.35+.65*Math.abs(Math.sin(t/900+p.ph));
-       ctx.beginPath();ctx.arc(p.x*W,p.y*H,p.r,0,6.29);
-       ctx.fillStyle='rgba(240,212,136,'+(.6*tw)+')';
-       ctx.shadowColor='rgba(212,175,55,.95)';ctx.shadowBlur=10;ctx.fill();ctx.shadowBlur=0;
-     });
-     requestAnimationFrame(tick);
-   })(0);
- }
- var input=document.getElementById('archiveSearch'),status=document.getElementById('archiveSearchStatus');
- var cards=[].slice.call(document.querySelectorAll('.card[data-kw]'));
- function faNum(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})}\n function normalizeText(v){return String(v||'').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[۰-۹]/g,function(d){return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))}).replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))}).trim()}
- function applySearch(){
-   var q=input?normalizeText(input.value):'',shown=0;
-   cards.forEach(function(c){
-     var inArchive=c.classList.contains('archive');
-     var filterHit=!inArchive||activeFilter==='all'||c.getAttribute('data-season')===activeFilter;
-     var qHit=!q||normalizeText(c.getAttribute('data-kw')||'').indexOf(q)>-1;
-     var hit=filterHit&&qHit;
-     c.classList.toggle('hidden-card',!hit);
-     if(hit&&inArchive)shown++;
-   });
-   document.querySelectorAll('.season').forEach(function(s){
-     var any=[].some.call(s.querySelectorAll('.card'),function(c){return !c.classList.contains('hidden-card')});
-     s.style.display=(!q||any)?'':'none';
-   });
-   if(status)status.textContent=!q?'':(shown?faNum(shown)+' گزارش پیدا شد.':'گزارشی با این عبارت پیدا نشد.');
- }
- if(input)input.addEventListener('input',applySearch);
-
- // mobile menu
- var burger=document.getElementById('burger'),mm=document.getElementById('mobileMenu');
- if(burger&&mm){burger.addEventListener('click',function(){var open=mm.classList.toggle('open');burger.setAttribute('aria-expanded',open)});
-  mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open')})});}
- // nav search focuses library search
- var ns=document.getElementById('navSearch');
- if(ns){ns.addEventListener('click',function(){document.getElementById('library').scrollIntoView({behavior:'smooth'});
-   setTimeout(function(){var i=document.getElementById('archiveSearch');if(i)i.focus({preventScroll:true})},650);});}
- // era band: arrows scroll, click opens info panel
- var track=document.querySelector('.era-track');
- function eraScroll(dir){if(track)track.scrollBy({left:dir*340,behavior:'smooth'})}
- var ep=document.getElementById('eraPrev'),en=document.getElementById('eraNext');
- if(ep)ep.addEventListener('click',function(){eraScroll(1)});
- if(en)en.addEventListener('click',function(){eraScroll(-1)});
- var panel=document.getElementById('eraPanel');
- document.querySelectorAll('.era').forEach(function(el){
-   el.addEventListener('click',function(){
-     document.querySelectorAll('.era.selected').forEach(function(x){x.classList.remove('selected')});
-     el.classList.add('selected');
-     var color=getComputedStyle(el).getPropertyValue('--ec');
-     panel.style.setProperty('--ec',color);panel.hidden=false;
-     document.getElementById('eraPanelTitle').textContent=el.getAttribute('data-era');
-     document.getElementById('eraPanelRange').textContent=el.getAttribute('data-range');
-     document.getElementById('eraPanelDesc').textContent=el.getAttribute('data-desc');
-     var go=document.getElementById('eraPanelGo'),href=el.getAttribute('data-href');
-     if(href){go.style.display='inline-block';go.setAttribute('href',href);go.textContent='مشاهده‌ی فصل ‹'}
-     else{go.style.display='none'}
-     panel.scrollIntoView({behavior:'smooth',block:'nearest'});
-   });
- });
- // library season filters
- var activeFilter='all';
- document.querySelectorAll('.chip-f').forEach(function(ch){
-   ch.addEventListener('click',function(){
-     document.querySelectorAll('.chip-f').forEach(function(x){x.classList.remove('on')});
-     ch.classList.add('on');activeFilter=ch.getAttribute('data-filter');applySearch();
-   });
- });
-})();
-</script>
+<div class="lightbox" data-lightbox-overlay aria-hidden="true" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر">
+  <button class="lightbox-btn lightbox-close" type="button" data-lightbox-close aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lightbox-btn lightbox-prev" type="button" data-lightbox-prev aria-label="تصویر قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  <figure class="lightbox-figure">
+    <img class="lightbox-img" data-lightbox-img alt="">
+    <figcaption class="lightbox-caption" data-lightbox-caption></figcaption>
+    <span class="lightbox-counter" data-lightbox-counter aria-hidden="true"></span>
+  </figure>
+  <button class="lightbox-btn lightbox-next" type="button" data-lightbox-next aria-label="تصویر بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+</div>
+<script>window.MUSEUM_BASE="";</script>
+<script src="assets/data.js"></script>
+<script src="assets/museum.js" defer></script>
 </body>
 </html>

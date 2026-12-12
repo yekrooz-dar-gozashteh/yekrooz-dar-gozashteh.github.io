@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yekrooz-dar-gozashteh.github.io/sitemap.xml
