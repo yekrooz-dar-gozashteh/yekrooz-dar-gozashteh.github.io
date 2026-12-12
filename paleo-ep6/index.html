@@ -525,8 +525,49 @@ body,.wrap p,.wrap li,.wrap td{font-family:'Noto Naskh Arabic',serif!important}
 .wrap>section h2,.wrap>.toc h2{font-size:clamp(30px,4.6vw,44px)}
 @media (max-width:680px){.book-stage::before{left:1.5%;top:30%;width:18px;height:84px}}
 
-</style><style id="img-full">img{object-fit:contain!important;height:auto!important;max-height:none!important}</style></head>
-<body><div class="yekrooz-home-bar"><a class="brand" href="../"><img src="../images/logo-watermark.png" alt="یه روز در گذشته — A Day in the Past"></a><a class="home-link" href="../">صفحه‌ی اصلی ‹</a></div>
+</style><style id="img-full">img{object-fit:contain!important;height:auto!important;max-height:none!important}</style>
+<link rel="stylesheet" href="../assets/museum.css">
+<style id="yekrooz-shell-style">
+/* Report images are never cropped (user law 2026-12-13). */
+img{max-width:100%;height:auto}
+figure img,.report-img{object-fit:contain!important;height:auto!important;max-height:none!important}
+</style>
+</head>
+<body><!-- yekrooz-museum-shell v1 -->
+<a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+<div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+<header class="site-nav site-header">
+  <div class="nav-inner">
+    <a class="brand nav-brand" href="../" aria-label="موزه‌ی یه روز در گذشته — خانه">
+      <img class="brand-logo" src="../images/logo-watermark.png" alt="" width="52" height="52">
+      <span class="brand-text"><span class="brand-fa">یه روز در گذشته</span><small class="brand-en" lang="en">A Day in the Past</small></span>
+    </a>
+    <nav class="main-nav" aria-label="ناوبری اصلی"><ul class="nav-links"><li><a class="nav-link" href="../" data-nav-home>خانه</a></li><li><a class="nav-link is-active" aria-current="page" href="../eras/">دوره‌ها</a></li><li><a class="nav-link" href="../archive/">آرشیو</a></li><li><a class="nav-link" href="../timeline/">خط زمانی</a></li><li><a class="nav-link" href="../gallery/">گالری</a></li><li><a class="nav-link" href="../sources/">منابع</a></li><li><a class="nav-link" href="../about/">درباره</a></li></ul></nav>
+    <div class="nav-actions">
+      <button class="nav-search icon-btn" type="button" data-search-open aria-label="جست‌وجو در موزه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>جست‌وجو</span></button>
+      <a class="lang-toggle nav-lang" href="../en/" lang="en" hreflang="en" aria-label="English version">EN</a>
+      <button class="nav-toggle menu-btn" type="button" data-menu-btn data-nav-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="باز کردن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>منو</span></button>
+    </div>
+  </div>
+</header>
+<div class="drawer-backdrop" data-drawer-backdrop aria-hidden="true"></div>
+<aside class="nav-drawer mobile-drawer" id="mobile-drawer" data-mobile-drawer aria-hidden="true" aria-label="منوی موبایل">
+  <div class="drawer-head">
+    <a class="brand nav-brand" href="../">
+      <img class="brand-logo" src="../images/logo-watermark.png" alt="" width="44" height="44">
+      <span class="brand-text"><span class="brand-fa">یه روز در گذشته</span><small class="brand-en" lang="en">A Day in the Past</small></span>
+    </a>
+    <button class="icon-btn" type="button" data-drawer-close aria-label="بستن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="drawer-nav" aria-label="منوی موبایل"><a class="nav-link" href="../" data-nav-home>خانه</a><a class="nav-link" href="../eras/" aria-current="page">دوره‌ها</a><a class="nav-link" href="../archive/">آرشیو</a><a class="nav-link" href="../timeline/">خط زمانی</a><a class="nav-link" href="../gallery/">گالری</a><a class="nav-link" href="../sources/">منابع</a><a class="nav-link" href="../about/">درباره</a></nav>
+  <div class="drawer-foot">
+    <button class="nav-search icon-btn" type="button" data-search-open aria-label="جست‌وجو در موزه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>جست‌وجو</span></button>
+    <a class="lang-toggle nav-lang" href="../en/" lang="en" hreflang="en">EN</a>
+    <p>موزه‌ی یه روز در گذشته</p>
+  </div>
+</aside>
+<nav class="breadcrumb wrap" aria-label="مسیر صفحه"><ol><li><a href="../">خانه</a></li><li><a href="../eras/paleolithic/">پارینه‌سنگی</a></li><li aria-current="page">تدفین</li></ol></nav>
+<div class="yekrooz-home-bar"><a class="brand" href="../"><img src="../images/logo-watermark.png" alt="یه روز در گذشته — A Day in the Past"></a><a class="home-link" href="../">صفحه‌ی اصلی ‹</a></div>
 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
 
 <header class="hero">
@@ -1146,5 +1187,53 @@ body,.wrap p,.wrap li,.wrap td{font-family:'Noto Naskh Arabic',serif!important}
  render();
 })();
 </script>
+<nav class="report-endnav wrap" aria-label="ناوبری انتهای گزارش"><a class="btn btn-ghost" href="../paleo-ep5/">← گزارش قبلی: هنر غار</a><a class="btn btn-primary" href="../archive/">بازگشت به آرشیو</a><a class="btn btn-ghost" href="../eras/paleolithic/">بازگشت به دوره پارینه‌سنگی</a><a class="btn btn-ghost" href="../paleo-ep7/">گزارش بعدی: مهاجرت بزرگ →</a></nav>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand nav-brand" href="../">
+        <img class="brand-logo" src="../images/logo-watermark.png" alt="نشان موزه‌ی یه روز در گذشته" width="56" height="56" loading="lazy">
+        <span class="brand-text"><span class="brand-fa">موزه‌ی یه روز در گذشته</span><small class="brand-en">A Day in the Past</small></span>
+      </a>
+      <p>موزه‌ی مجازی سری مستند تاریخی فارسی؛ گزارش پژوهشی هر قسمت با منابع، تصاویر مستند و «همزمان در جهان».</p>
+    </div>
+    <nav class="footer-col" aria-label="دسترسی سریع"><h3>دسترسی سریع</h3><ul class="footer-links"><li><a href="../">خانه</a></li><li><a href="../eras/">دوره‌ها</a></li><li><a href="../archive/">آرشیو</a></li><li><a href="../timeline/">خط زمانی</a></li><li><a href="../gallery/">گالری</a></li><li><a href="../sources/">منابع</a></li><li><a href="../about/">درباره</a></li></ul></nav>
+    <div class="footer-col"><h3>دوره‌ها</h3><ul class="footer-links"><li><a href="../eras/paleolithic/">پارینه‌سنگی</a> <span>(۳٫۳ میلیون تا ۱۱٬۷۰۰ سال پیش)</span></li><li><a href="../eras/neolithic/">نوسنگی</a> <span>(۱۴ هزار سال پیش تا ۳٫۴ هزار پیش از میلاد)</span></li><li><a href="../eras/bronze/">عصر برنز</a> <span>(۴ هزار تا ۱٫۴ هزار پیش از میلاد)</span></li><li>دوره‌های باستانی <span>(۱٫۲ هزار تا ۵۰۰ پیش از میلاد) — به‌زودی</span></li><li>دوران کلاسیک <span>(۵۰۰ پیش از میلاد تا ۴۷۶ میلادی) — به‌زودی</span></li><li>دوران میانه <span>(۴۷۶ تا ۱۴۹۲ میلادی) — به‌زودی</span></li><li>دوران جدید <span>(۱۴۹۲ تا ۱۹۴۵ میلادی) — به‌زودی</span></li><li>دنیای معاصر <span>(۱۹۴۵ تا امروز) — به‌زودی</span></li></ul></div>
+    <div class="footer-col"><h3>موزه</h3>
+      <p>اینستاگرام: <a href="https://www.instagram.com/yekrooz.dar.gozashteh/" target="_blank" rel="noopener noreferrer" dir="ltr">@yekrooz.dar.gozashteh</a></p>
+      <p><a href="../en/" lang="en" hreflang="en">English version</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="footer-bottom-inner">
+    <span>© <span data-year>2026</span> یه روز در گذشته — موزه‌ی یه روز در گذشته</span>
+    <span>موزه‌ی یه روز در گذشته</span>
+  </div></div>
+</footer>
+<button class="back-to-top" type="button" data-back-to-top aria-label="بازگشت به بالای صفحه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+<div class="search-overlay" data-search-overlay aria-hidden="true">
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="جست‌وجو در موزه">
+    <div class="search-head"><div class="search-input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="visually-hidden" for="museum-search-input">جست‌وجو در موزه</label>
+      <input class="search-input" id="museum-search-input" type="search" data-search-input placeholder="جست‌وجو: آتش، هتشپسوت، عصر برنز…" aria-label="جست‌وجو در موزه" role="combobox" aria-expanded="true" aria-controls="museum-search-results" autocomplete="off">
+    </div><button class="icon-btn" type="button" data-search-close aria-label="بستن جست‌وجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="search-results" id="museum-search-results" data-search-results role="listbox" aria-label="نتایج جست‌وجو"></div>
+    <p class="visually-hidden" data-search-status role="status" aria-live="polite"></p>
+    <div class="search-foot"><span>↑ ↓ انتخاب</span><span>Enter باز کردن</span><span>Esc بستن</span></div>
+  </div>
+</div>
+<div class="lightbox" data-lightbox-overlay aria-hidden="true" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر">
+  <button class="lightbox-btn lightbox-close" type="button" data-lightbox-close aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lightbox-btn lightbox-prev" type="button" data-lightbox-prev aria-label="تصویر قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  <figure class="lightbox-figure">
+    <img class="lightbox-img" data-lightbox-img alt="">
+    <figcaption class="lightbox-caption" data-lightbox-caption></figcaption>
+    <span class="lightbox-counter" data-lightbox-counter aria-hidden="true"></span>
+  </figure>
+  <button class="lightbox-btn lightbox-next" type="button" data-lightbox-next aria-label="تصویر بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+</div>
+<script>window.MUSEUM_BASE="../";</script>
+<script src="../assets/data.js"></script>
+<script src="../assets/museum.js" defer></script>
 </body>
 </html>
