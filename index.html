@@ -13,6 +13,7 @@
 <meta property="og:description" content="موزه‌ی دیجیتال تاریخ بشر؛ سفری دوره‌به‌دوره از پارینه‌سنگی تا جهان معاصر." />
 <meta property="og:url" content="https://yekrooz-dar-gozashteh.github.io/" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://yekrooz-dar-gozashteh.github.io/images/hero.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;700;800;900&family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -219,6 +220,45 @@ section[id],.library{scroll-margin-top:76px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html.js .reveal{opacity:1;transform:none}
 }
+
+/* DIGITAL MUSEUM redesign — overrides preserve original historical content */
+:root{--bg:#08090d;--bg2:#111116;--gold:#d8b36a;--gold-soft:#f0d39a;--gold-dim:#987440;--text:#f4efe6;--muted:#c0b7aa;--card:#151419;--line:rgba(216,179,106,.38);--line-soft:rgba(216,179,106,.2);--shadow:0 22px 55px rgba(0,0,0,.62)}
+body{background:radial-gradient(ellipse at 50% 0%,#282019 0,#0a0b0f 52%,#07080b 100%);font-family:Vazirmatn,Estedad,Tahoma,sans-serif}
+nav{background:rgba(7,8,11,.76);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);box-shadow:0 8px 30px #0005}
+nav .inner{max-width:1440px;min-height:74px;padding:12px clamp(16px,4vw,60px);justify-content:space-between;gap:clamp(10px,2vw,30px)}
+nav .brand{font-size:1.15em;color:var(--gold-soft);letter-spacing:.2px}
+nav a{font-size:.92em;color:#eee3d1;transition:color .25s,text-shadow .25s}
+nav a:hover{color:var(--gold-soft);text-shadow:0 0 16px #d8b36a88}
+.hero{min-height:780px;height:min(94svh,980px);align-items:center}
+.hero-img{inset:-4% 0;background-position:center 38%;transform:scale(1.035);filter:saturate(.88) contrast(1.05)}
+.hero-shade{background:linear-gradient(90deg,rgba(5,6,9,.84) 0%,rgba(5,6,9,.45) 44%,rgba(5,6,9,.08) 100%),linear-gradient(0deg,#08090d 0%,transparent 35%,rgba(5,6,9,.2) 100%)}
+.hero-content{max-width:1280px;margin:0 auto 0 0;padding:100px clamp(24px,9vw,150px) 65px;text-align:right}
+.hero-kicker{letter-spacing:2px;color:var(--gold-soft)}
+.hero h1{font-size:clamp(3.2em,7vw,6.3em);color:var(--gold-soft);text-shadow:0 8px 45px #000}
+.hero .en{font:clamp(1.5em,3vw,2.4em) Cinzel,Georgia,serif;letter-spacing:2px;color:#f5e6ca;text-transform:none}
+.hero .divider{justify-content:flex-start}.hero .divider:before{display:none}.hero .divider:after{width:140px}
+.hero p.lead{font-size:clamp(1.1em,2vw,1.45em);color:#f5ecdf}.hero p.rule{max-width:620px;color:#d0c4b4}
+.hero-cta{padding:13px 34px}
+main{max-width:1600px;margin:auto}.wrap{max-width:1440px;padding:0 clamp(16px,4vw,60px)}
+section.season{padding:76px 0 35px;scroll-margin-top:82px}
+.season-banner{height:clamp(230px,30vw,390px);border-radius:20px;margin-bottom:32px}.season-banner img{height:100%;object-fit:cover}
+.season-banner .shade{background:linear-gradient(90deg,rgba(5,6,9,.1),rgba(5,6,9,.78)),linear-gradient(0deg,rgba(5,6,9,.85),transparent 80%)}
+.season-title{text-align:right;padding:28px clamp(20px,4vw,55px)}.season-title h2{font-size:clamp(2em,4vw,3.3em);color:var(--gold-soft)}
+.timeline{padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.timeline:before,.timeline:after{display:none}
+.card{margin:0;min-width:0;border-radius:16px;background:linear-gradient(155deg,#211b14,#111217 70%);border-color:var(--line);box-shadow:0 18px 42px #0008,inset 0 1px #fff1}
+.card:before{display:none}.card:hover{transform:translateY(-7px);box-shadow:0 28px 55px #000b,0 0 0 1px #d8b36a77}
+.card-img img{height:clamp(155px,17vw,235px);object-fit:cover}.card-body{padding:18px 20px 21px}
+.card h3{color:var(--gold-soft);font-size:1.22em}.ep{border-radius:12px;width:auto;min-width:44px;height:40px}
+.library{padding:85px 0 60px;background:linear-gradient(180deg,transparent,#121116aa,transparent)}
+.lib-head h2{font-size:clamp(1.8em,3vw,2.7em);color:var(--gold-soft)}
+.lib-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lib-card{background:linear-gradient(145deg,#211b14,#101116);border-color:var(--line);border-radius:16px}
+.lib-card.report img{width:100%;height:175px;object-fit:cover}
+footer{border-top:1px solid var(--line);background:#07080b}:focus-visible{outline:2px solid #f1d59a;outline-offset:4px}
+@media(max-width:900px){.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.lib-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-content{padding-right:7vw}}
+@media(max-width:620px){nav .inner{overflow-x:auto;justify-content:flex-start;white-space:nowrap;min-height:60px}nav .brand{font-size:.96em}.hero{min-height:720px;height:88svh;align-items:flex-end}.hero-img{background-position:58% center}.hero-shade{background:linear-gradient(0deg,#08090d 0%,rgba(5,6,9,.5) 52%,rgba(5,6,9,.12) 100%)}.hero-content{padding:0 22px 72px;margin:0;text-align:center}.hero .divider{justify-content:center}.hero .divider:before{display:block}.hero .divider:after{width:50px}.hero h1{font-size:clamp(2.5em,12vw,3.7em)}section.season{padding:52px 0 24px}.timeline{grid-template-columns:1fr;gap:14px}.card{display:grid;grid-template-columns:38% 1fr;align-items:stretch}.card-img img{height:100%;min-height:160px}.card-body{padding:13px}.card h3{font-size:1em}.card p{font-size:.86em}.season-banner{height:250px}.season-title{padding:18px}.lib-grid{grid-template-columns:1fr}.lib-card.report{display:grid;grid-template-columns:38% 1fr}.lib-card.report img{height:100%;min-height:130px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -232,7 +272,7 @@ section[id],.library{scroll-margin-top:76px}
 
 <nav>
   <div class="inner">
-    <span class="brand">◆ یه روز در گذشته</span>
+    <a class="brand" href="./" aria-label="صفحه اصلی یه روز در گذشته">𓂀 &nbsp;یه روز در گذشته <small style="display:block;font:12px Cinzel,serif;letter-spacing:1px">A Day in the Past</small></a>
     <a href="#paleo">پارینه‌سنگی</a>
     <a href="#neo">نوسنگی</a>
     <a href="#bronze">برنز</a>
