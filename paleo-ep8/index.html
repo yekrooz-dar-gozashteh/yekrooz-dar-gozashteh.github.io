@@ -484,6 +484,46 @@ body{overflow:hidden}
  .book-leaf.right,.book-leaf.left{padding-left:24px;padding-right:24px}
 }
 
+/* ===== v6 museum front: stone hall, torch, pedestal, hide parchment, nastaliq titles ===== */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap');
+.book-stage{position:relative;background:
+ radial-gradient(ellipse 46% 60% at 6% 46%,rgba(255,150,40,.34),transparent 62%),
+ radial-gradient(ellipse 70% 46% at 50% 0%,rgba(120,100,70,.20),transparent 64%),
+ repeating-linear-gradient(0deg,rgba(0,0,0,.42) 0 3px,transparent 3px 92px),
+ repeating-linear-gradient(90deg,rgba(0,0,0,.36) 0 3px,transparent 3px 148px),
+ linear-gradient(180deg,#241c14,#171008 58%,#0d0805)}
+.book-stage::before{content:"";position:absolute;left:3.2%;top:34%;width:26px;height:120px;z-index:3;pointer-events:none;
+ background:radial-gradient(ellipse 50% 34% at 50% 16%,#fff3c4 0 18%,#ffb03a 34%,#e85d04 58%,transparent 74%);
+ border-radius:50% 50% 46% 46%;filter:blur(1px);transform-origin:50% 88%;
+ animation:torchFlicker 1.6s ease-in-out infinite;
+ box-shadow:0 0 90px 46px rgba(255,140,30,.34)}
+.book-stage::after{content:"";position:absolute;left:50%;bottom:44px;transform:translateX(-50%);
+ width:min(860px,98vw);height:54px;z-index:0;pointer-events:none;border-radius:6px;
+ background:repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 3px,transparent 3px 120px),
+ linear-gradient(180deg,#5a4c3a,#33291d 55%,#1d150d);
+ box-shadow:0 18px 34px rgba(0,0,0,.75),inset 0 2px 0 rgba(255,230,190,.22)}
+@keyframes torchFlicker{0%,100%{transform:scaleY(1) rotate(-1.4deg)}32%{transform:scaleY(1.14) rotate(1.8deg)}58%{transform:scaleY(.92) rotate(-2.4deg)}80%{transform:scaleY(1.08) rotate(1deg)}}
+.book-object{position:relative;z-index:2}
+.book-board{background:transparent;box-shadow:none;padding:0}
+.book-leaf{border-radius:4px;
+ clip-path:polygon(.6% 1.2%,4% .3%,22% .8%,48% .2%,74% .7%,96% .3%,99.4% 2%,99.8% 18%,99.2% 42%,99.9% 66%,99.3% 88%,98.6% 98.8%,82% 99.6%,55% 99.1%,28% 99.7%,6% 99.2%,.8% 97.8%,.2% 80%,.7% 55%,.1% 32%,.5% 12%);
+ background:
+ radial-gradient(ellipse 36% 24% at 10% 4%,rgba(110,66,22,.5),transparent 70%),
+ radial-gradient(ellipse 30% 22% at 94% 10%,rgba(96,54,16,.48),transparent 70%),
+ radial-gradient(ellipse 42% 28% at 88% 98%,rgba(88,48,12,.55),transparent 72%),
+ radial-gradient(ellipse 28% 20% at 6% 92%,rgba(80,44,12,.5),transparent 70%),
+ radial-gradient(circle at 66% 36%,rgba(120,74,26,.26) 0 30px,transparent 50px),
+ radial-gradient(circle at 22% 62%,rgba(110,64,20,.22) 0 20px,transparent 38px),
+ radial-gradient(circle at 86% 56%,rgba(96,54,16,.28) 0 13px,transparent 26px),
+ repeating-linear-gradient(0deg,rgba(110,80,36,.05) 0 2px,transparent 2px 6px),
+ linear-gradient(158deg,#e9d9b4,#dcc493 48%,#c3a468)}
+.book-cover{clip-path:polygon(1% 1.4%,30% .4%,70% .9%,98.8% 1.8%,99.6% 30%,99.1% 70%,98.4% 98.6%,60% 99.5%,20% 99%,1.2% 97.6%,.3% 60%,.7% 25%)}
+.book-cover-title,.wrap>section h2,.wrap>.toc h2,.wrap>section h3{
+ font-family:'Noto Nastaliq Urdu',serif!important;line-height:2.1!important}
+.book-cover-title{font-size:clamp(44px,8vw,74px)}
+.wrap>section h2,.wrap>.toc h2{font-size:clamp(30px,4.6vw,44px)}
+@media (max-width:680px){.book-stage::before{left:1.5%;top:30%;width:18px;height:84px}}
+
 </style></head>
 <body><div class="yekrooz-home-bar"><a class="brand" href="../"><img src="../images/logo-watermark.png" alt="یه روز در گذشته — A Day in the Past"></a><a class="home-link" href="../">صفحه‌ی اصلی ‹</a></div>
 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
@@ -879,6 +919,8 @@ body{overflow:hidden}
   });
 })();
 </script>
+
+
 
 
 
