@@ -741,7 +741,7 @@ footer .copy{margin-top:10px;font-size:12.5px;color:#9a8c6e}
  }
  var input=document.getElementById('archiveSearch'),status=document.getElementById('archiveSearchStatus');
  var cards=[].slice.call(document.querySelectorAll('.card[data-kw]'));
- function faNum(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})}
+ function faNum(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})}\n function normalizeText(v){return String(v||'').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[۰-۹]/g,function(d){return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))}).replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))}).trim()}
  function applySearch(){
    var q=input?normalizeText(input.value):'',shown=0;
    cards.forEach(function(c){
