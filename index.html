@@ -364,9 +364,39 @@ footer .copy{margin-top:10px;font-size:12.5px;color:#9a8c6e}
 }
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ===== accessibility and interaction polish ===== */
+.skip-link{position:fixed;top:10px;right:10px;z-index:500;transform:translateY(-160%);padding:10px 18px;border-radius:10px;background:#fff3d0;color:#10131b;font-weight:800;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.skip-link:focus{transform:translateY(0)}
+:focus-visible{outline:2px solid #8fe3f7;outline-offset:4px}
+.topnav{padding-top:env(safe-area-inset-top)}
+.hero{isolation:isolate}
+.hero-bg,.hero-veil,#dust{pointer-events:none}
+#dust{width:100%;height:100%;z-index:2}
+.hero-center,.era-band{z-index:3}
+.card:focus-visible,.fcard:focus-visible,.cta:focus-visible,.foot-nav a:focus-visible{outline:3px solid #8fe3f7;outline-offset:4px}
+.card-media img,.fcard>img{backface-visibility:hidden}
+#archiveSearchStatus{min-height:1.6em;text-align:center;color:#cfeef5;font-size:14px;margin:10px auto 18px}
+@media(max-width:560px){
+ .hero-en{letter-spacing:clamp(2px,1vw,6px)}
+ .season-head{padding-inline:6px}
+ .era-panel-in{padding:18px 16px}
+ .era-panel h3{font-size:clamp(20px,5vw,28px)}
+ .about-box{line-height:1.95}
+}
+@media(hover:none){
+ .fcard:hover,.card:hover{transform:none}
+ .fcard:hover img,.card:hover .card-media img{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .hero-bg{animation:none}
+}
+
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
 <div id="progress"></div>
 <nav class="topnav">
   <div class="nav-in">
@@ -713,11 +743,11 @@ footer .copy{margin-top:10px;font-size:12.5px;color:#9a8c6e}
  var cards=[].slice.call(document.querySelectorAll('.card[data-kw]'));
  function faNum(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})}
  function applySearch(){
-   var q=input?input.value.trim().toLowerCase():'',shown=0;
+   var q=input?normalizeText(input.value):'',shown=0;
    cards.forEach(function(c){
      var inArchive=c.classList.contains('archive');
      var filterHit=!inArchive||activeFilter==='all'||c.getAttribute('data-season')===activeFilter;
-     var qHit=!q||(c.getAttribute('data-kw')||'').toLowerCase().indexOf(q)>-1;
+     var qHit=!q||normalizeText(c.getAttribute('data-kw')||'').indexOf(q)>-1;
      var hit=filterHit&&qHit;
      c.classList.toggle('hidden-card',!hit);
      if(hit&&inArchive)shown++;
