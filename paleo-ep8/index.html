@@ -4,7 +4,7 @@
 .bar{position:fixed;inset:0 0 auto 0;height:56px;background:linear-gradient(90deg,#0f3b3a,#7a4a12,#0f3b3a);border-bottom:3px solid #d9a441;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:5;color:#fff3d6}
 .bar a{color:#fff3d6;text-decoration:none;border:2px solid #d9a441;border-radius:999px;padding:6px 14px}
 .stage{padding-top:56px;height:100dvh}
-.pages{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory}
+.pages{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .page{flex:0 0 100%;scroll-snap-align:start;position:relative;background:url(../images/zaban-vitrine.jpg) center/cover no-repeat}
 .leaf{position:absolute;inset:20% 18% 22% 18%;overflow:auto;padding:24px;color:#241203;background:linear-gradient(180deg,rgba(214,178,124,.97),rgba(190,150,96,.97));border-radius:6px;box-shadow:inset 0 0 40px rgba(80,50,20,.55)}
 .leaf h1{font-size:64px;margin:0;text-align:center}.leaf h2{font-size:32px}.leaf p{font-size:20px;line-height:2}
@@ -14,4 +14,5 @@
 <main class="stage"><div class="pages">
 <section class="page"><div class="leaf"><h1>زبان</h1><p>پیش از واژه، اشاره بود و صدا. بعد، روزی در غاری بر فراز اقیانوس هند، کسی روی اُخرا خط ضربدری کشید و مهره‌ی صدفی به گردن انداخت — و نماد، معنای مشترک پیدا کرد.</p></div><div class="plaque">موزه‌ی یه روز در گذشته</div></section>
 <section class="page"><div class="leaf"><h2>قسمت چه بود؟</h2><p>این گزارش، داستان آن لحظه است: از استخوان لامی نئاندرتال و ژن FOXP2 تا قصه‌ی دور آتش و خط‌خطی‌های ایشانگو.</p></div><div class="plaque">موزه‌ی یه روز در گذشته</div></section>
-</div></main></body></html>
+<section class="page"><div class="leaf"><h2>همزمان در جهان</h2><p>همان زمان در جهان، انسان‌های دیگر هم با اشاره و صدا معنا می‌ساختند.</p></div><div class="plaque">موزه‌ی یه روز در گذشته</div></section>
+</div></main><script>addEventListener("wheel",e=>{document.querySelector(".pages").scrollBy({left:e.deltaY>0?-innerWidth:innerWidth,behavior:"smooth"})},{passive:true})</script></body></html>
