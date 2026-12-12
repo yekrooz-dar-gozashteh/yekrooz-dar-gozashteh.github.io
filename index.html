@@ -169,12 +169,52 @@ a.card{cursor:pointer}
 footer{position:relative;z-index:4;text-align:center;color:var(--muted);font-size:.88em;line-height:2;padding:20px 20px 56px;border-top:1px solid var(--line-soft)}
 footer .en{letter-spacing:3px;font-size:.8em;text-transform:uppercase;color:var(--gold)}
 footer .fdiv{color:var(--gold);margin-bottom:8px}
+/* ---------- responsive museum navigation and archive ---------- */
+nav .inner{min-width:0}
+nav a{min-height:42px;display:inline-flex;align-items:center;justify-content:center;padding:6px 12px;border-radius:999px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:rgba(212,175,55,.10);color:var(--text)}
+section[id],.library{scroll-margin-top:76px}
+.lib-card.report{grid-column:auto;min-width:0}
+.lib-card.report img{height:168px}
+@media (min-width:561px){
+  .lib-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .lib-card.report .rb{padding:15px 16px 18px}
+}
 @media (max-width:560px){
   .lib-grid{grid-template-columns:1fr}
-  nav .inner{gap:12px;padding:10px 12px}
+  nav{overflow:hidden}
+  nav .inner{width:100%;justify-content:flex-start;gap:6px;padding:8px 12px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav .inner::-webkit-scrollbar{display:none}
   nav .brand{display:none}
+  nav a{flex:0 0 auto;font-size:.88em;padding:5px 11px;min-height:40px}
+  .hero{min-height:88svh;min-height:88vh}
+  .hero-content{padding:0 18px 48px}
+  .hero-kicker{letter-spacing:1px;font-size:.76em}
+  .hero h1{font-size:clamp(2.1em,11vw,3em)}
+  .hero .en{letter-spacing:2px}
+  .hero p.lead{font-size:1.05em}
+  .hero p.rule{font-size:.88em;line-height:1.9}
+  section.season,.library{padding-top:64px}
+  .season-banner{border-radius:15px;margin-bottom:28px}
+  .season-banner img{height:190px}
+  .season-title{padding:14px 14px 13px}
+  .season-title h2{font-size:1.55em}
+  .season-title p{font-size:.88em}
+  .timeline{padding-right:28px}
+  .timeline::before{right:9px}
+  .card{margin-bottom:20px;border-radius:15px}
   .card-img img{height:180px}
+  .card-body{padding:14px 15px 16px}
+  .card h3{font-size:1.08em}
+  .card p{font-size:.9em}
+  .lib-card.report img{height:190px}
+  .lib-head h2{font-size:1.55em}
+  .wrap{padding-inline:16px}
 }
+@media (hover:none){
+  .card:hover,.lib-card:hover{transform:none;box-shadow:var(--shadow)}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html.js .reveal{opacity:1;transform:none}
@@ -652,7 +692,7 @@ footer .fdiv{color:var(--gold);margin-bottom:8px}
       <p>آرشیو پژوهشی هر قسمت — همه‌ی منابع، تصاویر و مستندات، در گزارش همان قسمت.</p>
     </div>
     <label class="sr-only" for="archiveSearch">جست‌وجو در گزارش‌های تاریخی</label>
-    <input id="archiveSearch" class="lib-search" type="search" placeholder="جست‌وجو در گزارش‌ها؛ مثلاً پارینه‌سنگی، سومر..." autocomplete="off" />
+    <input id="archiveSearch" class="lib-search" type="search" aria-label="جست‌وجو در گزارش‌های تاریخی" placeholder="جست‌وجو در گزارش‌ها؛ مثلاً پارینه‌سنگی، سومر..." autocomplete="off" />
     <p id="archiveSearchStatus" class="search-status" aria-live="polite"></p>
     <div class="lib-grid">
       <div class="lib-card reveal">
