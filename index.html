@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>یه روز در گذشته — A Day in the Past</title>
 <meta name="description" content="موزه‌ی مجازی تاریخ بشر — گزارش‌های مستند هر قسمت از سری «یه روز در گذشته»، با منابع، تصاویر واقعی و مستندات موزه‌ای.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<meta property="og:title" content="یه روز در گذشته — A Day in the Past">
+<meta property="og:description" content="موزه‌ی مجازی تاریخ بشر — گزارش‌های مستند هر قسمت، با منابع، تصاویر واقعی و مستندات موزه‌ای.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yekrooz-dar-gozashteh.github.io/images/hero-museum.jpg">
 <link rel="preload" as="image" href="images/hero-museum.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -248,6 +253,53 @@ footer .mark{color:#ffd98a}
 #toTop{border-color:#57d8c9;color:#8fe3f7}
 #toTop:hover{box-shadow:0 0 30px rgba(62,198,232,.75)}
 
+
+/* ===== v4 functional fixes ===== */
+button{font-family:inherit;background:none;border:none;cursor:pointer;color:inherit}
+.burger{display:none}
+.mobile-menu{display:none;flex-direction:column;gap:2px;padding:10px 22px 18px;background:rgba(8,6,3,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:11px 6px;font-size:17px;font-weight:700;color:#fff;border-bottom:1px solid rgba(212,175,55,.14)}
+.mobile-menu a small{color:var(--muted);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;margin-inline-start:8px}
+.era{background:none;text-align:center}
+.era:focus-visible,.era-arrow:focus-visible,.chip-f:focus-visible{outline:2px solid #8fe3f7;outline-offset:3px;border-radius:10px}
+.era.selected .era-fa{color:var(--ec)}
+.era.selected .era-dot{transform:scale(1.45)}
+.era-panel{max-width:860px;margin:20px auto 0;padding:0 18px}
+.era-panel-in{border:1.5px solid var(--ec,#d4af37);border-radius:18px;padding:22px 28px;text-align:center;
+ background:linear-gradient(180deg,rgba(10,12,20,.92),rgba(8,6,4,.95));box-shadow:0 18px 44px rgba(0,0,0,.65),0 0 34px var(--ec,#d4af37)}
+.era-panel h3{font-family:Estedad,Vazirmatn,sans-serif;font-weight:900;font-size:28px;color:var(--ec,#f0d488)}
+.era-panel-range{color:#e8dcbe;font-size:14px;margin:2px 0 8px}
+.era-panel-go{display:inline-block;margin-top:14px;padding:9px 26px;border:1.5px solid var(--ec,#d4af37);border-radius:999px;color:var(--ec,#f0d488);font-weight:700;transition:.3s}
+.era-panel-go:hover{background:var(--ec,#d4af37);color:#160f04}
+.pill.soon{border-style:dashed;cursor:default}
+.era-soon{border-style:dashed}
+.fcard .k{display:inline-block;background:rgba(5,3,1,.72);padding:3px 14px;border-radius:999px;border:1px solid var(--fc)}
+.lib-filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px}
+.chip-f{padding:8px 22px;border-radius:999px;border:1.5px solid rgba(94,168,232,.55);color:#bcd9f5;font-weight:700;font-size:14.5px;transition:.3s;background:rgba(10,14,24,.7)}
+.chip-f:hover{border-color:#5ea8e8;color:#fff}
+.chip-f.on{background:linear-gradient(95deg,#5ea8e8,#9b6dd6);color:#0c1220;border-color:transparent;box-shadow:0 0 22px rgba(94,168,232,.55)}
+.about{padding:80px 0 6px}
+.about .season-head h2{background:linear-gradient(95deg,#fff6e0,#ffd98a 55%,#57d8c9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#ffd98a}
+.about-box{max-width:840px;margin:0 auto;border:1.5px solid var(--line);border-radius:20px;padding:30px 34px;
+ background:linear-gradient(180deg,rgba(20,16,10,.85),rgba(10,10,16,.9));box-shadow:inset 0 0 0 1px rgba(240,212,136,.12),0 20px 48px rgba(0,0,0,.55);font-size:16.5px;color:#efe6cf}
+.about-box p+p{margin-top:14px}
+.insta-btn{display:inline-block;padding:12px 34px;border-radius:999px;font-weight:800;font-size:17px;color:#ffe2ae;
+ border:1.8px solid transparent;background:linear-gradient(rgba(12,8,4,.9),rgba(12,8,4,.9)) padding-box,linear-gradient(100deg,#ffb347,#f28a94,#9b6dd6,#5ea8e8) border-box;transition:.3s}
+.insta-btn:hover{box-shadow:0 0 32px rgba(242,138,148,.55);transform:translateY(-2px)}
+.foot-nav{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:16px 0 10px}
+.foot-nav a{color:#e8dcbe;font-weight:700;font-size:15px;transition:.3s}
+.foot-nav a:hover{color:#ffd98a}
+footer .copy{margin-top:10px;font-size:12.5px;color:#9a8c6e}
+@media (max-width:900px){
+ .burger{display:grid}
+ .era-arrow{display:grid;width:38px;height:38px;margin-top:26px;flex:0 0 auto}
+ .era{flex:0 0 142px}
+ .era-range{font-size:11.5px;line-height:1.5}
+ #toTop{width:44px;height:44px;bottom:16px;inset-inline-start:16px}
+ .about-box{padding:24px 20px}
+}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -264,17 +316,24 @@ footer .mark{color:#ffd98a}
       <a href="#eras">دوره‌ها<small>Periods</small></a>
       <a href="#library">کتابخانه<small>Library</small></a>
       <a href="#about">درباره ما<small>About</small></a>
-      <a href="#about">تماس با ما<small>Contact</small></a>
+      <a href="#contact">تماس با ما<small>Contact</small></a>
     </div>
     <div class="nav-tools">
-      <span class="lang"><b>FA</b><span>|</span><span>EN</span></span>
-      <a class="icon-btn" href="#library" aria-label="جست‌وجو در گزارش‌ها">
+      <button type="button" class="icon-btn" id="navSearch" aria-label="جست‌وجو در گزارش‌ها">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-      </a>
-      <span class="icon-btn" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg>
-      </span>
+      </button>
+      <button type="button" class="icon-btn burger" id="burger" aria-label="منو" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#top">خانه <small>Home</small></a>
+    <a href="#eras">دوره‌ها <small>Periods</small></a>
+    <a href="#paleo">فصل‌ها <small>Seasons</small></a>
+    <a href="#library">کتابخانه <small>Library</small></a>
+    <a href="#about">درباره ما <small>About</small></a>
+    <a href="#contact">تماس با ما <small>Contact</small></a>
   </div>
 </nav>
 
@@ -293,18 +352,26 @@ footer .mark{color:#ffd98a}
   </div>
   <div class="era-band" id="eras">
     <div class="era-inner">
-      <span class="era-arrow" aria-hidden="true">›</span>
+      <button type="button" class="era-arrow" id="eraPrev" aria-label="دوره‌های قبلی">›</button>
       <div class="era-track">
-          <a class="era active" href="#paleo" style="--ec:#ffb347"><span class="era-ic"><img src="images/era-paleo.png" alt="پارینه‌سنگی"></span><span class="era-dot"></span><span class="era-fa">پارینه‌سنگی</span><span class="era-en">Paleolithic</span><span class="era-range">۲٫۶ میلیون تا ۱۰ هزار سال پیش</span></a>
-          <a class="era active" href="#neo" style="--ec:#9ed66e"><span class="era-ic"><img src="images/era-neo.png" alt="نوسنگی"></span><span class="era-dot"></span><span class="era-fa">نوسنگی</span><span class="era-en">Neolithic</span><span class="era-range">۱۰ هزار تا ۳ هزار پیش از میلاد</span></a>
-          <a class="era active" href="#bronze" style="--ec:#f0a05a"><span class="era-ic"><img src="images/era-bronze.png" alt="عصر برنز"></span><span class="era-dot"></span><span class="era-fa">عصر برنز</span><span class="era-en">Bronze Age</span><span class="era-range">۳ هزار تا ۱٫۲ هزار پیش از میلاد</span></a>
-          <div class="era soon" style="--ec:#57d8c9"><span class="era-ic"><img src="images/era-ancient.png" alt="دوره‌های باستانی"></span><span class="era-dot"></span><span class="era-fa">دوره‌های باستانی</span><span class="era-en">Ancient Era</span><span class="era-range">۱٫۲ هزار پیش از میلاد تا ۴۷۶ میلادی</span><span class="era-soon">به‌زودی</span></div>
-          <div class="era soon" style="--ec:#a9c8f5"><span class="era-ic"><img src="images/era-classic.png" alt="دوران کلاسیک"></span><span class="era-dot"></span><span class="era-fa">دوران کلاسیک</span><span class="era-en">Classical Age</span><span class="era-range">۴۷۶ پیش از میلاد تا ۴۷۶ میلادی</span><span class="era-soon">به‌زودی</span></div>
-          <div class="era soon" style="--ec:#c4a3ec"><span class="era-ic"><img src="images/era-medieval.png" alt="دوران میانه"></span><span class="era-dot"></span><span class="era-fa">دوران میانه</span><span class="era-en">Middle Ages</span><span class="era-range">۴۷۶ تا ۱۴۹۲ میلادی</span><span class="era-soon">به‌زودی</span></div>
-          <div class="era soon" style="--ec:#f28a94"><span class="era-ic"><img src="images/era-modern.png" alt="دوران جدید"></span><span class="era-dot"></span><span class="era-fa">دوران جدید</span><span class="era-en">Modern Age</span><span class="era-range">۱۴۹۲ تا ۱۹۴۵ میلادی</span><span class="era-soon">به‌زودی</span></div>
-          <div class="era soon" style="--ec:#8fe3f7"><span class="era-ic"><img src="images/era-contemp.png" alt="دنیای معاصر"></span><span class="era-dot"></span><span class="era-fa">دنیای معاصر</span><span class="era-en">Contemporary Era</span><span class="era-range">۱۹۴۵ تا امروز</span><span class="era-soon">به‌زودی</span></div>
+          <button type="button" class="era active" style="--ec:#ffb347" data-era="پارینه‌سنگی" data-range="۳٫۳ میلیون تا ۱۱٬۷۰۰ سال پیش" data-desc="از نخستین ابزار سنگی تا هنر غار و مهاجرت بزرگ؛ انسان در جهانی یخ‌زده زنده ماند و سراسر زمین را پیمود." data-href="#paleo" aria-label="پارینه‌سنگی"><span class="era-ic"><img src="images/era-paleo.png" alt="پارینه‌سنگی"></span><span class="era-dot"></span><span class="era-fa">پارینه‌سنگی</span><span class="era-en">Paleolithic</span><span class="era-range">۳٫۳ میلیون تا ۱۱٬۷۰۰ سال پیش</span></button>
+          <button type="button" class="era active" style="--ec:#9ed66e" data-era="نوسنگی" data-range="۱۴ هزار سال پیش تا ۳٫۴ هزار پیش از میلاد" data-desc="کشاورزی، اهلی‌کردن جانوران و نخستین روستاها و بناهای بزرگ؛ انسان برای نخستین بار ساکن شد." data-href="#neo" aria-label="نوسنگی"><span class="era-ic"><img src="images/era-neo.png" alt="نوسنگی"></span><span class="era-dot"></span><span class="era-fa">نوسنگی</span><span class="era-en">Neolithic</span><span class="era-range">۱۴ هزار سال پیش تا ۳٫۴ هزار پیش از میلاد</span></button>
+          <button type="button" class="era active" style="--ec:#f0a05a" data-era="عصر برنز" data-range="۴ هزار تا ۱٫۴ هزار پیش از میلاد" data-desc="شهرها، خط و نخستین امپراتوری‌ها؛ از سومر و اوروک تا مصرِ پادشاهی نوین." data-href="#bronze" aria-label="عصر برنز"><span class="era-ic"><img src="images/era-bronze.png" alt="عصر برنز"></span><span class="era-dot"></span><span class="era-fa">عصر برنز</span><span class="era-en">Bronze Age</span><span class="era-range">۴ هزار تا ۱٫۴ هزار پیش از میلاد</span></button>
+          <button type="button" class="era soon" style="--ec:#57d8c9" data-era="دوره‌های باستانی" data-range="۱٫۲ هزار تا ۵۰۰ پیش از میلاد" data-desc="عصر آهن و پادشاهی‌های بزرگ خاور نزدیک؛ آشور و بابلِ نو و در پایان، هخامنشیان." data-href="" aria-label="دوره‌های باستانی"><span class="era-ic"><img src="images/era-ancient.png" alt="دوره‌های باستانی"></span><span class="era-dot"></span><span class="era-fa">دوره‌های باستانی</span><span class="era-en">Ancient Era</span><span class="era-range">۱٫۲ هزار تا ۵۰۰ پیش از میلاد</span><span class="era-soon">به‌زودی</span></button>
+          <button type="button" class="era soon" style="--ec:#a9c8f5" data-era="دوران کلاسیک" data-range="۵۰۰ پیش از میلاد تا ۴۷۶ میلادی" data-desc="یونان و روم؛ فلسفه، دموکراسی و امپراتوری‌های مدیترانه‌ای." data-href="" aria-label="دوران کلاسیک"><span class="era-ic"><img src="images/era-classic.png" alt="دوران کلاسیک"></span><span class="era-dot"></span><span class="era-fa">دوران کلاسیک</span><span class="era-en">Classical Age</span><span class="era-range">۵۰۰ پیش از میلاد تا ۴۷۶ میلادی</span><span class="era-soon">به‌زودی</span></button>
+          <button type="button" class="era soon" style="--ec:#c4a3ec" data-era="دوران میانه" data-range="۴۷۶ تا ۱۴۹۲ میلادی" data-desc="از سقوط روم تا آستانه‌ی رنسانس؛ جهان اسلام، بیزانس و اروپای قرون وسطی." data-href="" aria-label="دوران میانه"><span class="era-ic"><img src="images/era-medieval.png" alt="دوران میانه"></span><span class="era-dot"></span><span class="era-fa">دوران میانه</span><span class="era-en">Middle Ages</span><span class="era-range">۴۷۶ تا ۱۴۹۲ میلادی</span><span class="era-soon">به‌زودی</span></button>
+          <button type="button" class="era soon" style="--ec:#f28a94" data-era="دوران جدید" data-range="۱۴۹۲ تا ۱۹۴۵ میلادی" data-desc="اکتشاف‌های بزرگ، انقلاب علمی و صنعتی و جنگ‌های جهانی." data-href="" aria-label="دوران جدید"><span class="era-ic"><img src="images/era-modern.png" alt="دوران جدید"></span><span class="era-dot"></span><span class="era-fa">دوران جدید</span><span class="era-en">Modern Age</span><span class="era-range">۱۴۹۲ تا ۱۹۴۵ میلادی</span><span class="era-soon">به‌زودی</span></button>
+          <button type="button" class="era soon" style="--ec:#8fe3f7" data-era="دنیای معاصر" data-range="۱۹۴۵ تا امروز" data-desc="از ۱۹۴۵ تا امروز؛ عصر فضا، اینترنت و جهانی‌شدن." data-href="" aria-label="دنیای معاصر"><span class="era-ic"><img src="images/era-contemp.png" alt="دنیای معاصر"></span><span class="era-dot"></span><span class="era-fa">دنیای معاصر</span><span class="era-en">Contemporary Era</span><span class="era-range">۱۹۴۵ تا امروز</span><span class="era-soon">به‌زودی</span></button>
       </div>
-      <span class="era-arrow" aria-hidden="true">‹</span>
+      <button type="button" class="era-arrow" id="eraNext" aria-label="دوره‌های بعدی">‹</button>
+    </div>
+    <div class="era-panel" id="eraPanel" hidden>
+      <div class="era-panel-in">
+        <h3 id="eraPanelTitle"></h3>
+        <p class="era-panel-range" id="eraPanelRange"></p>
+        <p id="eraPanelDesc"></p>
+        <a class="era-panel-go" id="eraPanelGo" href="#paleo">مشاهده‌ی فصل ‹</a>
+      </div>
     </div>
   </div>
 </header>
@@ -312,12 +379,12 @@ footer .mark{color:#ffd98a}
 <section class="feat" id="feat">
   <div class="wrap">
     <div class="feat-grid">
-      <a class="fcard f-amber reveal" href="three-kings/">
+      <a class="fcard f-amber reveal" href="hatshepsut/">
         <img loading="eager" src="images/feat-egypt.jpg" alt="اهرام مصر و نیل در غروب">
         <span class="fcard-in">
-          <span class="k">آخرین روایت‌ها<small>Latest Stories</small></span>
-          <h3>سه پادشاه</h3>
-          <p>از نیل تا فرات — مصر امپراتوری می‌شود؛ آمنحوتپ، تحوتموس اول و تحوتموس دوم.</p>
+          <span class="k">تازه‌ترین گزارش<small>Latest Report</small></span>
+          <h3>هتشپسوت</h3>
+          <p>زنی که فرعون شد — داستان کامل، با منابع و مستندات موزه‌ای.</p>
           <span class="go">مطالعه‌ی گزارش ‹</span>
         </span>
       </a>
@@ -343,10 +410,10 @@ footer .mark{color:#ffd98a}
   </div>
 </section>
 
-<div class="strip" id="about">
+<div class="strip">
   <div class="strip-in">
     <div class="st-teal">دانش معتبر تاریخی<small>Based on Reliable Sources</small></div>
-    <div class="st-green">دسترسی دوزبانه<small>Bilingual Content</small></div>
+    <div class="st-green">روایت فارسی، زیرنویس انگلیسی<small>Persian Narration · English Subtitles</small></div>
     <div class="mark">◆ یه روز در گذشته ◆<small>A Day in the Past</small></div>
     <div class="st-violet">محتوای غنی و جامع<small>Rich Content</small></div>
     <div class="st-rose">با ما همراه باشید<small>Join Our Journey</small></div>
@@ -360,20 +427,20 @@ footer .mark{color:#ffd98a}
         <span class="season-label">فصل ۱</span>
         <h2>پارینه‌سنگی</h2>
         <p class="season-tag">غار، سنگ، مه و آتش — از نخستین سنگ تا نخستین شکار</p>
-        <p class="season-range">۲٫۵ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش</p>
+        <p class="season-range">~۳٫۳ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش</p>
         <span class="head-rule"><i></i><b>◆</b><i></i></span>
       </header>
       <div class="grid">
-        <a class="card reveal" href="paleo-intro/" data-kw="مقدمه — معرفی فصل نمای کلی فصل پارینه‌سنگی پارینه‌سنگی ۲٫۵ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش"><span class="card-media"><img src="images/card-paleo-intro.jpg" alt="مقدمه — معرفی فصل" loading="lazy"><span class="card-shade"></span><span class="card-num">م</span></span><span class="card-body"><span class="card-date">۲٫۵ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش</span><h3>مقدمه — معرفی فصل</h3><span class="card-sub">نمای کلی فصل پارینه‌سنگی</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="paleo-ep1/" data-kw="ابزار سنگی نخستین ابزارهای انسان پارینه‌سنگی ~۳٫۳ میلیون سال پیش"><span class="card-media"><img src="images/card-paleo-1.jpg" alt="ابزار سنگی" loading="lazy"><span class="card-shade"></span><span class="card-num">۱</span></span><span class="card-body"><span class="card-date">~۳٫۳ میلیون سال پیش</span><h3>ابزار سنگی</h3><span class="card-sub">نخستین ابزارهای انسان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="paleo-ep2/" data-kw="آتش تسخیر آتش پارینه‌سنگی ~۱ میلیون سال پیش"><span class="card-media"><img src="images/card-paleo-2.jpg" alt="آتش" loading="lazy"><span class="card-shade"></span><span class="card-num">۲</span></span><span class="card-body"><span class="card-date">~۱ میلیون سال پیش</span><h3>آتش</h3><span class="card-sub">تسخیر آتش</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="paleo-ep3/" data-kw="شکار ماموت شکار بزرگ‌ترین جانور عصر یخبندان پارینه‌سنگی ~۴۵٬۰۰۰ سال پیش"><span class="card-media"><img src="images/card-paleo-3.jpg" alt="شکار ماموت" loading="lazy"><span class="card-shade"></span><span class="card-num">۳</span></span><span class="card-body"><span class="card-date">~۴۵٬۰۰۰ سال پیش</span><h3>شکار ماموت</h3><span class="card-sub">شکار بزرگ‌ترین جانور عصر یخبندان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="paleo-ep4/" data-kw="نئاندرتال‌ها در برابر انسان خردمند برخورد دو انسان پارینه‌سنگی ~۴۵٬۰۰۰ سال پیش"><span class="card-media"><img src="images/card-paleo-4.jpg" alt="نئاندرتال‌ها در برابر انسان خردمند" loading="lazy"><span class="card-shade"></span><span class="card-num">۴</span></span><span class="card-body"><span class="card-date">~۴۵٬۰۰۰ سال پیش</span><h3>نئاندرتال‌ها در برابر انسان خردمند</h3><span class="card-sub">برخورد دو انسان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="paleo-ep5/" data-kw="هنر غار نخستین نقاشی‌های انسان پارینه‌سنگی ~۵۱٬۲۰۰ سال پیش"><span class="card-media"><img src="images/card-paleo-5.jpg" alt="هنر غار" loading="lazy"><span class="card-shade"></span><span class="card-num">۵</span></span><span class="card-body"><span class="card-date">~۵۱٬۲۰۰ سال پیش</span><h3>هنر غار</h3><span class="card-sub">نخستین نقاشی‌های انسان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="paleo-ep6/" data-kw="تدفین نخستین آیین‌های خاکسپاری پارینه‌سنگی ~۱۰۰٬۰۰۰ سال پیش"><span class="card-media"><img src="images/card-paleo-6.jpg" alt="تدفین" loading="lazy"><span class="card-shade"></span><span class="card-num">۶</span></span><span class="card-body"><span class="card-date">~۱۰۰٬۰۰۰ سال پیش</span><h3>تدفین</h3><span class="card-sub">نخستین آیین‌های خاکسپاری</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="paleo-ep7/" data-kw="مهاجرت بزرگ سفر انسان به سراسر جهان پارینه‌سنگی ~۷۰٬۰۰۰ سال پیش"><span class="card-media"><img src="images/card-paleo-7.jpg" alt="مهاجرت بزرگ" loading="lazy"><span class="card-shade"></span><span class="card-num">۷</span></span><span class="card-body"><span class="card-date">~۷۰٬۰۰۰ سال پیش</span><h3>مهاجرت بزرگ</h3><span class="card-sub">سفر انسان به سراسر جهان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="paleo-ep8/" data-kw="زبان از اشاره تا سخن پارینه‌سنگی پارینه‌سنگی پسین"><span class="card-media"><img src="images/card-paleo-8.jpg" alt="زبان" loading="lazy"><span class="card-shade"></span><span class="card-num">۸</span></span><span class="card-body"><span class="card-date">پارینه‌سنگی پسین</span><h3>زبان</h3><span class="card-sub">از اشاره تا سخن</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="paleo-ep9/" data-kw="ماهیگیری ماهیگیری و ابزارهای استخوانی پارینه‌سنگی ~۴۲٬۰۰۰ سال پیش"><span class="card-media"><img src="images/card-paleo-9.jpg" alt="ماهیگیری" loading="lazy"><span class="card-shade"></span><span class="card-num">۹</span></span><span class="card-body"><span class="card-date">~۴۲٬۰۰۰ سال پیش</span><h3>ماهیگیری</h3><span class="card-sub">ماهیگیری و ابزارهای استخوانی</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
+        <a class="card reveal" href="paleo-intro/" data-kw="مقدمه — معرفی فصل نمای کلی فصل پارینه‌سنگی پارینه‌سنگی ~۳٫۳ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش introduction paleolithic"><span class="card-media"><img src="images/card-paleo-intro.jpg" alt="مقدمه — معرفی فصل" loading="lazy"><span class="card-shade"></span><span class="card-num">م</span></span><span class="card-body"><span class="card-date">~۳٫۳ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش</span><h3>مقدمه — معرفی فصل</h3><span class="card-sub">نمای کلی فصل پارینه‌سنگی</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
+        <a class="card reveal" href="paleo-ep1/" data-kw="ابزار سنگی نخستین ابزارهای انسان پارینه‌سنگی ~۳٫۳ میلیون سال پیش stone tools oldowan"><span class="card-media"><img src="images/card-paleo-1.jpg" alt="ابزار سنگی" loading="lazy"><span class="card-shade"></span><span class="card-num">۱</span></span><span class="card-body"><span class="card-date">~۳٫۳ میلیون سال پیش</span><h3>ابزار سنگی</h3><span class="card-sub">نخستین ابزارهای انسان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
+        <a class="card reveal" href="paleo-ep2/" data-kw="آتش تسخیر آتش پارینه‌سنگی ~۱ میلیون سال پیش fire"><span class="card-media"><img src="images/card-paleo-2.jpg" alt="آتش" loading="lazy"><span class="card-shade"></span><span class="card-num">۲</span></span><span class="card-body"><span class="card-date">~۱ میلیون سال پیش</span><h3>آتش</h3><span class="card-sub">تسخیر آتش</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
+        <a class="card reveal" href="paleo-ep3/" data-kw="شکار ماموت شکار بزرگ‌ترین جانور عصر یخبندان پارینه‌سنگی ~۴۵٬۰۰۰ سال پیش mammoth hunt"><span class="card-media"><img src="images/card-paleo-3.jpg" alt="شکار ماموت" loading="lazy"><span class="card-shade"></span><span class="card-num">۳</span></span><span class="card-body"><span class="card-date">~۴۵٬۰۰۰ سال پیش</span><h3>شکار ماموت</h3><span class="card-sub">شکار بزرگ‌ترین جانور عصر یخبندان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
+        <a class="card reveal" href="paleo-ep4/" data-kw="نئاندرتال‌ها در برابر انسان خردمند برخورد دو انسان پارینه‌سنگی ~۴۵٬۰۰۰ سال پیش neanderthal homo sapiens"><span class="card-media"><img src="images/card-paleo-4.jpg" alt="نئاندرتال‌ها در برابر انسان خردمند" loading="lazy"><span class="card-shade"></span><span class="card-num">۴</span></span><span class="card-body"><span class="card-date">~۴۵٬۰۰۰ سال پیش</span><h3>نئاندرتال‌ها در برابر انسان خردمند</h3><span class="card-sub">برخورد دو انسان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
+        <a class="card reveal" href="paleo-ep5/" data-kw="هنر غار نخستین نقاشی‌های انسان پارینه‌سنگی ~۵۱٬۲۰۰ سال پیش cave art"><span class="card-media"><img src="images/card-paleo-5.jpg" alt="هنر غار" loading="lazy"><span class="card-shade"></span><span class="card-num">۵</span></span><span class="card-body"><span class="card-date">~۵۱٬۲۰۰ سال پیش</span><h3>هنر غار</h3><span class="card-sub">نخستین نقاشی‌های انسان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
+        <a class="card reveal" href="paleo-ep6/" data-kw="تدفین نخستین آیین‌های خاکسپاری پارینه‌سنگی ~۱۰۰٬۰۰۰ سال پیش burial"><span class="card-media"><img src="images/card-paleo-6.jpg" alt="تدفین" loading="lazy"><span class="card-shade"></span><span class="card-num">۶</span></span><span class="card-body"><span class="card-date">~۱۰۰٬۰۰۰ سال پیش</span><h3>تدفین</h3><span class="card-sub">نخستین آیین‌های خاکسپاری</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
+        <a class="card reveal" href="paleo-ep7/" data-kw="مهاجرت بزرگ سفر انسان به سراسر جهان پارینه‌سنگی ~۷۰٬۰۰۰ سال پیش migration"><span class="card-media"><img src="images/card-paleo-7.jpg" alt="مهاجرت بزرگ" loading="lazy"><span class="card-shade"></span><span class="card-num">۷</span></span><span class="card-body"><span class="card-date">~۷۰٬۰۰۰ سال پیش</span><h3>مهاجرت بزرگ</h3><span class="card-sub">سفر انسان به سراسر جهان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
+        <a class="card reveal" href="paleo-ep8/" data-kw="زبان از اشاره تا سخن پارینه‌سنگی پارینه‌سنگی پسین language"><span class="card-media"><img src="images/card-paleo-8.jpg" alt="زبان" loading="lazy"><span class="card-shade"></span><span class="card-num">۸</span></span><span class="card-body"><span class="card-date">پارینه‌سنگی پسین</span><h3>زبان</h3><span class="card-sub">از اشاره تا سخن</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
+        <a class="card reveal" href="paleo-ep9/" data-kw="ماهیگیری ماهیگیری و ابزارهای استخوانی پارینه‌سنگی ~۴۲٬۰۰۰ سال پیش fishing"><span class="card-media"><img src="images/card-paleo-9.jpg" alt="ماهیگیری" loading="lazy"><span class="card-shade"></span><span class="card-num">۹</span></span><span class="card-body"><span class="card-date">~۴۲٬۰۰۰ سال پیش</span><h3>ماهیگیری</h3><span class="card-sub">ماهیگیری و ابزارهای استخوانی</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
       </div>
     </div>
   </section>
@@ -387,16 +454,16 @@ footer .mark{color:#ffd98a}
         <span class="head-rule"><i></i><b>◆</b><i></i></span>
       </header>
       <div class="grid">
-        <a class="card reveal" href="neolithic-ep1/" data-kw="یخ‌ها عقب می‌نشینند از پایان عصر یخبندان تا ناتوفی‌ها نوسنگی ~۱۴٬۰۰۰ سال پیش"><span class="card-media"><img src="images/card-neo-1.jpg" alt="یخ‌ها عقب می‌نشینند" loading="lazy"><span class="card-shade"></span><span class="card-num">۱</span></span><span class="card-body"><span class="card-date">~۱۴٬۰۰۰ سال پیش</span><h3>یخ‌ها عقب می‌نشینند</h3><span class="card-sub">از پایان عصر یخبندان تا ناتوفی‌ها</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <div class="card soon reveal" data-kw="نخستین بناهای بزرگ گوبکلی‌تپه و اریحا نوسنگی ~۹٬۶۰۰ پیش از میلاد"><span class="card-media"><img src="images/card-neo-2.jpg" alt="نخستین بناهای بزرگ" loading="lazy"><span class="card-shade"></span><span class="card-num">۲</span></span><span class="card-body"><span class="card-date">~۹٬۶۰۰ پیش از میلاد</span><h3>نخستین بناهای بزرگ</h3><span class="card-sub">گوبکلی‌تپه و اریحا</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="دانه‌هایی که ماندند از برداشت غلات وحشی تا هشت گیاه بنیان‌گذار نوسنگی ~۹٬۵۰۰ پیش از میلاد"><span class="card-media"><img src="images/card-neo-3.jpg" alt="دانه‌هایی که ماندند" loading="lazy"><span class="card-shade"></span><span class="card-num">۳</span></span><span class="card-body"><span class="card-date">~۹٬۵۰۰ پیش از میلاد</span><h3>دانه‌هایی که ماندند</h3><span class="card-sub">از برداشت غلات وحشی تا هشت گیاه بنیان‌گذار</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="نخستین گله‌ها سگ نخست آمد — همراه، نه دام نوسنگی ~۱۱٬۰۰۰ سال پیش"><span class="card-media"><img src="images/card-neo-4.jpg" alt="نخستین گله‌ها" loading="lazy"><span class="card-shade"></span><span class="card-num">۴</span></span><span class="card-body"><span class="card-date">~۱۱٬۰۰۰ سال پیش</span><h3>نخستین گله‌ها</h3><span class="card-sub">سگ نخست آمد — همراه، نه دام</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="نخستین روستاها از خانه‌ی گرد تا شهری بدون خیابان نوسنگی ~۸٬۸۰۰ پیش از میلاد"><span class="card-media"><img src="images/card-neo-5.jpg" alt="نخستین روستاها" loading="lazy"><span class="card-shade"></span><span class="card-num">۵</span></span><span class="card-body"><span class="card-date">~۸٬۸۰۰ پیش از میلاد</span><h3>نخستین روستاها</h3><span class="card-sub">از خانه‌ی گرد تا شهری بدون خیابان</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="پیچیدگی مراکز مستقل کشاورزی در سراسر جهان نوسنگی ~۹٬۰۰۰–۷٬۰۰۰ پیش از میلاد"><span class="card-media"><img src="images/card-neo-6.jpg" alt="پیچیدگی" loading="lazy"><span class="card-shade"></span><span class="card-num">۶</span></span><span class="card-body"><span class="card-date">~۹٬۰۰۰–۷٬۰۰۰ پیش از میلاد</span><h3>پیچیدگی</h3><span class="card-sub">مراکز مستقل کشاورزی در سراسر جهان</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="جعبه‌ابزار سفال و ابزارهای تازه نوسنگی ~۷٬۰۰۰ پیش از میلاد"><span class="card-media"><img src="images/card-neo-7.jpg" alt="جعبه‌ابزار" loading="lazy"><span class="card-shade"></span><span class="card-num">۷</span></span><span class="card-body"><span class="card-date">~۷٬۰۰۰ پیش از میلاد</span><h3>جعبه‌ابزار</h3><span class="card-sub">سفال و ابزارهای تازه</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="نوسنگی پسین — به‌سوی برنز مگالیت‌ها و نخستین شهرها نوسنگی ~۵٬۰۰۰–۳٬۴۰۰ پیش از میلاد"><span class="card-media"><img src="images/card-neo-8.jpg" alt="نوسنگی پسین — به‌سوی برنز" loading="lazy"><span class="card-shade"></span><span class="card-num">۸</span></span><span class="card-body"><span class="card-date">~۵٬۰۰۰–۳٬۴۰۰ پیش از میلاد</span><h3>نوسنگی پسین — به‌سوی برنز</h3><span class="card-sub">مگالیت‌ها و نخستین شهرها</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="صحرا سبز وقتی صحرا سبز بود نوسنگی ~۹٬۰۰۰–۵٬۰۰۰ پیش از میلاد"><span class="card-media"><img src="images/card-neo-9.jpg" alt="صحرا سبز" loading="lazy"><span class="card-shade"></span><span class="card-num">۹</span></span><span class="card-body"><span class="card-date">~۹٬۰۰۰–۵٬۰۰۰ پیش از میلاد</span><h3>صحرا سبز</h3><span class="card-sub">وقتی صحرا سبز بود</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="کشاورزی به غرب می‌آید کشاورزی به اروپا می‌رسد نوسنگی ~۷٬۰۰۰ پیش از میلاد"><span class="card-media"><img src="images/card-neo-10.jpg" alt="کشاورزی به غرب می‌آید" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۰</span></span><span class="card-body"><span class="card-date">~۷٬۰۰۰ پیش از میلاد</span><h3>کشاورزی به غرب می‌آید</h3><span class="card-sub">کشاورزی به اروپا می‌رسد</span><span class="pill soon">به‌زودی</span></span></div>
+        <a class="card reveal" href="neolithic-ep1/" data-kw="یخ‌ها عقب می‌نشینند از پایان عصر یخبندان تا ناتوفی‌ها نوسنگی ~۱۴٬۰۰۰ سال پیش ice age natufian"><span class="card-media"><img src="images/card-neo-1.jpg" alt="یخ‌ها عقب می‌نشینند" loading="lazy"><span class="card-shade"></span><span class="card-num">۱</span></span><span class="card-body"><span class="card-date">~۱۴٬۰۰۰ سال پیش</span><h3>یخ‌ها عقب می‌نشینند</h3><span class="card-sub">از پایان عصر یخبندان تا ناتوفی‌ها</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
+        <div class="card soon reveal" data-kw="نخستین بناهای بزرگ گوبکلی‌تپه و اریحا نوسنگی ~۹٬۶۰۰ پیش از میلاد gobekli tepe jericho"><span class="card-media"><img src="images/card-neo-2.jpg" alt="نخستین بناهای بزرگ" loading="lazy"><span class="card-shade"></span><span class="card-num">۲</span></span><span class="card-body"><span class="card-date">~۹٬۶۰۰ پیش از میلاد</span><h3>نخستین بناهای بزرگ</h3><span class="card-sub">گوبکلی‌تپه و اریحا</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="دانه‌هایی که ماندند از برداشت غلات وحشی تا هشت گیاه بنیان‌گذار نوسنگی ~۹٬۵۰۰ پیش از میلاد farming wheat"><span class="card-media"><img src="images/card-neo-3.jpg" alt="دانه‌هایی که ماندند" loading="lazy"><span class="card-shade"></span><span class="card-num">۳</span></span><span class="card-body"><span class="card-date">~۹٬۵۰۰ پیش از میلاد</span><h3>دانه‌هایی که ماندند</h3><span class="card-sub">از برداشت غلات وحشی تا هشت گیاه بنیان‌گذار</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="نخستین گله‌ها سگ نخست آمد — همراه، نه دام نوسنگی ~۱۱٬۰۰۰ سال پیش domestication dog sheep goat"><span class="card-media"><img src="images/card-neo-4.jpg" alt="نخستین گله‌ها" loading="lazy"><span class="card-shade"></span><span class="card-num">۴</span></span><span class="card-body"><span class="card-date">~۱۱٬۰۰۰ سال پیش</span><h3>نخستین گله‌ها</h3><span class="card-sub">سگ نخست آمد — همراه، نه دام</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="نخستین روستاها از خانه‌ی گرد تا شهری بدون خیابان نوسنگی ~۸٬۸۰۰ پیش از میلاد villages catalhoyuk"><span class="card-media"><img src="images/card-neo-5.jpg" alt="نخستین روستاها" loading="lazy"><span class="card-shade"></span><span class="card-num">۵</span></span><span class="card-body"><span class="card-date">~۸٬۸۰۰ پیش از میلاد</span><h3>نخستین روستاها</h3><span class="card-sub">از خانه‌ی گرد تا شهری بدون خیابان</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="پیچیدگی مراکز مستقل کشاورزی در سراسر جهان نوسنگی ~۹٬۰۰۰–۷٬۰۰۰ پیش از میلاد agriculture centers"><span class="card-media"><img src="images/card-neo-6.jpg" alt="پیچیدگی" loading="lazy"><span class="card-shade"></span><span class="card-num">۶</span></span><span class="card-body"><span class="card-date">~۹٬۰۰۰–۷٬۰۰۰ پیش از میلاد</span><h3>پیچیدگی</h3><span class="card-sub">مراکز مستقل کشاورزی در سراسر جهان</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="جعبه‌ابزار سفال و ابزارهای تازه نوسنگی ~۷٬۰۰۰ پیش از میلاد pottery tools"><span class="card-media"><img src="images/card-neo-7.jpg" alt="جعبه‌ابزار" loading="lazy"><span class="card-shade"></span><span class="card-num">۷</span></span><span class="card-body"><span class="card-date">~۷٬۰۰۰ پیش از میلاد</span><h3>جعبه‌ابزار</h3><span class="card-sub">سفال و ابزارهای تازه</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="نوسنگی پسین — به‌سوی برنز مگالیت‌ها و نخستین شهرها نوسنگی ~۵٬۰۰۰–۳٬۴۰۰ پیش از میلاد megaliths late neolithic"><span class="card-media"><img src="images/card-neo-8.jpg" alt="نوسنگی پسین — به‌سوی برنز" loading="lazy"><span class="card-shade"></span><span class="card-num">۸</span></span><span class="card-body"><span class="card-date">~۵٬۰۰۰–۳٬۴۰۰ پیش از میلاد</span><h3>نوسنگی پسین — به‌سوی برنز</h3><span class="card-sub">مگالیت‌ها و نخستین شهرها</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="صحرا سبز وقتی صحرا سبز بود نوسنگی ~۹٬۰۰۰–۵٬۰۰۰ پیش از میلاد green sahara"><span class="card-media"><img src="images/card-neo-9.jpg" alt="صحرا سبز" loading="lazy"><span class="card-shade"></span><span class="card-num">۹</span></span><span class="card-body"><span class="card-date">~۹٬۰۰۰–۵٬۰۰۰ پیش از میلاد</span><h3>صحرا سبز</h3><span class="card-sub">وقتی صحرا سبز بود</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="کشاورزی به غرب می‌آید کشاورزی به اروپا می‌رسد نوسنگی ~۷٬۰۰۰ پیش از میلاد farming europe"><span class="card-media"><img src="images/card-neo-10.jpg" alt="کشاورزی به غرب می‌آید" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۰</span></span><span class="card-body"><span class="card-date">~۷٬۰۰۰ پیش از میلاد</span><h3>کشاورزی به غرب می‌آید</h3><span class="card-sub">کشاورزی به اروپا می‌رسد</span><span class="pill soon">به‌زودی</span></span></div>
       </div>
     </div>
   </section>
@@ -410,23 +477,23 @@ footer .mark{color:#ffd98a}
         <span class="head-rule"><i></i><b>◆</b><i></i></span>
       </header>
       <div class="grid">
-        <div class="card soon reveal" data-kw="سومر نخستین شهرها برنز ~۴٬۰۰۰ پیش از میلاد"><span class="card-media"><img src="images/card-bronze-1.jpg" alt="سومر" loading="lazy"><span class="card-shade"></span><span class="card-num">۱</span></span><span class="card-body"><span class="card-date">~۴٬۰۰۰ پیش از میلاد</span><h3>سومر</h3><span class="card-sub">نخستین شهرها</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="اوروک نخستین شهر بزرگ برنز ~۳٬۵۰۰ پیش از میلاد"><span class="card-media"><img src="images/card-bronze-2.jpg" alt="اوروک" loading="lazy"><span class="card-shade"></span><span class="card-num">۲</span></span><span class="card-body"><span class="card-date">~۳٬۵۰۰ پیش از میلاد</span><h3>اوروک</h3><span class="card-sub">نخستین شهر بزرگ</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="چرخ و تجارت از چرخ سفال تا کاروان‌های بازرگانی برنز ~۳٬۵۰۰ پیش از میلاد"><span class="card-media"><img src="images/card-bronze-3.jpg" alt="چرخ و تجارت" loading="lazy"><span class="card-shade"></span><span class="card-num">۳</span></span><span class="card-body"><span class="card-date">~۳٬۵۰۰ پیش از میلاد</span><h3>چرخ و تجارت</h3><span class="card-sub">از چرخ سفال تا کاروان‌های بازرگانی</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="برنز فلز برنز برنز ~۳٬۳۰۰ پیش از میلاد"><span class="card-media"><img src="images/card-bronze-4.jpg" alt="برنز" loading="lazy"><span class="card-shade"></span><span class="card-num">۴</span></span><span class="card-body"><span class="card-date">~۳٬۳۰۰ پیش از میلاد</span><h3>برنز</h3><span class="card-sub">فلز برنز</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="گیلگمش پادشاه اوروک برنز ~۲٬۷۰۰ پیش از میلاد"><span class="card-media"><img src="images/card-bronze-5.jpg" alt="گیلگمش" loading="lazy"><span class="card-shade"></span><span class="card-num">۵</span></span><span class="card-body"><span class="card-date">~۲٬۷۰۰ پیش از میلاد</span><h3>گیلگمش</h3><span class="card-sub">پادشاه اوروک</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="مقبره‌های سلطنتی اور گنجینه‌های اور برنز ~۲٬۶۰۰ پیش از میلاد"><span class="card-media"><img src="images/card-bronze-6.jpg" alt="مقبره‌های سلطنتی اور" loading="lazy"><span class="card-shade"></span><span class="card-num">۶</span></span><span class="card-body"><span class="card-date">~۲٬۶۰۰ پیش از میلاد</span><h3>مقبره‌های سلطنتی اور</h3><span class="card-sub">گنجینه‌های اور</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="شهر سوخته قسمت ویژه برنز ~۳٬۲۰۰–۱٬۸۰۰ پیش از میلاد"><span class="card-media"><img src="images/card-bronze-special.jpg" alt="شهر سوخته" loading="lazy"><span class="card-shade"></span><span class="card-num">ویژه</span></span><span class="card-body"><span class="card-date">~۳٬۲۰۰–۱٬۸۰۰ پیش از میلاد</span><h3>شهر سوخته</h3><span class="card-sub">قسمت ویژه</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="سارگون نخستین امپراتوری برنز ~۲٬۳۳۴ پیش از میلاد"><span class="card-media"><img src="images/card-bronze-7.jpg" alt="سارگون" loading="lazy"><span class="card-shade"></span><span class="card-num">۷</span></span><span class="card-body"><span class="card-date">~۲٬۳۳۴ پیش از میلاد</span><h3>سارگون</h3><span class="card-sub">نخستین امپراتوری</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="اور-نامو بازسازی سومر برنز ~۲٬۱۱۲ پیش از میلاد"><span class="card-media"><img src="images/card-bronze-8.jpg" alt="اور-نامو" loading="lazy"><span class="card-shade"></span><span class="card-num">۸</span></span><span class="card-body"><span class="card-date">~۲٬۱۱۲ پیش از میلاد</span><h3>اور-نامو</h3><span class="card-sub">بازسازی سومر</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="سقوط اور پایان یک دوران برنز ~۲٬۰۰۴ پیش از میلاد"><span class="card-media"><img src="images/card-bronze-9.jpg" alt="سقوط اور" loading="lazy"><span class="card-shade"></span><span class="card-num">۹</span></span><span class="card-body"><span class="card-date">~۲٬۰۰۴ پیش از میلاد</span><h3>سقوط اور</h3><span class="card-sub">پایان یک دوران</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="ایسین-لارسا پس از سقوط اور برنز ~۲٬۰۰۰–۱۷۶۳ پیش از میلاد"><span class="card-media"><img src="images/card-bronze-10.jpg" alt="ایسین-لارسا" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۰</span></span><span class="card-body"><span class="card-date">~۲٬۰۰۰–۱۷۶۳ پیش از میلاد</span><h3>ایسین-لارسا</h3><span class="card-sub">پس از سقوط اور</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="حمورابی قدرت از راه قانون برنز ۱۷۹۲–۱۷۵۰ پیش از میلاد"><span class="card-media"><img src="images/card-bronze-11.jpg" alt="حمورابی" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۱</span></span><span class="card-body"><span class="card-date">۱۷۹۲–۱۷۵۰ پیش از میلاد</span><h3>حمورابی</h3><span class="card-sub">قدرت از راه قانون</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="سامسو-ایلونا امپراتوری پس از حمورابی برنز ۱۷۴۹–۱۷۱۲ پیش از میلاد"><span class="card-media"><img src="images/card-bronze-12.jpg" alt="سامسو-ایلونا" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۲</span></span><span class="card-body"><span class="card-date">۱۷۴۹–۱۷۱۲ پیش از میلاد</span><h3>سامسو-ایلونا</h3><span class="card-sub">امپراتوری پس از حمورابی</span><span class="pill soon">به‌زودی</span></span></div>
-        <div class="card soon reveal" data-kw="آزادی مصر احمس و آزادی مصر برنز ~۱۵۵۰ پیش از میلاد"><span class="card-media"><img src="images/card-bronze-13.jpg" alt="آزادی مصر" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۳</span></span><span class="card-body"><span class="card-date">~۱۵۵۰ پیش از میلاد</span><h3>آزادی مصر</h3><span class="card-sub">احمس و آزادی مصر</span><span class="pill soon">به‌زودی</span></span></div>
-        <a class="card reveal" href="three-kings/" data-kw="سه پادشاه آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود برنز ~۱۵۲۵–۱۴۷۹ پیش از میلاد"><span class="card-media"><img src="images/card-bronze-14-kings.jpg" alt="سه پادشاه" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۴</span></span><span class="card-body"><span class="card-date">~۱۵۲۵–۱۴۷۹ پیش از میلاد</span><h3>سه پادشاه</h3><span class="card-sub">آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <a class="card reveal" href="hatshepsut/" data-kw="هتشپسوت زنی که فرعون شد — داستان کامل، با منابع و جزئیات برنز ۱۴۷۹–۱۴۵۸ پیش از میلاد"><span class="card-media"><img src="images/card-bronze-14.jpg" alt="هتشپسوت" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۵</span></span><span class="card-body"><span class="card-date">۱۴۷۹–۱۴۵۸ پیش از میلاد</span><h3>هتشپسوت</h3><span class="card-sub">زنی که فرعون شد — داستان کامل، با منابع و جزئیات</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
-        <div class="card soon reveal" data-kw="تحوتموس سوم پادشاهی که با جنگ امپراتوری را ساخت برنز ۱۴۷۹–۱۴۲۵ پیش از میلاد"><span class="card-media"><img src="images/card-bronze-16.jpg" alt="تحوتموس سوم" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۶</span></span><span class="card-body"><span class="card-date">۱۴۷۹–۱۴۲۵ پیش از میلاد</span><h3>تحوتموس سوم</h3><span class="card-sub">پادشاهی که با جنگ امپراتوری را ساخت</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="سومر نخستین شهرها برنز ~۴٬۰۰۰ پیش از میلاد sumer"><span class="card-media"><img src="images/card-bronze-1.jpg" alt="سومر" loading="lazy"><span class="card-shade"></span><span class="card-num">۱</span></span><span class="card-body"><span class="card-date">~۴٬۰۰۰ پیش از میلاد</span><h3>سومر</h3><span class="card-sub">نخستین شهرها</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="اوروک نخستین شهر بزرگ برنز ~۳٬۵۰۰ پیش از میلاد uruk"><span class="card-media"><img src="images/card-bronze-2.jpg" alt="اوروک" loading="lazy"><span class="card-shade"></span><span class="card-num">۲</span></span><span class="card-body"><span class="card-date">~۳٬۵۰۰ پیش از میلاد</span><h3>اوروک</h3><span class="card-sub">نخستین شهر بزرگ</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="چرخ و تجارت از چرخ سفال تا کاروان‌های بازرگانی برنز ~۳٬۵۰۰ پیش از میلاد wheel trade"><span class="card-media"><img src="images/card-bronze-3.jpg" alt="چرخ و تجارت" loading="lazy"><span class="card-shade"></span><span class="card-num">۳</span></span><span class="card-body"><span class="card-date">~۳٬۵۰۰ پیش از میلاد</span><h3>چرخ و تجارت</h3><span class="card-sub">از چرخ سفال تا کاروان‌های بازرگانی</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="برنز فلز برنز برنز ~۳٬۳۰۰ پیش از میلاد bronze"><span class="card-media"><img src="images/card-bronze-4.jpg" alt="برنز" loading="lazy"><span class="card-shade"></span><span class="card-num">۴</span></span><span class="card-body"><span class="card-date">~۳٬۳۰۰ پیش از میلاد</span><h3>برنز</h3><span class="card-sub">فلز برنز</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="گیلگمش پادشاه اوروک برنز ~۲٬۷۰۰ پیش از میلاد gilgamesh"><span class="card-media"><img src="images/card-bronze-5.jpg" alt="گیلگمش" loading="lazy"><span class="card-shade"></span><span class="card-num">۵</span></span><span class="card-body"><span class="card-date">~۲٬۷۰۰ پیش از میلاد</span><h3>گیلگمش</h3><span class="card-sub">پادشاه اوروک</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="مقبره‌های سلطنتی اور گنجینه‌های اور برنز ~۲٬۶۰۰ پیش از میلاد royal tombs ur"><span class="card-media"><img src="images/card-bronze-6.jpg" alt="مقبره‌های سلطنتی اور" loading="lazy"><span class="card-shade"></span><span class="card-num">۶</span></span><span class="card-body"><span class="card-date">~۲٬۶۰۰ پیش از میلاد</span><h3>مقبره‌های سلطنتی اور</h3><span class="card-sub">گنجینه‌های اور</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="شهر سوخته قسمت ویژه برنز ~۳٬۲۰۰–۱٬۸۰۰ پیش از میلاد shahr-e sukhteh burned city"><span class="card-media"><img src="images/card-bronze-special.jpg" alt="شهر سوخته" loading="lazy"><span class="card-shade"></span><span class="card-num">ویژه</span></span><span class="card-body"><span class="card-date">~۳٬۲۰۰–۱٬۸۰۰ پیش از میلاد</span><h3>شهر سوخته</h3><span class="card-sub">قسمت ویژه</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="سارگون نخستین امپراتوری برنز ~۲٬۳۳۴ پیش از میلاد sargon akkad empire"><span class="card-media"><img src="images/card-bronze-7.jpg" alt="سارگون" loading="lazy"><span class="card-shade"></span><span class="card-num">۷</span></span><span class="card-body"><span class="card-date">~۲٬۳۳۴ پیش از میلاد</span><h3>سارگون</h3><span class="card-sub">نخستین امپراتوری</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="اور-نامو بازسازی سومر برنز ~۲٬۱۱۲ پیش از میلاد ur-nammu ziggurat"><span class="card-media"><img src="images/card-bronze-8.jpg" alt="اور-نامو" loading="lazy"><span class="card-shade"></span><span class="card-num">۸</span></span><span class="card-body"><span class="card-date">~۲٬۱۱۲ پیش از میلاد</span><h3>اور-نامو</h3><span class="card-sub">بازسازی سومر</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="سقوط اور پایان یک دوران برنز ~۲٬۰۰۴ پیش از میلاد fall of ur"><span class="card-media"><img src="images/card-bronze-9.jpg" alt="سقوط اور" loading="lazy"><span class="card-shade"></span><span class="card-num">۹</span></span><span class="card-body"><span class="card-date">~۲٬۰۰۴ پیش از میلاد</span><h3>سقوط اور</h3><span class="card-sub">پایان یک دوران</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="ایسین-لارسا پس از سقوط اور برنز ~۲٬۰۰۰–۱۷۶۳ پیش از میلاد isin larsa"><span class="card-media"><img src="images/card-bronze-10.jpg" alt="ایسین-لارسا" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۰</span></span><span class="card-body"><span class="card-date">~۲٬۰۰۰–۱۷۶۳ پیش از میلاد</span><h3>ایسین-لارسا</h3><span class="card-sub">پس از سقوط اور</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="حمورابی قدرت از راه قانون برنز ۱۷۹۲–۱۷۵۰ پیش از میلاد hammurabi law babylon"><span class="card-media"><img src="images/card-bronze-11.jpg" alt="حمورابی" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۱</span></span><span class="card-body"><span class="card-date">۱۷۹۲–۱۷۵۰ پیش از میلاد</span><h3>حمورابی</h3><span class="card-sub">قدرت از راه قانون</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="سامسو-ایلونا امپراتوری پس از حمورابی برنز ۱۷۴۹–۱۷۱۲ پیش از میلاد samsu-iluna"><span class="card-media"><img src="images/card-bronze-12.jpg" alt="سامسو-ایلونا" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۲</span></span><span class="card-body"><span class="card-date">۱۷۴۹–۱۷۱۲ پیش از میلاد</span><h3>سامسو-ایلونا</h3><span class="card-sub">امپراتوری پس از حمورابی</span><span class="pill soon">به‌زودی</span></span></div>
+        <div class="card soon reveal" data-kw="آزادی مصر احمس و آزادی مصر برنز ~۱۵۵۰ پیش از میلاد ahmose egypt hyksos"><span class="card-media"><img src="images/card-bronze-13.jpg" alt="آزادی مصر" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۳</span></span><span class="card-body"><span class="card-date">~۱۵۵۰ پیش از میلاد</span><h3>آزادی مصر</h3><span class="card-sub">احمس و آزادی مصر</span><span class="pill soon">به‌زودی</span></span></div>
+        <a class="card reveal" href="three-kings/" data-kw="سه پادشاه آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود برنز ~۱۵۲۵–۱۴۷۹ پیش از میلاد three kings thutmose amenhotep"><span class="card-media"><img src="images/card-bronze-14-kings.jpg" alt="سه پادشاه" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۴</span></span><span class="card-body"><span class="card-date">~۱۵۲۵–۱۴۷۹ پیش از میلاد</span><h3>سه پادشاه</h3><span class="card-sub">آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
+        <a class="card reveal" href="hatshepsut/" data-kw="هتشپسوت زنی که فرعون شد — داستان کامل، با منابع و جزئیات برنز ۱۴۷۹–۱۴۵۸ پیش از میلاد hatshepsut egypt queen"><span class="card-media"><img src="images/card-bronze-14.jpg" alt="هتشپسوت" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۵</span></span><span class="card-body"><span class="card-date">۱۴۷۹–۱۴۵۸ پیش از میلاد</span><h3>هتشپسوت</h3><span class="card-sub">زنی که فرعون شد — داستان کامل، با منابع و جزئیات</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span></a>
+        <div class="card soon reveal" data-kw="تحوتموس سوم پادشاهی که با جنگ امپراتوری را ساخت برنز ۱۴۷۹–۱۴۲۵ پیش از میلاد thutmose iii"><span class="card-media"><img src="images/card-bronze-16.jpg" alt="تحوتموس سوم" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۶</span></span><span class="card-body"><span class="card-date">۱۴۷۹–۱۴۲۵ پیش از میلاد</span><h3>تحوتموس سوم</h3><span class="card-sub">پادشاهی که با جنگ امپراتوری را ساخت</span><span class="pill soon">به‌زودی</span></span></div>
       </div>
     </div>
   </section>
@@ -443,57 +510,63 @@ footer .mark{color:#ffd98a}
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
         <input id="archiveSearch" type="search" placeholder="جست‌وجو در گزارش‌های تاریخی…" aria-label="جست‌وجو در گزارش‌های تاریخی">
       </div>
+      <div class="lib-filters reveal" role="group" aria-label="فیلتر فصل">
+        <button type="button" class="chip-f on" data-filter="all">همه</button>
+        <button type="button" class="chip-f" data-filter="paleo">پارینه‌سنگی</button>
+        <button type="button" class="chip-f" data-filter="neo">نوسنگی</button>
+        <button type="button" class="chip-f" data-filter="bronze">برنز</button>
+      </div>
       <p id="archiveSearchStatus" role="status"></p>
       <div class="grid" id="archiveGrid">
-        <a class="card archive reveal" href="paleo-intro/" data-kw="مقدمه — معرفی فصل نمای کلی فصل پارینه‌سنگی پارینه‌سنگی ۲٫۵ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش گزارش">
+        <a class="card archive reveal" href="paleo-intro/" data-kw="مقدمه — معرفی فصل نمای کلی فصل پارینه‌سنگی پارینه‌سنگی ~۳٫۳ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش گزارش introduction paleolithic" data-season="paleo">
       <span class="card-media"><img src="images/card-paleo-intro.jpg" alt="مقدمه — معرفی فصل" loading="lazy"><span class="card-shade"></span><span class="card-num">م</span></span>
-      <span class="card-body"><span class="card-date">پارینه‌سنگی · ۲٫۵ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش</span><h3>گزارش کامل — مقدمه — معرفی فصل</h3><span class="card-sub">نمای کلی فصل پارینه‌سنگی</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
+      <span class="card-body"><span class="card-date">پارینه‌سنگی · ~۳٫۳ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش</span><h3>گزارش کامل — مقدمه — معرفی فصل</h3><span class="card-sub">نمای کلی فصل پارینه‌سنگی</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="paleo-ep1/" data-kw="ابزار سنگی نخستین ابزارهای انسان پارینه‌سنگی ~۳٫۳ میلیون سال پیش گزارش">
+        <a class="card archive reveal" href="paleo-ep1/" data-kw="ابزار سنگی نخستین ابزارهای انسان پارینه‌سنگی ~۳٫۳ میلیون سال پیش گزارش stone tools oldowan" data-season="paleo">
       <span class="card-media"><img src="images/card-paleo-1.jpg" alt="ابزار سنگی" loading="lazy"><span class="card-shade"></span><span class="card-num">۱</span></span>
       <span class="card-body"><span class="card-date">پارینه‌سنگی · ~۳٫۳ میلیون سال پیش</span><h3>گزارش کامل — ابزار سنگی</h3><span class="card-sub">نخستین ابزارهای انسان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="paleo-ep2/" data-kw="آتش تسخیر آتش پارینه‌سنگی ~۱ میلیون سال پیش گزارش">
+        <a class="card archive reveal" href="paleo-ep2/" data-kw="آتش تسخیر آتش پارینه‌سنگی ~۱ میلیون سال پیش گزارش fire" data-season="paleo">
       <span class="card-media"><img src="images/card-paleo-2.jpg" alt="آتش" loading="lazy"><span class="card-shade"></span><span class="card-num">۲</span></span>
       <span class="card-body"><span class="card-date">پارینه‌سنگی · ~۱ میلیون سال پیش</span><h3>گزارش کامل — آتش</h3><span class="card-sub">تسخیر آتش</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="paleo-ep3/" data-kw="شکار ماموت شکار بزرگ‌ترین جانور عصر یخبندان پارینه‌سنگی ~۴۵٬۰۰۰ سال پیش گزارش">
+        <a class="card archive reveal" href="paleo-ep3/" data-kw="شکار ماموت شکار بزرگ‌ترین جانور عصر یخبندان پارینه‌سنگی ~۴۵٬۰۰۰ سال پیش گزارش mammoth hunt" data-season="paleo">
       <span class="card-media"><img src="images/card-paleo-3.jpg" alt="شکار ماموت" loading="lazy"><span class="card-shade"></span><span class="card-num">۳</span></span>
       <span class="card-body"><span class="card-date">پارینه‌سنگی · ~۴۵٬۰۰۰ سال پیش</span><h3>گزارش کامل — شکار ماموت</h3><span class="card-sub">شکار بزرگ‌ترین جانور عصر یخبندان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="paleo-ep4/" data-kw="نئاندرتال‌ها در برابر انسان خردمند برخورد دو انسان پارینه‌سنگی ~۴۵٬۰۰۰ سال پیش گزارش">
+        <a class="card archive reveal" href="paleo-ep4/" data-kw="نئاندرتال‌ها در برابر انسان خردمند برخورد دو انسان پارینه‌سنگی ~۴۵٬۰۰۰ سال پیش گزارش neanderthal homo sapiens" data-season="paleo">
       <span class="card-media"><img src="images/card-paleo-4.jpg" alt="نئاندرتال‌ها در برابر انسان خردمند" loading="lazy"><span class="card-shade"></span><span class="card-num">۴</span></span>
       <span class="card-body"><span class="card-date">پارینه‌سنگی · ~۴۵٬۰۰۰ سال پیش</span><h3>گزارش کامل — نئاندرتال‌ها در برابر انسان خردمند</h3><span class="card-sub">برخورد دو انسان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="paleo-ep5/" data-kw="هنر غار نخستین نقاشی‌های انسان پارینه‌سنگی ~۵۱٬۲۰۰ سال پیش گزارش">
+        <a class="card archive reveal" href="paleo-ep5/" data-kw="هنر غار نخستین نقاشی‌های انسان پارینه‌سنگی ~۵۱٬۲۰۰ سال پیش گزارش cave art" data-season="paleo">
       <span class="card-media"><img src="images/card-paleo-5.jpg" alt="هنر غار" loading="lazy"><span class="card-shade"></span><span class="card-num">۵</span></span>
       <span class="card-body"><span class="card-date">پارینه‌سنگی · ~۵۱٬۲۰۰ سال پیش</span><h3>گزارش کامل — هنر غار</h3><span class="card-sub">نخستین نقاشی‌های انسان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="paleo-ep6/" data-kw="تدفین نخستین آیین‌های خاکسپاری پارینه‌سنگی ~۱۰۰٬۰۰۰ سال پیش گزارش">
+        <a class="card archive reveal" href="paleo-ep6/" data-kw="تدفین نخستین آیین‌های خاکسپاری پارینه‌سنگی ~۱۰۰٬۰۰۰ سال پیش گزارش burial" data-season="paleo">
       <span class="card-media"><img src="images/card-paleo-6.jpg" alt="تدفین" loading="lazy"><span class="card-shade"></span><span class="card-num">۶</span></span>
       <span class="card-body"><span class="card-date">پارینه‌سنگی · ~۱۰۰٬۰۰۰ سال پیش</span><h3>گزارش کامل — تدفین</h3><span class="card-sub">نخستین آیین‌های خاکسپاری</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="paleo-ep7/" data-kw="مهاجرت بزرگ سفر انسان به سراسر جهان پارینه‌سنگی ~۷۰٬۰۰۰ سال پیش گزارش">
+        <a class="card archive reveal" href="paleo-ep7/" data-kw="مهاجرت بزرگ سفر انسان به سراسر جهان پارینه‌سنگی ~۷۰٬۰۰۰ سال پیش گزارش migration" data-season="paleo">
       <span class="card-media"><img src="images/card-paleo-7.jpg" alt="مهاجرت بزرگ" loading="lazy"><span class="card-shade"></span><span class="card-num">۷</span></span>
       <span class="card-body"><span class="card-date">پارینه‌سنگی · ~۷۰٬۰۰۰ سال پیش</span><h3>گزارش کامل — مهاجرت بزرگ</h3><span class="card-sub">سفر انسان به سراسر جهان</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="paleo-ep8/" data-kw="زبان از اشاره تا سخن پارینه‌سنگی پارینه‌سنگی پسین گزارش">
+        <a class="card archive reveal" href="paleo-ep8/" data-kw="زبان از اشاره تا سخن پارینه‌سنگی پارینه‌سنگی پسین گزارش language" data-season="paleo">
       <span class="card-media"><img src="images/card-paleo-8.jpg" alt="زبان" loading="lazy"><span class="card-shade"></span><span class="card-num">۸</span></span>
       <span class="card-body"><span class="card-date">پارینه‌سنگی · پارینه‌سنگی پسین</span><h3>گزارش کامل — زبان</h3><span class="card-sub">از اشاره تا سخن</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="paleo-ep9/" data-kw="ماهیگیری ماهیگیری و ابزارهای استخوانی پارینه‌سنگی ~۴۲٬۰۰۰ سال پیش گزارش">
+        <a class="card archive reveal" href="paleo-ep9/" data-kw="ماهیگیری ماهیگیری و ابزارهای استخوانی پارینه‌سنگی ~۴۲٬۰۰۰ سال پیش گزارش fishing" data-season="paleo">
       <span class="card-media"><img src="images/card-paleo-9.jpg" alt="ماهیگیری" loading="lazy"><span class="card-shade"></span><span class="card-num">۹</span></span>
       <span class="card-body"><span class="card-date">پارینه‌سنگی · ~۴۲٬۰۰۰ سال پیش</span><h3>گزارش کامل — ماهیگیری</h3><span class="card-sub">ماهیگیری و ابزارهای استخوانی</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="neolithic-ep1/" data-kw="یخ‌ها عقب می‌نشینند از پایان عصر یخبندان تا ناتوفی‌ها نوسنگی ~۱۴٬۰۰۰ سال پیش گزارش">
+        <a class="card archive reveal" href="neolithic-ep1/" data-kw="یخ‌ها عقب می‌نشینند از پایان عصر یخبندان تا ناتوفی‌ها نوسنگی ~۱۴٬۰۰۰ سال پیش گزارش ice age natufian" data-season="neo">
       <span class="card-media"><img src="images/card-neo-1.jpg" alt="یخ‌ها عقب می‌نشینند" loading="lazy"><span class="card-shade"></span><span class="card-num">۱</span></span>
       <span class="card-body"><span class="card-date">نوسنگی · ~۱۴٬۰۰۰ سال پیش</span><h3>گزارش کامل — یخ‌ها عقب می‌نشینند</h3><span class="card-sub">از پایان عصر یخبندان تا ناتوفی‌ها</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="three-kings/" data-kw="سه پادشاه آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود برنز ~۱۵۲۵–۱۴۷۹ پیش از میلاد گزارش">
+        <a class="card archive reveal" href="three-kings/" data-kw="سه پادشاه آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود برنز ~۱۵۲۵–۱۴۷۹ پیش از میلاد گزارش three kings thutmose amenhotep" data-season="bronze">
       <span class="card-media"><img src="images/card-bronze-14-kings.jpg" alt="سه پادشاه" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۴</span></span>
       <span class="card-body"><span class="card-date">برنز · ~۱۵۲۵–۱۴۷۹ پیش از میلاد</span><h3>گزارش کامل — سه پادشاه</h3><span class="card-sub">آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="hatshepsut/" data-kw="هتشپسوت زنی که فرعون شد — داستان کامل، با منابع و جزئیات برنز ۱۴۷۹–۱۴۵۸ پیش از میلاد گزارش">
+        <a class="card archive reveal" href="hatshepsut/" data-kw="هتشپسوت زنی که فرعون شد — داستان کامل، با منابع و جزئیات برنز ۱۴۷۹–۱۴۵۸ پیش از میلاد گزارش hatshepsut egypt queen" data-season="bronze">
       <span class="card-media"><img src="images/card-bronze-14.jpg" alt="هتشپسوت" loading="lazy"><span class="card-shade"></span><span class="card-num">۱۵</span></span>
       <span class="card-body"><span class="card-date">برنز · ۱۴۷۹–۱۴۵۸ پیش از میلاد</span><h3>گزارش کامل — هتشپسوت</h3><span class="card-sub">زنی که فرعون شد — داستان کامل، با منابع و جزئیات</span><span class="pill ready">گزارش آماده‌ست <i>‹</i></span></span>
     </a>
@@ -502,9 +575,43 @@ footer .mark{color:#ffd98a}
   </section>
 </main>
 
+<section class="about" id="about">
+  <div class="wrap">
+    <header class="season-head reveal">
+      <span class="season-label">درباره ما</span>
+      <h2>یه روز در گذشته</h2>
+      <span class="head-rule"><i></i><b>◆</b><i></i></span>
+    </header>
+    <div class="about-box reveal">
+      <p>«یه روز در گذشته» یک سری مستند تاریخی فارسی است که تاریخ بشر را به ترتیب زمان روایت می‌کند؛ از نخستین ابزار سنگی تا دنیای امروز. هر قسمت یک داستان است، نه یک مقاله‌ی تصویری: شخصیت‌ها، مردم عادی و جهانی که هم‌زمان در آن سوی زمین جریان داشته.</p>
+      <p>این سایت موزه‌ی مجازی همان سری است. برای هر قسمت، گزارش پژوهشی کاملش اینجاست: منابع، تصاویر واقعی و مستندات موزه‌ای، خط زمانی، نکته‌های مورد اختلاف میان پژوهندگان و «همزمان در جهان». هرجا تاریخ یا ادعایی مورد مناقشه است، همان‌جا مشخص شده؛ دقت تاریخی بر جذابیت مقدم است.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about contact" id="contact">
+  <div class="wrap">
+    <header class="season-head reveal">
+      <span class="season-label">تماس با ما</span>
+      <h2>با ما همراه باشید</h2>
+      <span class="head-rule"><i></i><b>◆</b><i></i></span>
+    </header>
+    <div class="about-box reveal" style="text-align:center">
+      <p>قسمت‌های تازه و گزارش‌هایشان اول در اینستاگرام منتشر می‌شوند:</p>
+      <p style="margin-top:14px"><a class="insta-btn" href="https://www.instagram.com/yekrooz.dar.gozashteh/" target="_blank" rel="noopener" dir="ltr">@yekrooz.dar.gozashteh</a></p>
+    </div>
+  </div>
+</section>
+
 <footer>
   <p class="mark">◆ یه روز در گذشته ◆</p>
+  <nav class="foot-nav">
+    <a href="#top">خانه</a><a href="#eras">دوره‌ها</a><a href="#library">کتابخانه</a>
+    <a href="#about">درباره ما</a><a href="#contact">تماس با ما</a>
+    <a href="https://www.instagram.com/yekrooz.dar.gozashteh/" target="_blank" rel="noopener">اینستاگرام</a>
+  </nav>
   <p>گزارش‌های تازه به‌مرور اضافه می‌شن. — A Day in the Past</p>
+  <p class="copy">© یه روز در گذشته — روایت و پژوهش تاریخی به زبان فارسی</p>
 </footer>
 <button id="toTop" aria-label="بازگشت به بالا">↑</button>
 <script>
@@ -541,13 +648,64 @@ footer .mark{color:#ffd98a}
    })(0);
  }
  var input=document.getElementById('archiveSearch'),status=document.getElementById('archiveSearchStatus');
- var cards=[].slice.call(document.querySelectorAll('#archiveGrid .card'));
+ var cards=[].slice.call(document.querySelectorAll('.card[data-kw]'));
  function faNum(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})}
- if(input){input.addEventListener('input',function(){
-   var q=input.value.trim(),shown=0;
-   cards.forEach(function(c){var hit=!q||(c.getAttribute('data-kw')||'').indexOf(q)>-1;c.classList.toggle('hidden-card',!hit);if(hit)shown++;});
-   status.textContent=!q?'':(shown?faNum(shown)+' گزارش پیدا شد.':'گزارشی با این عبارت پیدا نشد.');
- });}
+ function applySearch(){
+   var q=input?input.value.trim().toLowerCase():'',shown=0;
+   cards.forEach(function(c){
+     var inArchive=c.classList.contains('archive');
+     var filterHit=!inArchive||activeFilter==='all'||c.getAttribute('data-season')===activeFilter;
+     var qHit=!q||(c.getAttribute('data-kw')||'').toLowerCase().indexOf(q)>-1;
+     var hit=filterHit&&qHit;
+     c.classList.toggle('hidden-card',!hit);
+     if(hit&&inArchive)shown++;
+   });
+   document.querySelectorAll('.season').forEach(function(s){
+     var any=[].some.call(s.querySelectorAll('.card'),function(c){return !c.classList.contains('hidden-card')});
+     s.style.display=(!q||any)?'':'none';
+   });
+   if(status)status.textContent=!q?'':(shown?faNum(shown)+' گزارش پیدا شد.':'گزارشی با این عبارت پیدا نشد.');
+ }
+ if(input)input.addEventListener('input',applySearch);
+
+ // mobile menu
+ var burger=document.getElementById('burger'),mm=document.getElementById('mobileMenu');
+ if(burger&&mm){burger.addEventListener('click',function(){var open=mm.classList.toggle('open');burger.setAttribute('aria-expanded',open)});
+  mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open')})});}
+ // nav search focuses library search
+ var ns=document.getElementById('navSearch');
+ if(ns){ns.addEventListener('click',function(){document.getElementById('library').scrollIntoView({behavior:'smooth'});
+   setTimeout(function(){var i=document.getElementById('archiveSearch');if(i)i.focus({preventScroll:true})},650);});}
+ // era band: arrows scroll, click opens info panel
+ var track=document.querySelector('.era-track');
+ function eraScroll(dir){if(track)track.scrollBy({left:dir*340,behavior:'smooth'})}
+ var ep=document.getElementById('eraPrev'),en=document.getElementById('eraNext');
+ if(ep)ep.addEventListener('click',function(){eraScroll(1)});
+ if(en)en.addEventListener('click',function(){eraScroll(-1)});
+ var panel=document.getElementById('eraPanel');
+ document.querySelectorAll('.era').forEach(function(el){
+   el.addEventListener('click',function(){
+     document.querySelectorAll('.era.selected').forEach(function(x){x.classList.remove('selected')});
+     el.classList.add('selected');
+     var color=getComputedStyle(el).getPropertyValue('--ec');
+     panel.style.setProperty('--ec',color);panel.hidden=false;
+     document.getElementById('eraPanelTitle').textContent=el.getAttribute('data-era');
+     document.getElementById('eraPanelRange').textContent=el.getAttribute('data-range');
+     document.getElementById('eraPanelDesc').textContent=el.getAttribute('data-desc');
+     var go=document.getElementById('eraPanelGo'),href=el.getAttribute('data-href');
+     if(href){go.style.display='inline-block';go.setAttribute('href',href);go.textContent='مشاهده‌ی فصل ‹'}
+     else{go.style.display='none'}
+     panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+   });
+ });
+ // library season filters
+ var activeFilter='all';
+ document.querySelectorAll('.chip-f').forEach(function(ch){
+   ch.addEventListener('click',function(){
+     document.querySelectorAll('.chip-f').forEach(function(x){x.classList.remove('on')});
+     ch.classList.add('on');activeFilter=ch.getAttribute('data-filter');applySearch();
+   });
+ });
 })();
 </script>
 </body>
