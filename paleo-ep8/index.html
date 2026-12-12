@@ -578,6 +578,15 @@ body,.wrap p,.wrap li,.wrap td{font-family:Vazirmatn,Tahoma,sans-serif!important
 .book-object::before,.book-object::after{display:none!important}
 @media (max-width:680px){.book-stage{padding:12vh 9vw 14vh}}
 
+/* v12 inside is era material only: no modern cards/buttons/chips */
+.book-leaf *{background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important}
+.book-leaf{color:#3a2410}
+.book-leaf h1,.book-leaf h2,.book-leaf h3{color:#4a2a10!important;text-shadow:0 1px 0 rgba(255,240,210,.65),0 -1px 1px rgba(60,30,5,.55)}
+.book-leaf p,.book-leaf li,.book-leaf td{color:#3a2410!important;text-shadow:0 1px 0 rgba(255,240,210,.5)}
+.book-leaf img{filter:sepia(.45) contrast(1.02);border:6px solid rgba(90,58,28,.55)!important}
+.book-leaf a{color:#6b3410!important}
+.book-nav button{background:rgba(40,24,10,.72)!important;border:1px solid rgba(217,164,65,.6)!important;color:#f1e7d2!important}
+
 </style></head>
 <body><div class="yekrooz-home-bar"><a class="brand" href="../"><img src="../images/logo-watermark.png" alt="یه روز در گذشته — A Day in the Past"></a><a class="home-link" href="../">صفحه‌ی اصلی ‹</a></div>
 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
@@ -1004,6 +1013,8 @@ body,.wrap p,.wrap li,.wrap td{font-family:Vazirmatn,Tahoma,sans-serif!important
 
 
 
+
+
 <script id="book-mode">
 (function(){
  var fa=function(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d];});};
@@ -1088,7 +1099,13 @@ body,.wrap p,.wrap li,.wrap td{font-family:Vazirmatn,Tahoma,sans-serif!important
  }
  prev.addEventListener('click',function(){go(state-1);});
  next.addEventListener('click',function(){go(state+1);});
- document.addEventListener('keydown',function(e){
+ let tx=0,ty=0;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(dx>0?cur+1:cur-1);
+else if(Math.abs(dy)>60)go(dy<0?cur+1:cur-1)},{passive:true});
+let wl=0;document.addEventListener('wheel',e=>{const n=Date.now();if(n-wl<700)return;
+if(Math.abs(e.deltaY)>40){wl=n;go(e.deltaY>0?cur+1:cur-1)}},{passive:true});
+document.addEventListener('keydown',function(e){
    if(e.key==='ArrowLeft')go(state+1);
    if(e.key==='ArrowRight')go(state-1);
  });
