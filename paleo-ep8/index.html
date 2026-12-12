@@ -315,7 +315,12 @@ body{overflow:hidden}
 .book-page .wrap>.nums>div{flex:1 1 180px}
 .book-page .hero{border-radius:14px;min-height:calc(100dvh - 190px);max-width:1020px;margin:0 auto;overflow:hidden;position:relative}
 .book-page .hero-inner{padding-top:54px}
-.book-page footer{max-width:1020px;margin:0 auto;text-align:center}
+.book-page footer{max-width:1020px;margin:0 auto;text-align:center;min-height:calc(100dvh - 190px);box-sizing:border-box;
+ display:flex;align-items:center;justify-content:center;padding:44px 40px;border:1px solid #c08a4e;border-radius:8px 16px 16px 8px;
+ background:linear-gradient(270deg,rgba(90,60,20,.34),transparent 46px),linear-gradient(158deg,#f8ecd4,#f1ddba 46%,#e8cf9f);
+ box-shadow:inset -30px 0 42px rgba(100,68,26,.34),inset 0 0 70px rgba(150,110,50,.28),0 26px 54px rgba(0,0,0,.62);
+ color:#46320f;font-size:1.05rem;line-height:2.15;text-shadow:0 1px 0 rgba(255,251,238,.7),0 -1px 1px rgba(74,48,16,.3)}
+.book-page footer *{color:#46320f!important}
 #topBtn{display:none!important}
 /* engraved / letterpress text carved into the page */
 .wrap>section p,.wrap>section li,.wrap>section td,.wrap>.toc li,.wrap>section figcaption,.wrap>section .credit{
@@ -761,6 +766,8 @@ body{overflow:hidden}
 
 
 
+
+
 <script id="book-mode">
 (function(){
  var fa=function(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d];});};
@@ -792,7 +799,7 @@ body{overflow:hidden}
    if(!ch.textContent.trim()&&!ch.querySelector('img,table,button'))return;
    addPage(ch,true);
  });
- if(footer)addPage(footer,false);
+ if(footer&&!main.contains(footer))addPage(footer,false);
  var vp=document.createElement('div');vp.className='book-viewport';vp.id='bookViewport';
  pages.forEach(function(p){vp.appendChild(p);});
  document.body.appendChild(vp);
