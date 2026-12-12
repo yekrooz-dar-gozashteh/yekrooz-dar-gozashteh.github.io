@@ -180,8 +180,125 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:34px 0 60px;colo
 .yekrooz-home-bar .home-link{color:#9ed66e;border:1.4px solid #9ed66e;padding:6px 18px;border-radius:999px;font-weight:700;font-size:.92rem;transition:.3s}
 .yekrooz-home-bar .home-link:hover{background:#9ed66e;color:#160f04;box-shadow:0 0 20px rgba(140,210,100,.7)}
 </style>
-</head>
-<body><div class="yekrooz-home-bar"><a class="brand" href="../"><i>◆</i><span>یه روز در گذشته<small>A DAY IN THE PAST</small></span></a><a class="home-link" href="../">صفحه‌ی اصلی ‹</a></div>
+<style id="old-book">
+@import url('https://fonts.googleapis.com/css2?family=Estedad:wght@700;800;900&display=swap');
+/* ===== old book / museum manuscript theme v2 (full color) ===== */
+body{background:
+ radial-gradient(ellipse 90% 55% at 50% -8%,rgba(122,199,79,.26),transparent 62%),
+ radial-gradient(ellipse 70% 50% at 88% 108%,rgba(47,179,166,.22),transparent 60%),
+ radial-gradient(ellipse 60% 45% at 6% 96%,rgba(120,60,140,.13),transparent 60%),
+ linear-gradient(180deg,#14100c,#0e0b08 45%,#0a0806)}
+.hero{background:
+ radial-gradient(1000px 560px at 78% -10%,rgba(122,199,79,.26),transparent 60%),
+ radial-gradient(760px 500px at 8% 112%,rgba(47,179,166,.22),transparent 62%),
+ linear-gradient(155deg,#0f2d17,#071a0d 72%)}
+.hero::after{content:"";position:absolute;inset:14px;border:1.6px solid rgba(168,216,110,.6);border-radius:10px;pointer-events:none;
+ box-shadow:inset 0 0 0 5px rgba(10,8,6,.5),inset 0 0 0 6.5px rgba(240,212,136,.35)}
+.hero h1{font-family:Estedad,Vazirmatn,sans-serif;background:linear-gradient(100deg,#7ac74f,#ffd98a 34%,#fff3d0 52%,#2fb3a6 82%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#f0d488}
+.chip{border-color:rgba(168,216,110,.6);background:rgba(10,10,12,.66);color:#f7ecd2}
+.hero figcaption,.hero .credit{color:#f0e6cc!important;background:rgba(8,8,10,.68);border:1px solid rgba(168,216,110,.6);border-radius:8px;padding:8px 16px}
+.hero .credit a{color:#ffd98a!important}
+.wrap{max-width:1000px}
+.wrap>section,.wrap>.toc{
+ --surface:rgba(255,250,235,.62);--surface2:rgba(244,230,196,.75);--cream:#3a2a14;--ink:#33240f;
+ --soft:#5a4630;--muted:#6f5a33;--line:rgba(150,115,55,.5);--shadow:0 14px 34px rgba(90,60,15,.28);
+ position:relative;color:#33240f;margin:36px 0;padding:40px 46px;scroll-margin-top:96px;
+ border:1px solid #9aa653;border-radius:8px 16px 16px 8px;
+ background:
+  radial-gradient(circle at 26px 26px,#7ac74f 0 3px,transparent 4.5px),
+  radial-gradient(circle at calc(100% - 26px) 26px,#2fb3a6 0 3px,transparent 4.5px),
+  radial-gradient(circle at 26px calc(100% - 26px),#2fb3a6 0 3px,transparent 4.5px),
+  radial-gradient(circle at calc(100% - 26px) calc(100% - 26px),#7ac74f 0 3px,transparent 4.5px),
+  linear-gradient(270deg,rgba(90,60,20,.34),transparent 46px),
+  radial-gradient(ellipse 70% 42% at 18% 6%,rgba(255,252,238,.95),transparent 58%),
+  radial-gradient(ellipse 65% 48% at 88% 96%,rgba(47,179,166,.22),transparent 60%),
+  repeating-linear-gradient(0deg,rgba(120,90,40,.028) 0 2px,transparent 2px 6px),
+  linear-gradient(158deg,#f4f0d8,#e9e6c2 46%,#dcd9a8);
+ box-shadow:inset -30px 0 42px rgba(100,68,26,.34),inset 0 0 70px rgba(150,110,50,.28),
+  inset 0 0 0 7px rgba(255,252,240,.30),0 26px 54px rgba(0,0,0,.62)}
+.wrap>section *,.wrap>.toc *{color:#3a2a14}
+.wrap>section p,.wrap>section li,.wrap>.toc li{color:#3a2a14!important;line-height:2.12;font-size:1.06rem}
+.wrap>section .lead,.wrap>section p.lead{font-size:1.16rem;color:#46320f!important}
+.wrap>section strong,.wrap>section b{color:#3d6b1f!important}
+.wrap>section em{color:#6b4a1f!important}
+.wrap>section code{background:rgba(160,110,50,.18);color:#7a2e1d!important;border-radius:5px;padding:1px 7px}
+.wrap>section mark{background:#f3d894;color:#33240f!important;border-radius:4px;padding:0 5px}
+.wrap>section h2,.wrap>.toc h2{font-family:Estedad,Vazirmatn,sans-serif;font-weight:900;color:#22450f!important;
+ border-bottom:3px double #7ac74f;padding-bottom:12px}
+.wrap>section h3{font-family:Estedad,Vazirmatn,sans-serif;color:#22450f!important}
+.wrap>section a,.wrap>.toc a{color:#3d6b1f!important;text-decoration:underline dotted #7ac74f;text-underline-offset:4px}
+.wrap>section a:hover,.wrap>.toc a:hover{color:#2fb3a6!important}
+.sec-num{display:inline-block;font-family:Estedad,Vazirmatn,sans-serif;font-weight:800;color:#fff8ea!important;
+ background:linear-gradient(100deg,#7ac74f,#2fb3a6);border:1px solid rgba(0,0,0,.25);border-radius:8px;
+ padding:4px 18px;box-shadow:0 5px 16px rgba(122,199,79,.26),inset 0 1px 0 rgba(255,255,255,.45);letter-spacing:.5px}
+.divider{height:14px;border:none;background:
+ radial-gradient(circle at 50% 50%,#7ac74f 0 4px,transparent 5.5px),
+ linear-gradient(90deg,transparent,#7ac74f 24%,#2fb3a6 50%,#7ac74f 76%,transparent) center/100% 1.8px no-repeat;opacity:.95}
+.wrap figure img,.wrap .figrow img,.hero-fig img{background:#fff8e8;padding:10px;border:1.6px solid #9aa653;border-radius:5px;
+ box-shadow:0 16px 36px rgba(60,40,10,.45),0 0 0 4px rgba(255,252,240,.5),0 0 26px rgba(122,199,79,.26)}
+.credit{color:#6b5322!important;font-style:italic;text-align:center;font-size:.9rem;line-height:1.9;
+ background:rgba(255,250,235,.7);border:1px solid #9aa653;border-radius:6px;padding:8px 16px;margin-top:10px}
+figcaption{color:#6b5322!important;font-style:italic;text-align:center}
+.wrap .card,.wrap .scene,.wrap .note,.wrap .note-box,.wrap .quiz .q{
+ background:linear-gradient(160deg,rgba(255,250,235,.78),rgba(244,230,196,.6))!important;
+ border:1px solid rgba(150,115,55,.55)!important;border-radius:10px;color:#3a2a14;
+ box-shadow:inset 0 0 34px rgba(150,110,50,.18),0 10px 26px rgba(90,60,15,.20)}
+.onscreen{background:linear-gradient(100deg,rgba(122,199,79,.26),rgba(47,179,166,.22)),rgba(255,250,235,.85)!important;border:1.4px dashed #7ac74f!important;
+ border-radius:10px;color:#46320f!important;padding:14px 18px;line-height:2}
+.onscreen span{color:#3d6b1f!important;font-weight:800}
+.voice{color:#5a4630!important;font-style:italic;border-inline-start:4px solid #2fb3a6;padding-inline-start:16px}
+.meta,.dur{color:#7a5f30!important}
+.when{background:linear-gradient(100deg,#7ac74f,#2fb3a6);color:#fff8ea!important;border-radius:999px;padding:2px 14px;font-weight:800}
+.tl{border-inline-start:2px dashed #7ac74f}
+.tblwrap{border:1px solid rgba(150,115,55,.6);border-radius:10px;overflow:auto;background:rgba(255,250,235,.55)}
+.tblwrap table,table{background:transparent!important;border:none;box-shadow:none}
+.tblwrap th,table th{background:linear-gradient(100deg,#2f5a1e,#2fb3a6)!important;color:#fff8ea!important;padding:12px 16px;font-family:Estedad,Vazirmatn,sans-serif}
+.tblwrap td,table td{color:#3a2a14!important;background:transparent!important;border-top:1px solid rgba(150,115,55,.4);padding:11px 16px;line-height:2}
+.tblwrap tr:nth-child(even) td,table tr:nth-child(even) td{background:rgba(170,130,65,.14)!important}
+.nums>div{background:linear-gradient(165deg,rgba(255,250,235,.9),rgba(240,224,186,.75));border:1.6px solid #9aa653;border-radius:12px;
+ box-shadow:inset 0 0 24px rgba(122,199,79,.26),0 10px 24px rgba(90,60,15,.25)}
+.nums .v{font-family:Estedad,Vazirmatn,sans-serif;color:#3d6b1f!important}
+.nums .l{color:#6b5322!important}
+.pull{font-family:Estedad,Vazirmatn,sans-serif;color:#22450f!important;border-inline-start:5px double #7ac74f;
+ background:linear-gradient(100deg,rgba(122,199,79,.26),transparent),rgba(255,248,225,.55);border-radius:0 12px 12px 0;padding:20px 26px;line-height:2}
+.quiz .qt{color:#46320f!important;font-weight:800}
+.btn.ghost{background:rgba(255,250,235,.9);border:1.6px solid #7ac74f;color:#4a3418!important;font-weight:700;border-radius:999px;transition:.3s}
+.btn.ghost:hover{background:linear-gradient(100deg,#7ac74f,#2fb3a6);color:#fff8ea!important;box-shadow:0 8px 22px rgba(122,199,79,.26)}
+.ans,.verdict{color:#46320f!important}
+.tag.ok{background:rgba(70,130,60,.18);color:#2f6b2f!important;border:1px solid rgba(70,130,60,.55)}
+.tag.warn{background:rgba(190,120,25,.20);color:#8a5200!important;border:1px solid rgba(190,120,25,.65)}
+.score{color:#22450f!important;font-family:Estedad,Vazirmatn,sans-serif}
+.toc ol li{border-bottom:1px dotted rgba(150,110,50,.55);padding:7px 2px;background:transparent!important}
+.toc ol a{background:transparent!important;color:#46320f!important;text-decoration:none}
+.toc ol a:hover{color:#3d6b1f!important}
+.toc>p{color:#6b5322!important}
+.sources{font-size:.93rem}
+.sources li{color:#5a4630!important;font-size:.93rem;line-height:2}
+.sources a{word-break:break-all;color:#3d6b1f!important}
+.yekrooz-home-bar{background:linear-gradient(100deg,#0f2d17,#071a0d)!important;border-bottom:1.6px solid #7ac74f!important}
+.yekrooz-home-bar .brand img{height:48px;width:auto;display:block;filter:drop-shadow(0 3px 10px rgba(0,0,0,.7))}
+::selection{background:rgba(190,140,65,.45);color:#2e1f08}
+@media (max-width:680px){
+ html{font-size:clamp(12.5px,3.5vw,16px)}
+ .wrap{padding:0 10px}
+ .wrap>section,.wrap>.toc{padding:26px 18px;margin:22px 0;border-radius:6px 12px 12px 6px}
+ .toc ol{grid-template-columns:1fr 1fr!important;gap:0 16px}
+ .grid2{grid-template-columns:1fr 1fr!important;gap:14px}
+ .hero-inner{padding:38px 22px 34px}
+ .wrap>section,.wrap>.toc{border-width:1px;box-shadow:inset -14px 0 24px rgba(100,68,26,.26),0 18px 38px rgba(0,0,0,.55)}
+ .toc ol{padding-inline-start:20px}
+ .sources ol,.sources ul{padding-inline-start:22px}
+ .quiz .choices{display:flex;gap:10px;flex-wrap:wrap}
+ .quiz .choices .btn{flex:1}
+ img{background:#e8dcc0}
+ .yekrooz-home-bar{padding:8px 12px}
+ .yekrooz-home-bar .brand img{height:40px}
+ .yekrooz-home-bar .home-link{padding:5px 13px;font-size:.85rem}
+ table{font-size:.92rem}
+}
+</style></head>
+<body><div class="yekrooz-home-bar"><a class="brand" href="../"><img src="../images/logo-watermark.png" alt="یه روز در گذشته — A Day in the Past"></a><a class="home-link" href="../">صفحه‌ی اصلی ‹</a></div>
 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
 
 <header class="hero">
