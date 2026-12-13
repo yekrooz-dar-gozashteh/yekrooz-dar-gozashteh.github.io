@@ -2100,3 +2100,62 @@ html[data-theme="light"] body.report-reading.rr-topic-thaw main footer,
 html[data-theme="light"] body.report-reading.rr-topic-thaw main footer p{
   color:#2e2c24!important}
 body.report-reading.rr-topic-thaw .rr-reel-end-card h2{color:#f3c26b!important}
+
+/* three-kings topic: lapis lazuli and bronze of New Kingdom Egypt over
+   the same dark cinematic family and gold title; scoped to this report. */
+body.report-reading.rr-topic-lapis{
+  --rr-copper:#a87f45; --rr-olive:#2e4a7a; --rr-burgundy:#1d2f52;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(38,64,115,.30),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(168,127,69,.13),transparent 65%),
+    linear-gradient(180deg,#0d1220 0,var(--rr-char) 340px,#0a0d16 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-lapis{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(38,64,115,.20),transparent 62%),
+    linear-gradient(180deg,#e6e4d8 0,#d8d8c8 340px,#c4c8b4 100%);
+}
+body.report-reading.rr-topic-lapis .hero::before{
+  background:
+    radial-gradient(760px 420px at 72% 88%,rgba(214,178,110,.16),transparent 64%),
+    radial-gradient(560px 340px at 24% 96%,rgba(60,90,150,.24),transparent 66%),
+    linear-gradient(to left,rgba(6,8,14,.74) 0%,rgba(6,8,14,.36) 46%,rgba(6,8,14,.08) 72%),
+    linear-gradient(180deg,rgba(6,8,14,.52) 0%,transparent 26%,transparent 52%,rgba(6,8,14,.88) 100%);
+}
+body.report-reading.rr-topic-lapis .rr-card-key{
+  background:linear-gradient(180deg,#101828,#0c1220 60%,#080c16)}
+body.report-reading.rr-topic-lapis .nums .num{
+  background:linear-gradient(170deg,#16203a,#0e1526)!important}
+html[data-theme="light"] body.report-reading.rr-topic-lapis main footer,
+html[data-theme="light"] body.report-reading.rr-topic-lapis main footer p{
+  color:#2a2c34!important}
+body.report-reading.rr-topic-lapis .rr-reel-end-card h2{color:#f3c26b!important}
+/* three-kings audit: inline parchment cards/tables on dark body */
+body.report-reading.rr-topic-lapis main .rr-secbody .card,
+body.report-reading.rr-topic-lapis main .rr-secbody .note-box,
+body.report-reading.rr-topic-lapis main .rr-secbody table{
+  background:linear-gradient(180deg,#141c30,#0e1526)!important;color:rgba(245,237,216,.94)!important}
+body.report-reading.rr-topic-lapis main .rr-secbody .card p,
+body.report-reading.rr-topic-lapis main .rr-secbody .card li,
+body.report-reading.rr-topic-lapis main .rr-secbody .card h3,
+body.report-reading.rr-topic-lapis main .rr-secbody .note-box,
+body.report-reading.rr-topic-lapis main .rr-secbody td,
+body.report-reading.rr-topic-lapis main .rr-secbody th,
+body.report-reading.rr-topic-lapis main .rr-secbody figcaption{
+  color:rgba(245,237,216,.94)!important;text-shadow:none!important}
+body.report-reading.rr-topic-lapis .chapter-nav a{color:#f3c26b!important}
+body.report-reading.rr-topic-lapis main .rr-secbody .world-card{
+  background:linear-gradient(180deg,#141c30,#0e1526)!important;color:rgba(245,237,216,.94)!important}
+body.report-reading.rr-topic-lapis main .rr-secbody .world-card p,
+body.report-reading.rr-topic-lapis main .rr-secbody .world-card h3,
+body.report-reading.rr-topic-lapis main .rr-secbody .world-card figcaption{
+  color:rgba(245,237,216,.94)!important;text-shadow:none!important}
+@media (max-width:640px){
+body.report-reading.rr-topic-lapis main .rr-secbody .table-scroll td{
+  background:#101828!important;color:rgba(245,237,216,.94)!important}
+}
+@media (max-width:640px){
+body.report-reading.rr-topic-lapis main .rr-secbody .tblwrap td{
+  background:#101828!important;color:rgba(245,237,216,.94)!important}
+body.report-reading.rr-topic-lapis main .rr-secbody .tblwrap td::before{color:#f3c26b!important}
+}

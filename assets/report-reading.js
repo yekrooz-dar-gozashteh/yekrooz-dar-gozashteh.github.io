@@ -1077,9 +1077,9 @@ window.__rr = function (k, d) {
   if (list && !sec.querySelector('.rr-src-group')) {
     var groups = [
       { id: 'research', title: 'منابع پژوهشی',
-        test: /PNAS|Nature|Science|Scientific Reports|Cell|PLOS|Journal|Antiquity|Paléorient|Routledge|Knopf|Catching Fire|Kindred|World Before Us|DOI/i },
+        test: /PNAS|Nature|Science|Scientific Reports|Cell|PLOS|Journal|Antiquity|Paléorient|Routledge|Knopf|Catching Fire|Kindred|World Before Us|DOI|Frontiers in Medicine|Serapis|Ancient Records|Oxford University Press|Cambridge University Press|Bloomsbury|Random House|ISBN|Minarova|Scepter of Egypt/i },
       { id: 'institutes', title: 'نهادها، دانشگاه‌ها و موزه‌ها',
-        test: /National Museum|National Park Service|Bar-Ilan|Weizmann|Harvard|Natural History Museum|British Museum|Smithsonian Institution|UNESCO|موزه‌ی|دانشگاه/i },
+        test: /National Museum|National Park Service|Bar-Ilan|Weizmann|Harvard|Natural History Museum|British Museum|Smithsonian Institution|UNESCO|University College|موزه‌ی|دانشگاه/i },
       { id: 'media', title: 'گزارش‌های علمی و رسانه‌ای',
         test: /National Geographic|Scientific American|New Scientist|Popular Archaeology|popular-archaeology|Smithsonian Magazine|History\.com/i }
     ];
