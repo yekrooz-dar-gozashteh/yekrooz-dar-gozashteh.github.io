@@ -798,11 +798,13 @@
     { id: 'story', title: 'داستان آتش', desc: 'پنج ایستگاه، از اخگر تا نیزه',
       sections: ['episode', 'scenes'] },
     { id: 'era', title: 'توضیحات دوره', desc: 'خط زمانی، شواهد و جهان هم‌زمان',
-      sections: ['timeline', 'how', 'keepers', 'world', 'consensus'] },
+      sections: ['timeline', 'how', 'keepers', 'world', 'consensus', 'reference'] },
     { id: 'images', title: 'تصاویر', desc: 'آرشیو مستندات و عکس‌های واقعی',
       sections: ['archive'] },
     { id: 'sources', title: 'سایت‌ها و منابع', desc: 'منابع پژوهشی و لینک‌های مستقیم',
       sections: ['sources'] },
+    { id: 'books', title: 'کتاب‌های این قسمت', desc: 'کتاب‌های جهان و ایران با جلد',
+      sections: ['books'] },
     { id: 'quiz', title: 'آزمون', desc: 'حقیقت یا افسانه؟',
       sections: ['quiz'] }
   ];
@@ -812,6 +814,7 @@
     era: '<path d="M3 21h18M4 18h16M6 18v-7M10 18v-7M14 18v-7M18 18v-7M2 11l10-7 10 7z"/>',
     images: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/>',
     sources: '<path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/>',
+    books: '<path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/><path d="M9 8h6"/>',
     quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12.5V14M12 17.5h.01"/>'
   };
   function icon(id) {

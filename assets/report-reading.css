@@ -1759,3 +1759,14 @@ body.report-reading .rr-src-list{margin:0 0 6px}
 body.report-reading .rr-src-images{line-height:2;text-shadow:none}
 body.report-reading main h2,body.report-reading main h3,
 body.report-reading main p,body.report-reading main li{text-shadow:none!important}
+
+/* v14: books section */
+.rr-books{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+@media(min-width:760px){.rr-books{grid-template-columns:1fr 1fr}}
+.rr-book{display:flex;gap:16px;background:rgba(10,16,26,.72);border:1px solid rgba(216,164,65,.35);border-radius:16px;padding:16px}
+.rr-book img{width:104px!important;height:156px!important;object-fit:cover!important;align-self:flex-start;border-radius:8px;flex:0 0 auto;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.rr-book h3{margin:0 0 6px;font-size:1.05rem;line-height:1.7}
+.rr-book p{margin:0 0 8px;line-height:1.9}
+.rr-book-meta{color:#d8a441;font-size:.92rem}
+.rr-book-note{font-size:.9rem;opacity:.85}
+.rr-book-nocover{border-style:dashed}
