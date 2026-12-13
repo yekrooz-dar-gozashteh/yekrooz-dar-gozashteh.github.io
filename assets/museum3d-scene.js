@@ -222,6 +222,38 @@ export function buildMuseum(THREE, opts = {}) {
     for (let lat = -60; lat <= 60; lat += 20) { ctx.beginPath(); ctx.moveTo(0, py(lat)); ctx.lineTo(w, py(lat)); ctx.stroke(); }
   });
 
+
+  // Woven runner carpet: deep red field, brass border bands, diamond medallions.
+  const carpetTex = canvasTex(512, 512, (ctx, w, h) => {
+    ctx.fillStyle = "#380d16"; ctx.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 3) for (let x = 0; x < w; x += 3) {
+      ctx.fillStyle = (x + y) % 6 ? "rgba(255,190,160,.05)" : "rgba(0,0,0,.22)";
+      ctx.fillRect(x, y, 3, 2);
+    }
+    for (let i = 0; i < 2600; i++) {
+      ctx.fillStyle = ["#571826", "#2a0810", "#6d2432"][Math.floor(rng() * 3)];
+      ctx.globalAlpha = rr(0.08, 0.3); ctx.fillRect(rng() * w, rng() * h, rr(1, 4), rr(1, 2));
+    }
+    ctx.globalAlpha = 1;
+    for (const bx of [0, w - 46]) { // brass border bands with woven diamonds
+      ctx.fillStyle = "#241016"; ctx.fillRect(bx, 0, 46, h);
+      ctx.fillStyle = "#c9a25a"; ctx.fillRect(bx === 0 ? 42 : bx, 0, 4, h);
+      ctx.fillStyle = "#8a6a33"; ctx.fillRect(bx === 0 ? 34 : bx + 8, 0, 2, h);
+      for (let y = 32; y < h; y += 64) {
+        ctx.save(); ctx.translate(bx + 23, y); ctx.rotate(Math.PI / 4);
+        ctx.strokeStyle = "rgba(217,182,109,.85)"; ctx.lineWidth = 3; ctx.strokeRect(-11, -11, 22, 22);
+        ctx.fillStyle = "rgba(217,182,109,.5)"; ctx.fillRect(-4, -4, 8, 8); ctx.restore();
+      }
+    }
+    for (let y = 64; y < h; y += 128) { // centre medallions
+      ctx.save(); ctx.translate(w / 2, y); ctx.rotate(Math.PI / 4);
+      ctx.strokeStyle = "rgba(201,162,90,.55)"; ctx.lineWidth = 4; ctx.strokeRect(-52, -52, 104, 104);
+      ctx.strokeStyle = "rgba(201,162,90,.3)"; ctx.lineWidth = 2; ctx.strokeRect(-34, -34, 68, 68);
+      ctx.fillStyle = "rgba(201,162,90,.35)"; ctx.fillRect(-9, -9, 18, 18); ctx.restore();
+    }
+  }, true);
+  if (carpetTex) carpetTex.repeat.set(1, 5);
+
   /* ---------------- image textures (real site images) ---------------- */
   const texCache = new Map();
   let loader = null;
@@ -275,9 +307,9 @@ export function buildMuseum(THREE, opts = {}) {
     pedestalWhite: std({ color: 0xd8d5cc, roughness: 0.38, metalness: 0.08 }),
     clothRed: std({ color: 0x6e1f24, roughness: 0.92 }),
     clothTeal: std({ color: 0x14504c, roughness: 0.92 }),
-    carpet: std({ color: 0x4d1620, roughness: 0.98 }),
+    carpet: std({ map: carpetTex, color: 0xd8c8c0, roughness: 0.98 }),
     carpetTeal: std({ color: 0x123c3a, roughness: 0.98 }),
-    ceiling: std({ map: surfaceTex("coffer", "#1d160e", []), color: 0xa68f68, roughness: 0.9, side: THREE.DoubleSide }),
+    ceiling: std({ map: surfaceTex("coffer", "#241a10", []), color: 0xc9b183, roughness: 0.9, side: THREE.DoubleSide }),
     ceilingDark: std({ color: 0x171310, roughness: 0.95, side: THREE.DoubleSide }),
     emissiveWarm: std({ color: 0xffd9a0, emissive: 0xffbe6e, emissiveIntensity: 2.4, roughness: 0.4 }),
     emissiveCool: std({ color: 0xd8f4ee, emissive: 0x9fe0d4, emissiveIntensity: 2.0, roughness: 0.4 }),
@@ -434,7 +466,7 @@ export function buildMuseum(THREE, opts = {}) {
   function signPlane(fa, en, sub, accent, w, h, x, y, z, ry, bothSides = true) {
     const tex = signTex({ fa, en, sub, accent, w: 1024, h: Math.round(1024 * h / w) });
     const mat = std({ map: tex, color: tex ? 0xffffff : 0x2a2114, roughness: 0.55,
-      emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: tex ? 0.62 : 0 });
+      emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: tex ? 0.88 : 0 });
     const meshes = [];
     const mk = (ryy, lz) => {
       const [px, pz] = off(x, z, ry, 0, lz);
@@ -715,16 +747,20 @@ export function buildMuseum(THREE, opts = {}) {
   /* ---------------- lights ---------------- */
   const hallLights = [];
   function buildLights() {
-    group.add(new THREE.HemisphereLight(0xffe2b8, 0x201409, 0.75));
-    group.add(new THREE.AmbientLight(0xffd9ae, 0.32));
+    group.add(new THREE.HemisphereLight(0xffe2b8, 0x2e1d0e, 1.2));
+    group.add(new THREE.AmbientLight(0xffd9ae, 0.52));
     const point = (x, y, z, color, intensity, dist, hallId) => {
       const L = new THREE.PointLight(color, intensity, dist, 1.85);
       L.position.set(x, y, z); group.add(L);
       hallLights.push({ L, base: intensity, hallId });
       return L;
     };
-    point(0, 8.6, 0, 0xffd9a0, 330, 52, "lobby");
-    point(0, 6.2, 36, 0xffd9a0, 150, 34, "entrance");
+    point(0, 8.6, 0, 0xffd9a0, 390, 54, "lobby");
+    point(0, 6.2, 36, 0xffd9a0, 215, 38, "entrance");
+    // accent wash at every labeled hall entrance so portals read from the lobby
+    for (const [x, z, hallId] of [[0,-21.5,"ancient"],[-21.5,-16.5,"prehistory"],[21.5,-16.5,"classical"],
+        [-23.5,0,"medieval"],[23.5,0,"modern"],[-20,16.5,"library"],[20,16.5,"contemporary"],[0,23,"entrance"]])
+      point(x, 5.4, z, 0xffcf8a, 68, 19, hallId);
     point(-35, 6.0, -33, 0xffb066, 190, 40, "prehistory");
     point(0, 6.2, -38, 0xffcf92, 210, 42, "ancient");
     point(35, 6.2, -33, 0xcfe0ff, 170, 40, "classical");
@@ -895,16 +931,16 @@ export function buildMuseum(THREE, opts = {}) {
     addCyl(MAT.stone, 3.1, 3.5, 0.42, 36, 0, 0.21, 0);
     addCyl(MAT.pedestalDark, 2.45, 2.85, 0.62, 36, 0, 0.73, 0);
     addTorus(MAT.brass, 2.5, 0.09, 0, 1.06, 0, Math.PI / 2, 0, 0);
-    addCyl(MAT.brassDark, 0.34, 0.62, 0.85, 20, 0, 1.45, 0);
-    globeGroup = new THREE.Group(); globeGroup.position.set(0, 4.05, 0);
+    addCyl(MAT.brassDark, 0.34, 0.62, 1.55, 20, 0, 1.82, 0);
+    globeGroup = new THREE.Group(); globeGroup.position.set(0, 4.6, 0);
     globeGroup.rotation.z = 0.41; group.add(globeGroup);
-    const sphere = new THREE.Mesh(new THREE.SphereGeometry(2.05, 48, 32),
+    const sphere = new THREE.Mesh(new THREE.SphereGeometry(2.28, 48, 32),
       std({ map: globeTex, color: 0xffffff, roughness: 0.38, metalness: 0.22,
-        emissive: 0xffffff, emissiveMap: globeTex, emissiveIntensity: 0.34 }));
+        emissive: 0xffffff, emissiveMap: globeTex, emissiveIntensity: 0.52 }));
     sphere.castShadow = true; globeGroup.add(sphere);
     globeRings = new THREE.Group(); globeGroup.add(globeRings);
     for (const [rx, ry] of [[0, 0], [0, Math.PI / 2], [Math.PI / 2.6, Math.PI / 5]]) {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(2.34, 0.05, 10, 64), MAT.brass);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(2.58, 0.05, 10, 64), MAT.brass);
       ring.rotation.set(rx, ry, 0); globeRings.add(ring);
     }
     const axis = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 5.3, 10), MAT.brass);
@@ -912,8 +948,8 @@ export function buildMuseum(THREE, opts = {}) {
     animated.globe = sphere;
     boxCollider(0, 0, 3.05, 3.05);
     const gMeshes = signPlane("یه روز در گذشته", "A Day in the Past", "موزه‌ی سه‌بعدی تاریخ بشر",
-      "#d9b66d", 4.6, 1.5, 0, 1.15, 3.62, 0, false);
-    addBox(MAT.ironDark, 4.9, 1.75, 0.18, 0, 1.15, 3.5);
+      "#d9b66d", 4.2, 1.22, 0, 0.88, 3.62, 0, false);
+    addBox(MAT.ironDark, 4.5, 1.42, 0.18, 0, 0.88, 3.5);
     boxCollider(0, 3.55, 2.5, 0.35);
     addInteractable("sign-lobby-globe", "sign", 0, 1.6, 4.6, 3.4, {
       fa: "یه روز در گذشته", en: "A Day in the Past", title_fa: "یه روز در گذشته",
@@ -950,7 +986,7 @@ export function buildMuseum(THREE, opts = {}) {
     }
     // dome with oculus + radial ribs
     const dome = new THREE.Mesh(new THREE.SphereGeometry(15.5, 48, 20, 0, Math.PI * 2, 0, 0.92),
-      std({ map: surfaceTex("coffer", "#241a10", []), color: 0xb59a70, roughness: 0.85, side: THREE.DoubleSide }));
+      std({ map: surfaceTex("coffer", "#2b1f13", []), color: 0xd0b586, roughness: 0.85, side: THREE.DoubleSide }));
     dome.scale.y = 0.42; dome.position.y = 8.1; group.add(dome);
     const domeRing = new THREE.Mesh(new THREE.RingGeometry(12.2, 20.4, 56),
       std({ color: 0x1d160e, roughness: 0.9, side: THREE.DoubleSide }));
@@ -1053,9 +1089,9 @@ export function buildMuseum(THREE, opts = {}) {
   }
   function buildEntrance() {
     // runner carpet entrance -> foyer -> lobby
-    flatPlane(5.4, 21, MAT.carpet, 0, 0.025, 35.5);
-    addBox(MAT.brassDark, 0.14, 0.03, 21, -2.75, 0.03, 35.5);
-    addBox(MAT.brassDark, 0.14, 0.03, 21, 2.75, 0.03, 35.5);
+    flatPlane(4.4, 21, MAT.carpet, 0, 0.025, 35.5);
+    addBox(MAT.brassDark, 0.14, 0.03, 21, -2.28, 0.03, 35.5);
+    addBox(MAT.brassDark, 0.14, 0.03, 21, 2.28, 0.03, 35.5);
     for (const s of [-1, 1]) { // colonnade
       for (const z of [30, 36, 42]) column(s * 9.5, z, WALL_H, MAT.stone, 0.46, "classic");
       panel({ x: s * 13.6, z: 36, ry: s < 0 ? Math.PI / 2 : -Math.PI / 2, w: 4.4,

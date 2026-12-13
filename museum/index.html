@@ -93,7 +93,24 @@ body.touch #prompt{bottom:calc(150px + env(safe-area-inset-bottom))}
 .xbtn:hover{color:var(--brass);border-color:var(--brass)}
 .kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 8px;margin:0 2px;font-family:Inter,sans-serif;font-size:13px;background:rgba(255,255,255,.05)}
 .helpgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;line-height:2;font-size:15px}
-@media(max-width:560px){.helpgrid{grid-template-columns:1fr}.brand span{display:none}#hallBadge{top:calc(118px + env(safe-area-inset-top))}}
+@media(max-width:560px){
+.helpgrid{grid-template-columns:1fr}
+.topbar{gap:6px;padding:calc(8px + env(safe-area-inset-top)) 8px 0}
+.brand{padding:6px 10px;border-radius:11px;justify-content:center}
+.brand b{font-size:14px;white-space:nowrap}
+.brand span{display:none}
+.controls{flex-wrap:nowrap;gap:4px}
+.hbtn{min-width:44px;min-height:44px;padding:8px;justify-content:center;border-radius:11px;font-size:13px}
+.hbtn [data-i18n]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#qualitySel{max-width:58px;text-overflow:ellipsis}
+#hallBadge{top:calc(64px + env(safe-area-inset-top));padding:6px 12px}
+#hallBadge b{font-size:15px}
+.overlay{padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
+.sheet{max-height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
+#mapSvg{max-height:50dvh}
+.maplist button{padding:10px 15px;font-size:14px;min-height:44px}
+#mapOverlay .modalbtns{position:sticky;bottom:0;background:var(--panel2);padding:10px 0 calc(4px + env(safe-area-inset-bottom));margin-top:12px}
+}
 /* artifact modal */
 #modalImgWrap{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
 #modalImg{width:100%;max-height:46dvh;object-fit:contain;display:block;cursor:zoom-in;transition:transform .25s}
@@ -108,7 +125,7 @@ body.touch #prompt{bottom:calc(150px + env(safe-area-inset-bottom))}
 /* map */
 #mapSvg{width:100%;height:auto;background:radial-gradient(ellipse at 50% 45%,#241a0e,#100b06 75%);border:1px solid var(--line);border-radius:14px}
 .maplist{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.maplist button{border:1px solid var(--line);background:rgba(217,182,109,.08);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700}
+.maplist button{border:1px solid var(--line);background:rgba(217,182,109,.08);border-radius:99px;padding:9px 15px;font-size:14px;font-weight:700;min-height:42px}
 .maplist button:hover,.maplist button.here{border-color:var(--brass);color:var(--brass)}
 .maplist .floorlbl{width:100%;color:var(--brass);font-size:13px;font-weight:800;margin-top:6px}
 /* fallback exhibition */

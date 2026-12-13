@@ -434,8 +434,8 @@ function buildMap() {
     g += `<g class="maphall" data-hall="${esc(h.id)}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(hallName(h))}">
       <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" rx="12"
         fill="${h.id === currentHall ? "rgba(217,182,109,.35)" : "rgba(28,21,13,.92)"}" stroke="#d9b66d" stroke-width="${h.id === currentHall ? 3 : 1.5}"/>
-      <text x="${tr.x(c.x).toFixed(1)}" y="${(tr.y(c.z) - 2).toFixed(1)}" text-anchor="middle" fill="#f1e7d2" font-size="15" font-weight="700">${esc(hallName(h))}</text>
-      <text x="${tr.x(c.x).toFixed(1)}" y="${(tr.y(c.z) + 17).toFixed(1)}" text-anchor="middle" fill="#c9b896" font-size="11">${esc(h.floor ? t().floor + " " + h.floor : "")}</text></g>`;
+      <text x="${tr.x(c.x).toFixed(1)}" y="${(tr.y(c.z) - 2).toFixed(1)}" text-anchor="middle" fill="#f1e7d2" font-size="19" font-weight="800" stroke="rgba(0,0,0,.65)" stroke-width="3" paint-order="stroke">${esc(hallName(h))}</text>
+      <text x="${tr.x(c.x).toFixed(1)}" y="${(tr.y(c.z) + 17).toFixed(1)}" text-anchor="middle" fill="#e3d3ae" font-size="13.5" font-weight="700">${esc(h.floor ? t().floor + " " + h.floor : "")}</text></g>`;
   }
   g += `<circle id="mapDot" r="8" fill="#ffe9a8" stroke="#b88727" stroke-width="3"><title>${esc(t().youAreHere)}</title></circle>`;
   svg.innerHTML = g;
