@@ -2179,3 +2179,23 @@ body.report-reading.rr-topic-limestone main footer p{color:#e8dfc8!important}
 html[data-theme="light"] body.report-reading.rr-topic-limestone main footer,
 html[data-theme="light"] body.report-reading.rr-topic-limestone main footer p{color:#2e2c24!important}
 body.report-reading.rr-topic-limestone .rr-reel-end-card h2{color:#f3c26b!important}
+
+/* neolithic-ep3 topic: wheat / olive / soil */
+body.report-reading.rr-topic-wheat{
+  --rr-copper:#b98a2f; --rr-olive:#77813f; --rr-burgundy:#6b4a2a;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(185,138,47,.20),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(119,129,63,.13),transparent 65%),
+    linear-gradient(180deg,#191407 0,var(--rr-char) 340px,#100d06 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-wheat{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(185,138,47,.22),transparent 62%),
+    linear-gradient(180deg,#f0e3c2 0,#e6d3a4 340px,#d8bf86 100%);
+}
+
+body.report-reading.rr-topic-wheat main footer,
+body.report-reading.rr-topic-wheat main footer p{color:#f0e6cc!important}
+html[data-theme="light"] body.report-reading.rr-topic-wheat main footer,
+html[data-theme="light"] body.report-reading.rr-topic-wheat main footer p{color:#33270f!important}
+body.report-reading.rr-topic-wheat .rr-reel-end-card h2{color:#f3c26b!important}
