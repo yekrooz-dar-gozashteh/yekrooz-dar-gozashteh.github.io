@@ -1896,3 +1896,32 @@ body.report-reading .docs li{color:rgba(245,237,216,.94)!important;text-shadow:n
 body.report-reading .docs .dur{color:#E9C87E!important;text-shadow:none!important}
 body.report-reading .docs li span{color:rgba(245,237,216,.94)!important;text-shadow:none!important}
 body.report-reading .docs li span.dur{color:#E9C87E!important}
+
+/* ep4 Neanderthal topic: cave umber, hematite ochre and bone over the
+   same dark cinematic family and gold title; scoped to this report only. */
+body.report-reading.rr-topic-cave{
+  --rr-copper:#b06a3b; --rr-olive:#7a6a4f; --rr-burgundy:#6e3527;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(156,74,50,.18),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(176,106,59,.12),transparent 65%),
+    linear-gradient(180deg,#171008 0,var(--rr-char) 340px,#100b06 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-cave{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(156,74,50,.20),transparent 62%),
+    linear-gradient(180deg,#eadfc6 0,#ded0b2 340px,#d2c19c 100%);
+}
+body.report-reading.rr-topic-cave .hero::before{
+  background:
+    radial-gradient(760px 420px at 72% 88%,rgba(214,164,90,.18),transparent 64%),
+    radial-gradient(560px 340px at 24% 96%,rgba(156,74,50,.20),transparent 66%),
+    linear-gradient(to left,rgba(12,8,3,.74) 0%,rgba(12,8,3,.36) 46%,rgba(12,8,3,.08) 72%),
+    linear-gradient(180deg,rgba(12,8,3,.52) 0%,transparent 26%,transparent 52%,rgba(12,8,3,.88) 100%);
+}
+body.report-reading.rr-topic-cave .rr-card-key{
+  background:linear-gradient(180deg,#1a130c,#120d08 60%,#0c0805)}
+body.report-reading.rr-topic-cave .nums .num{
+  background:linear-gradient(170deg,#1e160d,#130e08)!important}
+html[data-theme="light"] body.report-reading.rr-topic-cave main footer,
+html[data-theme="light"] body.report-reading.rr-topic-cave main footer p{
+  color:#3a2812!important}
