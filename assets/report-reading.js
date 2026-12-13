@@ -234,7 +234,12 @@
           window.scrollTo({ top: Math.max(0, y), behavior: behavior });
         }
         go('smooth');
-        setTimeout(function () { go('auto'); }, 850);
+        [850, 1600, 2600].forEach(function (ms) {
+          setTimeout(function () {
+            var y = target.getBoundingClientRect().top + window.scrollY - 96;
+            if (Math.abs(window.scrollY - y) < 900) go('auto');
+          }, ms);
+        });
       });
     });
 
@@ -322,4 +327,108 @@
 
   /* Keep the Persian-digit helper available for future shared widgets. */
   window.__yekroozFa = fa;
+})();
+
+/* ---- v4: chosen reference style + subtle cinematic effects ----
+   UI chrome only; no report content is created or removed. */
+(function () {
+  'use strict';
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var weak = (navigator.hardwareConcurrency || 8) <= 4 ||
+    (navigator.connection && navigator.connection.saveData);
+
+  var ICONS = {
+    period: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+    calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    film: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/>',
+    sound: '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    book: '<path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',
+    zoom: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/>'
+  };
+  function icon(name) {
+    return '<svg class="rr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      ICONS[name] + '</svg>';
+  }
+
+  /* Pill info bar: real report data only, icons, gold start button inside */
+  var meta = document.querySelector('.hero-meta');
+  var cta = document.querySelector('.hero-cta');
+  if (meta) {
+    var period = document.createElement('span');
+    period.innerHTML = icon('period') + 'دوره: <b>پارینه‌سنگی</b>';
+    meta.insertBefore(period, meta.firstChild);
+    var names = ['calendar', 'film', 'sound', 'clock'];
+    meta.querySelectorAll(':scope > span').forEach(function (span, i) {
+      if (i === 0) return;
+      span.insertAdjacentHTML('afterbegin', icon(names[i - 1] || 'clock'));
+    });
+    if (cta) {
+      var primary = cta.querySelector('.btn:not(.ghost)');
+      if (primary) {
+        primary.innerHTML = icon('book') + 'شروع مطالعه';
+        var bar = document.createElement('div');
+        bar.className = 'hero-cta';
+        bar.appendChild(primary);
+        meta.appendChild(bar);
+      }
+    }
+  }
+
+  /* On small screens the hero credit sits in flow, clear of the reading bar */
+  var heroCap = document.querySelector('.hero-cover figcaption');
+  var heroText = document.querySelector('.hero-grid > div');
+  if (heroCap && heroText && window.innerWidth < 760) {
+    heroCap.classList.add('hero-caption-inline');
+    heroText.appendChild(heroCap);
+  }
+
+  /* «نمایش تصویر بزرگ» hint on exhibit figures (lightbox itself is above) */
+  document.querySelectorAll('main figure').forEach(function (fig) {
+    if (!fig.querySelector('img') || fig.querySelector('.rr-zoom')) return;
+    var chip = document.createElement('span');
+    chip.className = 'rr-zoom';
+    chip.setAttribute('aria-hidden', 'true');
+    chip.innerHTML = icon('zoom') + 'نمایش تصویر بزرگ';
+    fig.appendChild(chip);
+  });
+
+  /* Gentle hero parallax; off for reduced motion / weak devices */
+  var heroImg = document.querySelector('.hero-cover img');
+  var hero = document.querySelector('.hero');
+  if (heroImg && hero && !reduced && !weak) {
+    var ticking = false;
+    function parallax() {
+      ticking = false;
+      var h = hero.offsetHeight || 1;
+      var p = Math.min(1, Math.max(0, window.scrollY / h));
+      heroImg.style.transform = 'translate3d(0,' + (-7 + p * 7).toFixed(2) + '%,0)';
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
+    }, { passive: true });
+    parallax();
+  } else if (heroImg) {
+    heroImg.style.transform = 'translate3d(0,-4%,0)';
+  }
+
+  /* Cinematic entrance for cards/sections, staggered lightly, once */
+  if (!reduced && 'IntersectionObserver' in window) {
+    var els = document.querySelectorAll(
+      'main section[id], main .card, main .quiz .q, main ol.tl li, .nums, nav.toc');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('rr-in');
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+    els.forEach(function (el, i) {
+      if (el.classList.contains('rr-reveal')) return;
+      el.classList.add('rr-reveal');
+      el.style.setProperty('--rr-d', String((i % 4) * 70) + 'ms');
+      io.observe(el);
+    });
+  }
 })();
