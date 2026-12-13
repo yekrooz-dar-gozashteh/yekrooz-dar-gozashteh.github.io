@@ -183,3 +183,10 @@ headings 11 -> 12 and sections 10 -> 11 only from the end card.
 Tested 390/430/768/1024/1440: no horizontal scroll, no JS page
 errors, meta/categories/story filter verified, reel named only in
 the end card. Not merged, not published.
+v11b (Hamed: TOC excellent; body text looked shadowed, cream edges
+too wide): text-shadow removed completely from body/TOC/chapters/
+categories (old-book engraved shadow neutralised; hero untouched);
+cream side edges narrowed and centre widened — main column
+1280->1400 (desktop grid 1340->1460, TOC 272->288), side padding
+28->18 desktop and 16->10 mobile, band/cards likewise, reading
+measure 72ch->78ch. No horizontal scroll at five widths.

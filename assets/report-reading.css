@@ -1695,3 +1695,31 @@ body.report-reading .rr-reel-end-note{margin:14px 0 0!important;font-size:.9rem;
 body.report-reading main.wrap>section.rr-reel-end{
   background:none!important;border:none!important;box-shadow:none!important;padding:0!important;
 }
+
+/* v11b (Hamed): clean text like the top of the page — no text shadow
+   anywhere in the body/TOC/chapters (old-book engraved shadow out);
+   narrower cream edges, wider centre column, mobile + desktop. */
+body.report-reading main.wrap,
+body.report-reading main.wrap *,
+body.report-reading .rr-cats,
+body.report-reading .rr-cats *{
+  text-shadow:none!important;
+}
+body.report-reading main.wrap{max-width:1400px;padding-inline:18px}
+body.report-reading .rr-band-inner,
+body.report-reading .rr-cards{max-width:1400px;padding-inline:18px}
+body.report-reading .reading{max-width:78ch}
+@media (min-width:1024px){
+  body.report-reading main.wrap{max-width:1460px;grid-template-columns:minmax(0,1fr) 288px;gap:24px}
+}
+@media (max-width:760px){
+  body.report-reading main.wrap{padding-inline:10px}
+  body.report-reading .rr-band-inner,
+  body.report-reading .rr-cards{padding-inline:10px}
+  body.report-reading main section[id]{padding-inline:18px}
+}
+body.report-reading{--wrap:1460px}
+body.report-reading main.wrap{width:min(1460px,100% - 36px)}
+@media (max-width:760px){
+  body.report-reading main.wrap{width:calc(100% - 20px)}
+}
