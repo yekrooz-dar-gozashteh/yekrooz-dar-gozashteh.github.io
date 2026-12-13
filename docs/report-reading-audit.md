@@ -153,3 +153,33 @@ headings. Tested 390/430/768/1024/1440: list visible by default
 (10 items), collapse/expand works, TOC click to #sources lands and
 marks current, no horizontal scroll, no JS page errors. Not merged,
 not published.
+
+v11 reel-explanations removal (Hamed: «هر توضیحی هم که مربوط به ریلزه
+پاک کن مثل زمان ریلز یا ابعادش» + «فقط در انتهای گزارش لینک همون ریلز
+قرار میگیره»): removed hero video-duration (37.45s) and sound meta
+(fourth meta item is now real documentary images, 14 real photos,
+derived from the report index strip); index strip reel-duration and
+scene-structure items replaced with historical indices (~1M years
+Wonderwerk, ~300k years Qesem hearth); section 01 rewritten as a
+historical intro (reel structure/hook/title/end cards, teaser story,
+English narration/ASR/music, unpublished 51s versions, missing-scene
+note all out); five on-screen-text blocks and five English voice
+quotes out, scenes renamed stations, reel-framing sentences
+rephrased; how-it-worked table episode-sign column became
+archaeological sign; archive production file list removed entirely
+(published/unpublished videos, cover, subtitle cards, audio
+narrations, stories, experiments, 16:9 film, dimensions/durations)
+and production filenames stripped from photo credits; footer reel
+sentence out. Category «توضیحات ریلز» became «داستان آتش» (five
+stations); old #cat-reel deep link maps to #cat-story. The reel is
+named only in the new end-of-report card «تماشای ریلز این قسمت»;
+no real reel link exists in site data (only the profile), so the
+card is a prepared placeholder («لینک تماشا به‌زودی افزوده می‌شود»,
+REEL_LINK marker) awaiting Hamed's link — no fake link. Metrics:
+4,246 -> 3,548 words (difference is only the removed reel/production
+text plus short historical replacements and the end card); 15 unique
+images with identical hashes, 2 tables, 15 external links unchanged;
+headings 11 -> 12 and sections 10 -> 11 only from the end card.
+Tested 390/430/768/1024/1440: no horizontal scroll, no JS page
+errors, meta/categories/story filter verified, reel named only in
+the end card. Not merged, not published.

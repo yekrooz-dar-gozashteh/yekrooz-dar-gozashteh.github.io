@@ -594,7 +594,6 @@
   }
   var period = pick('دوره');
   var published = pick('انتشار');
-  var video = pick('ویدیو');
   var reading = pick('زمان مطالعه');
   function valueOf(item, strip) {
     if (!item) return '';
@@ -602,11 +601,24 @@
     strip.forEach(function (s) { v = v.replace(s, ''); });
     return v.replace(/^[:：\s]+/, '').trim();
   }
+  /* Fourth meta item: real documentary-image count from the report's
+     own index strip (replaces the removed reel-duration item). */
+  function docImages() {
+    var nums = document.querySelectorAll('.nums .num');
+    for (var i = 0; i < nums.length; i++) {
+      var l = nums[i].querySelector('.l'), v = nums[i].querySelector('.v');
+      if (l && v && l.textContent.indexOf('تصویر واقعی') > -1) {
+        var n = v.getAttribute('data-count') || v.textContent.trim();
+        return n.replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }) + ' عکس واقعی';
+      }
+    }
+    return '';
+  }
   var metaData = [
     { label: 'دوره:', value: valueOf(period, ['دوره:']), ico: period && period.ico },
-    { label: 'انتشار', value: valueOf(published, ['انتشار قسمت:', '، ساعت ۲۱:۰۰']), ico: published && published.ico },
+    { label: 'انتشار', value: valueOf(published, ['انتشار گزارش:', 'انتشار قسمت:', '، ساعت ۲۱:۰۰']), ico: published && published.ico },
     { label: 'زمان مطالعه', value: valueOf(reading, ['زمان مطالعه:']), ico: reading && reading.ico },
-    { label: 'ویدیو', value: valueOf(video, ['ویدیوی نهایی:']), ico: video && video.ico, play: true }
+    { label: 'تصاویر مستند', value: docImages(), ico: '<svg class="rr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg>' }
   ];
   var cta = meta.querySelector('.hero-cta');
   meta.innerHTML = '';
@@ -755,7 +767,7 @@
       circle with object-fit distorted the emblem (triangular on his
       phone). Swap every watermark instance to the dedicated circular
       emblem file, with the original as fallback.
-   2) Sections side by side like homepage cards: reel explanations,
+   2) Sections side by side like homepage cards: the fire story,
       era explanations, images, sites & sources (plus quiz) are
       separate categories; choosing one shows only that part, «همه
       بخش‌ها» brings everything back. Nothing is deleted. */
@@ -783,7 +795,7 @@
   var CATS = [
     { id: 'all', title: 'همه بخش‌ها', desc: 'کل گزارش، به ترتیب',
       sections: null },
-    { id: 'reel', title: 'توضیحات ریلز', desc: 'قسمت و صحنه‌به‌صحنه',
+    { id: 'story', title: 'داستان آتش', desc: 'پنج ایستگاه، از اخگر تا نیزه',
       sections: ['episode', 'scenes'] },
     { id: 'era', title: 'توضیحات دوره', desc: 'خط زمانی، شواهد و جهان هم‌زمان',
       sections: ['timeline', 'how', 'keepers', 'world', 'consensus'] },
@@ -796,7 +808,7 @@
   ];
   var ICONS = {
     all: '<path d="M4 5h16M4 12h16M4 19h16"/>',
-    reel: '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z"/>',
+    story: '<path d="M12 3c1 2.6-1.4 4-2.4 5.4C8.7 9.6 8 10.8 8 12.2a4 4 0 0 0 8 0c0-1-.3-1.9-1-2.7-.3.8-.8 1.4-1.5 1.8.2-2.4-.5-5.3-1.5-8.3z"/><path d="M5 21h14"/>',
     era: '<path d="M3 21h18M4 18h16M6 18v-7M10 18v-7M14 18v-7M18 18v-7M2 11l10-7 10 7z"/>',
     images: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/>',
     sources: '<path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/>',
@@ -819,7 +831,7 @@
     if (cat) { sec.setAttribute('data-rr-cat', cat); tagged.push(sec); }
   });
   var nums = main.querySelector(':scope > .nums, .nums');
-  if (nums) { nums.setAttribute('data-rr-cat', 'reel'); tagged.push(nums); }
+  if (nums) { nums.setAttribute('data-rr-cat', 'story'); tagged.push(nums); }
   if (!tagged.length) return;
 
   /* Build the card row under the key-points/evidence cards */
@@ -880,10 +892,10 @@
     }
   }
 
-  /* Deep links: #cat-reel etc., and section hashes open their category */
+  /* Deep links: #cat-story etc. (old #cat-reel maps to story), and section hashes open their category */
   function fromHash() {
     var h = (location.hash || '').slice(1);
-    if (h.indexOf('cat-') === 0) { select(h.slice(4), false); return; }
+    if (h.indexOf('cat-') === 0) { var cid = h.slice(4); select(cid === 'reel' ? 'story' : cid, false); return; }
     if (sectionCat[h] && current !== 'all' && sectionCat[h] !== current) {
       select(sectionCat[h], false);
     }
