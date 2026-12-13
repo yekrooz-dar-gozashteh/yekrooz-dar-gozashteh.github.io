@@ -126,7 +126,7 @@
 ]
 </script>
 </head>
-<body>
+<body class="home-onepage">
 <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
 <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 <header class="site-nav site-header">
@@ -138,7 +138,7 @@
     <nav class="main-nav" aria-label="ناوبری اصلی"><a class="nav-link is-active" aria-current="page" href="#top" data-nav-home><span class="nav-fa">خانه</span><span class="nav-en latin" lang="en">Home</span></a><a class="nav-link" href="#era-band"><span class="nav-fa">دوره‌ها</span><span class="nav-en latin" lang="en">Periods</span></a><a class="nav-link" href="#library"><span class="nav-fa">کتابخانه</span><span class="nav-en latin" lang="en">Library</span></a><a class="nav-link" href="#about"><span class="nav-fa">درباره ما</span><span class="nav-en latin" lang="en">About</span></a><a class="nav-link" href="#contact"><span class="nav-fa">تماس با ما</span><span class="nav-en latin" lang="en">Contact</span></a><ul class="nav-links"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul></nav>
     <div class="nav-actions">
       <button class="nav-search icon-btn" type="button" data-search-open aria-label="جست‌وجو در موزه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>جست‌وجو</span></button>
-      <a class="lang-toggle nav-lang" href="en/" lang="en" hreflang="en" aria-label="English version">EN</a>
+      <span class="lang-switch" dir="ltr"><span class="lang-current" aria-current="true">FA</span><span aria-hidden="true">|</span><a class="lang-toggle nav-lang" href="en/" lang="en" hreflang="en" aria-label="English version">EN</a></span>
       <button class="nav-toggle menu-btn" type="button" data-menu-btn data-nav-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="باز کردن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>منو</span></button>
     </div>
   </div>
@@ -169,7 +169,6 @@
   <div class="hero-media"><img src="images/hero-museum.jpg" alt="فضای موزه‌ی یه روز در گذشته" fetchpriority="high"></div>
   <div class="hero-fx" aria-hidden="true"><span class="hero-shaft hero-shaft--1"></span><span class="hero-shaft hero-shaft--2"></span><span class="hero-shaft hero-shaft--3"></span><canvas class="hero-dust"></canvas></div>
   <div class="hero-content">
-    <p class="hero-plaque hero-eyebrow hero-kicker">هر روز، دریچه‌ای به گذشته</p>
     <h1 class="hero-title">یه روز در گذشته</h1>
     <p class="hero-en" lang="en" dir="ltr">A Day in the Past</p>
     <p class="hero-ornament" aria-hidden="true"><span class="hero-ornament-line"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21h16M6 21v-3h12v3M8 18v-8M12 18v-8M16 18v-8M5 10h14M12 3 4 8h16z"/></svg><span class="hero-ornament-line"></span></p>
@@ -177,30 +176,24 @@
     <p class="hero-slogan-en" lang="en" dir="ltr">A Journey Through the History of Humanity</p>
     <p class="hero-actions">
       <a class="btn btn-primary btn--primary btn--pill" href="#era-band">شروع سفر <span aria-hidden="true">▶</span></a>
-      <a class="btn btn-ghost btn--ghost btn--pill" href="#timeline">مشاهده خط زمانی</a>
     </p>
     <a class="hero-scroll-cue" href="#era-band" aria-label="رفتن به نوار دوره‌ها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a>
   </div>
 </section>
 <nav class="era-band" id="era-band" aria-label="دوره‌های تاریخ"><div class="wrap">
-<div class="section-head reveal">
-  <p class="section-eyebrow">نوار دوره‌ها</p>
-  <h2 class="section-title">سفر در هشت دوره</h2>
-  <p class="section-lead">از نخستین ابزار سنگی تا دنیای معاصر؛ سه دوره‌ی نخست فعال‌اند و گزارش‌هایشان در موزه آماده است.</p>
-</div>
 <div class="era-arrows">
 <button class="era-arrow" type="button" data-era-scroll="-1" aria-label="دوره‌های قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
 <button class="era-arrow" type="button" data-era-scroll="1" aria-label="دوره‌های بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
 </div>
 <div class="era-strip">
-<a class="era-node era-paleolithic is-active" style="--accent:#C99A5B" data-era="paleolithic" href="#era-paleolithic"><img src="images/era-paleo.png" alt="نماد دوره‌ی پارینه‌سنگی" loading="lazy" width="64" height="64"><span class="era-node-name">پارینه‌سنگی</span><span class="era-node-en" lang="en" dir="ltr">Paleolithic</span><span class="era-node-range">۳٫۳ میلیون تا ۱۱٬۷۰۰ سال پیش</span><span class="chip badge">فعال</span></a>
-<a class="era-node era-neolithic" style="--accent:#8AA873" data-era="neolithic" href="#era-neolithic"><img src="images/era-neo.png" alt="نماد دوره‌ی نوسنگی" loading="lazy" width="64" height="64"><span class="era-node-name">نوسنگی</span><span class="era-node-en" lang="en" dir="ltr">Neolithic</span><span class="era-node-range">۱۴ هزار سال پیش تا ۳٫۴ هزار پیش از میلاد</span><span class="chip badge">فعال</span></a>
-<a class="era-node era-bronze" style="--accent:#5DA39A" data-era="bronze" href="#era-bronze"><img src="images/era-bronze.png" alt="نماد دوره‌ی عصر برنز" loading="lazy" width="64" height="64"><span class="era-node-name">عصر برنز</span><span class="era-node-en" lang="en" dir="ltr">Bronze Age</span><span class="era-node-range">۴ هزار تا ۱٫۴ هزار پیش از میلاد</span><span class="chip badge">فعال</span></a>
-<span class="era-node era-ancient is-soon" style="--accent:#C07A82" data-era="ancient" aria-label="دوره‌های باستانی — به‌زودی"><img src="images/era-ancient.png" alt="نماد دوره‌ی دوره‌های باستانی" loading="lazy" width="64" height="64"><span class="era-node-name">دوره‌های باستانی</span><span class="era-node-en" lang="en" dir="ltr">Ancient Era</span><span class="era-node-range">۱٫۲ هزار تا ۵۰۰ پیش از میلاد</span><span class="chip badge badge-soon">به‌زودی</span></span>
-<span class="era-node era-classical is-soon" style="--accent:#7FA3C4" data-era="classical" aria-label="دوران کلاسیک — به‌زودی"><img src="images/era-classic.png" alt="نماد دوره‌ی دوران کلاسیک" loading="lazy" width="64" height="64"><span class="era-node-name">دوران کلاسیک</span><span class="era-node-en" lang="en" dir="ltr">Classical Age</span><span class="era-node-range">۵۰۰ پیش از میلاد تا ۴۷۶ میلادی</span><span class="chip badge badge-soon">به‌زودی</span></span>
-<span class="era-node era-medieval is-soon" style="--accent:#9A8AB5" data-era="medieval" aria-label="دوران میانه — به‌زودی"><img src="images/era-medieval.png" alt="نماد دوره‌ی دوران میانه" loading="lazy" width="64" height="64"><span class="era-node-name">دوران میانه</span><span class="era-node-en" lang="en" dir="ltr">Middle Ages</span><span class="era-node-range">۴۷۶ تا ۱۴۹۲ میلادی</span><span class="chip badge badge-soon">به‌زودی</span></span>
-<span class="era-node era-modern is-soon" style="--accent:#B87333" data-era="modern" aria-label="دوران جدید — به‌زودی"><img src="images/era-modern.png" alt="نماد دوره‌ی دوران جدید" loading="lazy" width="64" height="64"><span class="era-node-name">دوران جدید</span><span class="era-node-en" lang="en" dir="ltr">Modern Age</span><span class="era-node-range">۱۴۹۲ تا ۱۹۴۵ میلادی</span><span class="chip badge badge-soon">به‌زودی</span></span>
-<span class="era-node era-contemporary is-soon" style="--accent:#CBB27A" data-era="contemporary" aria-label="دنیای معاصر — به‌زودی"><img src="images/era-contemp.png" alt="نماد دوره‌ی دنیای معاصر" loading="lazy" width="64" height="64"><span class="era-node-name">دنیای معاصر</span><span class="era-node-en" lang="en" dir="ltr">Contemporary Era</span><span class="era-node-range">۱۹۴۵ تا امروز</span><span class="chip badge badge-soon">به‌زودی</span></span>
+<a class="era-node era-paleolithic is-active" style="--accent:#C99A5B" data-era="paleolithic" href="#era-paleolithic"><img src="images/era-paleo.png" alt="نماد دوره‌ی پارینه‌سنگی" loading="lazy" width="64" height="64"><span class="era-node-name">پارینه‌سنگی</span><span class="era-node-en" lang="en" dir="ltr">Paleolithic</span><span class="era-node-range">۳٫۳ میلیون تا ۱۱٬۷۰۰ سال پیش</span></a>
+<a class="era-node era-neolithic" style="--accent:#8AA873" data-era="neolithic" href="#era-neolithic"><img src="images/era-neo.png" alt="نماد دوره‌ی نوسنگی" loading="lazy" width="64" height="64"><span class="era-node-name">نوسنگی</span><span class="era-node-en" lang="en" dir="ltr">Neolithic</span><span class="era-node-range">۱۴ هزار سال پیش تا ۳٫۴ هزار پیش از میلاد</span></a>
+<a class="era-node era-bronze" style="--accent:#5DA39A" data-era="bronze" href="#era-bronze"><img src="images/era-bronze.png" alt="نماد دوره‌ی عصر برنز" loading="lazy" width="64" height="64"><span class="era-node-name">عصر برنز</span><span class="era-node-en" lang="en" dir="ltr">Bronze Age</span><span class="era-node-range">۴ هزار تا ۱٫۴ هزار پیش از میلاد</span></a>
+<span class="era-node era-ancient is-soon" style="--accent:#C07A82" data-era="ancient" aria-label="دوره‌های باستانی — به‌زودی"><img src="images/era-ancient.png" alt="نماد دوره‌ی دوره‌های باستانی" loading="lazy" width="64" height="64"><span class="era-node-name">دوره‌های باستانی</span><span class="era-node-en" lang="en" dir="ltr">Ancient Era</span><span class="era-node-range">۱٫۲ هزار تا ۵۰۰ پیش از میلاد</span></span>
+<span class="era-node era-classical is-soon" style="--accent:#7FA3C4" data-era="classical" aria-label="دوران کلاسیک — به‌زودی"><img src="images/era-classic.png" alt="نماد دوره‌ی دوران کلاسیک" loading="lazy" width="64" height="64"><span class="era-node-name">دوران کلاسیک</span><span class="era-node-en" lang="en" dir="ltr">Classical Age</span><span class="era-node-range">۵۰۰ پیش از میلاد تا ۴۷۶ میلادی</span></span>
+<span class="era-node era-medieval is-soon" style="--accent:#9A8AB5" data-era="medieval" aria-label="دوران میانه — به‌زودی"><img src="images/era-medieval.png" alt="نماد دوره‌ی دوران میانه" loading="lazy" width="64" height="64"><span class="era-node-name">دوران میانه</span><span class="era-node-en" lang="en" dir="ltr">Middle Ages</span><span class="era-node-range">۴۷۶ تا ۱۴۹۲ میلادی</span></span>
+<span class="era-node era-modern is-soon" style="--accent:#B87333" data-era="modern" aria-label="دوران جدید — به‌زودی"><img src="images/era-modern.png" alt="نماد دوره‌ی دوران جدید" loading="lazy" width="64" height="64"><span class="era-node-name">دوران جدید</span><span class="era-node-en" lang="en" dir="ltr">Modern Age</span><span class="era-node-range">۱۴۹۲ تا ۱۹۴۵ میلادی</span></span>
+<span class="era-node era-contemporary is-soon" style="--accent:#CBB27A" data-era="contemporary" aria-label="دنیای معاصر — به‌زودی"><img src="images/era-contemp.png" alt="نماد دوره‌ی دنیای معاصر" loading="lazy" width="64" height="64"><span class="era-node-name">دنیای معاصر</span><span class="era-node-en" lang="en" dir="ltr">Contemporary Era</span><span class="era-node-range">۱۹۴۵ تا امروز</span></span>
 </div>
 <div class="era-detail" aria-live="polite"><p><strong>پارینه‌سنگی</strong> <span lang="en" dir="ltr">Paleolithic</span> · ۳٫۳ میلیون تا ۱۱٬۷۰۰ سال پیش · فعال · ۱۰ گزارش آماده — غار، سنگ، مه و آتش؛ از نخستین سنگ تا نخستین شکار. <a class="card-link" href="#era-paleolithic">مشاهده‌ی دوره در همین صفحه</a></p></div>
 <p><a class="card-link" href="#timeline">مشاهده‌ی همه‌ی دوره‌ها در همین صفحه</a></p>
@@ -304,143 +297,26 @@
 <section class="section" id="reports">
 <div class="wrap">
 <div class="section-head reveal">
-  <p class="section-eyebrow">کتابخانه‌ی موزه</p>
+  <p class="section-eyebrow">آرشیو گزارش‌ها</p>
   <h2 class="section-title">همه‌ی گزارش‌های آماده</h2>
-  <p class="section-lead">۱۳ گزارش پژوهشی آماده است؛ برای هر قسمت، منابع، تصاویر واقعی و مستندات موزه‌ای و «همزمان در جهان».</p>
+  <p class="section-lead">۱۳ گزارش پژوهشی آماده است؛ برای هر قسمت، منابع، تصاویر واقعی و مستندات موزه‌ای و «همزمان در جهان». کارت کامل هر قسمت در بخش <a href="#all-episodes">همه‌ی قسمت‌ها</a> در همین صفحه است.</p>
 </div>
-<div class="card-grid">
-<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="معرفی فصل" data-order="1" data-search="معرفی فصل نمای کلی فصل پارینه‌سنگی پارینه‌سنگی" style="--accent:#C99A5B;--era-accent:#C99A5B">
-    <a class="card-media report-card-media" href="paleo-intro/"><img src="images/card-paleo-intro.jpg" alt="تصویر گزارش «معرفی فصل» — نمای کلی فصل پارینه‌سنگی" loading="lazy" width="640" height="400"><span class="chip badge">مقدمه</span></a>
-    <div class="card-body report-card-body">
-      <p class="card-meta"><span class="episode-label">فصل ۱ · مقدمه</span> · <span>پارینه‌سنگی</span></p>
-      <h3 class="card-title"><a href="paleo-intro/">معرفی فصل</a></h3>
-      <p class="card-subtitle" lang="fa" dir="rtl">نمای کلی فصل پارینه‌سنگی</p>
-      <p class="card-date">~۳٫۳ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش</p>
-      <a class="card-link" href="paleo-intro/" aria-label="ورود به گزارش: معرفی فصل">ورود به گزارش</a>
-    </div>
-  </article>
-<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="ابزار سنگی" data-order="2" data-search="ابزار سنگی نخستین ابزارهای انسان پارینه‌سنگی" style="--accent:#C99A5B;--era-accent:#C99A5B">
-    <a class="card-media report-card-media" href="paleo-ep1/"><img src="images/card-paleo-1.jpg" alt="تصویر گزارش «ابزار سنگی» — نخستین ابزارهای انسان" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۱</span></a>
-    <div class="card-body report-card-body">
-      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۱</span> · <span>پارینه‌سنگی</span></p>
-      <h3 class="card-title"><a href="paleo-ep1/">ابزار سنگی</a></h3>
-      <p class="card-subtitle" lang="fa" dir="rtl">نخستین ابزارهای انسان</p>
-      <p class="card-date">~۳٫۳ میلیون سال پیش</p>
-      <a class="card-link" href="paleo-ep1/" aria-label="ورود به گزارش: ابزار سنگی">ورود به گزارش</a>
-    </div>
-  </article>
-<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="آتش" data-order="3" data-search="آتش تسخیر آتش پارینه‌سنگی" style="--accent:#C99A5B;--era-accent:#C99A5B">
-    <a class="card-media report-card-media" href="paleo-ep2/"><img src="images/card-paleo-2.jpg" alt="تصویر گزارش «آتش» — تسخیر آتش" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۲</span></a>
-    <div class="card-body report-card-body">
-      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۲</span> · <span>پارینه‌سنگی</span></p>
-      <h3 class="card-title"><a href="paleo-ep2/">آتش</a></h3>
-      <p class="card-subtitle" lang="fa" dir="rtl">تسخیر آتش</p>
-      <p class="card-date">~۱ میلیون سال پیش</p>
-      <a class="card-link" href="paleo-ep2/" aria-label="ورود به گزارش: آتش">ورود به گزارش</a>
-    </div>
-  </article>
-<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="شکار ماموت" data-order="4" data-search="شکار ماموت شکار بزرگ‌ترین جانور عصر یخبندان پارینه‌سنگی" style="--accent:#C99A5B;--era-accent:#C99A5B">
-    <a class="card-media report-card-media" href="paleo-ep3/"><img src="images/card-paleo-3.jpg" alt="تصویر گزارش «شکار ماموت» — شکار بزرگ‌ترین جانور عصر یخبندان" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۳</span></a>
-    <div class="card-body report-card-body">
-      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۳</span> · <span>پارینه‌سنگی</span></p>
-      <h3 class="card-title"><a href="paleo-ep3/">شکار ماموت</a></h3>
-      <p class="card-subtitle" lang="fa" dir="rtl">شکار بزرگ‌ترین جانور عصر یخبندان</p>
-      <p class="card-date">~۴۵٬۰۰۰ سال پیش</p>
-      <a class="card-link" href="paleo-ep3/" aria-label="ورود به گزارش: شکار ماموت">ورود به گزارش</a>
-    </div>
-  </article>
-<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="نئاندرتال‌ها در برابر انسان خردمند" data-order="5" data-search="نئاندرتال‌ها در برابر انسان خردمند برخورد دو انسان پارینه‌سنگی" style="--accent:#C99A5B;--era-accent:#C99A5B">
-    <a class="card-media report-card-media" href="paleo-ep4/"><img src="images/card-paleo-4.jpg" alt="تصویر گزارش «نئاندرتال‌ها در برابر انسان خردمند» — برخورد دو انسان" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۴</span></a>
-    <div class="card-body report-card-body">
-      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۴</span> · <span>پارینه‌سنگی</span></p>
-      <h3 class="card-title"><a href="paleo-ep4/">نئاندرتال‌ها در برابر انسان خردمند</a></h3>
-      <p class="card-subtitle" lang="fa" dir="rtl">برخورد دو انسان</p>
-      <p class="card-date">~۴۵٬۰۰۰ سال پیش</p>
-      <a class="card-link" href="paleo-ep4/" aria-label="ورود به گزارش: نئاندرتال‌ها در برابر انسان خردمند">ورود به گزارش</a>
-    </div>
-  </article>
-<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="هنر غار" data-order="6" data-search="هنر غار نخستین نقاشی‌های انسان پارینه‌سنگی" style="--accent:#C99A5B;--era-accent:#C99A5B">
-    <a class="card-media report-card-media" href="paleo-ep5/"><img src="images/card-paleo-5.jpg" alt="تصویر گزارش «هنر غار» — نخستین نقاشی‌های انسان" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۵</span></a>
-    <div class="card-body report-card-body">
-      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۵</span> · <span>پارینه‌سنگی</span></p>
-      <h3 class="card-title"><a href="paleo-ep5/">هنر غار</a></h3>
-      <p class="card-subtitle" lang="fa" dir="rtl">نخستین نقاشی‌های انسان</p>
-      <p class="card-date">~۵۱٬۲۰۰ سال پیش</p>
-      <a class="card-link" href="paleo-ep5/" aria-label="ورود به گزارش: هنر غار">ورود به گزارش</a>
-    </div>
-  </article>
-<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="تدفین" data-order="7" data-search="تدفین نخستین آیین‌های خاکسپاری پارینه‌سنگی" style="--accent:#C99A5B;--era-accent:#C99A5B">
-    <a class="card-media report-card-media" href="paleo-ep6/"><img src="images/card-paleo-6.jpg" alt="تصویر گزارش «تدفین» — نخستین آیین‌های خاکسپاری" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۶</span></a>
-    <div class="card-body report-card-body">
-      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۶</span> · <span>پارینه‌سنگی</span></p>
-      <h3 class="card-title"><a href="paleo-ep6/">تدفین</a></h3>
-      <p class="card-subtitle" lang="fa" dir="rtl">نخستین آیین‌های خاکسپاری</p>
-      <p class="card-date">~۱۰۰٬۰۰۰ سال پیش</p>
-      <a class="card-link" href="paleo-ep6/" aria-label="ورود به گزارش: تدفین">ورود به گزارش</a>
-    </div>
-  </article>
-<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="مهاجرت بزرگ" data-order="8" data-search="مهاجرت بزرگ سفر انسان به سراسر جهان پارینه‌سنگی" style="--accent:#C99A5B;--era-accent:#C99A5B">
-    <a class="card-media report-card-media" href="paleo-ep7/"><img src="images/card-paleo-7.jpg" alt="تصویر گزارش «مهاجرت بزرگ» — سفر انسان به سراسر جهان" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۷</span></a>
-    <div class="card-body report-card-body">
-      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۷</span> · <span>پارینه‌سنگی</span></p>
-      <h3 class="card-title"><a href="paleo-ep7/">مهاجرت بزرگ</a></h3>
-      <p class="card-subtitle" lang="fa" dir="rtl">سفر انسان به سراسر جهان</p>
-      <p class="card-date">~۷۰٬۰۰۰ سال پیش</p>
-      <a class="card-link" href="paleo-ep7/" aria-label="ورود به گزارش: مهاجرت بزرگ">ورود به گزارش</a>
-    </div>
-  </article>
-<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="زبان" data-order="9" data-search="زبان از اشاره تا سخن پارینه‌سنگی" style="--accent:#C99A5B;--era-accent:#C99A5B">
-    <a class="card-media report-card-media" href="paleo-ep8/"><img src="images/card-paleo-8.jpg" alt="تصویر گزارش «زبان» — از اشاره تا سخن" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۸</span></a>
-    <div class="card-body report-card-body">
-      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۸</span> · <span>پارینه‌سنگی</span></p>
-      <h3 class="card-title"><a href="paleo-ep8/">زبان</a></h3>
-      <p class="card-subtitle" lang="fa" dir="rtl">از اشاره تا سخن</p>
-      <p class="card-date">پارینه‌سنگی پسین</p>
-      <a class="card-link" href="paleo-ep8/" aria-label="ورود به گزارش: زبان">ورود به گزارش</a>
-    </div>
-  </article>
-<article class="report-card era-paleolithic reveal" data-filter-item data-era="paleolithic" data-season="1" data-status="published" data-title="ماهیگیری" data-order="10" data-search="ماهیگیری ماهیگیری و ابزارهای استخوانی پارینه‌سنگی" style="--accent:#C99A5B;--era-accent:#C99A5B">
-    <a class="card-media report-card-media" href="paleo-ep9/"><img src="images/card-paleo-9.jpg" alt="تصویر گزارش «ماهیگیری» — ماهیگیری و ابزارهای استخوانی" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۹</span></a>
-    <div class="card-body report-card-body">
-      <p class="card-meta"><span class="episode-label">فصل ۱ · قسمت ۹</span> · <span>پارینه‌سنگی</span></p>
-      <h3 class="card-title"><a href="paleo-ep9/">ماهیگیری</a></h3>
-      <p class="card-subtitle" lang="fa" dir="rtl">ماهیگیری و ابزارهای استخوانی</p>
-      <p class="card-date">~۴۲٬۰۰۰ سال پیش</p>
-      <a class="card-link" href="paleo-ep9/" aria-label="ورود به گزارش: ماهیگیری">ورود به گزارش</a>
-    </div>
-  </article>
-<article class="report-card era-neolithic reveal" data-filter-item data-era="neolithic" data-season="2" data-status="published" data-title="یخ‌ها عقب می‌نشینند" data-order="11" data-search="یخ‌ها عقب می‌نشینند از پایان عصر یخبندان تا ناتوفی‌ها نوسنگی" style="--accent:#8AA873;--era-accent:#8AA873">
-    <a class="card-media report-card-media" href="neolithic-ep1/"><img src="images/card-neo-1.jpg" alt="تصویر گزارش «یخ‌ها عقب می‌نشینند» — از پایان عصر یخبندان تا ناتوفی‌ها" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۱</span></a>
-    <div class="card-body report-card-body">
-      <p class="card-meta"><span class="episode-label">فصل ۲ · قسمت ۱</span> · <span>نوسنگی</span></p>
-      <h3 class="card-title"><a href="neolithic-ep1/">یخ‌ها عقب می‌نشینند</a></h3>
-      <p class="card-subtitle" lang="fa" dir="rtl">از پایان عصر یخبندان تا ناتوفی‌ها</p>
-      <p class="card-date">~۱۴٬۰۰۰ سال پیش</p>
-      <a class="card-link" href="neolithic-ep1/" aria-label="ورود به گزارش: یخ‌ها عقب می‌نشینند">ورود به گزارش</a>
-    </div>
-  </article>
-<article class="report-card era-bronze reveal" data-filter-item data-era="bronze" data-season="3" data-status="published" data-title="سه پادشاه" data-order="12" data-search="سه پادشاه آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود عصر برنز" style="--accent:#5DA39A;--era-accent:#5DA39A">
-    <a class="card-media report-card-media" href="three-kings/"><img src="images/card-bronze-14-kings.jpg" alt="تصویر گزارش «سه پادشاه» — آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۱۴</span></a>
-    <div class="card-body report-card-body">
-      <p class="card-meta"><span class="episode-label">فصل ۳ · قسمت ۱۴</span> · <span>عصر برنز</span></p>
-      <h3 class="card-title"><a href="three-kings/">سه پادشاه</a></h3>
-      <p class="card-subtitle" lang="fa" dir="rtl">آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود</p>
-      <p class="card-date">~۱۵۲۵–۱۴۷۹ پیش از میلاد</p>
-      <a class="card-link" href="three-kings/" aria-label="ورود به گزارش: سه پادشاه">ورود به گزارش</a>
-    </div>
-  </article>
-<article class="report-card era-bronze reveal" data-filter-item data-era="bronze" data-season="3" data-status="published" data-title="هتشپسوت" data-order="13" data-search="هتشپسوت زنی که فرعون شد — داستان کامل، با منابع و جزئیات عصر برنز" style="--accent:#5DA39A;--era-accent:#5DA39A">
-    <a class="card-media report-card-media" href="hatshepsut/"><img src="images/feat-egypt.jpg" alt="تصویر گزارش «هتشپسوت» — زنی که فرعون شد — داستان کامل، با منابع و جزئیات" loading="lazy" width="640" height="400"><span class="chip badge">قسمت ۱۵</span></a>
-    <div class="card-body report-card-body">
-      <p class="card-meta"><span class="episode-label">فصل ۳ · قسمت ۱۵</span> · <span>عصر برنز</span></p>
-      <h3 class="card-title"><a href="hatshepsut/">هتشپسوت</a></h3>
-      <p class="card-subtitle" lang="fa" dir="rtl">زنی که فرعون شد — داستان کامل، با منابع و جزئیات</p>
-      <p class="card-date">۱۴۷۹–۱۴۵۸ پیش از میلاد</p>
-      <a class="card-link" href="hatshepsut/" aria-label="ورود به گزارش: هتشپسوت">ورود به گزارش</a>
-    </div>
-  </article>
-</div>
-<p><a class="card-link" href="archive/">جست‌وجو و پالایش در آرشیو گزارش‌ها</a></p>
+<ul class="archive-index reveal">
+<li><a href="paleo-intro/"><strong>معرفی فصل</strong><span>نمای کلی فصل پارینه‌سنگی</span><small>فصل ۱ · مقدمه · پارینه‌سنگی</small></a></li>
+<li><a href="paleo-ep1/"><strong>ابزار سنگی</strong><span>نخستین ابزارهای انسان</span><small>فصل ۱ · قسمت ۱ · پارینه‌سنگی</small></a></li>
+<li><a href="paleo-ep2/"><strong>آتش</strong><span>تسخیر آتش</span><small>فصل ۱ · قسمت ۲ · پارینه‌سنگی</small></a></li>
+<li><a href="paleo-ep3/"><strong>شکار ماموت</strong><span>شکار بزرگ‌ترین جانور عصر یخبندان</span><small>فصل ۱ · قسمت ۳ · پارینه‌سنگی</small></a></li>
+<li><a href="paleo-ep4/"><strong>نئاندرتال‌ها در برابر انسان خردمند</strong><span>برخورد دو انسان</span><small>فصل ۱ · قسمت ۴ · پارینه‌سنگی</small></a></li>
+<li><a href="paleo-ep5/"><strong>هنر غار</strong><span>نخستین نقاشی‌های انسان</span><small>فصل ۱ · قسمت ۵ · پارینه‌سنگی</small></a></li>
+<li><a href="paleo-ep6/"><strong>تدفین</strong><span>نخستین آیین‌های خاکسپاری</span><small>فصل ۱ · قسمت ۶ · پارینه‌سنگی</small></a></li>
+<li><a href="paleo-ep7/"><strong>مهاجرت بزرگ</strong><span>سفر انسان به سراسر جهان</span><small>فصل ۱ · قسمت ۷ · پارینه‌سنگی</small></a></li>
+<li><a href="paleo-ep8/"><strong>زبان</strong><span>از اشاره تا سخن</span><small>فصل ۱ · قسمت ۸ · پارینه‌سنگی</small></a></li>
+<li><a href="paleo-ep9/"><strong>ماهیگیری</strong><span>ماهیگیری و ابزارهای استخوانی</span><small>فصل ۱ · قسمت ۹ · پارینه‌سنگی</small></a></li>
+<li><a href="neolithic-ep1/"><strong>یخ‌ها عقب می‌نشینند</strong><span>از پایان عصر یخبندان تا ناتوفی‌ها</span><small>فصل ۲ · قسمت ۱ · نوسنگی</small></a></li>
+<li><a href="three-kings/"><strong>سه پادشاه</strong><span>آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود</span><small>فصل ۳ · قسمت ۱۴ · عصر برنز</small></a></li>
+<li><a href="hatshepsut/"><strong>هتشپسوت</strong><span>زنی که فرعون شد — داستان کامل، با منابع و جزئیات</span><small>فصل ۳ · قسمت ۱۵ · عصر برنز</small></a></li>
+</ul>
+<p><a class="card-link" href="archive/">جست‌وجو و پالایش در صفحه‌ی آرشیو</a></p>
 </div>
 </section>
 <section class="section section--alt" id="all-episodes">
@@ -557,7 +433,7 @@
 <div class="civ-grid">
 <article class="civ-card reveal"><a class="card-media" href="hatshepsut/"><img src="images/card-bronze-14-kings.jpg" alt="مصر باستان — تصویر گزارش «سه پادشاه»" loading="lazy"></a><div class="card-body"><h3 class="card-title"><a href="hatshepsut/">مصر باستان</a></h3><p class="card-subtitle">مصرِ پادشاهی نوین — «سه پادشاه» و «هتشپسوت»</p><p class="card-date">عصر برنز · ~۱۵۲۵–۱۴۵۸ پیش از میلاد (گزارش‌های آماده)</p><a class="card-link" href="three-kings/">سه پادشاه</a> · <a class="card-link" href="hatshepsut/">هتشپسوت</a></div></article>
 <article class="civ-card reveal"><a class="card-media" href="#era-bronze"><img src="images/banner-bronze.jpg" alt="بنر دوره‌ی عصر برنز — از سومر تا مصرِ پادشاهی نوین" loading="lazy"></a><div class="card-body"><h3 class="card-title"><a href="#era-bronze">سومر</a></h3><p class="card-subtitle">از سومر تا مصرِ پادشاهی نوین — بخش عصر برنز</p><p class="card-date">عصر برنز · قسمت‌های سومر به‌زودی</p><a class="card-link" href="#era-bronze">مشاهده‌ی دوره‌ی عصر برنز</a></div></article>
-<article class="civ-card reveal"><a class="card-media" href="#era-bronze"><img src="images/era-bronze.png" alt="نماد دوره‌ی عصر برنز" loading="lazy"></a><div class="card-body"><h3 class="card-title"><a href="#era-bronze">شهر سوخته</a></h3><p class="card-subtitle">قسمت ویژه‌ی فصل ۳</p><p class="card-date">عصر برنز · ~۳٬۲۰۰–۱٬۸۰۰ پیش از میلاد · به‌زودی</p><a class="card-link" href="#era-bronze">بخش عصر برنز</a></div></article>
+<article class="civ-card reveal"><a class="card-media" href="#era-bronze"><img src="images/card-bronze-special.jpg" alt="شهر سوخته — تصویر قسمت ویژه‌ی فصل ۳" loading="lazy"></a><div class="card-body"><h3 class="card-title"><a href="#era-bronze">شهر سوخته</a></h3><p class="card-subtitle">قسمت ویژه‌ی فصل ۳</p><p class="card-date">عصر برنز · ~۳٬۲۰۰–۱٬۸۰۰ پیش از میلاد · به‌زودی</p><a class="card-link" href="#era-bronze">بخش عصر برنز</a></div></article>
 <article class="civ-card reveal"><a class="card-media" href="neolithic-ep1/"><img src="images/card-neo-1.jpg" alt="یخ‌ها عقب می‌نشینند — از پایان عصر یخبندان تا ناتوفی‌ها" loading="lazy"></a><div class="card-body"><h3 class="card-title"><a href="neolithic-ep1/">ناتوفی‌ها</a></h3><p class="card-subtitle">از پایان عصر یخبندان تا ناتوفی‌ها</p><p class="card-date">نوسنگی · ~۱۴٬۰۰۰ سال پیش</p><a class="card-link" href="neolithic-ep1/">گزارش «یخ‌ها عقب می‌نشینند»</a></div></article>
 </div>
 </div>
@@ -752,7 +628,7 @@
       <p>موزه‌ی مجازی سری مستند تاریخی فارسی؛ گزارش پژوهشی هر قسمت با منابع، تصاویر مستند و «همزمان در جهان».</p>
     </div>
     <nav class="footer-col" aria-label="دسترسی سریع"><h3>دسترسی سریع</h3><ul class="footer-links"><li><a href="#top">خانه</a></li><li><a href="#era-band">دوره‌ها</a></li><li><a href="#reports">آرشیو</a></li><li><a href="#timeline">خط زمانی</a></li><li><a href="#gallery">گالری</a></li><li><a href="#library">منابع</a></li><li><a href="#about">درباره</a></li></ul></nav>
-    <div class="footer-col"><h3>دوره‌ها</h3><ul class="footer-links"><li><a href="eras/paleolithic/">پارینه‌سنگی</a> <span>(۳٫۳ میلیون تا ۱۱٬۷۰۰ سال پیش)</span></li><li><a href="eras/neolithic/">نوسنگی</a> <span>(۱۴ هزار سال پیش تا ۳٫۴ هزار پیش از میلاد)</span></li><li><a href="eras/bronze/">عصر برنز</a> <span>(۴ هزار تا ۱٫۴ هزار پیش از میلاد)</span></li><li>دوره‌های باستانی <span>(۱٫۲ هزار تا ۵۰۰ پیش از میلاد) — به‌زودی</span></li><li>دوران کلاسیک <span>(۵۰۰ پیش از میلاد تا ۴۷۶ میلادی) — به‌زودی</span></li><li>دوران میانه <span>(۴۷۶ تا ۱۴۹۲ میلادی) — به‌زودی</span></li><li>دوران جدید <span>(۱۴۹۲ تا ۱۹۴۵ میلادی) — به‌زودی</span></li><li>دنیای معاصر <span>(۱۹۴۵ تا امروز) — به‌زودی</span></li></ul></div>
+    <div class="footer-col"><h3>دوره‌ها</h3><ul class="footer-links"><li><a href="eras/paleolithic/">پارینه‌سنگی</a><span class="footer-era-range">۳٫۳ میلیون تا ۱۱٬۷۰۰ سال پیش</span></li><li><a href="eras/neolithic/">نوسنگی</a><span class="footer-era-range">۱۴ هزار سال پیش تا ۳٫۴ هزار پیش از میلاد</span></li><li><a href="eras/bronze/">عصر برنز</a><span class="footer-era-range">۴ هزار تا ۱٫۴ هزار پیش از میلاد</span></li><li>دوره‌های باستانی<span class="footer-era-range">۱٫۲ هزار تا ۵۰۰ پیش از میلاد — به‌زودی</span></li><li>دوران کلاسیک<span class="footer-era-range">۵۰۰ پیش از میلاد تا ۴۷۶ میلادی — به‌زودی</span></li><li>دوران میانه<span class="footer-era-range">۴۷۶ تا ۱۴۹۲ میلادی — به‌زودی</span></li><li>دوران جدید<span class="footer-era-range">۱۴۹۲ تا ۱۹۴۵ میلادی — به‌زودی</span></li><li>دنیای معاصر<span class="footer-era-range">۱۹۴۵ تا امروز — به‌زودی</span></li></ul></div>
     <div class="footer-col"><h3>موزه</h3>
       <p>اینستاگرام: <a href="https://www.instagram.com/yekrooz.dar.gozashteh/" target="_blank" rel="noopener noreferrer" dir="ltr">@yekrooz.dar.gozashteh</a></p>
       <p><a href="en/" lang="en" hreflang="en">English version</a></p>
