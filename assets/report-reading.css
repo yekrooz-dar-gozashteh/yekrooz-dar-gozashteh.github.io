@@ -1,0 +1,118 @@
+/* ============================================================
+   یه روز در گذشته — Shared report reading system v1
+   Continuous scrollable report pages (no forced book flip).
+   Loaded AFTER assets/museum.css and the report's own styles.
+   Theme: html[data-theme="dark"|"light"], stored as
+   localStorage "yekrooz-theme" — same key as the homepage.
+   ============================================================ */
+
+html{scroll-behavior:smooth}
+html:has(body.report-reading){height:auto}
+body.report-reading{height:auto;overflow-x:hidden;overflow-y:visible;
+  display:block;padding-bottom:96px}
+body.report-reading main.wrap{max-width:980px;margin-inline:auto;padding-inline:18px}
+body.report-reading section[id]{scroll-margin-top:104px}
+body.report-reading .toc{scroll-margin-top:104px}
+
+/* Hero stays a cinematic cover at the top of the continuous page */
+body.report-reading header.hero{position:relative;overflow:hidden}
+body.report-reading .hero-grid{display:grid;grid-template-columns:1fr 440px;
+  gap:44px;align-items:center;max-width:1060px;margin:0 auto;
+  padding:64px 20px 54px;position:relative;z-index:2}
+body.report-reading .hero h1{line-height:1.35}
+body.report-reading .hero-sub{font-size:1.12rem;line-height:2.05}
+/* Continuous reading: sections are never hidden behind reveal states */
+body.report-reading .reveal{opacity:1!important;transform:none!important}
+
+/* Reading typography */
+body.report-reading .reading,
+body.report-reading section p,
+body.report-reading section li{font-size:1.08rem;line-height:2.1}
+body.report-reading section p{margin-block:0 1.05em}
+body.report-reading section h2{line-height:1.5;margin-block:.2em .7em}
+body.report-reading section h3{line-height:1.6;margin-block:1.4em .5em}
+body.report-reading ::selection{background:rgba(217,182,109,.45)}
+body.report-reading p,body.report-reading li,body.report-reading td,
+body.report-reading figcaption{-webkit-user-select:text;user-select:text}
+
+/* Images: full, uncropped, responsive */
+body.report-reading img{max-width:100%;height:auto}
+body.report-reading figure img,body.report-reading .report-img{
+  object-fit:contain!important;height:auto!important;max-height:none!important}
+body.report-reading figcaption{font-size:.92rem;line-height:1.9;margin-top:.55em}
+
+/* Tables: readable on small screens, scroll inside their wrapper only */
+body.report-reading .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;
+  border-radius:8px;margin-block:1em}
+body.report-reading table{border-collapse:collapse;min-width:520px;width:100%}
+body.report-reading th,body.report-reading td{padding:.65em .8em;line-height:1.8;
+  font-size:.98rem;vertical-align:top}
+
+/* Collapsible table of contents */
+body.report-reading .toc-toggle{display:none;width:100%;min-height:52px;
+  font:inherit;font-weight:800;cursor:pointer;border-radius:8px;
+  border:1px solid rgba(150,115,55,.55);background:rgba(255,252,240,.55);
+  color:#3a2a14;padding:.7em 1em;margin-top:.8em}
+body.report-reading .toc ol{margin:0;padding-inline-start:0;list-style:none}
+body.report-reading .toc li a{display:flex;align-items:center;gap:.6em;
+  min-height:48px;padding:.45em .6em;border-radius:8px;text-decoration:none}
+body.report-reading .toc li a:hover,body.report-reading .toc li a:focus-visible{
+  background:rgba(150,115,55,.16)}
+
+/* Fixed reading bar — never covers text (body has bottom padding) */
+.reading-bar{position:fixed;inset-inline:0;bottom:0;z-index:60;
+  display:flex;gap:10px;justify-content:center;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+  background:rgba(14,11,8,.92);backdrop-filter:blur(8px);
+  border-top:1px solid rgba(217,182,109,.35)}
+.reading-bar button{font:inherit;font-weight:800;cursor:pointer;
+  height:52px;min-width:132px;padding:.4em 1.1em;border-radius:999px;
+  white-space:nowrap;
+  border:1px solid rgba(217,182,109,.65);background:rgba(23,17,13,.9);
+  color:#f5ebdd}
+.reading-bar button:active{transform:translateY(1px)}
+html[data-theme="light"] .reading-bar{background:rgba(248,241,222,.94);
+  border-top-color:rgba(138,100,20,.4)}
+html[data-theme="light"] .reading-bar button{background:#fff8ea;color:#2a1e10;
+  border-color:rgba(138,100,20,.55)}
+
+/* Resume-reading banner */
+.resume-banner{position:fixed;inset-inline:14px;bottom:92px;z-index:61;
+  max-width:640px;margin-inline:auto;display:flex;gap:10px;align-items:center;
+  justify-content:space-between;padding:12px 16px;border-radius:12px;
+  background:#1e1712;color:#f5ebdd;border:1px solid rgba(217,182,109,.6);
+  box-shadow:0 18px 48px rgba(0,0,0,.55);font-size:1rem;line-height:1.8}
+.resume-banner button{font:inherit;font-weight:800;cursor:pointer;flex:none;
+  min-height:48px;padding:.5em 1.1em;border-radius:999px;border:0;
+  background:#d9b66d;color:#241a0c}
+.resume-banner .resume-dismiss{background:transparent;color:#f5ebdd;
+  border:1px solid rgba(217,182,109,.5)}
+html[data-theme="light"] .resume-banner{background:#fff8ea;color:#2a1e10}
+
+/* Theme toggle injected into the report nav */
+.report-theme-toggle{font:inherit;font-weight:700;cursor:pointer;
+  min-height:44px;padding:.45em 1em;border-radius:999px;
+  border:1px solid rgba(217,182,109,.6);background:transparent;color:inherit}
+
+/* Light theme: page chrome lightens; parchment section cards stay readable */
+html[data-theme="light"] body.report-reading{
+  background:linear-gradient(180deg,#f4ecd9,#efe3c8 45%,#e9dcbc)}
+html[data-theme="light"] body.report-reading .site-footer{color:#2a1e10}
+
+/* Mobile: one column, large targets, natural scroll */
+@media (max-width:760px){
+  body.report-reading main.wrap{padding-inline:12px}
+  body.report-reading .wrap>section,body.report-reading .wrap>.toc{
+    padding:26px 20px;margin:22px 0}
+  body.report-reading .reading,body.report-reading section p,
+  body.report-reading section li{font-size:1.05rem;line-height:2.05}
+  body.report-reading .toc-toggle{display:block}
+  body.report-reading .toc.toc-collapsed ol{display:none}
+  body.report-reading .grid2{grid-template-columns:1fr!important}
+  body.report-reading .hero-grid{grid-template-columns:1fr;padding:42px 20px 36px;gap:26px}
+  .reading-bar button{flex:1;min-width:0}
+  .resume-banner{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
