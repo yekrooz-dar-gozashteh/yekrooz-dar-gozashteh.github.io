@@ -2343,3 +2343,25 @@ body.report-reading.rr-topic-sumer main footer p{color:#f0ead8!important}
 html[data-theme="light"] body.report-reading.rr-topic-sumer main footer,
 html[data-theme="light"] body.report-reading.rr-topic-sumer main footer p{color:#2c2a1c!important}
 body.report-reading.rr-topic-sumer .rr-reel-end-card h2{color:#dbe7f5!important}
+
+
+/* bronze-ep2 topic: uruk / lapis / limestone */
+body.report-reading.rr-topic-uruk{
+  --rr-copper:#c8b280; --rr-olive:#274b8f; --rr-burgundy:#8a6d3b;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(39,75,143,.34),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(200,178,128,.20),transparent 65%),
+    radial-gradient(800px 420px at 8% 900px,rgba(138,109,59,.16),transparent 65%),
+    linear-gradient(180deg,#0e1526 0,var(--rr-char) 340px,#0c0f18 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-uruk{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(39,75,143,.24),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(200,178,128,.22),transparent 65%),
+    linear-gradient(180deg,#e9e6d8 0,#d9d3bc 340px,#bab294 100%);
+}
+body.report-reading.rr-topic-uruk main footer,
+body.report-reading.rr-topic-uruk main footer p{color:#f0ead8!important}
+html[data-theme="light"] body.report-reading.rr-topic-uruk main footer,
+html[data-theme="light"] body.report-reading.rr-topic-uruk main footer p{color:#2c2a1c!important}
+body.report-reading.rr-topic-uruk .rr-reel-end-card h2{color:#dbe7f5!important}
