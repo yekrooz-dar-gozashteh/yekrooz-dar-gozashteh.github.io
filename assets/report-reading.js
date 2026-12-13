@@ -1033,7 +1033,7 @@
       { id: 'research', title: 'منابع پژوهشی',
         test: /PNAS|Nature Ecology|Journal of Archaeological|Catching Fire|DOI/i },
       { id: 'institutes', title: 'نهادها، دانشگاه‌ها و موزه‌ها',
-        test: /Smithsonian|Bar-Ilan|Weizmann|Harvard/i },
+        test: /Smithsonian|Bar-Ilan|Weizmann|Harvard|Natural History Museum/i },
       { id: 'media', title: 'گزارش‌های علمی و رسانه‌ای',
         test: /National Geographic|Scientific American|New Scientist|Popular Archaeology|popular-archaeology/i }
     ];
