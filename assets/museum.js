@@ -204,8 +204,10 @@
     return p;
   }
   function initActiveNav() {
-    var links = $$(".main-nav .nav-link, .drawer-nav .nav-link");
+    var links = $$(".main-nav .nav-link:not([data-nav-contact]), .drawer-nav .nav-link:not([data-nav-contact])");
     if (!links.length || !window.location) return;
+    /* #contact marker was set by the nav rebuild; do not override it. */
+    if (window.location.hash === "#contact") return;
     var here = normalizePath(window.location.pathname);
     var best = null, bestLen = -1;
     links.forEach(function (a) {
@@ -607,8 +609,350 @@
   };
   window.MuseumNormalize = normalizeText;
 
+
+  /* ---------- Canonical bilingual nav (v2) ----------
+     Reference nav: خانه/Home · دوره‌ها/Periods · کتابخانه/Library ·
+     درباره ما/About · تماس با ما/Contact. Report shells still carry
+     the old labels, so the nav is rebuilt at runtime from this one
+     table (desktop + drawer) — no large-report re-upload. EN pages
+     swap primary/sublabel; destinations are identical. */
+  function isEnglish() {
+    return /^en\b/i.test(document.documentElement.lang || "") ||
+           document.documentElement.dir === "ltr";
+  }
+  var NAV_ITEMS = [
+    { fa: "خانه",       en: "Home",    path: "",               home: true },
+    { fa: "دوره‌ها",    en: "Periods", path: "eras/",          eras: true },
+    { fa: "کتابخانه",   en: "Library", path: "sources/" },
+    { fa: "درباره ما",  en: "About",   path: "about/" },
+    { fa: "تماس با ما", en: "Contact", path: "about/#contact", contact: true }
+  ];
+  function navHref(item) {
+    if (item.home && isEnglish()) return url("en/");
+    return url(item.path);
+  }
+  function navIsActive(item) {
+    if (!window.location) return false;
+    var here = normalizePath(window.location.pathname);
+    var target;
+    try { target = normalizePath(new URL(navHref(item), window.location.href).pathname); }
+    catch (e) { return false; }
+    if (item.contact) return here === target && window.location.hash === "#contact";
+    if (item.home) return here === target;
+    if (item.path === "about/" && window.location.hash === "#contact") return false;
+    return here.indexOf(target) === 0;
+  }
+  function buildNavLink(item) {
+    var en = isEnglish();
+    var a = document.createElement("a");
+    a.className = "nav-link";
+    a.href = navHref(item);
+    if (item.home) a.setAttribute("data-nav-home", "");
+    if (item.eras) a.setAttribute("data-nav-eras", "");
+    if (item.contact) a.setAttribute("data-nav-contact", "");
+    var primary = document.createElement("span");
+    primary.className = "nav-fa";
+    primary.textContent = en ? item.en : item.fa;
+    var sub = document.createElement("span");
+    sub.className = "nav-en";
+    sub.setAttribute("lang", en ? "fa" : "en");
+    sub.textContent = en ? item.fa : item.en;
+    a.appendChild(primary);
+    a.appendChild(sub);
+    if (navIsActive(item)) {
+      a.classList.add("is-active");
+      a.setAttribute("aria-current", "page");
+    }
+    return a;
+  }
+  function initNavEnhance() {
+    [".main-nav", ".drawer-nav"].forEach(function (sel) {
+      var nav = $(sel);
+      if (!nav) return;
+      while (nav.firstChild) nav.removeChild(nav.firstChild);
+      NAV_ITEMS.forEach(function (item) { nav.appendChild(buildNavLink(item)); });
+    });
+  }
+
+  /* ---------- Mega menu + drawer era links ----------
+     Built from window.MUSEUM_DATA.eras. Era fields relied on:
+     id, fa, en, img, range_fa, status, url, accent. There is NO
+     intro field in the data, so no intro line is invented; if an
+     intro_fa/intro_en/intro field ever appears it is shown. */
+  function eraList() {
+    var data = window.MUSEUM_DATA;
+    return (data && data.eras) || [];
+  }
+  function eraHref(era) { return url(era.url || ("eras/" + era.id + "/")); }
+  function initMegaMenu() {
+    var eras = eraList();
+    if (!eras.length) return;
+    var en = isEnglish();
+
+    /* Mobile drawer: era sub-links under دوره‌ها/Periods */
+    var drawerLink = $(".drawer-nav [data-nav-eras]");
+    if (drawerLink && !$(".drawer-era-links")) {
+      var sub = document.createElement("div");
+      sub.className = "drawer-era-links";
+      eras.forEach(function (era) {
+        var a = document.createElement("a");
+        a.className = "drawer-era-link";
+        a.href = eraHref(era);
+        if (era.img) {
+          var img = document.createElement("img");
+          img.src = url(era.img);
+          img.alt = "";
+          img.loading = "lazy";
+          a.appendChild(img);
+        }
+        var name = document.createElement("span");
+        name.textContent = en ? (era.en || era.fa || "") : (era.fa || era.en || "");
+        a.appendChild(name);
+        if (!en && era.range_fa) {
+          var range = document.createElement("span");
+          range.className = "drawer-era-range";
+          range.textContent = era.range_fa;
+          a.appendChild(range);
+        }
+        sub.appendChild(a);
+      });
+      drawerLink.parentNode.insertBefore(sub, drawerLink.nextSibling);
+    }
+
+    /* Desktop mega panel attached to the دوره‌ها/Periods link */
+    var link = $(".main-nav [data-nav-eras]");
+    var header = $(".site-header");
+    if (!link || !header || $(".mega-menu", header)) return;
+
+    var chevron = document.createElement("span");
+    chevron.className = "nav-chevron";
+    chevron.setAttribute("aria-hidden", "true");
+    chevron.textContent = "▾";
+    link.appendChild(chevron);
+
+    var panel = document.createElement("div");
+    panel.className = "mega-menu";
+    panel.id = "museum-mega-menu";
+    panel.setAttribute("role", "region");
+    panel.setAttribute("aria-label", en ? "Historical periods" : "دوره‌های تاریخی");
+    var grid = document.createElement("div");
+    grid.className = "mega-grid";
+    eras.forEach(function (era) {
+      var item = document.createElement("a");
+      item.className = "mega-item";
+      item.href = eraHref(era);
+      if (era.accent) item.style.setProperty("--accent", era.accent);
+      if (era.img) {
+        var img = document.createElement("img");
+        img.src = url(era.img);
+        img.alt = "";
+        img.loading = "lazy";
+        item.appendChild(img);
+      }
+      var text = document.createElement("span");
+      text.className = "mega-item-text";
+      var name = document.createElement("span");
+      name.className = "mega-name";
+      name.textContent = en ? (era.en || era.fa || "") : (era.fa || era.en || "");
+      text.appendChild(name);
+      var other = en ? era.fa : era.en;
+      if (other) {
+        var otherEl = document.createElement("span");
+        otherEl.className = en ? "mega-range" : "mega-name-en";
+        otherEl.setAttribute("lang", en ? "fa" : "en");
+        otherEl.textContent = other;
+        text.appendChild(otherEl);
+      }
+      if (!en && era.range_fa) {
+        var range = document.createElement("span");
+        range.className = "mega-range";
+        range.textContent = era.range_fa;
+        text.appendChild(range);
+      }
+      var intro = en ? (era.intro_en || era.intro) : (era.intro_fa || era.intro);
+      if (intro) {
+        var introEl = document.createElement("span");
+        introEl.className = "mega-intro";
+        introEl.textContent = intro;
+        text.appendChild(introEl);
+      }
+      if (era.status === "soon") {
+        var soon = document.createElement("span");
+        soon.className = "mega-soon";
+        soon.textContent = en ? "Coming soon" : "به‌زودی";
+        text.appendChild(soon);
+      }
+      item.appendChild(text);
+      grid.appendChild(item);
+    });
+    panel.appendChild(grid);
+    var foot = document.createElement("div");
+    foot.className = "mega-foot";
+    var all = document.createElement("a");
+    all.className = "mega-all";
+    all.href = url("eras/");
+    all.textContent = en ? "All periods" : "مشاهده‌ی همه‌ی دوره‌ها";
+    foot.appendChild(all);
+    panel.appendChild(foot);
+    header.appendChild(panel);
+
+    link.setAttribute("aria-haspopup", "true");
+    link.setAttribute("aria-expanded", "false");
+    link.setAttribute("aria-controls", panel.id);
+
+    var open = false;
+    var closeTimer = null;
+    function setOpen(next) {
+      open = !!next;
+      panel.classList.toggle("is-open", open);
+      link.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    function scheduleClose() {
+      window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(function () { setOpen(false); }, 160);
+    }
+    function cancelClose() { window.clearTimeout(closeTimer); }
+    var hoverable = false;
+    try { hoverable = window.matchMedia("(hover: hover) and (min-width: 1025px)").matches; }
+    catch (e) { hoverable = false; }
+
+    if (hoverable) {
+      [link, panel].forEach(function (el) {
+        el.addEventListener("mouseenter", function () { cancelClose(); setOpen(true); });
+        el.addEventListener("mouseleave", scheduleClose);
+      });
+    }
+    link.addEventListener("focus", function () { if (hoverable) setOpen(true); });
+    link.addEventListener("click", function (event) {
+      /* Click toggles the panel; the eras index stays reachable via
+         the panel footer link, so navigation is never trapped. */
+      event.preventDefault();
+      cancelClose();
+      setOpen(!open);
+    });
+    panel.addEventListener("focusout", function (event) {
+      if (!panel.contains(event.relatedTarget) && event.relatedTarget !== link) setOpen(false);
+    });
+    document.addEventListener("click", function (event) {
+      if (open && !panel.contains(event.target) && !link.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (open && event.key === "Escape") { setOpen(false); link.focus(); }
+    });
+  }
+
+  /* ---------- Era band: arrows + selectable detail ----------
+     Node links keep navigating; hover/focus selects the node and
+     updates .era-detail. The HTML-provided default detail (with
+     its richer copy) is restored for the default era. */
+  function initEraBand() {
+    $$(".era-band").forEach(function (band) {
+      var strip = $(".era-strip", band);
+      if (!strip) return;
+      var en = isEnglish();
+      var rtl = document.documentElement.dir !== "ltr";
+
+      if (!$(".era-arrows", band)) {
+        var arrows = document.createElement("div");
+        arrows.className = "era-arrows";
+        [[-1, en ? "Previous eras" : "دوره‌های قبلی", "m14 5-7 7 7 7"],
+         [1, en ? "Next eras" : "دوره‌های بعدی", "m10 5 7 7-7 7"]].forEach(function (cfg) {
+          var btn = document.createElement("button");
+          btn.className = "era-arrow";
+          btn.type = "button";
+          btn.setAttribute("data-era-scroll", String(cfg[0]));
+          btn.setAttribute("aria-label", cfg[1]);
+          btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2" aria-hidden="true"><path d="' + cfg[2] + '"/></svg>';
+          arrows.appendChild(btn);
+        });
+        strip.parentNode.insertBefore(arrows, strip);
+      }
+      $$("[data-era-scroll]", band).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var dir = parseFloat(btn.getAttribute("data-era-scroll")) || 1;
+          var step = Math.max(240, strip.clientWidth * 0.7);
+          strip.scrollBy({
+            left: dir * step * (rtl ? -1 : 1),
+            behavior: reducedMotion ? "auto" : "smooth"
+          });
+        });
+      });
+
+      var nodes = $$(".era-node", strip);
+      if (!nodes.length) return;
+      var detail = $(".era-detail", band);
+      if (!detail) {
+        detail = document.createElement("div");
+        detail.className = "era-detail";
+        detail.setAttribute("aria-live", "polite");
+        strip.parentNode.insertBefore(detail, strip.nextSibling);
+      }
+      var defaultNode = $(".era-node.is-active", strip) || nodes[0];
+      var defaultEra = defaultNode.getAttribute("data-era") || "";
+      var defaultHTML = detail.innerHTML;
+
+      function reportCount(eraId) {
+        var reports = (window.MUSEUM_DATA && window.MUSEUM_DATA.reports) || [];
+        return reports.filter(function (r) { return r.era === eraId; }).length;
+      }
+      function select(node) {
+        nodes.forEach(function (n) { n.classList.toggle("is-active", n === node); });
+        var eraId = node.getAttribute("data-era") || "";
+        if (eraId && eraId === defaultEra && defaultHTML) {
+          detail.innerHTML = defaultHTML;
+          return;
+        }
+        var era = null;
+        eraList().forEach(function (e) { if (e.id === eraId) era = e; });
+        function nodeText(sel) {
+          var el = $(sel, node);
+          return el ? el.textContent.trim() : "";
+        }
+        var name = nodeText(".era-node-name") || nodeText(".era-node-fa") ||
+                   (era ? (en ? era.en : era.fa) : "") || "";
+        var other = nodeText(".era-node-en") || (era ? (en ? era.fa : era.en) : "") || "";
+        var range = nodeText(".era-node-range") || (!en && era ? era.range_fa : "") || "";
+        var badge = nodeText(".badge");
+        var count = eraId ? reportCount(eraId) : 0;
+
+        while (detail.firstChild) detail.removeChild(detail.firstChild);
+        var p = document.createElement("p");
+        var strong = document.createElement("strong");
+        strong.textContent = name;
+        p.appendChild(strong);
+        var parts = [];
+        if (other && other !== name) parts.push(other);
+        if (range) parts.push(range);
+        if (badge) parts.push(badge);
+        if (count > 0) parts.push(en ? count + " reports ready" : count + " گزارش آماده");
+        if (parts.length) p.appendChild(document.createTextNode(" · " + parts.join(" · ")));
+        var href = node.getAttribute("href") || (era ? eraHref(era) : "");
+        if (href) {
+          p.appendChild(document.createTextNode(" "));
+          var go = document.createElement("a");
+          go.className = "card-link";
+          go.href = href;
+          go.textContent = en ? "Enter the era hall" : "ورود به تالار دوره";
+          p.appendChild(go);
+        }
+        detail.appendChild(p);
+      }
+      nodes.forEach(function (node) {
+        node.addEventListener("mouseenter", function () { select(node); });
+        node.addEventListener("focus", function () { select(node); });
+        if (node.tagName !== "A") {
+          node.addEventListener("click", function () { select(node); });
+        }
+      });
+    });
+  }
+
   /* ---------- Boot ---------- */
   function init() {
+    initNavEnhance();   /* canonical bilingual nav (incl. report shells) */
+    initMegaMenu();
+    initEraBand();
     initMenu();
     initScrollUi();
     initReveal();
