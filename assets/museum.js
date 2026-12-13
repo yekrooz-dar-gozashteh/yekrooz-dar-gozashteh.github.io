@@ -628,11 +628,24 @@
     { fa: "درباره ما",   en: "About",       path: "about/" },
     { fa: "تماس با ما",  en: "Contact",     path: "about/#contact", contact: true }
   ];
+  /* One-page homepage: nav scrolls to sections on the same page.
+     Detected by the all-episodes section, which only the homepage
+     carries; every other page keeps page destinations. */
+  function isOnePageHome() {
+    return !isEnglish() && !!document.getElementById("all-episodes") &&
+           !!document.getElementById("contact");
+  }
+  var HOME_ANCHORS = {
+    "": "#top", "eras/": "#era-band", "sources/": "#library",
+    "about/": "#about", "about/#contact": "#contact"
+  };
   function navHref(item) {
+    if (isOnePageHome() && HOME_ANCHORS[item.path]) return HOME_ANCHORS[item.path];
     if (item.home && isEnglish()) return url("en/");
     return url(item.path);
   }
   function navIsActive(item) {
+    if (isOnePageHome()) return !!item.home;
     if (!window.location) return false;
     var here = normalizePath(window.location.pathname);
     var target;
@@ -685,7 +698,10 @@
     var data = window.MUSEUM_DATA;
     return (data && data.eras) || [];
   }
-  function eraHref(era) { return url(era.url || ("eras/" + era.id + "/")); }
+  function eraHref(era) {
+    if (isOnePageHome() && era.id) return "#era-" + era.id;
+    return url(era.url || ("eras/" + era.id + "/"));
+  }
   /* Mega-panel behaviour (دوره‌ها eras): hover/focus opens on
      hoverable desktops, click toggles (the index page stays
      reachable via the panel footer link, so navigation is never
@@ -851,7 +867,7 @@
     foot.className = "mega-foot";
     var all = document.createElement("a");
     all.className = "mega-all";
-    all.href = url("eras/");
+    all.href = isOnePageHome() ? "#timeline" : url("eras/");
     all.textContent = en ? "All periods" : "مشاهده‌ی همه‌ی دوره‌ها";
     foot.appendChild(all);
     panel.appendChild(foot);
@@ -1067,6 +1083,53 @@
     }
   }
 
+  /* ---------- One-page homepage: episode search/filter ----------
+     Filters the 37 all-episodes cards in place (season, status,
+     text query) using the shared MuseumFilters helpers. Season
+     headings hide when their grid has no visible card. */
+  function initEpisodeFilter() {
+    var bar = document.getElementById("episode-filter-bar");
+    var section = document.getElementById("all-episodes");
+    if (!bar || !section || !window.MuseumFilters) return;
+    var state = { season: "all", status: "all", query: "" };
+    var countEl = document.getElementById("episode-filter-count");
+    var emptyEl = document.getElementById("episode-filter-empty");
+    var faDigits = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+    function faNum(n) {
+      return String(n).replace(/[0-9]/g, function (d) { return faDigits[+d]; });
+    }
+    function apply() {
+      var visible = window.MuseumFilters.applyFilters({
+        itemSelector: "#all-episodes [data-filter-item]",
+        state: state
+      });
+      if (countEl) countEl.textContent = faNum(visible) + " قسمت";
+      if (emptyEl) emptyEl.hidden = visible !== 0;
+      $$("h3.section-title", section).forEach(function (head) {
+        var grid = head.nextElementSibling;
+        if (!grid) return;
+        var any = $$("[data-filter-item]", grid).some(function (el) {
+          return !el.hidden;
+        });
+        head.hidden = !any;
+        grid.hidden = !any;
+      });
+    }
+    window.MuseumFilters.bindChips(bar, "data-season-chip", function (v) {
+      state.season = v; apply();
+    });
+    window.MuseumFilters.bindChips(bar, "data-status-chip", function (v) {
+      state.status = v; apply();
+    });
+    var input = document.getElementById("episode-search");
+    if (input) {
+      input.addEventListener("input", function () {
+        state.query = input.value || ""; apply();
+      });
+    }
+    apply();
+  }
+
   /* ---------- Boot ---------- */
   function init() {
     initNavEnhance();   /* canonical bilingual nav (incl. report shells) */
@@ -1079,6 +1142,7 @@
     initActiveNav();
     initYear();
     initSearch();
+    initEpisodeFilter();
     initLightbox();
     initVfx();
   }
