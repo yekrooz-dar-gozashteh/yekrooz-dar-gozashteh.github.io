@@ -2070,3 +2070,33 @@ body.report-reading.rr-topic-shore .nums .num{
 html[data-theme="light"] body.report-reading.rr-topic-shore main footer,
 html[data-theme="light"] body.report-reading.rr-topic-shore main footer p{
   color:#2e2c24!important}
+
+/* neolithic-ep1 topic: ice, olive and wheat over the same dark
+   cinematic family and gold title; scoped to this report only. */
+body.report-reading.rr-topic-thaw{
+  --rr-copper:#b08d4f; --rr-olive:#6b7a52; --rr-burgundy:#3d5a66;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(61,90,102,.28),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(176,141,79,.13),transparent 65%),
+    linear-gradient(180deg,#0e1518 0,var(--rr-char) 340px,#0a1013 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-thaw{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(61,90,102,.20),transparent 62%),
+    linear-gradient(180deg,#e8ead9 0,#dde0c8 340px,#ccd2b2 100%);
+}
+body.report-reading.rr-topic-thaw .hero::before{
+  background:
+    radial-gradient(760px 420px at 72% 88%,rgba(214,178,110,.16),transparent 64%),
+    radial-gradient(560px 340px at 24% 96%,rgba(110,150,165,.22),transparent 66%),
+    linear-gradient(to left,rgba(6,11,13,.74) 0%,rgba(6,11,13,.36) 46%,rgba(6,11,13,.08) 72%),
+    linear-gradient(180deg,rgba(6,11,13,.52) 0%,transparent 26%,transparent 52%,rgba(6,11,13,.88) 100%);
+}
+body.report-reading.rr-topic-thaw .rr-card-key{
+  background:linear-gradient(180deg,#101a1c,#0c1315 60%,#080e10)}
+body.report-reading.rr-topic-thaw .nums .num{
+  background:linear-gradient(170deg,#17201e,#0e1517)!important}
+html[data-theme="light"] body.report-reading.rr-topic-thaw main footer,
+html[data-theme="light"] body.report-reading.rr-topic-thaw main footer p{
+  color:#2e2c24!important}
+body.report-reading.rr-topic-thaw .rr-reel-end-card h2{color:#f3c26b!important}
