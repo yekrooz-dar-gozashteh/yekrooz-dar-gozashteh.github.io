@@ -30,11 +30,11 @@
 .section ul:not(.era-list){list-style:disc;padding-inline-start:1.4rem;display:grid;gap:.5rem}
 .filter-bar label{display:flex;flex-direction:column;gap:.35rem;font-weight:700}
 .timeline-event{background:#100c08;border:1px solid rgba(244,236,217,.1);border-radius:14px;padding:16px 18px}
-.timeline-event h3{margin-bottom:4px}.timeline-date{color:var(--accent,#d4af37);font-weight:800}
+.timeline-event h3{margin-bottom:4px}.timeline-date{color:var(--accent,#d9b66d);font-weight:800}
 .gallery-item{background:#100c08;border:1px solid rgba(244,236,217,.1);border-radius:16px;overflow:hidden}
 .gallery-item figcaption{padding:14px 16px}
 </style>
-<style>.timeline-era{border-inline-start:4px solid var(--era-accent,#d4af37);padding-inline-start:1rem;margin-block:2rem}.timeline-era header{display:flex;gap:1rem;align-items:center}.timeline-events{list-style:none;padding:0;display:grid;gap:.75rem}.timeline-event a{display:block}.badge badge-soon soon-badge{display:inline-block}</style>
+<style>.timeline-era{border-inline-start:4px solid var(--era-accent,#d9b66d);padding-inline-start:1rem;margin-block:2rem}.timeline-era header{display:flex;gap:1rem;align-items:center}.timeline-events{list-style:none;padding:0;display:grid;gap:.75rem}.timeline-event a{display:block}.badge badge-soon soon-badge{display:inline-block}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
@@ -66,8 +66,8 @@
 <main id="main">
 <nav class="breadcrumb wrap" aria-label="مسیر صفحه"><ol>
 <li><a href="../">خانه</a></li><li aria-current="page">خط زمانی</li></ol></nav><section class="page-hero hero hero--page"><div class="hero-media"><img src="../images/hero-museum.jpg" alt="" fetchpriority="high"></div><div class="hero-content"><span class="hero-plaque">موزه‌ی یه روز در گذشته</span><p class="hero-kicker hero-eyebrow">خط زمانی تعاملی · Timeline Explorer</p><h1 class="hero-title">خط زمانی سفر در تاریخ</h1><p class="hero-lead hero-subtitle">هشت دوره، از پارینه‌سنگی تا دنیای معاصر؛ قسمت‌های آماده به گزارششان پیوند دارند و قسمت‌های آینده با نشان «به‌زودی» مشخص‌اند.</p><div class="hero-actions"><a class="btn btn--primary btn-primary" href="../eras/paleolithic/">شروع از نخستین دوره</a><a class="btn btn--ghost btn-ghost" href="../archive/">کتابخانه و آرشیو تاریخ</a></div></div></section>
-<section class="section"><div class="filter-bar"><div class="chip-group filter-group" role="group" aria-label="نمایش دوره"><button class="chip filter-chip is-active" type="button" data-filter-era data-era-filter="all" aria-pressed="true">همه‌ی دوره‌ها</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="paleolithic" aria-pressed="false" style="--accent:#d99a3d;--era-accent:#d99a3d">پارینه‌سنگی</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="neolithic" aria-pressed="false" style="--accent:#7fae5a;--era-accent:#7fae5a">نوسنگی</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="bronze" aria-pressed="false" style="--accent:#3fa7a0;--era-accent:#3fa7a0">عصر برنز</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="ancient" aria-pressed="false" style="--accent:#b07cc6;--era-accent:#b07cc6">دوره‌های باستانی</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="classical" aria-pressed="false" style="--accent:#6f9fd8;--era-accent:#6f9fd8">دوران کلاسیک</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="medieval" aria-pressed="false" style="--accent:#c65d4e;--era-accent:#c65d4e">دوران میانه</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="modern" aria-pressed="false" style="--accent:#d8c26f;--era-accent:#d8c26f">دوران جدید</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="contemporary" aria-pressed="false" style="--accent:#8fd0c5;--era-accent:#8fd0c5">دنیای معاصر</button></div></div>
-<p class="filter-count" id="timeline-count" role="status" aria-live="polite"></p><div id="timeline"><section class="timeline-era" data-era-section="paleolithic" style="--accent:#d99a3d;--era-accent:#d99a3d" aria-labelledby="era-paleolithic">
+<section class="section"><div class="filter-bar"><div class="chip-group filter-group" role="group" aria-label="نمایش دوره"><button class="chip filter-chip is-active" type="button" data-filter-era data-era-filter="all" aria-pressed="true">همه‌ی دوره‌ها</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="paleolithic" aria-pressed="false" style="--accent:#c99a5b;--era-accent:#c99a5b">پارینه‌سنگی</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="neolithic" aria-pressed="false" style="--accent:#8aa873;--era-accent:#8aa873">نوسنگی</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="bronze" aria-pressed="false" style="--accent:#5da39a;--era-accent:#5da39a">عصر برنز</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="ancient" aria-pressed="false" style="--accent:#cbb27a;--era-accent:#cbb27a">دوره‌های باستانی</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="classical" aria-pressed="false" style="--accent:#7fa3c4;--era-accent:#7fa3c4">دوران کلاسیک</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="medieval" aria-pressed="false" style="--accent:#c07a82;--era-accent:#c07a82">دوران میانه</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="modern" aria-pressed="false" style="--accent:#c98d5a;--era-accent:#c98d5a">دوران جدید</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="contemporary" aria-pressed="false" style="--accent:#7fb3ac;--era-accent:#7fb3ac">دنیای معاصر</button></div></div>
+<p class="filter-count" id="timeline-count" role="status" aria-live="polite"></p><div id="timeline"><section class="timeline-era" data-era-section="paleolithic" style="--accent:#c99a5b;--era-accent:#c99a5b" aria-labelledby="era-paleolithic">
 <header><img src="../images/era-paleo.png" alt="نشان دوره‌ی پارینه‌سنگی" loading="lazy" width="72" height="72">
 <div><h2 id="era-paleolithic"><a href="../eras/paleolithic/">پارینه‌سنگی</a> <small lang="en" dir="ltr">Paleolithic</small></h2>
 <p>۳٫۳ میلیون تا ۱۱٬۷۰۰ سال پیش</p></div></header>
@@ -82,7 +82,7 @@
 <p class="card-meta">فصل ۱ · قسمت ۷</p><span class="card-link">ورود به گزارش</span></a></li><li class="timeline-event is-ready"><a href="../paleo-ep8/"><p class="timeline-date">پارینه‌سنگی پسین</p><h3>زبان</h3><p class="card-subtitle">از اشاره تا سخن</p>
 <p class="card-meta">فصل ۱ · قسمت ۸</p><span class="card-link">ورود به گزارش</span></a></li><li class="timeline-event is-ready"><a href="../paleo-ep9/"><p class="timeline-date">~۴۲٬۰۰۰ سال پیش</p><h3>ماهیگیری</h3><p class="card-subtitle">ماهیگیری و ابزارهای استخوانی</p>
 <p class="card-meta">فصل ۱ · قسمت ۹</p><span class="card-link">ورود به گزارش</span></a></li></ol></section>
-<section class="timeline-era" data-era-section="neolithic" style="--accent:#7fae5a;--era-accent:#7fae5a" aria-labelledby="era-neolithic">
+<section class="timeline-era" data-era-section="neolithic" style="--accent:#8aa873;--era-accent:#8aa873" aria-labelledby="era-neolithic">
 <header><img src="../images/era-neo.png" alt="نشان دوره‌ی نوسنگی" loading="lazy" width="72" height="72">
 <div><h2 id="era-neolithic"><a href="../eras/neolithic/">نوسنگی</a> <small lang="en" dir="ltr">Neolithic</small></h2>
 <p>۱۴ هزار سال پیش تا ۳٫۴ هزار پیش از میلاد</p></div></header>
@@ -97,7 +97,7 @@
 <p class="card-meta">فصل ۲ · قسمت ۸</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="صحرا سبز — به‌زودی"><p class="timeline-date">~۹٬۰۰۰–۵٬۰۰۰ پیش از میلاد</p><h3>صحرا سبز</h3><p class="card-subtitle">وقتی صحرا سبز بود</p>
 <p class="card-meta">فصل ۲ · قسمت ۹</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="کشاورزی به غرب می‌آید — به‌زودی"><p class="timeline-date">~۷٬۰۰۰ پیش از میلاد</p><h3>کشاورزی به غرب می‌آید</h3><p class="card-subtitle">کشاورزی به اروپا می‌رسد</p>
 <p class="card-meta">فصل ۲ · قسمت ۱۰</p><span class="badge badge-soon soon-badge">به‌زودی</span></li></ol></section>
-<section class="timeline-era" data-era-section="bronze" style="--accent:#3fa7a0;--era-accent:#3fa7a0" aria-labelledby="era-bronze">
+<section class="timeline-era" data-era-section="bronze" style="--accent:#5da39a;--era-accent:#5da39a" aria-labelledby="era-bronze">
 <header><img src="../images/era-bronze.png" alt="نشان دوره‌ی عصر برنز" loading="lazy" width="72" height="72">
 <div><h2 id="era-bronze"><a href="../eras/bronze/">عصر برنز</a> <small lang="en" dir="ltr">Bronze Age</small></h2>
 <p>۴ هزار تا ۱٫۴ هزار پیش از میلاد</p></div></header>
@@ -119,27 +119,27 @@
 <p class="card-meta">فصل ۳ · قسمت ۱۴</p><span class="card-link">ورود به گزارش</span></a></li><li class="timeline-event is-ready"><a href="../hatshepsut/"><p class="timeline-date">۱۴۷۹–۱۴۵۸ پیش از میلاد</p><h3>هتشپسوت</h3><p class="card-subtitle">زنی که فرعون شد — داستان کامل، با منابع و جزئیات</p>
 <p class="card-meta">فصل ۳ · قسمت ۱۵</p><span class="card-link">ورود به گزارش</span></a></li><li class="timeline-event is-soon" aria-label="تحوتموس سوم — به‌زودی"><p class="timeline-date">۱۴۷۹–۱۴۲۵ پیش از میلاد</p><h3>تحوتموس سوم</h3><p class="card-subtitle">پادشاهی که با جنگ امپراتوری را ساخت</p>
 <p class="card-meta">فصل ۳ · قسمت ۱۶</p><span class="badge badge-soon soon-badge">به‌زودی</span></li></ol></section>
-<section class="timeline-era" data-era-section="ancient" style="--accent:#b07cc6;--era-accent:#b07cc6" aria-labelledby="era-ancient">
+<section class="timeline-era" data-era-section="ancient" style="--accent:#cbb27a;--era-accent:#cbb27a" aria-labelledby="era-ancient">
 <header><img src="../images/era-ancient.png" alt="نشان دوره‌ی دوره‌های باستانی" loading="lazy" width="72" height="72">
 <div><h2 id="era-ancient"><a href="../eras/ancient/">دوره‌های باستانی</a> <small lang="en" dir="ltr">Ancient Era</small></h2>
 <p>۱٫۲ هزار تا ۵۰۰ پیش از میلاد</p><p class="badge badge-soon soon-badge">به‌زودی</p></div></header>
 <ol class="timeline-events"><li class="timeline-event is-soon"><p>این دوره در ادامه‌ی سفر موزه گشوده می‌شود.</p><span class="badge badge-soon soon-badge">به‌زودی</span></li></ol></section>
-<section class="timeline-era" data-era-section="classical" style="--accent:#6f9fd8;--era-accent:#6f9fd8" aria-labelledby="era-classical">
+<section class="timeline-era" data-era-section="classical" style="--accent:#7fa3c4;--era-accent:#7fa3c4" aria-labelledby="era-classical">
 <header><img src="../images/era-classic.png" alt="نشان دوره‌ی دوران کلاسیک" loading="lazy" width="72" height="72">
 <div><h2 id="era-classical"><a href="../eras/classical/">دوران کلاسیک</a> <small lang="en" dir="ltr">Classical Age</small></h2>
 <p>۵۰۰ پیش از میلاد تا ۴۷۶ میلادی</p><p class="badge badge-soon soon-badge">به‌زودی</p></div></header>
 <ol class="timeline-events"><li class="timeline-event is-soon"><p>این دوره در ادامه‌ی سفر موزه گشوده می‌شود.</p><span class="badge badge-soon soon-badge">به‌زودی</span></li></ol></section>
-<section class="timeline-era" data-era-section="medieval" style="--accent:#c65d4e;--era-accent:#c65d4e" aria-labelledby="era-medieval">
+<section class="timeline-era" data-era-section="medieval" style="--accent:#c07a82;--era-accent:#c07a82" aria-labelledby="era-medieval">
 <header><img src="../images/era-medieval.png" alt="نشان دوره‌ی دوران میانه" loading="lazy" width="72" height="72">
 <div><h2 id="era-medieval"><a href="../eras/medieval/">دوران میانه</a> <small lang="en" dir="ltr">Middle Ages</small></h2>
 <p>۴۷۶ تا ۱۴۹۲ میلادی</p><p class="badge badge-soon soon-badge">به‌زودی</p></div></header>
 <ol class="timeline-events"><li class="timeline-event is-soon"><p>این دوره در ادامه‌ی سفر موزه گشوده می‌شود.</p><span class="badge badge-soon soon-badge">به‌زودی</span></li></ol></section>
-<section class="timeline-era" data-era-section="modern" style="--accent:#d8c26f;--era-accent:#d8c26f" aria-labelledby="era-modern">
+<section class="timeline-era" data-era-section="modern" style="--accent:#c98d5a;--era-accent:#c98d5a" aria-labelledby="era-modern">
 <header><img src="../images/era-modern.png" alt="نشان دوره‌ی دوران جدید" loading="lazy" width="72" height="72">
 <div><h2 id="era-modern"><a href="../eras/modern/">دوران جدید</a> <small lang="en" dir="ltr">Modern Age</small></h2>
 <p>۱۴۹۲ تا ۱۹۴۵ میلادی</p><p class="badge badge-soon soon-badge">به‌زودی</p></div></header>
 <ol class="timeline-events"><li class="timeline-event is-soon"><p>این دوره در ادامه‌ی سفر موزه گشوده می‌شود.</p><span class="badge badge-soon soon-badge">به‌زودی</span></li></ol></section>
-<section class="timeline-era" data-era-section="contemporary" style="--accent:#8fd0c5;--era-accent:#8fd0c5" aria-labelledby="era-contemporary">
+<section class="timeline-era" data-era-section="contemporary" style="--accent:#7fb3ac;--era-accent:#7fb3ac" aria-labelledby="era-contemporary">
 <header><img src="../images/era-contemp.png" alt="نشان دوره‌ی دنیای معاصر" loading="lazy" width="72" height="72">
 <div><h2 id="era-contemporary"><a href="../eras/contemporary/">دنیای معاصر</a> <small lang="en" dir="ltr">Contemporary Era</small></h2>
 <p>۱۹۴۵ تا امروز</p><p class="badge badge-soon soon-badge">به‌زودی</p></div></header>

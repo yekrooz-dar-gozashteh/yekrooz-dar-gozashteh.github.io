@@ -204,11 +204,8 @@
     return p;
   }
   function initActiveNav() {
-    /* موزه/تالارها share one href; their active state (split by the
-       ?hall= param) is set by buildNavLink/navIsActive, so the
-       href-equality pass below must not touch them. */
-    var links = $$(".main-nav .nav-link:not([data-nav-contact]):not([data-nav-museum]):not([data-nav-halls]), " +
-                   ".drawer-nav .nav-link:not([data-nav-contact]):not([data-nav-museum]):not([data-nav-halls])");
+    var links = $$(".main-nav .nav-link:not([data-nav-contact]), " +
+                   ".drawer-nav .nav-link:not([data-nav-contact])");
     if (!links.length || !window.location) return;
     /* #contact marker was set by the nav rebuild; do not override it. */
     if (window.location.hash === "#contact") return;
@@ -614,44 +611,23 @@
   window.MuseumNormalize = normalizeText;
 
 
-  /* ---------- Canonical bilingual nav (v2 + 3D museum) ----------
+  /* ---------- Canonical bilingual nav (reference five) ----------
      Reference nav: خانه/Home · دوره‌ها/Periods · کتابخانه/Library ·
-     درباره ما/About · تماس با ما/Contact, plus the 3D museum entries
-     موزه/Museum · تالارها/Halls · نمایشگاه‌ها/Exhibitions. Report
-     shells still carry the old labels, so the nav is rebuilt at
-     runtime from this one table (desktop + drawer) — no
-     large-report re-upload. EN pages swap primary/sublabel;
-     destinations are identical. */
+     درباره ما/About · تماس با ما/Contact. Report shells still carry
+     the old labels, so the nav is rebuilt at runtime from this one
+     table (desktop + drawer) — no large-report re-upload. EN pages
+     swap primary/sublabel; destinations are identical. */
   function isEnglish() {
     return /^en\b/i.test(document.documentElement.lang || "") ||
            document.documentElement.dir === "ltr";
   }
   var NAV_ITEMS = [
     { fa: "خانه",        en: "Home",        path: "",               home: true },
-    { fa: "موزه",        en: "Museum",      path: "museum/",        museum: true },
-    { fa: "تالارها",     en: "Halls",       path: "museum/",        halls: true },
-    { fa: "نمایشگاه‌ها", en: "Exhibitions", path: "archive/",       exhibitions: true },
     { fa: "دوره‌ها",     en: "Periods",     path: "eras/",          eras: true },
     { fa: "کتابخانه",    en: "Library",     path: "sources/" },
     { fa: "درباره ما",   en: "About",       path: "about/" },
     { fa: "تماس با ما",  en: "Contact",     path: "about/#contact", contact: true }
   ];
-  /* 3D museum halls — ids are the ?hall= contract with /museum/.
-     Library/gallery sit on the upper floors (elevator teleport in
-     the 3D scene), hence the floor hint. No dates are stated here. */
-  var HALL_ITEMS = [
-    { id: "prehistory",   fa: "پیشاتاریخ",       en: "Prehistory" },
-    { id: "ancient",      fa: "تمدن‌های باستان", en: "Ancient Civilizations" },
-    { id: "classical",    fa: "جهان کلاسیک",     en: "Classical World" },
-    { id: "medieval",     fa: "قرون میانه",      en: "Middle Ages" },
-    { id: "modern",       fa: "دوران جدید",      en: "Modern Age" },
-    { id: "contemporary", fa: "دوران معاصر",     en: "Contemporary" },
-    { id: "library",      fa: "کتابخانه",        en: "Library",
-      floor_fa: "طبقه دوم", floor_en: "Floor 2" },
-    { id: "gallery",      fa: "گالری",           en: "Gallery",
-      floor_fa: "طبقه سوم", floor_en: "Floor 3" }
-  ];
-  function hallHref(hall) { return url("museum/?hall=" + hall.id); }
   function navHref(item) {
     if (item.home && isEnglish()) return url("en/");
     return url(item.path);
@@ -664,14 +640,6 @@
     catch (e) { return false; }
     if (item.contact) return here === target && window.location.hash === "#contact";
     if (item.home) return here === target;
-    /* موزه and تالارها share /museum/: تالارها is the mega-menu
-       trigger and lights up only for a ?hall= deep link. */
-    if (item.halls) {
-      return here === target && /[?&]hall=/.test(window.location.search || "");
-    }
-    if (item.museum) {
-      return here === target && !/[?&]hall=/.test(window.location.search || "");
-    }
     if (item.path === "about/" && window.location.hash === "#contact") return false;
     return here.indexOf(target) === 0;
   }
@@ -681,9 +649,6 @@
     a.className = "nav-link";
     a.href = navHref(item);
     if (item.home) a.setAttribute("data-nav-home", "");
-    if (item.museum) a.setAttribute("data-nav-museum", "");
-    if (item.halls) a.setAttribute("data-nav-halls", "");
-    if (item.exhibitions) a.setAttribute("data-nav-exhibitions", "");
     if (item.eras) a.setAttribute("data-nav-eras", "");
     if (item.contact) a.setAttribute("data-nav-contact", "");
     var primary = document.createElement("span");
@@ -710,10 +675,9 @@
     });
   }
 
-  /* ---------- Mega menus + drawer sub-links ----------
-     تالارها/Halls panel + drawer links come from HALL_ITEMS above
-     (deep links museum/?hall=<id>); دوره‌ها/Periods panel + drawer
-     links are built from window.MUSEUM_DATA.eras. Era fields relied on:
+  /* ---------- Mega menu + drawer sub-links ----------
+     دوره‌ها/Periods panel + drawer links are built from
+     window.MUSEUM_DATA.eras. Era fields relied on:
      id, fa, en, img, range_fa, status, url, accent. There is NO
      intro field in the data, so no intro line is invented; if an
      intro_fa/intro_en/intro field ever appears it is shown. */
@@ -722,11 +686,10 @@
     return (data && data.eras) || [];
   }
   function eraHref(era) { return url(era.url || ("eras/" + era.id + "/")); }
-  /* Shared mega-panel behaviour (دوره‌ها eras + تالارها halls):
-     hover/focus opens on hoverable desktops, click toggles (the
-     index page stays reachable via the panel footer link, so
-     navigation is never trapped), Esc/outside click closes, and
-     opening one panel closes the other. */
+  /* Mega-panel behaviour (دوره‌ها eras): hover/focus opens on
+     hoverable desktops, click toggles (the index page stays
+     reachable via the panel footer link, so navigation is never
+     trapped), Esc/outside click closes. */
   var megaPanels = [];
   function attachMegaMenu(link, panel) {
     var chevron = document.createElement("span");
@@ -792,35 +755,9 @@
     var eras = eraList();
     var header = $(".site-header");
 
-    /* Mobile drawer: hall sub-links under تالارها/Halls, each a
-       deep link into the 3D museum hall. */
-    var drawerHallsLink = $(".drawer-nav [data-nav-halls]");
-    if (drawerHallsLink && !$(".drawer-hall-links")) {
-      var hallSub = document.createElement("div");
-      hallSub.className = "drawer-era-links drawer-hall-links";
-      HALL_ITEMS.forEach(function (hall) {
-        var a = document.createElement("a");
-        a.className = "drawer-era-link drawer-hall-link";
-        a.href = hallHref(hall);
-        a.setAttribute("data-hall", hall.id);
-        var name = document.createElement("span");
-        name.textContent = en ? hall.en : hall.fa;
-        a.appendChild(name);
-        var floor = en ? hall.floor_en : hall.floor_fa;
-        if (floor) {
-          var floorEl = document.createElement("span");
-          floorEl.className = "drawer-era-range";
-          floorEl.textContent = floor;
-          a.appendChild(floorEl);
-        }
-        hallSub.appendChild(a);
-      });
-      drawerHallsLink.parentNode.insertBefore(hallSub, drawerHallsLink.nextSibling);
-    }
-
     /* Mobile drawer: era sub-links under دوره‌ها/Periods */
     var drawerLink = $(".drawer-nav [data-nav-eras]");
-    if (eras.length && drawerLink && !$(".drawer-era-links:not(.drawer-hall-links)")) {
+    if (eras.length && drawerLink && !$(".drawer-era-links")) {
       var sub = document.createElement("div");
       sub.className = "drawer-era-links";
       eras.forEach(function (era) {
@@ -849,57 +786,6 @@
     }
 
     if (!header) return;
-
-    /* Desktop halls mega panel attached to the تالارها/Halls link.
-       Text-only items: no hall artwork exists, and era images are
-       not reused as if they were hall pictures. */
-    var hallsLink = $(".main-nav [data-nav-halls]");
-    if (hallsLink && !$(".mega-menu--halls", header)) {
-      var hallsPanel = document.createElement("div");
-      hallsPanel.className = "mega-menu mega-menu--halls";
-      hallsPanel.id = "museum-halls-menu";
-      hallsPanel.setAttribute("role", "region");
-      hallsPanel.setAttribute("aria-label", en ? "Museum halls" : "تالارهای موزه");
-      var hallsGrid = document.createElement("div");
-      hallsGrid.className = "mega-grid";
-      HALL_ITEMS.forEach(function (hall) {
-        var item = document.createElement("a");
-        item.className = "mega-item mega-hall-item";
-        item.href = hallHref(hall);
-        item.setAttribute("data-hall", hall.id);
-        var text = document.createElement("span");
-        text.className = "mega-item-text";
-        var name = document.createElement("span");
-        name.className = "mega-name";
-        name.textContent = en ? hall.en : hall.fa;
-        text.appendChild(name);
-        var otherEl = document.createElement("span");
-        otherEl.className = en ? "mega-range" : "mega-name-en";
-        otherEl.setAttribute("lang", en ? "fa" : "en");
-        otherEl.textContent = en ? hall.fa : hall.en;
-        text.appendChild(otherEl);
-        var floor = en ? hall.floor_en : hall.floor_fa;
-        if (floor) {
-          var floorEl = document.createElement("span");
-          floorEl.className = "mega-range";
-          floorEl.textContent = floor;
-          text.appendChild(floorEl);
-        }
-        item.appendChild(text);
-        hallsGrid.appendChild(item);
-      });
-      hallsPanel.appendChild(hallsGrid);
-      var hallsFoot = document.createElement("div");
-      hallsFoot.className = "mega-foot";
-      var enter = document.createElement("a");
-      enter.className = "mega-all";
-      enter.href = url("museum/");
-      enter.textContent = en ? "Enter the museum" : "ورود به موزه";
-      hallsFoot.appendChild(enter);
-      hallsPanel.appendChild(hallsFoot);
-      header.appendChild(hallsPanel);
-      attachMegaMenu(hallsLink, hallsPanel);
-    }
 
     /* Desktop era mega panel attached to the دوره‌ها/Periods link */
     var link = $(".main-nav [data-nav-eras]");
@@ -1066,7 +952,7 @@
           var go = document.createElement("a");
           go.className = "card-link";
           go.href = href;
-          go.textContent = en ? "Enter the era hall" : "ورود به تالار دوره";
+          go.textContent = en ? "View the era" : "مشاهده‌ی دوره";
           p.appendChild(go);
         }
         detail.appendChild(p);
@@ -1109,7 +995,8 @@
 
     if (!canvas || !canvas.getContext) return;
     var ctx = canvas.getContext("2d");
-    var colors = ["242,213,155", "226,150,90", "127,208,200", "157,185,232", "201,163,224"];
+    /* Warm gold / cream / bronze only — reference palette. */
+    var colors = ["242,213,155", "232,201,138", "217,164,65", "184,135,39", "241,231,210"];
     var motes = [];
     var W = 0, H = 0, running = false, last = 0;
     function seed() {
@@ -1118,7 +1005,8 @@
       canvas.width = Math.max(1, Math.round(W * dpr));
       canvas.height = Math.max(1, Math.round(H * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = small ? 26 : 64;
+      /* Device-adaptive: fewer motes on small/narrow screens. */
+      var count = small ? 26 : Math.min(64, Math.max(36, Math.round(W / 24)));
       motes = [];
       for (var i = 0; i < count; i++) {
         motes.push({
@@ -1146,7 +1034,7 @@
         if (m.x > W + 6) m.x = -6;
         var tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t / 900 * m.speed + m.phase));
         var g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 4);
-        g.addColorStop(0, "rgba(" + m.c + "," + (0.75 * tw).toFixed(3) + ")");
+        g.addColorStop(0, "rgba(" + m.c + "," + (0.6 * tw).toFixed(3) + ")");
         g.addColorStop(1, "rgba(" + m.c + ",0)");
         ctx.fillStyle = g;
         ctx.beginPath();
