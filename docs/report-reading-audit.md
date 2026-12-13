@@ -110,3 +110,13 @@ v7b zero-difference pass: hero scene replaced with close cave gathering
 dark calm right side for the gold title, evidence stone edge-faded
 cut-out on dark. Remaining differences from the concept image are
 listed in the PR comment; zero difference is NOT claimed.
+v8 zero-difference pass 2: hero replaced with a newly generated labelled
+reconstruction matching the concept composition (three early humans around
+fire at cave mouth left/centre, large foreground boulders, calm dark right
+third for the gold title) as images/hero-cave-fire.svg. Watermark circular
+52x52 desktop / 44x44 mobile, category row and filtering verified,
+390/430/768/1024/1440 no horizontal scroll, no JS errors, deep link
+#cat-sources shows only sources. Content metrics unchanged (report HTML
+untouched): 4,246 words, 15 unique images, 2 tables, 15 external links,
+11 main headings. Remaining differences from concept are listed in the PR
+comment; zero difference is NOT claimed. Not merged, not published.

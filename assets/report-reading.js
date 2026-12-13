@@ -898,11 +898,11 @@
     img.removeEventListener('error', once);
     if (original) img.src = original;
   });
-  img.src = '../images/hero-cave.svg';
-  img.alt = 'گروهی از انسان‌های نخستین دور آتش درون غار — بازسازی تصویری قسمت';
+  img.src = '../images/hero-cave-fire.svg';
+  img.alt = 'سه انسان نخستین دور آتش در دهانه غار — بازسازی تصویری قسمت';
   var cap = document.querySelector('.hero-cover figcaption');
   if (cap) {
-    cap.textContent = 'گردهمایی دور آتش درون غار، از استیل‌های قسمت — ' +
+    cap.textContent = 'گردهمایی سه انسان نخستین دور آتش در دهانه غار — ' +
       'بازسازی تصویری با هوش مصنوعی؛ عکس واقعی نیست';
   }
 })();
