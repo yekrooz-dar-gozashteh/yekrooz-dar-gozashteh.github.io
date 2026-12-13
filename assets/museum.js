@@ -825,7 +825,7 @@
       sub.className = "drawer-era-links";
       eras.forEach(function (era) {
         var a = document.createElement("a");
-        a.className = "drawer-era-link";
+        a.className = "drawer-era-link" + (era.id ? " era-" + era.id : "");
         a.href = eraHref(era);
         if (era.img) {
           var img = document.createElement("img");
@@ -914,7 +914,7 @@
     grid.className = "mega-grid";
     eras.forEach(function (era) {
       var item = document.createElement("a");
-      item.className = "mega-item";
+      item.className = "mega-item" + (era.id ? " era-" + era.id : "");
       item.href = eraHref(era);
       if (era.accent) item.style.setProperty("--accent", era.accent);
       if (era.img) {
@@ -1031,6 +1031,7 @@
       function select(node) {
         nodes.forEach(function (n) { n.classList.toggle("is-active", n === node); });
         var eraId = node.getAttribute("data-era") || "";
+        detail.className = "era-detail" + (eraId ? " era-" + eraId : "");
         if (eraId && eraId === defaultEra && defaultHTML) {
           detail.innerHTML = defaultHTML;
           return;
@@ -1080,6 +1081,104 @@
     });
   }
 
+  /* ---------- Homepage hero VFX: luminous dust + parallax ----------
+     Decorative only (.hero-fx exists on the homepage). Skipped
+     entirely under prefers-reduced-motion; dust pauses when the
+     hero is offscreen or the tab is hidden; particle count and
+     parallax scale down on small screens. */
+  function initVfx() {
+    var fx = $(".hero-fx");
+    if (!fx || reducedMotion) return;
+    var hero = fx.parentNode;
+    var canvas = $(".hero-dust", fx);
+    var small = Math.min(window.innerWidth, window.innerHeight) < 640;
+    var visible = true;
+    var raf = 0;
+
+    /* Parallax: rAF-throttled, hero-local, subtle (±26px media). */
+    function parallax() {
+      raf = 0;
+      if (!visible) return;
+      var r = hero.getBoundingClientRect();
+      var progress = Math.max(-1, Math.min(1, -r.top / Math.max(r.height, 1)));
+      hero.style.setProperty("--hero-parallax", (progress * (small ? 12 : 26)).toFixed(1) + "px");
+    }
+    function onScroll() { if (!raf) raf = window.requestAnimationFrame(parallax); }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    parallax();
+
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    var colors = ["242,213,155", "226,150,90", "127,208,200", "157,185,232", "201,163,224"];
+    var motes = [];
+    var W = 0, H = 0, running = false, last = 0;
+    function seed() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = fx.clientWidth; H = fx.clientHeight;
+      canvas.width = Math.max(1, Math.round(W * dpr));
+      canvas.height = Math.max(1, Math.round(H * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = small ? 26 : 64;
+      motes = [];
+      for (var i = 0; i < count; i++) {
+        motes.push({
+          x: Math.random() * W, y: Math.random() * H,
+          r: 0.7 + Math.random() * 1.9,
+          vx: (Math.random() - 0.5) * 5, vy: -(3 + Math.random() * 8),
+          c: colors[i % colors.length],
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.5 + Math.random() * 1.1
+        });
+      }
+    }
+    function frame(t) {
+      if (!running) return;
+      var dt = Math.min(0.05, (t - last) / 1000 || 0.016);
+      last = t;
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "lighter";
+      for (var i = 0; i < motes.length; i++) {
+        var m = motes[i];
+        m.x += m.vx * dt + Math.sin(t / 1600 * m.speed + m.phase) * 0.12;
+        m.y += m.vy * dt;
+        if (m.y < -6) { m.y = H + 6; m.x = Math.random() * W; }
+        if (m.x < -6) m.x = W + 6;
+        if (m.x > W + 6) m.x = -6;
+        var tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t / 900 * m.speed + m.phase));
+        var g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 4);
+        g.addColorStop(0, "rgba(" + m.c + "," + (0.75 * tw).toFixed(3) + ")");
+        g.addColorStop(1, "rgba(" + m.c + ",0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r * 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      window.requestAnimationFrame(frame);
+    }
+    function setRunning(on) {
+      if (on && !running) { running = true; last = 0; window.requestAnimationFrame(frame); }
+      if (!on) running = false;
+    }
+    seed();
+    var resizeTimer = 0;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(seed, 180);
+    });
+    document.addEventListener("visibilitychange", function () {
+      setRunning(visible && !document.hidden);
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        setRunning(visible && !document.hidden);
+        if (visible) parallax();
+      }, { threshold: 0.02 }).observe(hero);
+    } else {
+      setRunning(true);
+    }
+  }
+
   /* ---------- Boot ---------- */
   function init() {
     initNavEnhance();   /* canonical bilingual nav (incl. report shells) */
@@ -1093,6 +1192,7 @@
     initYear();
     initSearch();
     initLightbox();
+    initVfx();
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

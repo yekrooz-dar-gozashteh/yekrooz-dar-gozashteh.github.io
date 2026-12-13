@@ -1055,3 +1055,415 @@ html[dir="ltr"] h1,html[dir="ltr"] h2{font-family:var(--font-display);letter-spa
   .main-nav .nav-fa{font-size:.9rem}
   .main-nav .nav-en{font-size:.6rem;letter-spacing:.05em}
 }
+
+/* ============================================================
+   Multi-colour living museum layer (2026-12-13, Hamed's
+   definitive correction): exclusive black+gold is forbidden.
+   Charcoal stays only for background depth; gold/brass is an
+   identity detail. Every era owns a palette drawn from its
+   architecture/art, exposed as tokens and consumed visibly:
+     --accent       primary era hue (unchanged, data-synced)
+     --accent-2     second hue of the era
+     --accent-3     third hue (where the era has one)
+     --accent-deep  very dark era tint (washes, veils)
+     --accent-soft  translucent fill
+     --accent-glow  translucent glow colour
+   Tokens bind via .era-* class AND data attributes already in
+   the markup (data-era / data-era-section / data-era-filter /
+   data-archive-tab), so archive, gallery, timeline and era
+   heroes colour themselves without markup changes. Inline
+   style="--accent:…" keeps the same primary value.
+   ============================================================ */
+:root{
+  --accent-2:var(--gold-light);
+  --accent-3:var(--gold);
+  --accent-deep:#171106;
+  --accent-glow:rgba(217,182,109,.45);
+  /* the eight eras as one spectrum — identity line, not a theme */
+  --era-spectrum:linear-gradient(90deg,#e2603a,#d99a3d,#7fae5a,#3fa7a0,#b07cc6,#6f9fd8,#c65d4e,#d8c26f,#5a8cff,#8fd0c5);
+}
+/* Paleolithic — ember, ochre, rust (cave firelight) */
+.era-paleolithic,[data-era="paleolithic"],[data-era-section="paleolithic"],[data-era-filter="paleolithic"],[data-archive-tab="prehistoric"]{
+  --accent:#d99a3d;--accent-2:#e2603a;--accent-3:#a8321f;--accent-deep:#2b1408;
+  --accent-soft:rgba(217,154,61,.16);--accent-glow:rgba(226,96,58,.5);
+}
+/* Neolithic — green fields, earth, fired clay */
+.era-neolithic,[data-era="neolithic"],[data-era-section="neolithic"],[data-era-filter="neolithic"]{
+  --accent:#7fae5a;--accent-2:#c98a4b;--accent-3:#4e7d3a;--accent-deep:#14220d;
+  --accent-soft:rgba(127,174,90,.16);--accent-glow:rgba(127,174,90,.5);
+}
+/* Bronze Age — turquoise faience, lapis, copper */
+.era-bronze,[data-era="bronze"],[data-era-section="bronze"],[data-era-filter="bronze"],[data-archive-tab="ancient"]{
+  --accent:#3fa7a0;--accent-2:#4a6fd4;--accent-3:#c47b4a;--accent-deep:#0a2426;
+  --accent-soft:rgba(63,167,160,.16);--accent-glow:rgba(63,167,160,.55);
+}
+/* Ancient Era — lapis purple, gold, sandstone */
+.era-ancient,[data-era="ancient"],[data-era-section="ancient"]{
+  --accent:#b07cc6;--accent-2:#d9b66d;--accent-3:#4a6fd4;--accent-deep:#1d0f2b;
+  --accent-soft:rgba(176,124,198,.16);--accent-glow:rgba(176,124,198,.55);
+}
+/* Classical — marble white, Aegean blue */
+.era-classical,[data-era="classical"],[data-era-section="classical"],[data-archive-tab="classical"]{
+  --accent:#6f9fd8;--accent-2:#f2ede2;--accent-3:#2e6da8;--accent-deep:#0c1e33;
+  --accent-soft:rgba(111,159,216,.16);--accent-glow:rgba(111,159,216,.55);
+}
+/* Medieval — ruby, sapphire, emerald stained glass */
+.era-medieval,[data-era="medieval"],[data-era-section="medieval"],[data-archive-tab="medieval"]{
+  --accent:#c65d4e;--accent-2:#4a6fd4;--accent-3:#3fae7a;--accent-deep:#260d12;
+  --accent-soft:rgba(198,93,78,.16);--accent-glow:rgba(198,93,78,.55);
+}
+/* Modern — sepia, copper, parchment */
+.era-modern,[data-era="modern"],[data-era-section="modern"],[data-archive-tab="modern"]{
+  --accent:#d8c26f;--accent-2:#b87333;--accent-3:#e8dcc0;--accent-deep:#241a0c;
+  --accent-soft:rgba(216,194,111,.16);--accent-glow:rgba(184,115,51,.55);
+}
+/* Contemporary — electric blue, violet, teal */
+.era-contemporary,[data-era="contemporary"],[data-era-section="contemporary"],[data-archive-tab="contemporary"]{
+  --accent:#8fd0c5;--accent-2:#5a8cff;--accent-3:#9a6bff;--accent-deep:#0a1626;
+  --accent-soft:rgba(143,208,197,.16);--accent-glow:rgba(90,140,255,.55);
+}
+
+/* ---------- Body: layered deep colour washes, not flat black ----------
+   Very dark era-tinted radial glows over charcoal; alpha stays low
+   so text contrast is untouched. Fixed so the depth is spatial. */
+body{
+  background:
+    radial-gradient(1100px 620px at 88% -6%,rgba(226,96,58,.13),transparent 62%),
+    radial-gradient(1000px 640px at 4% 12%,rgba(74,111,212,.12),transparent 62%),
+    radial-gradient(1200px 700px at 50% 46%,rgba(63,167,160,.07),transparent 65%),
+    radial-gradient(1000px 640px at 96% 78%,rgba(176,124,198,.10),transparent 62%),
+    radial-gradient(1100px 680px at 8% 104%,rgba(127,174,90,.09),transparent 62%),
+    linear-gradient(180deg,#0a0908,var(--bg) 30%,#090807);
+  background-attachment:fixed;
+}
+.section--alt,.visual-explore{
+  background:
+    radial-gradient(900px 480px at 92% 0%,rgba(74,111,212,.08),transparent 60%),
+    radial-gradient(900px 480px at 6% 100%,rgba(226,96,58,.07),transparent 60%),
+    rgba(16,13,10,.72);
+}
+::selection{background:#7a3b1e;color:#fff}
+.scroll-progress{background:var(--era-spectrum)}
+
+/* ---------- Header / footer identity lines (report shell too) ----------
+   A hairline of the era spectrum under the header and above the
+   footer. Absolute overlay: the 64px book-stage slot is unchanged. */
+.site-header{position:sticky}
+.site-header::after{
+  content:"";position:absolute;inset-inline:0;bottom:-1px;height:2px;
+  background:var(--era-spectrum);opacity:.75;pointer-events:none;
+}
+body:has(.book-stage) .site-header{position:fixed}
+.nav-link.is-active::after{background:linear-gradient(90deg,transparent,#3fa7a0,#d9b66d,transparent)}
+.breadcrumb [aria-current="page"]{color:var(--accent)}
+.site-footer{
+  background:
+    radial-gradient(900px 420px at 90% 0%,rgba(176,124,198,.09),transparent 60%),
+    radial-gradient(900px 420px at 4% 110%,rgba(63,167,160,.08),transparent 60%),
+    var(--bg-2);
+  border-top:0;position:relative;
+}
+.site-footer::before{
+  content:"";position:absolute;inset-inline:0;top:0;height:2px;
+  background:var(--era-spectrum);opacity:.75;
+}
+.footer-col:nth-of-type(1) h3{color:#e8a37c}
+.footer-col:nth-of-type(2) h3{color:#7fd0c8}
+.footer-col:nth-of-type(3) h3{color:#c9a3e0}
+.footer-links a:hover{color:var(--gold-light)}
+.drawer-era-link{border-inline-start:3px solid var(--accent);margin-inline-start:0}
+.drawer-era-link:hover,.drawer-era-link:focus-visible{color:var(--accent);background:var(--accent-soft)}
+
+/* ---------- Mega menu: each era in its own colours ---------- */
+.mega-item{border-inline-start:3px solid var(--accent)}
+.mega-item:hover,.mega-item:focus-visible{
+  border-color:var(--accent);
+  background:linear-gradient(135deg,var(--accent-soft),var(--surface-2) 62%);
+  box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 20px var(--accent-glow);
+}
+.mega-item .mega-name-en{color:var(--accent)}
+.mega-item:hover .mega-name{color:var(--accent-2)}
+
+/* ---------- Sections: headings carry era colour ---------- */
+.section-eyebrow{color:var(--accent)}
+.section-title::after{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2),transparent);
+  box-shadow:0 1px 10px var(--accent-glow);
+}
+.section-head--center .section-title::after{background:linear-gradient(90deg,transparent,var(--accent),var(--accent-2),transparent)}
+/* Homepage sections each take an era identity (composition unchanged) */
+#intro{--accent:#d99a3d;--accent-2:#e2603a;--accent-glow:rgba(226,96,58,.5)}
+#featured{--accent:#3fa7a0;--accent-2:#4a6fd4;--accent-glow:rgba(63,167,160,.55)}
+#reports{--accent:#7fae5a;--accent-2:#c98a4b;--accent-glow:rgba(127,174,90,.5)}
+#halls{--accent:#b07cc6;--accent-2:#d9b66d;--accent-glow:rgba(176,124,198,.55)}
+#civilizations{--accent:#6f9fd8;--accent-2:#f2ede2;--accent-glow:rgba(111,159,216,.55)}
+#artifacts{--accent:#c65d4e;--accent-2:#3fae7a;--accent-glow:rgba(198,93,78,.55)}
+#gallery{--accent:#d8c26f;--accent-2:#b87333;--accent-glow:rgba(184,115,51,.55)}
+#sources{--accent:#7fae5a;--accent-2:#d8c26f;--accent-glow:rgba(127,174,90,.5)}
+#visit{--accent:#8fd0c5;--accent-2:#5a8cff;--accent-glow:rgba(90,140,255,.55)}
+
+/* ---------- Era band: spectrum rail, era-lit nodes ---------- */
+.era-band{
+  background:
+    radial-gradient(1000px 420px at 50% -10%,rgba(217,182,109,.08),transparent 60%),
+    linear-gradient(180deg,rgba(8,7,6,.4),rgba(16,13,10,.85) 34%,rgba(16,13,10,.85));
+}
+.era-strip::before{
+  background:var(--era-spectrum);opacity:.85;height:2px;
+  box-shadow:0 0 12px rgba(217,182,109,.35);
+}
+.era-node{transition:background .22s}
+.era-node:hover,.era-node:focus-visible,.era-node.is-active{
+  background:radial-gradient(ellipse at 50% 34%,var(--accent-soft),transparent 72%);
+}
+.era-node img{filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+.era-node:hover img,.era-node:focus-visible img,.era-node.is-active img{
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.65)) drop-shadow(0 0 16px var(--accent-glow));
+}
+.era-node::before{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 0 14px 4px var(--accent-glow)}
+.era-node.is-soon::before{background:var(--accent);opacity:.75}
+.era-node:hover .era-node-name,.era-node.is-active .era-node-name,
+.era-node.is-active .era-node-fa{color:var(--accent)}
+.era-node-en{color:var(--accent-2);opacity:.85}
+.era-detail{
+  border-color:var(--accent);
+  background:linear-gradient(135deg,var(--accent-soft),var(--card) 58%);
+  box-shadow:0 0 24px var(--accent-glow),var(--shadow-sm);
+}
+.era-detail strong{color:var(--accent)}
+
+/* ---------- Cards: era bar, tinted surface, colour hover depth ---------- */
+.report-card,.era-card,.civ-card,.artifact-card{position:relative}
+.report-card::before,.era-card::before,.civ-card::before,.artifact-card::before{
+  content:"";position:absolute;top:0;inset-inline:0;height:3px;z-index:2;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));
+  opacity:.9;
+}
+.report-card,.era-card{
+  background:linear-gradient(180deg,var(--accent-soft),transparent 34%),linear-gradient(180deg,var(--surface),var(--bg-2));
+}
+.report-card:hover,.era-card:hover,.civ-card:hover,.artifact-card:hover{
+  border-color:var(--accent);
+  box-shadow:0 18px 42px rgba(0,0,0,.55),0 0 26px var(--accent-glow);
+}
+.card-meta{color:var(--accent)}
+.card-title a:hover{color:var(--accent)}
+.card-link{color:var(--accent)}
+.card-link:hover{color:var(--accent-2)}
+.badge{background:linear-gradient(135deg,var(--accent-soft),transparent);color:var(--accent);border-color:var(--accent)}
+.era-card .card-media{background:radial-gradient(ellipse at center,var(--accent-soft),var(--accent-deep) 78%)}
+.era-card .card-media img{filter:drop-shadow(0 10px 22px rgba(0,0,0,.6)) drop-shadow(0 0 18px var(--accent-glow))}
+/* Civilization / artifact cards cycle era identities */
+.civ-card:nth-child(4n+1),.artifact-card:nth-child(4n+1){--accent:#3fa7a0;--accent-2:#4a6fd4;--accent-3:#c47b4a;--accent-glow:rgba(63,167,160,.5)}
+.civ-card:nth-child(4n+2),.artifact-card:nth-child(4n+2){--accent:#d99a3d;--accent-2:#e2603a;--accent-3:#a8321f;--accent-glow:rgba(226,96,58,.5)}
+.civ-card:nth-child(4n+3),.artifact-card:nth-child(4n+3){--accent:#b07cc6;--accent-2:#d9b66d;--accent-3:#4a6fd4;--accent-glow:rgba(176,124,198,.5)}
+.civ-card:nth-child(4n+4),.artifact-card:nth-child(4n+4){--accent:#6f9fd8;--accent-2:#f2ede2;--accent-3:#2e6da8;--accent-glow:rgba(111,159,216,.5)}
+
+/* ---------- Feature trio: bronze Egypt / green library / Aegean timeline ---------- */
+.feature-card:nth-child(1){--accent:#3fa7a0;--accent-2:#c47b4a;--accent-3:#4a6fd4;--accent-deep:#0a2426;--accent-soft:rgba(63,167,160,.16);--accent-glow:rgba(63,167,160,.55)}
+.feature-card:nth-child(2){--accent:#7fae5a;--accent-2:#d8c26f;--accent-3:#c98a4b;--accent-deep:#14220d;--accent-soft:rgba(127,174,90,.16);--accent-glow:rgba(127,174,90,.5)}
+.feature-card:nth-child(3){--accent:#6f9fd8;--accent-2:#f2ede2;--accent-3:#2e6da8;--accent-deep:#0c1e33;--accent-soft:rgba(111,159,216,.16);--accent-glow:rgba(111,159,216,.55)}
+.feature-card{border-top:3px solid var(--accent)}
+.feature-card:hover,.feature-card:focus-within{
+  border-color:var(--accent);
+  box-shadow:0 22px 48px rgba(0,0,0,.6),0 0 34px var(--accent-glow);
+}
+.feature-card::after{
+  background:
+    radial-gradient(120% 70% at 50% 108%,var(--accent-soft),transparent 60%),
+    linear-gradient(180deg,rgba(8,7,6,.42),transparent 34%,transparent 42%,rgba(8,7,6,.9) 88%);
+}
+.feature-kicker{color:var(--accent)}
+.feature-kicker [lang="en"],.feature-kicker[lang="en"]{color:var(--accent-2)}
+.feature-timeline-line{background:linear-gradient(180deg,transparent,var(--accent) 18%,var(--accent-3) 85%,transparent)}
+.feature-timeline-line i{background:var(--accent-2);box-shadow:0 0 12px 3px var(--accent-glow)}
+.feature-card .btn-primary,.feature-card .btn--primary{border-color:var(--accent);color:var(--text)}
+.feature-card .btn-primary:hover,.feature-card .btn--primary:hover{
+  background:var(--accent-soft);border-color:var(--accent-2);
+  box-shadow:0 12px 32px rgba(0,0,0,.55),0 0 22px var(--accent-glow);
+}
+
+/* ---------- Advantage strip: one hue per virtue ---------- */
+.advantage-strip{
+  background:
+    radial-gradient(900px 300px at 50% 0%,rgba(217,182,109,.07),transparent 62%),
+    rgba(16,13,10,.85);
+}
+.advantage-item:nth-child(1) svg{color:#e8a37c}
+.advantage-item:nth-child(2) svg{color:#7fd0c8}
+.advantage-item:nth-child(4) svg{color:#9db9e8}
+.advantage-item:nth-child(5) svg{color:#a8cc8a}
+.advantage-item--brand strong{color:var(--gold-light)}
+
+/* ---------- Visual explore frames ---------- */
+.visual-grid > *{border-color:var(--line-strong);transition:border-color .22s,box-shadow .22s}
+.visual-grid > *:nth-child(4n+1){--accent:#e2603a;--accent-glow:rgba(226,96,58,.45)}
+.visual-grid > *:nth-child(4n+2){--accent:#3fa7a0;--accent-glow:rgba(63,167,160,.45)}
+.visual-grid > *:nth-child(4n+3){--accent:#b07cc6;--accent-glow:rgba(176,124,198,.45)}
+.visual-grid > *:nth-child(4n+4){--accent:#6f9fd8;--accent-glow:rgba(111,159,216,.45)}
+.visual-grid > *:hover{border-color:var(--accent);box-shadow:0 16px 38px rgba(0,0,0,.55),0 0 24px var(--accent-glow)}
+
+/* ---------- Archive tabs + filters in era colours ---------- */
+.archive-tab{position:relative}
+.archive-tab::before{
+  content:"";width:9px;height:9px;border-radius:50%;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 0 8px var(--accent-glow);
+}
+.archive-tab[data-archive-tab="all"]{--accent:#d9b66d;--accent-2:#3fa7a0;--accent-soft:rgba(217,182,109,.14);--accent-glow:rgba(217,182,109,.45)}
+.archive-tab:hover{border-color:var(--accent);color:var(--text)}
+.archive-tab[aria-selected="true"]{
+  background:linear-gradient(135deg,var(--accent-soft),rgba(8,7,6,.5));
+  border-color:var(--accent);color:var(--text);
+  box-shadow:0 0 18px var(--accent-glow);
+}
+.archive-tab[aria-selected="true"] .archive-tab-count{border-color:var(--accent);color:var(--accent)}
+.filter-chip[data-era-filter]{border-inline-start:3px solid var(--accent)}
+.filter-chip:hover{border-color:var(--accent);color:var(--text);box-shadow:0 0 14px var(--accent-glow)}
+.filter-chip[aria-pressed="true"],.filter-chip.is-active{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  border-color:var(--accent);color:#14100A;
+  box-shadow:0 6px 20px rgba(0,0,0,.45),0 0 18px var(--accent-glow);
+}
+.filter-bar{
+  background:linear-gradient(135deg,rgba(63,167,160,.06),transparent 42%,rgba(176,124,198,.06)),var(--card);
+}
+.filter-search:focus,.filter-select:focus{border-color:#3fa7a0;box-shadow:0 0 0 3px rgba(63,167,160,.22)}
+.empty-state{border-color:var(--line-strong);background:radial-gradient(ellipse at 50% 0%,rgba(217,154,61,.09),transparent 62%),var(--card)}
+
+/* ---------- Era page heroes: the hall's own light ---------- */
+.hero{border-bottom:0}
+.hero::after{
+  content:"";position:absolute;inset-inline:0;bottom:0;height:2px;z-index:2;
+  background:linear-gradient(90deg,transparent,var(--accent),var(--accent-2),transparent);
+  box-shadow:0 0 16px var(--accent-glow);
+}
+.hero-media::after{
+  background:
+    radial-gradient(900px 520px at 86% 18%,var(--accent-soft),transparent 62%),
+    radial-gradient(900px 520px at 10% 82%,var(--accent-soft),transparent 62%),
+    linear-gradient(180deg,rgba(8,7,6,.45),rgba(8,7,6,.72) 62%,var(--bg)),
+    radial-gradient(ellipse at 50% 30%,transparent 30%,rgba(8,7,6,.55));
+}
+.hero-eyebrow,.hero-kicker{color:var(--accent)}
+.hero-plaque{border-color:var(--accent);color:var(--text);box-shadow:0 0 18px var(--accent-glow)}
+.hero--page .hero-title{text-shadow:0 4px 30px rgba(0,0,0,.75),0 0 34px var(--accent-glow)}
+.hero-scroll-cue{border-color:var(--gold-dark)}
+.hero-scroll-cue:hover{border-color:#3fa7a0;color:#7fd0c8;box-shadow:0 0 18px rgba(63,167,160,.45)}
+
+/* ---------- Gallery frames + filters ---------- */
+.gallery-item{position:relative;transition:border-color .22s,box-shadow .22s,transform .22s var(--ease)}
+.gallery-item::before{
+  content:"";position:absolute;top:0;inset-inline:0;height:3px;z-index:2;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));
+}
+.gallery-item:hover{
+  border-color:var(--accent);transform:translateY(-4px);
+  box-shadow:0 18px 42px rgba(0,0,0,.55),0 0 26px var(--accent-glow);
+}
+.gallery-item figcaption{background:linear-gradient(180deg,transparent,var(--accent-deep))}
+.lightbox-img{box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 1px var(--line-strong)}
+
+/* ---------- Timeline markers in era colours ----------
+   Page <style> sets the base; stronger selectors here win. */
+.timeline-era[data-era-section]{
+  border-inline-start:4px solid var(--accent);
+  background:linear-gradient(90deg,var(--accent-soft),transparent 46%);
+  border-radius:0 var(--radius-lg) var(--radius-lg) 0;
+  padding-block:18px;padding-inline-end:18px;
+}
+[dir="ltr"] .timeline-era[data-era-section]{border-radius:var(--radius-lg) 0 0 var(--radius-lg);background:linear-gradient(270deg,var(--accent-soft),transparent 46%)}
+.timeline-era[data-era-section] h2 a{color:var(--accent)}
+.timeline-era[data-era-section] h2 small{color:var(--accent-2)}
+.timeline-era[data-era-section] .timeline-event{
+  border-inline-start:3px solid var(--accent);
+  transition:border-color .2s,box-shadow .2s,transform .2s var(--ease);
+}
+.timeline-era[data-era-section] .timeline-event:hover{
+  border-color:var(--accent);transform:translateY(-2px);
+  box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 20px var(--accent-glow);
+}
+.timeline-era[data-era-section] .timeline-date{color:var(--accent)}
+
+/* ---------- Library / sources: warm green + amber, era-cycled shelves ---------- */
+.library-hero{--accent:#7fae5a;--accent-2:#d8c26f;--accent-soft:rgba(127,174,90,.16);--accent-glow:rgba(127,174,90,.5)}
+.library-category-list > li,.library-category-list > a{position:relative;border-top:3px solid var(--accent)}
+.library-category-list > :nth-child(4n+1){--accent:#7fae5a;--accent-2:#d8c26f;--accent-glow:rgba(127,174,90,.45)}
+.library-category-list > :nth-child(4n+2){--accent:#3fa7a0;--accent-2:#4a6fd4;--accent-glow:rgba(63,167,160,.45)}
+.library-category-list > :nth-child(4n+3){--accent:#d99a3d;--accent-2:#e2603a;--accent-glow:rgba(226,96,58,.45)}
+.library-category-list > :nth-child(4n+4){--accent:#b07cc6;--accent-2:#d9b66d;--accent-glow:rgba(176,124,198,.45)}
+.library-category-list > li:hover,.library-category-list > a:hover{
+  border-color:var(--accent);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 22px var(--accent-glow);
+}
+.library-category-list h3{color:var(--accent)}
+.contact-panel{
+  background:radial-gradient(700px 360px at 88% 0%,rgba(63,167,160,.10),transparent 60%),radial-gradient(700px 360px at 6% 110%,rgba(226,96,58,.09),transparent 60%),var(--card);
+}
+
+/* ---------- Search + buttons pick up colour, gold stays identity ---------- */
+.search-result:hover,.search-result.is-active{background:rgba(63,167,160,.10);border-color:rgba(63,167,160,.5)}
+.search-head:focus-within{box-shadow:inset 0 -2px 0 #3fa7a0}
+.btn-accent{background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.btn-ghost:hover,.btn--ghost:hover{border-color:#3fa7a0;color:#7fd0c8;background:rgba(63,167,160,.08)}
+.back-to-top{background:linear-gradient(135deg,var(--gold-light),#3fa7a0 130%)}
+
+/* ---------- Cinematic reveal: colour arrives with the element ---------- */
+.reveal{transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease)}
+.reveal-pending{opacity:0;transform:translateY(26px);filter:saturate(.45) brightness(.8)}
+.reveal.is-visible{opacity:1;transform:none;filter:none}
+
+/* ============================================================
+   Homepage hero VFX: era-tinted glows, volumetric light
+   shafts, luminous dust canvas, parallax layers.
+   Markup (index.html only): .hero-fx > .hero-shaft×3 + canvas.
+   JS (museum.js initVfx) drives dust + parallax; everything
+   here is decorative, pointer-events none, aria-hidden.
+   ============================================================ */
+.hero-fx{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.hero-fx::before{ /* era glows: ember / lapis / turquoise depth */
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(760px 460px at 84% 16%,rgba(226,96,58,.20),transparent 62%),
+    radial-gradient(760px 460px at 12% 26%,rgba(74,111,212,.18),transparent 62%),
+    radial-gradient(900px 520px at 50% 112%,rgba(63,167,160,.16),transparent 64%);
+  mix-blend-mode:screen;
+}
+.hero-shaft{
+  position:absolute;top:-22%;height:150%;width:180px;
+  background:linear-gradient(180deg,rgba(242,213,155,.20),rgba(242,213,155,.05) 55%,transparent 82%);
+  transform:rotate(16deg);transform-origin:top center;
+  filter:blur(14px);mix-blend-mode:screen;opacity:.75;
+  animation:hero-shaft-drift 11s ease-in-out infinite alternate;
+}
+.hero-shaft--1{inset-inline-start:16%}
+.hero-shaft--2{inset-inline-start:46%;width:260px;opacity:.55;animation-duration:14s;animation-delay:-5s;
+  background:linear-gradient(180deg,rgba(143,208,197,.16),rgba(143,208,197,.04) 55%,transparent 82%)}
+.hero-shaft--3{inset-inline-start:74%;width:140px;opacity:.6;animation-duration:9s;animation-delay:-2s;
+  background:linear-gradient(180deg,rgba(176,124,198,.14),rgba(176,124,198,.04) 55%,transparent 82%)}
+@keyframes hero-shaft-drift{
+  from{transform:rotate(14.5deg) translateX(-16px);opacity:.5}
+  to{transform:rotate(17.5deg) translateX(16px);opacity:.85}
+}
+.hero-dust{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* Parallax: JS sets --hero-parallax (px, small); media is overscaled
+   so translation never exposes an edge. Content drifts less. */
+.hero:has(.hero-fx) .hero-media{transform:translate3d(0,var(--hero-parallax,0px),0) scale(1.09);will-change:transform}
+.hero:has(.hero-fx) .hero-fx{transform:translate3d(0,calc(var(--hero-parallax,0px) * .55),0)}
+.hero:has(.hero-fx) .hero-content{transform:translate3d(0,calc(var(--hero-parallax,0px) * -.28),0)}
+.hero-content{z-index:2}
+@media (max-width:768px){
+  .hero-shaft{opacity:.45;width:120px}
+  .hero-shaft--2{width:170px}
+  .hero-fx::before{opacity:.75}
+  body{background-attachment:scroll}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-shaft{animation:none}
+  .hero:has(.hero-fx) .hero-media,.hero:has(.hero-fx) .hero-fx,.hero:has(.hero-fx) .hero-content{transform:none}
+  .reveal-pending{opacity:1;transform:none;filter:none}
+  .gallery-item:hover,.timeline-era[data-era-section] .timeline-event:hover{transform:none}
+}
+@media print{
+  .hero-fx{display:none!important}
+  body{background:#fff}
+}
