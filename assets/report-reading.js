@@ -440,3 +440,111 @@
     });
   }
 })();
+
+/* ---- v5: faithful rebuild to Hamed's reference image ----
+   Breadcrumb over the title, one-line subtitle (the rest of the original
+   paragraph is preserved verbatim inside the first chapter), dark chapter
+   title bars, split image/text cards, dark timeline strip, TOC title.
+   No report content is deleted. */
+(function () {
+  'use strict';
+  var FLAME = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+    '<path d="M12 2c1 3.2-1.6 4.6-2.9 6.2C7.7 9.9 7 11.4 7 13a5 5 0 0 0 10 0c0-1.2-.5-2.4-1.2-3.4-.4 1-1 1.7-1.9 2.2.3-2.9-.6-6.4-1.9-9.8z"/>' +
+    '<path d="M12 22a3.4 3.4 0 0 1-3.4-3.4c0-1.5 1-2.6 1.9-3.7.6-.7 1.1-1.4 1.5-2.3.4.9.9 1.6 1.5 2.3.9 1.1 1.9 2.2 1.9 3.7A3.4 3.4 0 0 1 12 22z" opacity=".65"/></svg>';
+  var LANDMARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' +
+    '<path d="M3 21h18M4 18h16M6 18v-7M10 18v-7M14 18v-7M18 18v-7M2 11l10-7 10 7z"/></svg>';
+
+  var heroText = document.querySelector('.hero-grid > div:first-child');
+  var heroSub = document.querySelector('.hero-sub');
+
+  /* Breadcrumb above the title, as in the reference */
+  var crumb = document.querySelector('nav.breadcrumb');
+  if (crumb && heroText) {
+    var last = crumb.querySelector('li[aria-current]');
+    if (last) last.textContent = 'تسخیر آتش';
+    heroText.insertBefore(crumb, heroText.firstChild);
+  }
+
+  /* One-line subtitle; remainder preserved in the first chapter */
+  if (heroSub) {
+    var full = heroSub.textContent.trim();
+    var cut = full.indexOf('. ');
+    if (cut > 0) {
+      var rest = full.slice(cut + 2).trim();
+      heroSub.textContent = full.slice(0, cut + 1);
+      var reading = document.querySelector('#episode .reading');
+      if (reading && rest) {
+        var p = document.createElement('p');
+        p.className = 'lead rr-hero-rest';
+        p.textContent = rest;
+        reading.insertBefore(p, reading.firstChild);
+      }
+    }
+    var flame = document.createElement('div');
+    flame.className = 'rr-flame';
+    flame.setAttribute('aria-hidden', 'true');
+    flame.innerHTML = '<span></span>' + FLAME + '<span></span>';
+    heroSub.insertAdjacentElement('afterend', flame);
+  }
+
+  /* TOC title as in the reference; ghost hero action lives in the TOC */
+  var toc = document.querySelector('nav.toc');
+  if (toc) {
+    var tocH = toc.querySelector('h2');
+    if (tocH) { toc.setAttribute('aria-label', tocH.textContent.trim()); tocH.textContent = 'فهرست مطالب'; }
+    var ghost = document.querySelector('.hero-grid > .hero-cta .btn.ghost, .hero-cta .btn.ghost');
+    if (ghost) { ghost.classList.add('rr-toc-ghost'); toc.appendChild(ghost); }
+  }
+
+  /* Chapter title bars + parchment bodies */
+  document.querySelectorAll('main section[id]').forEach(function (sec) {
+    var num = sec.querySelector(':scope > .sec-num');
+    var h2 = sec.querySelector(':scope > h2');
+    if (!h2 || sec.querySelector(':scope > .rr-secbar')) return;
+    var bar = document.createElement('div');
+    bar.className = 'rr-secbar';
+    var ico = document.createElement('span');
+    ico.className = 'rr-secbar-ico';
+    ico.innerHTML = sec.id === 'timeline' ? FLAME : LANDMARK;
+    bar.appendChild(ico);
+    if (num) bar.appendChild(num);
+    bar.appendChild(h2);
+    var body = document.createElement('div');
+    body.className = 'rr-secbody';
+    while (sec.firstChild) body.appendChild(sec.firstChild);
+    sec.appendChild(bar);
+    sec.appendChild(body);
+  });
+
+  /* Intro split card uses the Qesem excavation photo, as in the reference;
+     it is moved, not copied or deleted (scene 4 keeps its second figure) */
+  var qesem = null;
+  document.querySelectorAll('main figure img').forEach(function (img) {
+    if (!qesem && (img.alt || '').indexOf('کاوش درون غار قِسِم') > -1) qesem = img.closest('figure');
+  });
+  var epBody = document.querySelector('#episode .rr-secbody');
+  if (qesem && epBody) {
+    qesem.classList.add('rr-split-fig');
+    epBody.insertBefore(qesem, epBody.firstChild);
+  }
+
+  /* First real figure of each chapter becomes the split image half */
+  document.querySelectorAll('main .rr-secbody').forEach(function (body) {
+    var fig = body.querySelector(':scope > figure, :scope > .reading figure, :scope > article figure');
+    if (fig && !fig.classList.contains('rr-split-fig')) fig.classList.add('rr-split-fig');
+  });
+
+  /* Dark timeline strip */
+  var tl = document.querySelector('ol.tl');
+  if (tl && !tl.parentElement.classList.contains('rr-tl-strip')) {
+    var strip = document.createElement('div');
+    strip.className = 'rr-tl-strip';
+    tl.parentNode.insertBefore(strip, tl);
+    strip.appendChild(tl);
+  }
+
+  /* Episode stats strip sits after the intro chapter, not before the TOC */
+  var nums = document.querySelector('main .nums');
+  var episode = document.getElementById('episode');
+  if (nums && episode) episode.insertAdjacentElement('afterend', nums);
+})();
