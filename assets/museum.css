@@ -1036,3 +1036,22 @@ html[dir="ltr"] h1,html[dir="ltr"] h2{font-family:var(--font-display);letter-spa
   .hero-scroll-cue:hover{transform:none}
   .feature-card:hover .feature-media img,.visual-grid > *:hover img{transform:none}
 }
+
+/* ============================================================
+   3D museum integration (2026-12-13, append-only): the header
+   nav grew from 5 to 8 items (موزه · تالارها · نمایشگاه‌ها
+   added by museum.js), so desktop link padding/type tightens
+   just enough to keep brand + nav + search/lang on one row
+   down to the 1025px breakpoint where the drawer takes over.
+   Halls mega panel + drawer hall links reuse .mega-*/.drawer-*
+   styles above; no other rules changed.
+   ============================================================ */
+.nav-inner{gap:10px}
+.main-nav .nav-link{padding:7px 9px}
+.main-nav .nav-fa{font-size:.95rem}
+.main-nav .nav-en{letter-spacing:.08em}
+@media (max-width:1180px){
+  .main-nav .nav-link{padding:7px 6px}
+  .main-nav .nav-fa{font-size:.9rem}
+  .main-nav .nav-en{font-size:.6rem;letter-spacing:.05em}
+}
