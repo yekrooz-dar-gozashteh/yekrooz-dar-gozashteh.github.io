@@ -2199,3 +2199,22 @@ body.report-reading.rr-topic-wheat main footer p{color:#f0e6cc!important}
 html[data-theme="light"] body.report-reading.rr-topic-wheat main footer,
 html[data-theme="light"] body.report-reading.rr-topic-wheat main footer p{color:#33270f!important}
 body.report-reading.rr-topic-wheat .rr-reel-end-card h2{color:#f3c26b!important}
+
+/* neolithic-ep4 topic: pasture / bone / soil */
+body.report-reading.rr-topic-pasture{
+  --rr-copper:#8a7a4a; --rr-olive:#5f7a45; --rr-burgundy:#6b5636;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(95,122,69,.22),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(138,122,74,.14),transparent 65%),
+    linear-gradient(180deg,#141a0e 0,var(--rr-char) 340px,#0e1008 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-pasture{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(95,122,69,.24),transparent 62%),
+    linear-gradient(180deg,#e8e4c8 0,#d9d3a8 340px,#c2b98a 100%);
+}
+body.report-reading.rr-topic-pasture main footer,
+body.report-reading.rr-topic-pasture main footer p{color:#eef0d8!important}
+html[data-theme="light"] body.report-reading.rr-topic-pasture main footer,
+html[data-theme="light"] body.report-reading.rr-topic-pasture main footer p{color:#2c3319!important}
+body.report-reading.rr-topic-pasture .rr-reel-end-card h2{color:#d8e6a8!important}
