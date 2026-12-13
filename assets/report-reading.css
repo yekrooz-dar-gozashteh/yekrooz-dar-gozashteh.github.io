@@ -847,3 +847,268 @@ body.report-reading .scene{
 body.report-reading .scene:first-of-type{border-top:0!important}
 body.report-reading .rr-tl-strip ol.tl{border:0!important;background:none!important;box-shadow:none!important}
 @media (max-width:760px){body.report-reading .rr-tl-strip ol.tl li{flex-basis:252px}}
+
+/* ================= v6: approved concept blueprint =================
+   Palette sampled from report-concept-approved.jpg (blueprint §3).
+   Hero meta + two pill buttons, curved parchment timeline band,
+   key-points / evidence cards. Tokens are central; no stray colours. */
+body.report-reading{
+  --bg-deep:#03060B; --card-navy:#08111A; --card-dark:#101010;
+  --btn-ghost-bg:#070C10;
+  --gold-700:#BF781C; --gold-500:#E79A42; --gold-400:#D8892A; --gold-100:#FFF7D7;
+  --btn-gold-edge:#AE6D1D; --btn-gold:#D98F2B; --btn-gold-hi:#FFCF85;
+  --ink-cream:#F5EDD8; --ink-on-gold:#1D1206; --ink-on-parchment:#2A1B0E;
+  --parchment-hi:#E0BA8D; --parchment:#D3AB7C; --parchment-edge:#715033;
+  --frame-gold:#8A6A45; --watermark-ring:#916B3E;
+  background:linear-gradient(180deg,var(--bg-deep) 0,#07090E 420px,#05070B 100%);
+}
+html[data-theme="light"] body.report-reading{
+  background:linear-gradient(180deg,#EFE3C8 0,#E4D5B4 420px,#DCC9A4 100%);
+}
+/* header: near-black bar, circular watermark with sampled ring */
+body.report-reading .site-header{
+  background:linear-gradient(180deg,#010205,#03060B);
+  border-bottom:1px solid rgba(138,106,69,.55);
+}
+body.report-reading .brand-logo{border-color:var(--watermark-ring)}
+
+/* hero title: sampled gold gradient (D6/D7) */
+body.report-reading .hero h1{
+  background:linear-gradient(180deg,var(--gold-100) 0%,#F6C877 34%,var(--gold-500) 62%,var(--gold-700) 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 3px 2px rgba(0,0,0,.55)) drop-shadow(0 12px 34px rgba(0,0,0,.65));
+}
+body.report-reading .hero-tag{
+  background:linear-gradient(180deg,#FFEA9D,var(--gold-400));
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 3px 14px rgba(0,0,0,.8));
+}
+body.report-reading .hero-sub{color:var(--ink-cream);max-width:520px}
+body.report-reading .rr-flame{display:none}
+body.report-reading .hero nav.breadcrumb{color:rgba(245,237,216,.85)}
+body.report-reading .hero nav.breadcrumb li[aria-current]{color:var(--gold-100)}
+
+/* meta: four icon items, gold label over bone value, no pill bar (D9) */
+body.report-reading .hero-meta{
+  position:static;width:auto;margin:34px 0 0;padding:0;gap:14px 44px;
+  background:none;border:0;border-radius:0;box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible;
+  justify-content:flex-start;flex-wrap:wrap;
+}
+body.report-reading .hero-meta .rr-meta-item{
+  display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+  padding:0;border:0;white-space:normal;
+}
+body.report-reading .rr-meta-label{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:.82rem;font-weight:700;color:var(--gold-500);
+}
+body.report-reading .rr-meta-label .rr-ico{width:18px;height:18px;color:var(--gold-500)}
+body.report-reading .rr-meta-value{
+  font-size:1.02rem;font-weight:800;color:var(--ink-cream);
+  text-shadow:0 2px 14px rgba(0,0,0,.85);
+}
+
+/* two pill buttons under the meta (D10/D11) */
+body.report-reading .rr-actions{
+  display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;position:relative;z-index:2;
+}
+body.report-reading .rr-actions .btn{padding:13px 34px;font-size:1.05rem;border-radius:999px}
+body.report-reading .btn{
+  color:var(--ink-on-gold);
+  background:linear-gradient(180deg,var(--btn-gold-hi) 0%,var(--btn-gold) 52%,var(--btn-gold-edge) 100%);
+  border:1px solid var(--btn-gold-edge);
+}
+body.report-reading .rr-actions .btn.ghost{
+  color:var(--ink-cream)!important;background:rgba(7,12,16,.72)!important;
+  border:1px solid var(--frame-gold)!important;backdrop-filter:blur(6px);
+}
+body.report-reading .rr-actions .btn.ghost .rr-ico{color:var(--gold-500)}
+@media (min-width:761px){
+  body.report-reading .hero-grid{padding:120px 34px 92px;justify-content:center}
+  body.report-reading .hero-cover figcaption{bottom:16px;inset-inline-end:34px}
+}
+
+/* curved parchment timeline band (D12–D15) */
+body.report-reading .rr-band{
+  position:relative;z-index:3;margin-top:-46px;
+  border-radius:50% 50% 0 0 / 64px 64px 0 0;
+  border-top:2px solid var(--frame-gold);
+  background:
+    radial-gradient(1100px 300px at 50% -40px,rgba(255,244,214,.55),transparent 62%),
+    radial-gradient(700px 260px at 8% 110%,rgba(113,80,51,.5),transparent 62%),
+    radial-gradient(700px 260px at 92% 110%,rgba(113,80,51,.5),transparent 62%),
+    repeating-linear-gradient(0deg,rgba(113,80,51,.05) 0 2px,transparent 2px 7px),
+    linear-gradient(180deg,var(--parchment-hi) 0%,var(--parchment) 58%,#BE9668 100%);
+  box-shadow:inset 0 18px 34px rgba(113,80,51,.4),inset 0 -26px 44px rgba(113,80,51,.45),
+    0 -18px 44px rgba(0,0,0,.45);
+  color:var(--ink-on-parchment);
+}
+body.report-reading .rr-band-inner{
+  max-width:1280px;margin:0 auto;padding:64px 34px 40px;position:relative;
+}
+body.report-reading .rr-plaque{
+  position:absolute;top:14px;left:50%;transform:translateX(-50%);
+  display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+  background:linear-gradient(180deg,#1C1509,#0D0A05);color:#F6C877;
+  border:1.5px solid var(--frame-gold);border-radius:9px;
+  padding:8px 26px;font-weight:900;font-size:1.12rem;
+  box-shadow:0 10px 26px rgba(40,24,6,.45),inset 0 1px 0 rgba(255,207,133,.35);
+}
+body.report-reading .rr-plaque svg{width:19px;height:19px;color:var(--gold-500);
+  filter:drop-shadow(0 0 7px rgba(231,154,66,.7))}
+body.report-reading .rr-stations{
+  list-style:none;margin:26px 0 0;padding:0;position:relative;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+}
+body.report-reading .rr-stations::before{
+  content:"";position:absolute;top:7px;inset-inline:9%;height:2px;
+  background:linear-gradient(to left,transparent,#8A6A45 12%,#8A6A45 88%,transparent);
+}
+body.report-reading .rr-stations li{
+  position:relative;text-align:center;padding:30px 12px 0;
+}
+body.report-reading .rr-station-dot{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:15px;height:15px;border-radius:50%;
+  background:#2A1B0E;border:2.5px solid var(--parchment-hi);
+  box-shadow:0 0 0 2px rgba(138,106,69,.65),0 3px 8px rgba(60,38,12,.5);
+}
+body.report-reading .rr-station-when{
+  display:block;font-weight:900;font-size:1.02rem;color:var(--ink-on-parchment);
+}
+body.report-reading .rr-station-label{
+  display:block;margin-top:4px;font-size:.92rem;line-height:1.85;color:#4A3418;
+}
+
+/* key-points + evidence cards (D16/D17): 38% / 56% row */
+body.report-reading .rr-cards{
+  max-width:1280px;margin:0 auto;padding:26px 34px 8px;
+  display:grid;grid-template-columns:38fr 56fr;gap:20px;align-items:stretch;
+}
+body.report-reading .rr-card{
+  border:1.5px solid rgba(138,106,69,.75);border-radius:14px;
+  padding:26px 28px;color:var(--ink-cream);
+  box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,247,215,.08);
+}
+body.report-reading .rr-card-key{background:linear-gradient(180deg,#0B1622,var(--card-navy) 60%,#060D15)}
+body.report-reading .rr-card-evidence{
+  background:linear-gradient(180deg,#171717,var(--card-dark) 60%,#0A0A0A);
+  display:grid;grid-template-columns:1fr 44%;gap:24px;align-items:center;
+}
+body.report-reading .rr-card-title{
+  margin:0 0 16px;font-size:1.3rem;font-weight:900;color:#F6C877;
+  display:flex;align-items:center;gap:10px;
+}
+body.report-reading .rr-card-title svg{width:21px;height:21px;color:var(--gold-500);
+  filter:drop-shadow(0 0 7px rgba(231,154,66,.65))}
+body.report-reading .rr-points{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+body.report-reading .rr-points li{
+  display:flex;gap:11px;align-items:flex-start;line-height:1.95;font-size:.98rem;
+}
+body.report-reading .rr-points li svg{
+  width:20px;height:20px;flex:none;margin-top:5px;color:var(--gold-500);
+}
+body.report-reading .rr-evidence-lead{margin:0 0 10px;line-height:2;font-size:1rem}
+body.report-reading .rr-evidence-cap{
+  margin:0 0 16px;font-size:.84rem;line-height:1.85;color:rgba(245,237,216,.72);
+}
+body.report-reading .rr-evidence-link{
+  display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+  color:#F6C877;border:1px solid var(--frame-gold);border-radius:999px;
+  padding:7px 20px;font-weight:800;font-size:.92rem;
+  transition:background .18s ease,transform .18s ease;
+}
+body.report-reading .rr-evidence-link:hover{background:rgba(231,154,66,.14);transform:translateY(-1px)}
+body.report-reading .rr-evidence-fig{margin:0}
+body.report-reading .rr-evidence-fig img{
+  width:100%;height:auto;max-height:300px;object-fit:contain;
+  filter:drop-shadow(0 22px 26px rgba(0,0,0,.65));
+}
+
+/* tablet transition (blueprint §4: 600–900) */
+@media (max-width:1023px) and (min-width:761px){
+  body.report-reading .rr-cards{grid-template-columns:1fr;padding-inline:24px}
+  body.report-reading .rr-band-inner{padding-inline:24px}
+  body.report-reading .hero-meta{gap:12px 30px}
+}
+
+/* mobile concept order (M2–M8): image, centred title, 4-col meta,
+   stacked 74% buttons, band, stacked cards */
+@media (max-width:760px){
+  body.report-reading .hero-grid{padding:0 20px 84px}
+  body.report-reading .hero-grid>div:first-child{align-items:center;text-align:center}
+  body.report-reading .hero nav.breadcrumb{justify-content:center}
+  body.report-reading .hero nav.breadcrumb ol{justify-content:center;flex-wrap:wrap}
+  body.report-reading .hero h1{font-size:clamp(2.9rem,14vw,3.6rem)}
+  body.report-reading .hero-sub{margin-inline:auto}
+  body.report-reading .hero-meta{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;
+    width:100%;margin-top:28px;padding:0;background:none;border:0;
+  }
+  body.report-reading .hero-meta .rr-meta-item{align-items:center;text-align:center;gap:4px}
+  body.report-reading .rr-meta-label{flex-direction:column;gap:5px;font-size:.74rem}
+  body.report-reading .rr-meta-label .rr-ico{width:21px;height:21px}
+  body.report-reading .rr-meta-value{font-size:.82rem;line-height:1.6}
+  body.report-reading .rr-actions{
+    flex-direction:column;align-items:center;width:100%;margin-top:24px;gap:12px;
+  }
+  body.report-reading .rr-actions .btn{
+    width:min(74%,340px);justify-content:center;padding:14px 20px;font-size:1.05rem;
+  }
+  body.report-reading .rr-band{margin-top:-34px;border-radius:50% 50% 0 0 / 40px 40px 0 0}
+  body.report-reading .rr-band-inner{padding:58px 16px 32px}
+  body.report-reading .rr-stations{
+    display:flex;overflow-x:auto;gap:0;padding-bottom:8px;scrollbar-width:thin;
+    scroll-snap-type:x proximity;
+  }
+  body.report-reading .rr-stations::before{inset-inline:60px}
+  body.report-reading .rr-stations li{flex:0 0 196px;scroll-snap-align:center}
+  body.report-reading .rr-cards{grid-template-columns:1fr;padding:20px 16px 4px;gap:16px}
+  body.report-reading .rr-card{padding:22px 20px}
+  body.report-reading .rr-card-evidence{grid-template-columns:1fr;gap:16px}
+  body.report-reading .rr-evidence-fig{order:-1}
+  body.report-reading .rr-evidence-fig img{max-height:230px}
+}
+@media (prefers-reduced-motion:reduce){
+  body.report-reading .rr-evidence-link{transition:none}
+}
+
+/* v6 fixes after visual comparison with the concept */
+body.report-reading .hero h1{
+  background:linear-gradient(180deg,var(--gold-100) 0%,#F9D488 38%,var(--gold-500) 74%,#C97F24 100%);
+  -webkit-background-clip:text;background-clip:text;
+}
+body.report-reading .hero-meta{width:fit-content;max-width:100%}
+@media (min-width:761px){
+  body.report-reading .hero{min-height:min(88svh,800px)}
+  body.report-reading .hero-grid{padding-bottom:104px}
+}
+/* convex curved top edge of the parchment band, gold line on the curve */
+body.report-reading .rr-band{
+  border-top:0;border-radius:0;
+  clip-path:ellipse(118% 100% at 50% 100%);
+  filter:drop-shadow(0 -2px 0 rgba(138,106,69,.9));
+}
+@media (max-width:760px){
+  body.report-reading .hero-cover{height:37svh;margin-bottom:14px}
+  body.report-reading .hero-grid{padding-bottom:78px}
+  body.report-reading .hero h1{font-size:clamp(2.6rem,13vw,3.3rem)}
+  body.report-reading .hero-tag{font-size:1.18rem;margin-bottom:6px}
+  body.report-reading .hero-sub{font-size:.98rem;line-height:1.95}
+  body.report-reading .hero-meta{margin-top:22px}
+  body.report-reading .rr-actions{margin-top:20px}
+  body.report-reading .hero-cover figcaption{
+    position:absolute;bottom:8px;inset-inline:12px;max-width:none;
+    font-size:.64rem;line-height:1.65;padding:4px 10px;text-align:center;
+  }
+  body.report-reading .rr-band{clip-path:ellipse(150% 100% at 50% 100%)}
+}
+/* v6 fix 2: band must be visible at first paint (no reveal hiding),
+   mobile buttons at the blueprint 74% width */
+body.report-reading .rr-band.rr-reveal{opacity:1;transform:none}
+@media (max-width:760px){
+  body.report-reading .rr-actions .btn{width:min(74%,340px)!important;flex:none}
+}

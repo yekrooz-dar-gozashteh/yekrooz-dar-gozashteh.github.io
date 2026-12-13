@@ -548,3 +548,188 @@
   var episode = document.getElementById('episode');
   if (nums && episode) episode.insertAdjacentElement('afterend', nums);
 })();
+
+/* ---- v6: approved concept blueprint (EXECUTION-BLUEPRINT.md) ----
+   Hero meta as four icon items + two pill buttons, curved parchment
+   timeline band with plaque, key-points and evidence cards. All data
+   is the report's real data, derived from the page itself; the concept
+   image's display numbers/texts are NOT copied. No content deleted. */
+(function () {
+  'use strict';
+  var FLAME = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+    '<path d="M12 2c1 3.2-1.6 4.6-2.9 6.2C7.7 9.9 7 11.4 7 13a5 5 0 0 0 10 0c0-1.2-.5-2.4-1.2-3.4-.4 1-1 1.7-1.9 2.2.3-2.9-.6-6.4-1.9-9.8z"/>' +
+    '<path d="M12 22a3.4 3.4 0 0 1-3.4-3.4c0-1.5 1-2.6 1.9-3.7.6-.7 1.1-1.4 1.5-2.3.4.9.9 1.6 1.5 2.3.9 1.1 1.9 2.2 1.9 3.7A3.4 3.4 0 0 1 12 22z" opacity=".65"/></svg>';
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+  var LIST = '<svg class="rr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+    'stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>';
+  var PLAY = '<svg class="rr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z"/></svg>';
+
+  var hero = document.querySelector('.hero');
+  var heroText = document.querySelector('.hero-grid > div:first-child');
+  var meta = document.querySelector('.hero-meta');
+  if (!hero || !heroText || !meta) return;
+
+  /* --- Meta: four real items, icon + gold label over bone value (D9/M5).
+     The sound item leaves the hero row (blueprint has four items); the
+     same real information stays in chapter 1's text. --- */
+  var items = [];
+  meta.querySelectorAll(':scope > span').forEach(function (span) {
+    var t = span.textContent.replace(/\s+/g, ' ').trim();
+    var ico = span.querySelector('svg');
+    items.push({ span: span, text: t, ico: ico ? ico.outerHTML : '' });
+  });
+  function pick(match) {
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].text.indexOf(match) > -1) return items[i];
+    }
+    return null;
+  }
+  var period = pick('دوره');
+  var published = pick('انتشار');
+  var video = pick('ویدیو');
+  var reading = pick('زمان مطالعه');
+  function valueOf(item, strip) {
+    if (!item) return '';
+    var v = item.text;
+    strip.forEach(function (s) { v = v.replace(s, ''); });
+    return v.replace(/^[:：\s]+/, '').trim();
+  }
+  var metaData = [
+    { label: 'دوره:', value: valueOf(period, ['دوره:']), ico: period && period.ico },
+    { label: 'انتشار', value: valueOf(published, ['انتشار قسمت:', '، ساعت ۲۱:۰۰']), ico: published && published.ico },
+    { label: 'زمان مطالعه', value: valueOf(reading, ['زمان مطالعه:']), ico: reading && reading.ico },
+    { label: 'ویدیو', value: valueOf(video, ['ویدیوی نهایی:']), ico: video && video.ico, play: true }
+  ];
+  var cta = meta.querySelector('.hero-cta');
+  meta.innerHTML = '';
+  metaData.forEach(function (d) {
+    var s = document.createElement('span');
+    s.className = 'rr-meta-item';
+    s.innerHTML = '<span class="rr-meta-label">' + (d.play ? PLAY : (d.ico || '')) +
+      d.label + '</span><b class="rr-meta-value"></b>';
+    s.querySelector('.rr-meta-value').textContent = d.value;
+    meta.appendChild(s);
+  });
+
+  /* --- Two pill buttons under the meta (D10/D11, M6/M7) --- */
+  var actions = document.createElement('div');
+  actions.className = 'rr-actions';
+  var primary = cta ? cta.querySelector('.btn:not(.ghost)') : null;
+  if (primary) actions.appendChild(primary);
+  var ghost = document.querySelector('.rr-toc-ghost, .hero-cta .btn.ghost');
+  if (ghost) {
+    ghost.classList.remove('rr-toc-ghost');
+    ghost.setAttribute('href', '#report-toc');
+    ghost.innerHTML = LIST + 'فهرست مطالب';
+    actions.appendChild(ghost);
+  }
+  heroText.appendChild(actions);
+
+  /* --- Curved parchment timeline band + plaque (D12–D15) ---
+     Four real stations derived from the report's own timeline list. */
+  var stationDefs = [
+    { match: 'واندرورک', when: '~۱٬۰۰۰٬۰۰۰ سال پیش', label: 'غار واندرورک — کهن‌ترین مدرک امن سوختن' },
+    { match: 'گشر بنوت یعقوب', when: '~۷۸۰٬۰۰۰ سال پیش', label: 'گشر بنوت یعقوب — کهن‌ترین مدرک پخت غذا' },
+    { match: 'بیچز پیت', when: '~۴۰۰٬۰۰۰ سال پیش', label: 'بیچز پیت و شونینگن — آغاز استفاده‌ی عادتی در اروپا' },
+    { match: 'قِسِم', when: '~۳۰۰٬۰۰۰ سال پیش', label: 'غار قِسِم — اجاق مرکزی و استفاده‌ی مکرر' }
+  ];
+  var tlItems = Array.prototype.slice.call(document.querySelectorAll('ol.tl > li'));
+  var stations = stationDefs.filter(function (d) {
+    return tlItems.some(function (li) { return li.textContent.indexOf(d.match) > -1; });
+  });
+  var band = document.createElement('section');
+  band.className = 'rr-band';
+  band.setAttribute('aria-label', 'خط زمانی آتش');
+  band.innerHTML = '<div class="rr-band-inner">' +
+    '<div class="rr-plaque">' + FLAME + '<span>خط زمانی آتش</span></div>' +
+    '<ol class="rr-stations">' + stations.map(function (d) {
+      return '<li><span class="rr-station-dot" aria-hidden="true"></span>' +
+        '<b class="rr-station-when"></b><span class="rr-station-label"></span></li>';
+    }).join('') + '</ol></div>';
+  band.querySelectorAll('.rr-stations li').forEach(function (li, i) {
+    li.querySelector('.rr-station-when').textContent = stations[i].when;
+    li.querySelector('.rr-station-label').textContent = stations[i].label;
+  });
+  hero.insertAdjacentElement('afterend', band);
+
+  /* --- Key points + evidence cards (D16/D17), real report content --- */
+  var consensusLis = Array.prototype.slice.call(
+    document.querySelectorAll('#consensus li'));
+  function consensusPoint(match) {
+    for (var i = 0; i < consensusLis.length; i++) {
+      var t = consensusLis[i].textContent.replace(/\s+/g, ' ').trim();
+      if (t.indexOf(match) > -1) return t.replace(/\s*\([^)]*\)\s*\.?$/, '.');
+    }
+    return '';
+  }
+  var points = [
+    consensusPoint('استفاده‌ی عادتی از آتش دیر آمد'),
+    consensusPoint('کهن‌ترین مدرک پخت غذا'),
+    consensusPoint('اجاق مرکزی غار قِسِم')
+  ].filter(Boolean);
+
+  var flintImg = null, flintCap = '';
+  document.querySelectorAll('main figure img').forEach(function (img) {
+    if (!flintImg && (img.alt || '').indexOf('سنگ چخماق سوخته') > -1) {
+      flintImg = img;
+      var fig = img.closest('figure');
+      var cap = fig ? fig.querySelector('figcaption') : null;
+      flintCap = cap ? cap.textContent.replace(/\s+/g, ' ').trim() : '';
+    }
+  });
+
+  var cards = document.createElement('div');
+  cards.className = 'rr-cards';
+  cards.innerHTML =
+    '<article class="rr-card rr-card-key">' +
+      '<h2 class="rr-card-title">' + FLAME + 'نکات کلیدی</h2>' +
+      '<ul class="rr-points">' + points.map(function () {
+        return '<li>' + CHECK + '<span></span></li>';
+      }).join('') + '</ul></article>' +
+    '<article class="rr-card rr-card-evidence">' +
+      '<div class="rr-evidence-text">' +
+        '<h2 class="rr-card-title">شواهد تاریخی</h2>' +
+        '<p class="rr-evidence-lead"></p>' +
+        '<p class="rr-evidence-cap"></p>' +
+        '<a class="rr-evidence-link" href="#keepers">مشاهده جزئیات ←</a>' +
+      '</div>' +
+      '<figure class="rr-evidence-fig"><img alt=""></figure>' +
+    '</article>';
+  cards.querySelectorAll('.rr-points li span').forEach(function (s, i) {
+    s.textContent = points[i];
+  });
+  cards.querySelector('.rr-evidence-lead').textContent =
+    consensusPoint('اجاق مرکزی غار قِسِم') + ' ' +
+    consensusPoint('کهن‌ترین مدرک پخت غذا');
+  cards.querySelector('.rr-evidence-cap').textContent = flintCap;
+  if (flintImg) {
+    var evImg = cards.querySelector('.rr-evidence-fig img');
+    evImg.src = flintImg.currentSrc || flintImg.src;
+    evImg.alt = flintImg.alt || '';
+    evImg.loading = 'lazy';
+    evImg.decoding = 'async';
+  }
+  band.insertAdjacentElement('afterend', cards);
+
+  /* Gentle entrance for the new blocks, respecting reduced motion */
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('rr-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+    [band, cards].forEach(function (el) { el.classList.add('rr-reveal'); io.observe(el); });
+  }
+})();
+
+/* v6 fix: hero credit back over the image on mobile (small, in the
+   figure), not a large box in the text flow between meta and buttons */
+(function () {
+  'use strict';
+  var cap = document.querySelector('.hero-caption-inline');
+  var fig = document.querySelector('.hero-cover figure');
+  if (cap && fig) { cap.classList.remove('hero-caption-inline'); fig.appendChild(cap); }
+})();
