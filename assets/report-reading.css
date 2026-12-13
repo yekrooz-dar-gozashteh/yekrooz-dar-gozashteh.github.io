@@ -560,3 +560,213 @@ html[data-theme="light"] body.report-reading .nums .l{color:#43586c!important}
 html[data-theme="light"] body.report-reading .quiz .qt{color:#17344d!important}
 body.report-reading .hero-cover img{aspect-ratio:auto;background:transparent}
 body.report-reading figure img{background:transparent}
+
+/* ============================================================
+   v3 — Documentary architecture (Hamed's comprehensive mission
+   2026-12-13): out of simple articles and repeated text boxes.
+   Chapters are open documentary spreads on the reference hall
+   ground; only true exhibits (figures, tables, quiz, notes)
+   carry frames. Reusable shared system, no per-report patch.
+   ============================================================ */
+
+/* ---- Hero: cinematic, meta as one refined line, no chip scatter */
+body.report-reading header.hero{
+  background:
+    radial-gradient(900px 520px at 88% -10%,rgba(47,179,166,.36),transparent 62%),
+    radial-gradient(720px 520px at 2% 112%,rgba(166,61,80,.28),transparent 60%),
+    radial-gradient(560px 420px at 55% 120%,rgba(196,123,74,.18),transparent 62%),
+    linear-gradient(180deg,rgba(12,36,54,.86),rgba(6,13,22,.24) 78%,transparent);
+  border-bottom:1px solid rgba(217,164,65,.28)}
+body.report-reading .hero-grid{max-width:1240px;padding:64px 28px 58px;gap:52px}
+body.report-reading .hero h1{font-size:clamp(3.2rem,6.2vw,5.2rem);margin:.14em 0 .1em}
+body.report-reading .hero-tag{font-size:1.3rem;font-weight:800;letter-spacing:.01em}
+body.report-reading .hero-sub{max-width:34em}
+body.report-reading .hero-meta{gap:0;align-items:center;margin:20px 0 4px;
+  padding-block:14px;border-block:1px solid rgba(150,190,190,.30)}
+body.report-reading .hero-meta span{background:none!important;border:0!important;
+  border-radius:0;padding:2px 0;color:#cfe2e6;font-size:.98rem;line-height:1.9}
+body.report-reading .hero-meta span+span::before{content:"◆";margin-inline:14px;
+  color:var(--gold);font-size:.62em;vertical-align:middle}
+body.report-reading .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+body.report-reading .hero-cta .btn{min-height:52px;padding:.7em 1.7em;
+  font-weight:900;font-size:1.05rem}
+body.report-reading .hero-cover figure{border-radius:24px;padding:14px}
+body.report-reading .hero-cover img{max-height:600px;border-radius:16px}
+
+/* ---- Chapters: open spreads, not repeated boxes ---- */
+body.report-reading main.wrap{max-width:1180px}
+body.report-reading .wrap>section,body.report-reading .wrap>.toc{
+  background:none!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;backdrop-filter:none;
+  padding:54px 8px 40px;margin:0;position:relative}
+body.report-reading .wrap>section+section{border-top:1px solid rgba(150,190,190,.18)}
+body.report-reading .wrap>section::before{content:"";position:absolute;inset:0;
+  pointer-events:none;opacity:.55;
+  background:radial-gradient(680px 380px at 92% 0%,rgba(47,179,166,.14),transparent 64%)}
+body.report-reading .wrap>section:nth-of-type(even)::before{
+  background:radial-gradient(680px 380px at 6% 0%,rgba(166,61,80,.15),transparent 64%)}
+body.report-reading .wrap>section>*{position:relative}
+body.report-reading section h2{font-size:clamp(1.9rem,4.4vw,2.7rem);
+  line-height:1.45;margin:.25em 0 .55em;max-width:22em}
+body.report-reading section h2::after{content:"";display:block;height:3px;
+  width:120px;margin-top:18px;border-radius:3px;
+  background:linear-gradient(to left,var(--rr-turquoise-bright),var(--bright),var(--rr-burgundy))}
+body.report-reading section h3{font-size:1.32rem;margin:1.7em 0 .55em}
+body.report-reading section p,body.report-reading section li{
+  font-size:calc(1.13rem * var(--rr-scale));line-height:2.18}
+body.report-reading section p{max-width:44em;margin-bottom:1.15em}
+body.report-reading .lead{font-size:calc(1.24rem * var(--rr-scale))!important;
+  line-height:2.1}
+body.report-reading .sec-num{font-size:.92rem;font-weight:900;letter-spacing:.04em}
+
+/* Key numbers: an exhibit strip, not four boxes */
+body.report-reading .nums{gap:0;border-block:1px solid rgba(217,164,65,.34);
+  padding-block:10px}
+body.report-reading .nums>div{background:none!important;border:0!important;
+  box-shadow:none!important;border-radius:0;padding:16px 8px}
+body.report-reading .nums>div+div{border-inline-start:1px solid rgba(150,190,190,.24)}
+body.report-reading .nums .v{font-size:2rem}
+
+/* Scenes: editorial spreads with hairline separation */
+body.report-reading .wrap .scene,body.report-reading .wrap article.scene{
+  background:none!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;padding:36px 0 10px;margin:0;
+  border-top:1px solid rgba(150,190,190,.22)!important}
+body.report-reading .scene h3{font-size:1.55rem;color:var(--ink)!important;
+  margin-top:.3em}
+body.report-reading .scene .meta{font-weight:900;letter-spacing:.02em}
+body.report-reading .scene figure{margin-block:26px}
+body.report-reading figure img{cursor:zoom-in}
+body.report-reading .onscreen{border-radius:14px;padding:16px 20px;line-height:2}
+body.report-reading .voice{padding-inline-start:18px;font-size:1.08em;line-height:2.1}
+
+/* Notes / cards / quiz: exhibits, varied, not one repeated box */
+body.report-reading .wrap .note{border-radius:16px;padding:22px 26px}
+body.report-reading .wrap .card{border-radius:18px;padding:26px}
+body.report-reading .pull{padding:44px 20px}
+body.report-reading .pull p{font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.9;
+  max-width:24em;margin-inline:auto}
+
+/* Sources: readable register rows, not boxes */
+body.report-reading .sources li{background:none!important;border:0!important;
+  border-bottom:1px solid rgba(150,190,190,.22);border-radius:0;
+  padding:18px 52px 18px 8px;margin:0;font-size:1.02rem}
+body.report-reading .sources a{font-weight:700}
+
+/* TOC: chapter index with current-section state */
+body.report-reading .toc h2{font-size:1.7rem}
+body.report-reading .toc li a{background:none;border:0;border-radius:10px;
+  min-height:46px;margin:2px 0;border-inline-start:3px solid transparent}
+body.report-reading .toc li a:hover{background:rgba(47,179,166,.12)}
+body.report-reading .toc li a[aria-current="true"]{
+  background:linear-gradient(to left,rgba(47,179,166,.20),rgba(166,61,80,.12));
+  border-inline-start-color:var(--bright);color:#fff;font-weight:900}
+body.report-reading .toc li a[aria-current="true"] .n{color:var(--bright)}
+
+/* Desktop: sticky chapter rail beside the reading column */
+@media (min-width:1100px){
+  body.report-reading main.wrap{position:relative;padding-inline-start:336px}
+  body.report-reading main.wrap>.toc{position:sticky;top:96px;float:inline-start;
+    width:272px;margin-inline-start:-336px;max-height:calc(100vh - 120px);
+    overflow:auto;padding:28px 0 28px 8px;scrollbar-width:thin}
+  body.report-reading .toc-toggle{display:none!important}
+  body.report-reading .toc.toc-collapsed ol{display:block}
+}
+
+/* End of report: structured closing navigation + share */
+body.report-reading .report-endnav{display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;
+  max-width:1180px;margin:26px auto 10px;padding-inline:18px}
+body.report-reading .report-endnav a,body.report-reading .report-endnav button{
+  font:inherit;font-weight:800;text-decoration:none;text-align:center;cursor:pointer;
+  min-height:56px;display:grid;place-items:center;padding:14px 18px;border-radius:16px;
+  line-height:1.8;color:#eafffa;
+  background:linear-gradient(165deg,rgba(20,56,80,.88),rgba(8,22,36,.96));
+  border:1px solid rgba(87,214,201,.42);box-shadow:var(--shadow)}
+body.report-reading .report-endnav a:hover,
+body.report-reading .report-endnav button:hover{border-color:var(--bright)}
+body.report-reading .report-endnav .btn-primary{
+  background:linear-gradient(180deg,#f4cf7d,var(--gold));color:#241806}
+
+/* Toolbar: smaller, auto-hides while scrolling down, progress shown */
+body.report-reading{padding-bottom:118px}
+.reading-bar{max-width:520px;transition:transform .32s ease,opacity .32s ease}
+.reading-bar.bar-hidden{transform:translateY(150%);opacity:0;pointer-events:none}
+.reading-bar .bar-progress{font-size:.8rem;font-weight:900;color:var(--bright);
+  min-width:44px;text-align:center}
+.reading-bar button{height:38px}
+
+/* Lightbox for documentary images */
+.rr-lightbox{position:fixed;inset:0;z-index:120;display:none;
+  background:rgba(3,9,16,.96);padding:22px;place-items:center}
+.rr-lightbox.open{display:grid}
+.rr-lightbox figure{max-width:min(1100px,96vw);max-height:92vh;margin:0;
+  display:grid;gap:12px;justify-items:center}
+.rr-lightbox img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:14px;
+  border:1px solid rgba(217,164,65,.5)}
+.rr-lightbox figcaption{color:#e9f1ec;text-align:center;line-height:1.9;max-width:60em}
+.rr-lightbox .rr-close{position:absolute;top:16px;inset-inline-end:16px;
+  font:inherit;font-weight:900;cursor:pointer;min-width:48px;height:48px;
+  border-radius:999px;border:1px solid rgba(87,214,201,.6);
+  background:rgba(10,40,52,.92);color:#fff}
+
+/* Gentle reveal, only when JS adds it; reduced-motion respected */
+body.report-reading .rr-reveal{opacity:0;transform:translateY(18px);
+  transition:opacity .7s ease,transform .7s ease}
+body.report-reading .rr-reveal.rr-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  body.report-reading .rr-reveal{opacity:1;transform:none;transition:none}
+  .reading-bar{transition:none}
+}
+
+/* Light theme follows the same architecture */
+html[data-theme="light"] body.report-reading .wrap>section,
+html[data-theme="light"] body.report-reading .wrap>.toc{background:none!important}
+html[data-theme="light"] body.report-reading .wrap .scene{
+  background:none!important;border-top-color:rgba(18,80,90,.24)!important}
+html[data-theme="light"] body.report-reading .scene h3{color:#12283c!important}
+html[data-theme="light"] body.report-reading .hero-meta{border-color:rgba(18,80,90,.3)}
+html[data-theme="light"] body.report-reading .hero-meta span{color:#33566e}
+html[data-theme="light"] body.report-reading .toc li a{background:none;color:#223c52}
+html[data-theme="light"] body.report-reading .toc li a[aria-current="true"]{
+  background:linear-gradient(to left,rgba(47,179,166,.22),rgba(240,201,106,.28));
+  color:#12283c}
+html[data-theme="light"] body.report-reading .sources li{
+  background:none!important;border-bottom-color:rgba(18,80,90,.24)}
+html[data-theme="light"] body.report-reading .report-endnav a,
+html[data-theme="light"] body.report-reading .report-endnav button{
+  background:linear-gradient(165deg,#fffdf6,#f3ead6);color:#17344d}
+html[data-theme="light"] body.report-reading .report-endnav .btn-primary{
+  background:linear-gradient(180deg,#f4cf7d,var(--gold));color:#241806}
+html[data-theme="light"] body.report-reading .nums>div{background:none!important}
+html[data-theme="light"] body.report-reading .nums{border-color:rgba(184,135,39,.45)}
+
+/* Mobile: no wasted vertical space in the opening */
+@media (max-width:760px){
+  body.report-reading .hero-grid{padding:18px 14px 26px;gap:18px}
+  body.report-reading .hero-cover img{max-height:44vh}
+  body.report-reading .hero h1{font-size:clamp(2.7rem,14vw,3.8rem)}
+  body.report-reading .hero-meta{margin:14px 0 2px;padding-block:10px}
+  body.report-reading .hero-meta span{font-size:.94rem}
+  body.report-reading .hero-meta span+span::before{margin-inline:9px}
+  body.report-reading .hero-cta .btn{flex:1;min-height:54px}
+  body.report-reading .wrap>section,body.report-reading .wrap>.toc{
+    padding:38px 4px 28px}
+  body.report-reading section p,body.report-reading section li{
+    font-size:calc(1.08rem * var(--rr-scale));line-height:2.14}
+  body.report-reading .nums{grid-template-columns:1fr 1fr}
+  body.report-reading .nums>div{padding:12px 6px}
+  body.report-reading .toc li a{min-height:52px;
+    background:linear-gradient(180deg,rgba(20,56,80,.65),rgba(8,24,38,.88));
+    border:1px solid rgba(120,190,190,.22)}
+  html[data-theme="light"] body.report-reading .toc li a{
+    background:linear-gradient(180deg,#fffdf6,#f3ead6)}
+  .reading-bar{inset-inline:8px}
+  .reading-bar .bar-progress{display:none}
+}
+html[data-theme="light"] body.report-reading .hero-cta .btn.ghost{color:#0d5a52!important;
+  border-color:rgba(13,122,110,.65);
+  background:linear-gradient(180deg,#ffffff,#e8f3ee)}
+body.report-reading .hero-meta span{display:inline-block}
+/* overflow-x:clip (not hidden) so the sticky chapter rail works */
+body.report-reading{overflow-x:clip}

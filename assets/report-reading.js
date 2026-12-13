@@ -47,6 +47,7 @@
     '<button type="button" data-reading-top aria-label="بازگشت به بالا">↑ بالا</button>' +
     '<button type="button" class="bar-font" data-font-dec aria-label="کوچک‌تر کردن متن">A−</button>' +
     '<button type="button" class="bar-font" data-font-inc aria-label="بزرگ‌تر کردن متن">A＋</button>' +
+    '<span class="bar-progress" data-reading-progress aria-hidden="true">۰٪</span>' +
     '<button type="button" data-reading-theme></button>';
   document.body.appendChild(bar);
   bar.querySelector('[data-reading-toc]').addEventListener('click', function () {
@@ -175,6 +176,149 @@
         titleOf(next) + ' ›</a>' : '');
     sec.appendChild(nav);
   });
+
+
+  /* ---- v3: progress %, toolbar auto-hide, TOC current section,
+     image lightbox, share, hero TOC button, gentle reveal ---- */
+  var progressLabel = bar.querySelector('[data-reading-progress]');
+  var lastY = window.scrollY;
+  function paintBar() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.round(Math.min(100, Math.max(0, window.scrollY / max * 100))) : 0;
+    if (progressLabel) progressLabel.textContent = fa(pct) + '٪';
+    var y = window.scrollY;
+    if (y > 500 && y > lastY + 6) bar.classList.add('bar-hidden');
+    else if (y < lastY - 4 || y < 300) bar.classList.remove('bar-hidden');
+    lastY = y;
+  }
+  window.addEventListener('scroll', paintBar, { passive: true });
+  paintBar();
+
+  /* Hero second action goes to the table of contents */
+  var ghost = document.querySelector('.hero-cta .btn.ghost');
+  if (ghost && toc) { ghost.setAttribute('href', '#report-toc'); ghost.textContent = 'فهرست مطالب'; }
+
+  /* Current section in the TOC */
+  if (toc && 'IntersectionObserver' in window) {
+    var tocLinks = {};
+    toc.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      tocLinks[a.getAttribute('href').slice(1)] = a;
+    });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        Object.keys(tocLinks).forEach(function (k) {
+          tocLinks[k].removeAttribute('aria-current');
+        });
+        var link = tocLinks[en.target.id];
+        if (link) link.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-18% 0px -68% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (sec) {
+      spy.observe(sec);
+    });
+  }
+
+
+  /* TOC jumps land exactly on the chapter, despite lazy-image
+     layout shift during the smooth scroll */
+  document.querySelectorAll('.toc a[href^="#"], .chapter-nav a[href^="#"]')
+    .forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var target = document.getElementById(a.getAttribute('href').slice(1));
+        if (!target) return;
+        e.preventDefault();
+        history.replaceState(null, '', a.getAttribute('href'));
+        function go(behavior) {
+          var y = target.getBoundingClientRect().top + window.scrollY - 96;
+          window.scrollTo({ top: Math.max(0, y), behavior: behavior });
+        }
+        go('smooth');
+        setTimeout(function () { go('auto'); }, 850);
+      });
+    });
+
+  /* Documentary image lightbox (real images, caption + credit kept) */
+  var lightbox = document.createElement('div');
+  lightbox.className = 'rr-lightbox';
+  lightbox.setAttribute('role', 'dialog');
+  lightbox.setAttribute('aria-modal', 'true');
+  lightbox.setAttribute('aria-label', 'نمایش بزرگ تصویر');
+  lightbox.innerHTML = '<button type="button" class="rr-close" aria-label="بستن">✕</button>' +
+    '<figure><img alt=""><figcaption></figcaption></figure>';
+  document.body.appendChild(lightbox);
+  var lbImg = lightbox.querySelector('img');
+  var lbCap = lightbox.querySelector('figcaption');
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  lightbox.querySelector('.rr-close').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function (e) {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeLightbox();
+  });
+  document.querySelectorAll('main figure img, .hero-cover img').forEach(function (img) {
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', 'بزرگ‌نمایی تصویر: ' + (img.alt || ''));
+    function open() {
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || '';
+      var fig = img.closest('figure');
+      var cap = fig ? fig.querySelector('figcaption') : null;
+      lbCap.textContent = cap ? cap.textContent.trim() : (img.alt || '');
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lightbox.querySelector('.rr-close').focus();
+    }
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+    });
+  });
+
+  /* Real share action at the structured ending */
+  var endnav = document.querySelector('.report-endnav');
+  if (endnav && !endnav.querySelector('[data-share-report]')) {
+    var shareBtn = document.createElement('button');
+    shareBtn.type = 'button';
+    shareBtn.setAttribute('data-share-report', '');
+    shareBtn.textContent = 'اشتراک‌گذاری گزارش';
+    shareBtn.addEventListener('click', function () {
+      var data = { title: document.title, url: location.href };
+      if (navigator.share) {
+        navigator.share(data).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(location.href).then(function () {
+          shareBtn.textContent = 'پیوند گزارش کپی شد ✓';
+          setTimeout(function () { shareBtn.textContent = 'اشتراک‌گذاری گزارش'; }, 2600);
+        }).catch(function () {});
+      }
+    });
+    endnav.appendChild(shareBtn);
+  }
+
+  /* Gentle reveal on scroll, respecting reduced motion */
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced && 'IntersectionObserver' in window) {
+    var revealEls = document.querySelectorAll(
+      'main section > figure, main .scene, main .note, main .pull, main .card');
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('rr-in');
+          ro.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    revealEls.forEach(function (el) {
+      el.classList.add('rr-reveal');
+      ro.observe(el);
+    });
+  }
 
   /* Keep the Persian-digit helper available for future shared widgets. */
   window.__yekroozFa = fa;
