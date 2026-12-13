@@ -1553,3 +1553,122 @@ body.report-reading main footer,body.report-reading main footer *{
 @media (max-width:760px){
   body.report-reading .grid2{grid-template-columns:1fr!important}
 }
+
+/* ================= v10: TOC rebuilt =================
+   Real numbered list visible by default on mobile (never an empty
+   box with a button); dark navy panel, fine gold frame, diamond
+   divider, gold number chips, current chapter marked. Desktop:
+   same panel as the sticky sidebar. */
+body.report-reading nav.toc{
+  position:relative;padding:22px 20px 16px;border-radius:20px;
+  background:
+    radial-gradient(520px 200px at 88% -60px,rgba(231,154,66,.13),transparent 62%),
+    linear-gradient(168deg,#0C1826 0%,#08111A 52%,#05070B 100%);
+  border:1px solid rgba(170,128,72,.8);
+  box-shadow:0 26px 56px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,247,215,.09);
+}
+body.report-reading .rr-toc-head{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  position:relative;padding-bottom:15px;margin-bottom:14px;
+  border-bottom:1px solid rgba(170,128,72,.45);
+}
+body.report-reading .rr-toc-head::after{
+  content:"";position:absolute;bottom:-5px;inset-inline-start:50%;
+  width:9px;height:9px;margin-inline-start:-5px;transform:rotate(45deg);
+  background:linear-gradient(135deg,#FFCF85,#BF781C);
+  box-shadow:0 0 10px rgba(231,154,66,.55);
+}
+body.report-reading nav.toc h2{
+  margin:0;font-size:1.32rem;line-height:1.5;font-weight:900;
+  display:flex;align-items:center;gap:11px;
+}
+body.report-reading nav.toc h2::before{
+  content:"";flex:none;width:10px;height:10px;transform:rotate(45deg);
+  background:linear-gradient(135deg,#FFCF85,#BF781C);
+  box-shadow:0 0 12px rgba(231,154,66,.6);
+}
+body.report-reading nav.toc h2::after{display:none}
+body.report-reading .toc-toggle{
+  flex:none;display:inline-flex;align-items:center;gap:7px;
+  padding:7px 15px;border-radius:999px;cursor:pointer;
+  font-size:.84rem;font-weight:700;line-height:1.6;
+  color:#F6C877;background:rgba(231,154,66,.07);
+  border:1px solid rgba(170,128,72,.65);
+  transition:background .25s ease,border-color .25s ease;
+}
+body.report-reading .toc-toggle:hover{background:rgba(231,154,66,.16);border-color:rgba(231,154,66,.8)}
+body.report-reading .toc-chev{
+  width:8px;height:8px;flex:none;
+  border-inline-end:2px solid #E79A42;border-bottom:2px solid #E79A42;
+  transform:rotate(45deg) translateY(-2px);transition:transform .3s ease;
+}
+body.report-reading nav.toc.toc-collapsed .toc-chev{transform:rotate(-135deg) translateY(-1px)}
+body.report-reading nav.toc>p{
+  margin:0 2px 12px;font-size:.9rem;line-height:1.95;
+  color:rgba(245,237,216,.72)!important;
+}
+body.report-reading nav.toc ol{list-style:none;margin:0;padding:0;display:block}
+body.report-reading nav.toc li{border-bottom:1px solid rgba(170,128,72,.2)}
+body.report-reading nav.toc li:last-child{border-bottom:0}
+body.report-reading nav.toc a{
+  display:flex;align-items:center;gap:13px;
+  padding:10px 10px;border-radius:12px;border:1px solid transparent;
+  font-size:.99rem;line-height:1.85;font-weight:600;
+  color:rgba(245,237,216,.94)!important;text-decoration:none!important;
+  transition:background .25s ease,color .25s ease,border-color .25s ease;
+}
+body.report-reading nav.toc a:hover{background:rgba(231,154,66,.1);color:#FFF7D7!important}
+body.report-reading nav.toc .n{
+  flex:none;width:36px;height:36px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:.86rem;font-weight:900;color:#F6C877;
+  border:1px solid rgba(231,154,66,.55);
+  background:radial-gradient(circle at 35% 30%,rgba(231,154,66,.22),rgba(231,154,66,.05) 70%);
+}
+body.report-reading nav.toc a[aria-current="true"]{
+  background:linear-gradient(to left,rgba(231,154,66,.22),rgba(231,154,66,.05));
+  border-color:rgba(231,154,66,.6);color:#FFF7D7!important;
+  box-shadow:inset 3px 0 0 #E79A42;
+}
+body.report-reading nav.toc a[aria-current="true"] .n{
+  color:#1D1206;border-color:#FFCF85;
+  background:linear-gradient(160deg,#FFCF85,#D8892A);
+  box-shadow:0 4px 14px rgba(231,154,66,.45);
+}
+@media (max-width:1023px){
+  body.report-reading nav.toc.toc-collapsed ol,
+  body.report-reading nav.toc.toc-collapsed>p{display:none}
+  body.report-reading nav.toc.toc-collapsed{padding-bottom:14px}
+  body.report-reading nav.toc.toc-collapsed .rr-toc-head{margin-bottom:2px}
+}
+@media (max-width:760px){
+  body.report-reading nav.toc{padding:19px 16px 13px;margin-bottom:22px}
+  body.report-reading nav.toc h2{font-size:1.2rem}
+  body.report-reading nav.toc a{font-size:.96rem;padding:9px 8px;gap:11px}
+  body.report-reading nav.toc .n{width:33px;height:33px;font-size:.82rem}
+}
+@media (min-width:1024px){
+  body.report-reading nav.toc .toc-toggle{display:none}
+  body.report-reading nav.toc.toc-collapsed ol,
+  body.report-reading nav.toc.toc-collapsed>p{display:block}
+  body.report-reading nav.toc a{font-size:.94rem;padding:9px 9px}
+  body.report-reading nav.toc .n{width:32px;height:32px;font-size:.8rem}
+}
+/* v10b: TOC head/rows must not inherit old full-width toggle or gold links */
+body.report-reading nav.toc h2{white-space:nowrap}
+body.report-reading .rr-toc-head .toc-toggle{
+  width:auto!important;margin:0!important;flex:none;
+}
+body.report-reading main.wrap>nav.toc li{margin:0!important;padding:0!important}
+body.report-reading main.wrap>nav.toc a{
+  color:rgba(245,237,216,.94)!important;text-decoration:none!important;
+  font-family:"Vazirmatn",Tahoma,system-ui,sans-serif!important;
+  font-weight:600;line-height:1.65;min-height:0;
+}
+body.report-reading main.wrap>nav.toc a:hover{color:#FFF7D7!important}
+body.report-reading main.wrap>nav.toc a[aria-current="true"]{color:#FFF7D7!important}
+@media (max-width:760px){
+  body.report-reading nav.toc h2{font-size:1.14rem;gap:9px}
+  body.report-reading nav.toc a{padding:8px}
+}
+body.report-reading .rr-toc-head .toc-toggle{color:#F6C877!important}

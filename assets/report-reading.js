@@ -13,29 +13,35 @@
       ? 'light' : 'dark';
   }
 
-  /* ---- Collapsible TOC (mobile) ---- */
+  /* ---- TOC: real list visible by default (mobile + desktop).
+     The toggle only collapses it on request; never an empty box. ---- */
   var toc = document.querySelector('nav.toc, .toc');
   if (toc) {
     if (!toc.id) toc.id = 'report-toc';
     var tocBtn = document.createElement('button');
     tocBtn.type = 'button';
     tocBtn.className = 'toc-toggle';
-    tocBtn.setAttribute('aria-expanded', 'false');
-    tocBtn.textContent = 'نمایش فهرست مطالب';
-    toc.classList.add('toc-collapsed');
+    tocBtn.setAttribute('aria-expanded', 'true');
+    tocBtn.setAttribute('aria-controls', 'report-toc-list');
+    tocBtn.innerHTML = '<span class="toc-toggle-label">بستن</span>' +
+      '<span class="toc-chev" aria-hidden="true"></span>';
     var tocList = toc.querySelector('ol, ul');
-    if (tocList) toc.insertBefore(tocBtn, tocList);
+    if (tocList && !tocList.id) tocList.id = 'report-toc-list';
+    var tocH2 = toc.querySelector('h2');
+    if (tocH2) {
+      var tocHead = document.createElement('div');
+      tocHead.className = 'rr-toc-head';
+      tocH2.parentNode.insertBefore(tocHead, tocH2);
+      tocHead.appendChild(tocH2);
+      tocHead.appendChild(tocBtn);
+    } else if (tocList) {
+      toc.insertBefore(tocBtn, tocList);
+    }
     tocBtn.addEventListener('click', function () {
       var collapsed = toc.classList.toggle('toc-collapsed');
       tocBtn.setAttribute('aria-expanded', String(!collapsed));
-      tocBtn.textContent = collapsed ? 'نمایش فهرست مطالب' : 'بستن فهرست مطالب';
-    });
-    toc.addEventListener('click', function (e) {
-      if (e.target.closest('a')) {
-        toc.classList.add('toc-collapsed');
-        tocBtn.setAttribute('aria-expanded', 'false');
-        tocBtn.textContent = 'نمایش فهرست مطالب';
-      }
+      tocBtn.querySelector('.toc-toggle-label').textContent =
+        collapsed ? 'نمایش' : 'بستن';
     });
   }
 

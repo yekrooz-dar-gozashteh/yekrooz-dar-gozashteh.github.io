@@ -136,3 +136,20 @@ metrics unchanged: 4,246 words, 15 unique images, 2 tables, 15
 external links, 11 main headings. Tested 390/430/768/1024/1440: no
 horizontal scroll, no JS page errors, category filtering verified
 (sources shows only sources). Not merged, not published.
+
+v10 TOC rebuild (Hamed: categories good, TOC «افتضاحه» — mobile showed
+only an empty box with a «نمایش فهرست مطالب» button): TOC list is now
+visible by default on mobile and desktop; the toggle only collapses on
+request (small pill in the panel head, aria-expanded, chevron). Panel
+rebuilt in the page family: dark navy, fine gold frame, gold title
+with diamond, diamond divider, numbered gold chips for all 10 real
+chapters, fine row separators, current chapter highlighted (filled
+gold chip), readable Vazirmatn rows. Desktop keeps the same panel as
+the sticky sidebar (toggle hidden, list forced visible). TOC clicks
+jump to the chapter and switch category when needed; list no longer
+auto-collapses after a click. Report HTML untouched; metrics unchanged:
+4,246 words, 15 unique images, 2 tables, 15 external links, 11 main
+headings. Tested 390/430/768/1024/1440: list visible by default
+(10 items), collapse/expand works, TOC click to #sources lands and
+marks current, no horizontal scroll, no JS page errors. Not merged,
+not published.
