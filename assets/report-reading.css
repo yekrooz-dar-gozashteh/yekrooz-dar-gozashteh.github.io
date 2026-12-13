@@ -1723,3 +1723,25 @@ body.report-reading main.wrap{width:min(1460px,100% - 36px)}
 @media (max-width:760px){
   body.report-reading main.wrap{width:calc(100% - 20px)}
 }
+
+/* v12: images category = full documentary gallery (all 14 real
+   photos with caption + credit, uncropped, lightbox on tap) */
+body.report-reading .rr-gallery{margin:26px 0}
+body.report-reading .rr-gallery-title{
+  color:#E9C87E;font-size:1.5rem;margin:0 0 6px;text-shadow:none}
+body.report-reading .rr-gallery-sub{
+  color:#D8CDB4;margin:0 0 18px;line-height:1.9;text-shadow:none}
+body.report-reading .rr-gallery-grid{
+  display:grid;grid-template-columns:1fr;gap:22px}
+@media (min-width:760px){
+  body.report-reading .rr-gallery-grid{grid-template-columns:1fr 1fr}
+}
+body.report-reading .rr-gallery-item{margin:0;position:relative}
+body.report-reading .rr-gallery-item img{
+  width:100%;height:auto;object-fit:contain;cursor:zoom-in}
+body.report-reading .rr-gallery-item figcaption{
+  color:#E6DCC4;line-height:1.9;margin-top:8px;text-shadow:none}
+body.report-reading main .rr-gallery h2.rr-gallery-title{
+  color:#E9C87E!important;text-shadow:none!important}
+body.report-reading main .rr-gallery p.rr-gallery-sub{
+  color:#D8CDB4!important;text-shadow:none!important}

@@ -830,6 +830,61 @@
     var cat = sectionCat[sec.id];
     if (cat) { sec.setAttribute('data-rr-cat', cat); tagged.push(sec); }
   });
+  /* Images category = full gallery of every documentary photo.
+     Cause of the one-image bug: the category only showed the
+     archive section, which holds a single photo, while the other
+     13 real photos live inside the chapters and were hidden by
+     the filter. Build a gallery of clones of all chapter figures
+     (caption + credit kept, uncropped); shown only in the images
+     category so «همه بخش‌ها» never duplicates them. */
+  var gallery = null, galleryCount = 0;
+  var archiveSec = main.querySelector(':scope > section#archive');
+  if (archiveSec) {
+    gallery = document.createElement('section');
+    gallery.id = 'report-gallery';
+    gallery.className = 'rr-gallery';
+    gallery.setAttribute('data-rr-cat', 'images');
+    gallery.hidden = true;
+    var seen = {};
+    var grid = document.createElement('div');
+    grid.className = 'rr-gallery-grid';
+    main.querySelectorAll(':scope > section[id] figure').forEach(function (fig) {
+      var img = fig.querySelector('img');
+      if (!img) return;
+      var src = img.getAttribute('src') || '';
+      var key = src.length + ':' + src.slice(-80);
+      if (seen[key]) return;
+      seen[key] = true;
+      var clone = fig.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.className = 'rr-gallery-item';
+      var cimg = clone.querySelector('img');
+      if (cimg) {
+        cimg.loading = 'lazy';
+        cimg.setAttribute('tabindex', '0');
+        cimg.setAttribute('role', 'button');
+        cimg.setAttribute('aria-label', 'بزرگ‌نمایی تصویر: ' + (cimg.alt || ''));
+        /* reuse the original figure's lightbox handler */
+        cimg.addEventListener('click', function () { img.click(); });
+        cimg.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); img.click(); }
+        });
+      }
+      grid.appendChild(clone);
+      galleryCount++;
+    });
+    var faNum = function (n) {
+      return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; });
+    };
+    gallery.innerHTML = '<h2 class="rr-gallery-title">گالری تصاویر مستند</h2>' +
+      '<p class="rr-gallery-sub">هر ' + faNum(galleryCount) +
+      ' عکس واقعی گزارش، کامل و بدون برش، با زیرنویس و اعتبار؛ ' +
+      'برای نمایش بزرگ روی هر عکس بزنید.</p>';
+    gallery.appendChild(grid);
+    archiveSec.insertAdjacentElement('beforebegin', gallery);
+    tagged.push(gallery);
+  }
+
   var nums = main.querySelector(':scope > .nums, .nums');
   if (nums) { nums.setAttribute('data-rr-cat', 'story'); tagged.push(nums); }
   if (!tagged.length) return;
@@ -868,6 +923,7 @@
     tagged.forEach(function (el) {
       el.hidden = id !== 'all' && el.getAttribute('data-rr-cat') !== id;
     });
+    if (gallery) gallery.hidden = id !== 'images';
     CATS.forEach(function (c) {
       buttons[c.id].setAttribute('aria-pressed', c.id === id ? 'true' : 'false');
     });
