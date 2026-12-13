@@ -1206,3 +1206,31 @@ body.report-reading .rr-cats{
   box-shadow:0 22px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,247,215,.06);
 }
 @media (max-width:760px){body.report-reading .rr-cats{padding:18px 14px 14px;margin-inline:12px}}
+/* v7b: hero composition toward the concept image — dark calm right
+   side for the gold title, fire and faces left/centre; evidence stone
+   cut-out look on dark (edge fade instead of grey photo box) */
+body.report-reading .hero::before{
+  background:
+    radial-gradient(760px 420px at 38% 92%,rgba(255,150,60,.22),transparent 64%),
+    linear-gradient(to left,rgba(3,6,11,.92) 0%,rgba(3,6,11,.78) 34%,rgba(3,6,11,.28) 58%,rgba(3,6,11,.05) 78%),
+    linear-gradient(180deg,rgba(3,6,11,.62) 0%,transparent 26%,transparent 62%,rgba(3,6,11,.9) 100%);
+}
+body.report-reading .hero-cover img{object-position:32% 50%}
+body.report-reading .rr-evidence-fig img{
+  border-radius:18px;
+  -webkit-mask-image:radial-gradient(ellipse 88% 84% at 50% 50%,#000 62%,transparent 98%);
+  mask-image:radial-gradient(ellipse 88% 84% at 50% 50%,#000 62%,transparent 98%);
+  filter:contrast(1.06) saturate(1.05) brightness(.96);
+}
+@media (max-width:760px){
+  body.report-reading .hero-cover img{object-position:50% 50%}
+}
+@media (min-width:761px){
+  body.report-reading .hero-cover img{object-position:12% 50%}
+  body.report-reading .hero::before{
+    background:
+      radial-gradient(760px 420px at 30% 92%,rgba(255,150,60,.20),transparent 64%),
+      linear-gradient(to left,rgba(3,6,11,.96) 0%,rgba(3,6,11,.90) 38%,rgba(3,6,11,.45) 60%,rgba(3,6,11,.08) 80%),
+      linear-gradient(180deg,rgba(3,6,11,.66) 0%,transparent 26%,transparent 62%,rgba(3,6,11,.92) 100%);
+  }
+}

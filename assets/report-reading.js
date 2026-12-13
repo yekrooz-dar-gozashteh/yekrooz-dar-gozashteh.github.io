@@ -754,7 +754,7 @@
         img.removeEventListener('error', once);
         if (original) img.src = original;
       });
-      img.src = '../images/logo-emblem.png';
+      img.src = '../images/logo-emblem.svg';
       img.removeAttribute('width');
       img.removeAttribute('height');
     });
@@ -884,4 +884,25 @@
       }
     });
   });
+})();
+
+/* v7b: hero scene closer to the concept image — close group around
+   fire inside the cave (episode still v2-s4, labelled reconstruction),
+   replacing the wide plain/sunset gathering frame. */
+(function () {
+  'use strict';
+  var img = document.querySelector('.hero-cover img');
+  if (!img) return;
+  var original = img.getAttribute('src');
+  img.addEventListener('error', function once() {
+    img.removeEventListener('error', once);
+    if (original) img.src = original;
+  });
+  img.src = '../images/hero-cave.svg';
+  img.alt = 'گروهی از انسان‌های نخستین دور آتش درون غار — بازسازی تصویری قسمت';
+  var cap = document.querySelector('.hero-cover figcaption');
+  if (cap) {
+    cap.textContent = 'گردهمایی دور آتش درون غار، از استیل‌های قسمت — ' +
+      'بازسازی تصویری با هوش مصنوعی؛ عکس واقعی نیست';
+  }
 })();

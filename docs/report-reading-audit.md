@@ -105,3 +105,8 @@ unchanged from v6 (4,246 words, 15 unique images, 2 tables,
 no horizontal scroll, no JS errors, category filtering, reset, quiz
 and deep link verified; watermark 46x46 mobile / 54x54 desktop.
 Not merged, not published; fresh standalone preview sent to Hamed.
+v7b zero-difference pass: hero scene replaced with close cave gathering
+(episode still v2-s4, labelled reconstruction, images/hero-cave.svg),
+dark calm right side for the gold title, evidence stone edge-faded
+cut-out on dark. Remaining differences from the concept image are
+listed in the PR comment; zero difference is NOT claimed.
