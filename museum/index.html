@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>موزه‌ی سه‌بعدی | یه روز در گذشته</title>
+<meta name="description" content="در موزه‌ی سه‌بعدی «یه روز در گذشته» قدم بزنید: از ورودی و تالار مرکزی تا تالارهای پیشاتاریخ، تمدن‌های باستان، جهان کلاسیک، قرون میانه، دوران جدید و معاصر، کتابخانه و نگارخانه. گزارش‌های پژوهشی واقعی هر قسمت در ویترین‌ها.">
+<link rel="canonical" href="https://yekrooz-dar-gozashteh.github.io/museum/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="یه روز در گذشته">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="موزه‌ی سه‌بعدی | یه روز در گذشته">
+<meta property="og:description" content="بازدید آزاد یا هدایت‌شده از موزه‌ی سه‌بعدی تاریخ بشر؛ تالارها، ویترین‌ها و گزارش‌های پژوهشی واقعی.">
+<meta property="og:url" content="https://yekrooz-dar-gozashteh.github.io/museum/">
+<meta property="og:image" content="https://yekrooz-dar-gozashteh.github.io/images/hero-museum.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="موزه‌ی سه‌بعدی | یه روز در گذشته">
+<meta name="twitter:description" content="بازدید آزاد یا هدایت‌شده از موزه‌ی سه‌بعدی تاریخ بشر.">
+<meta name="twitter:image" content="https://yekrooz-dar-gozashteh.github.io/images/hero-museum.jpg">
+<link rel="icon" href="../images/favicon.png" type="image/png">
+<link rel="alternate" hreflang="fa" href="https://yekrooz-dar-gozashteh.github.io/museum/">
+<link rel="alternate" hreflang="en" href="https://yekrooz-dar-gozashteh.github.io/museum/?lang=en">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;700;800;900&amp;family=Vazirmatn:wght@400;500;700&amp;family=Cinzel:wght@500;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<script>window.MUSEUM_BASE="../";</script>
+<script src="../assets/data.js"></script>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{--bg:#0b0906;--panel:rgba(18,14,9,.92);--panel2:rgba(28,21,13,.94);--brass:#d9b66d;--brass2:#b88727;--cream:#f1e7d2;--muted:#c9b896;--line:rgba(217,182,109,.38);--danger:#e08a7a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--cream);font-family:Estedad,Vazirmatn,Inter,system-ui,sans-serif}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+#scene{position:fixed;inset:0}
+#scene canvas{display:block;width:100%;height:100%;touch-action:none}
+.hidden{display:none!important}
+/* ---------- loading ---------- */
+#loading{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at 50% 35%,#2a1f10 0%,#0b0906 65%);text-align:center;padding:24px}
+#loading .en{font-family:Cinzel,serif;letter-spacing:.35em;color:var(--brass);font-size:13px}
+#loading h1{margin:0;font-size:clamp(26px,6vw,44px);font-weight:900}
+#loading p{margin:0;color:var(--muted);max-width:520px;line-height:1.9}
+.loadbar{width:min(420px,84vw);height:6px;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:rgba(255,255,255,.05)}
+.loadbar i{display:block;height:100%;width:4%;background:linear-gradient(90deg,var(--brass2),var(--brass));transition:width .35s ease}
+#loadStep{color:var(--brass);font-size:14px;min-height:1.4em}
+/* ---------- HUD ---------- */
+#hud{position:fixed;inset:0;z-index:20;pointer-events:none}
+#hud button,#hud select,#hud a{pointer-events:auto}
+.topbar{position:absolute;top:0;inset-inline:0;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 0}
+.brand{display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 14px;backdrop-filter:blur(8px)}
+.brand b{font-size:16px}
+.brand span{font-size:12px;color:var(--brass)}
+.controls{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.hbtn{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;backdrop-filter:blur(8px);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.hbtn:hover,.hbtn:focus-visible{border-color:var(--brass);color:var(--brass);outline:none}
+.hbtn.primary{background:linear-gradient(180deg,#e6c87e,#b88727);color:#1c1305;border-color:#e6c87e}
+.hbtn.primary:hover{color:#000}
+select.hbtn{appearance:none}
+#hallBadge{position:absolute;top:calc(86px + env(safe-area-inset-top));inset-inline-start:12px;background:var(--panel);border:1px solid var(--line);border-inline-start:4px solid var(--brass);border-radius:12px;padding:8px 14px;backdrop-filter:blur(8px);max-width:min(78vw,380px)}
+#hallBadge b{display:block;font-size:17px}
+#hallBadge span{font-size:12px;color:var(--muted)}
+#crosshair{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border:2px solid rgba(241,231,210,.9);border-radius:50%;box-shadow:0 0 8px rgba(0,0,0,.8)}
+#crosshair.hot{border-color:var(--brass);background:rgba(217,182,109,.55)}
+#prompt{position:absolute;left:50%;bottom:calc(118px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--panel2);border:1px solid var(--brass);border-radius:99px;padding:10px 20px;font-weight:700;font-size:15px;pointer-events:auto;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#prompt:hover{color:var(--brass)}
+#toast{position:absolute;left:50%;bottom:calc(170px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 18px;font-size:14px;max-width:92vw;text-align:center}
+#enterHint{position:absolute;left:50%;top:58%;transform:translateX(-50%);background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:12px 20px;font-size:14px;color:var(--muted);text-align:center;max-width:92vw;line-height:1.9}
+/* tour HUD */
+#tourHud{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:12px;background:var(--panel2);border:1px solid var(--brass);border-radius:16px;padding:12px 16px;width:min(92vw,360px);backdrop-filter:blur(8px)}
+#tourHud .t-title{font-size:12px;color:var(--brass);letter-spacing:.08em;font-weight:800}
+#tourHud .t-now{font-size:18px;font-weight:900;margin:2px 0}
+#tourHud .t-next{font-size:13px;color:var(--muted)}
+.tbar{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:10px 0}
+.tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--brass2),var(--brass));transition:width .4s}
+.tbtns{display:flex;gap:6px;flex-wrap:wrap}
+.tbtns button{flex:1;background:rgba(217,182,109,.12);border:1px solid var(--line);border-radius:10px;padding:8px 6px;font-size:13px;font-weight:700;white-space:nowrap}
+.tbtns button:hover{border-color:var(--brass);color:var(--brass)}
+/* mobile controls */
+#joy{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));inset-inline-start:20px;width:124px;height:124px;border:2px solid var(--line);border-radius:50%;background:rgba(18,14,9,.45);pointer-events:auto;touch-action:none}
+#joyKnob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e6c87e,#8a6420);box-shadow:0 4px 14px rgba(0,0,0,.6)}
+#interactBtn{position:absolute;bottom:calc(44px + env(safe-area-inset-bottom));inset-inline-end:22px;width:84px;height:84px;border-radius:50%;border:2px solid var(--brass);background:rgba(28,21,13,.75);font-weight:900;font-size:14px;pointer-events:auto;touch-action:none}
+#interactBtn.hot{background:linear-gradient(180deg,#e6c87e,#b88727);color:#1c1305}
+body.touch #tourHud{bottom:calc(168px + env(safe-area-inset-bottom))}
+body.touch #prompt{bottom:calc(150px + env(safe-area-inset-bottom))}
+/* ---------- overlays / modals ---------- */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(5,4,2,.72);display:flex;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(4px)}
+.sheet{background:var(--panel2);border:1px solid var(--brass);border-radius:20px;max-width:760px;width:100%;max-height:92dvh;overflow:auto;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+.sheet h2{margin:0 0 6px;font-size:24px;font-weight:900}
+.sheet .sub{color:var(--muted);line-height:1.9;margin:0 0 14px}
+.xbtn{float:inline-end;background:none;border:1px solid var(--line);border-radius:10px;width:38px;height:38px;font-size:18px}
+.xbtn:hover{color:var(--brass);border-color:var(--brass)}
+.kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 8px;margin:0 2px;font-family:Inter,sans-serif;font-size:13px;background:rgba(255,255,255,.05)}
+.helpgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;line-height:2;font-size:15px}
+@media(max-width:560px){.helpgrid{grid-template-columns:1fr}.brand span{display:none}#hallBadge{top:calc(118px + env(safe-area-inset-top))}}
+/* artifact modal */
+#modalImgWrap{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
+#modalImg{width:100%;max-height:46dvh;object-fit:contain;display:block;cursor:zoom-in;transition:transform .25s}
+#modalImg.zoomed{transform:scale(2.2);cursor:zoom-out}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.field{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.field small{display:block;color:var(--brass);font-size:12px;margin-bottom:3px}
+.field b{font-size:15px;line-height:1.7}
+.modalbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.modalbtns a,.modalbtns button{flex:1;text-align:center;text-decoration:none;border-radius:12px;padding:12px;font-weight:800;border:1px solid var(--line);background:rgba(217,182,109,.1);min-width:140px}
+.modalbtns .primary{background:linear-gradient(180deg,#e6c87e,#b88727);color:#1c1305;border-color:#e6c87e}
+/* map */
+#mapSvg{width:100%;height:auto;background:radial-gradient(ellipse at 50% 45%,#241a0e,#100b06 75%);border:1px solid var(--line);border-radius:14px}
+.maplist{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.maplist button{border:1px solid var(--line);background:rgba(217,182,109,.08);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700}
+.maplist button:hover,.maplist button.here{border-color:var(--brass);color:var(--brass)}
+.maplist .floorlbl{width:100%;color:var(--brass);font-size:13px;font-weight:800;margin-top:6px}
+/* fallback exhibition */
+#fallback{position:fixed;inset:0;z-index:80;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#2a1f10,#0b0906 60%);padding:28px 18px 60px}
+#fallback .wrap{max-width:1080px;margin:auto}
+#fallback h1{font-size:clamp(26px,5vw,42px);margin:6px 0}
+#fallback .note{border:1px solid var(--brass);border-radius:14px;padding:14px 18px;line-height:2;background:var(--panel)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:22px}
+.fcard{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);text-decoration:none;color:inherit;display:block}
+.fcard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.fcard div{padding:12px 14px}
+.fcard b{display:block;font-size:17px}
+.fcard span{color:var(--muted);font-size:13px;line-height:1.8}
+.fhalls{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.fhalls a{border:1px solid var(--line);border-radius:99px;padding:8px 16px;color:var(--cream);text-decoration:none;font-weight:700}
+.fhalls a:hover{color:var(--brass);border-color:var(--brass)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="scene" aria-label="موزه سه‌بعدی"></div>
+
+<div id="loading" role="status">
+  <div class="en">A DAY IN THE PAST · MUSEUM</div>
+  <h1 id="loadTitle">موزه‌ی سه‌بعدی</h1>
+  <p id="loadText">در حال آماده‌سازی تالارها، ویترین‌ها و نورپردازی موزه…</p>
+  <div class="loadbar"><i id="loadBar"></i></div>
+  <div id="loadStep"></div>
+</div>
+
+<div id="hud" class="hidden">
+  <div class="topbar">
+    <div class="brand"><b id="brandName">یه روز در گذشته</b><span id="brandSub">موزه‌ی سه‌بعدی تاریخ بشر</span></div>
+    <nav class="controls" aria-label="museum controls">
+      <a class="hbtn" id="homeBtn" href="../">⌂ <span data-i18n="home">خانه</span></a>
+      <button class="hbtn" id="tourBtn" type="button">▶ <span data-i18n="tour">بازدید هدایت‌شده</span></button>
+      <button class="hbtn" id="mapBtn" type="button">🗺 <span data-i18n="map">نقشه</span></button>
+      <button class="hbtn" id="helpBtn" type="button">؟ <span data-i18n="help">راهنما</span></button>
+      <select class="hbtn" id="qualitySel" aria-label="quality">
+        <option value="auto">⚙ خودکار</option>
+        <option value="high">کیفیت بالا</option>
+        <option value="medium">کیفیت متوسط</option>
+        <option value="economy">اقتصادی</option>
+      </select>
+      <button class="hbtn" id="langBtn" type="button">EN</button>
+    </nav>
+  </div>
+  <div id="hallBadge"><b id="hallName">—</b><span id="hallRange"></span></div>
+  <div id="crosshair"></div>
+  <button id="prompt" class="hidden" type="button"></button>
+  <div id="toast" class="hidden" role="status"></div>
+  <div id="enterHint" class="hidden"></div>
+
+  <div id="tourHud" class="hidden">
+    <div class="t-title" id="tourTitle">بازدید هدایت‌شده</div>
+    <div class="t-now" id="tourNow">—</div>
+    <div class="t-next" id="tourNext"></div>
+    <div class="tbar"><i id="tourBar"></i></div>
+    <div class="tbtns">
+      <button id="tourPauseBtn" type="button">⏸ توقف</button>
+      <button id="tourNextBtn" type="button">تالار بعد ⏭</button>
+      <button id="tourExitBtn" type="button">خروج ✕</button>
+    </div>
+  </div>
+
+  <div id="joy" class="hidden" aria-label="joystick"><div id="joyKnob"></div></div>
+  <button id="interactBtn" class="hidden" type="button">بررسی</button>
+</div>
+
+<!-- artifact / report / sign modal -->
+<div id="modal" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <button class="xbtn" id="modalClose" type="button" aria-label="close">✕</button>
+    <h2 id="modalTitle">—</h2>
+    <p class="sub" id="modalSub"></p>
+    <div id="modalImgWrap"><img id="modalImg" alt=""></div>
+    <div class="fields" id="modalFields"></div>
+    <p class="sub" id="modalNote"></p>
+    <div class="modalbtns">
+      <a id="modalReport" class="primary" href="#">خواندن گزارش پژوهشی</a>
+      <button id="modalZoom" type="button">بزرگ‌نمایی تصویر 🔍</button>
+      <button id="modalBack" type="button">بازگشت به تالار</button>
+    </div>
+  </div>
+</div>
+
+<!-- map -->
+<div id="mapOverlay" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <button class="xbtn" id="mapClose" type="button" aria-label="close">✕</button>
+    <h2 id="mapTitle">نقشه‌ی موزه</h2>
+    <p class="sub" id="mapSub">روی هر تالار بزنید تا مستقیم به آنجا بروید. نقطه‌ی روشن، جای شماست؛ خط طلایی مسیر بازدید هدایت‌شده است.</p>
+    <svg id="mapSvg" viewBox="0 0 800 560" role="img" aria-label="museum map"></svg>
+    <div class="maplist" id="mapList"></div>
+    <div class="modalbtns"><button id="mapLobby" type="button">بازگشت به تالار مرکزی</button></div>
+  </div>
+</div>
+
+<!-- help -->
+<div id="helpOverlay" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <button class="xbtn" id="helpClose" type="button" aria-label="close">✕</button>
+    <h2 id="helpTitle">راهنمای بازدید</h2>
+    <p class="sub" id="helpSub"></p>
+    <div class="helpgrid" id="helpGrid"></div>
+    <div class="modalbtns">
+      <button id="helpTour" class="primary" type="button">شروع بازدید هدایت‌شده</button>
+      <button id="clearSave" type="button">پاک‌کردن داده‌ی بازدید ذخیره‌شده</button>
+    </div>
+  </div>
+</div>
+
+<!-- WebGL / load fallback: never blank -->
+<div id="fallback" class="hidden"></div>
+
+<noscript>
+  <div style="position:fixed;inset:0;overflow:auto;background:#0b0906;color:#f1e7d2;padding:32px;font-family:sans-serif;line-height:2">
+    <h1>موزه‌ی سه‌بعدی یه روز در گذشته</h1>
+    <p>برای بازدید سه‌بعدی، جاوااسکریپت لازم است؛ اما همه‌ی گزارش‌ها بدون آن هم در دسترس‌اند:</p>
+    <p><a style="color:#d9b66d" href="../archive/">آرشیو گزارش‌ها</a> · <a style="color:#d9b66d" href="../eras/">دوره‌ها</a> · <a style="color:#d9b66d" href="../">خانه</a></p>
+  </div>
+</noscript>
+
+<script>
+/* Fallback exhibition builder — runs even if the 3D module/CDN fails.
+   Real data only (window.MUSEUM_DATA from ../assets/data.js). */
+(function(){
+  "use strict";
+  var shown=false;
+  window.__museumReady=false;
+  window.__museumFallback=function(reason){
+    if(shown||window.__museumReady)return; shown=true;
+    var lang=(new URLSearchParams(location.search).get("lang")==="en")?"en":"fa";
+    var d=window.MUSEUM_DATA||{reports:[],eras:[]};
+    var eraName={}; (d.eras||[]).forEach(function(e){eraName[e.id]=lang==="en"?e.en:e.fa;});
+    var T=lang==="en"?{h:"3D Museum — Exhibition",note:"The 3D view could not start on this device/browser"+(reason?" ("+reason+")":"")+". No problem: browse the real exhibition below — every report keeps its own page.",halls:"Eras",home:"Home",archive:"Archive",report:"Read the research report (Persian)"}
+      :{h:"موزه‌ی سه‌بعدی — نمایشگاه",note:"نمای سه‌بعدی روی این دستگاه/مرورگر راه نیفتاد"+(reason?" ("+reason+")":"")+". مشکلی نیست: نمایشگاه واقعی را همین‌جا ببینید؛ هر گزارش صفحه‌ی خودش را دارد.",halls:"دوره‌ها",home:"خانه",archive:"آرشیو",report:"خواندن گزارش پژوهشی"};
+    if(lang==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}
+    var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
+    var cards=(d.reports||[]).map(function(r){
+      return '<a class="fcard" href="../'+esc(r.slug)+'/"><img loading="lazy" src="../'+esc(r.img)+'" alt="'+esc(r.title_fa)+'"><div><b>'+esc(r.title_fa)+'</b><span>'+esc(r.subtitle_fa||"")+'<br>'+esc(eraName[r.era]||"")+(r.date_fa?" · "+esc(r.date_fa):"")+'<br>'+T.report+' ←</span></div></a>';
+    }).join("");
+    var halls=(d.eras||[]).map(function(e){return '<a href="../eras/'+esc(e.id)+'/">'+esc(lang==="en"?e.en:e.fa)+'</a>';}).join("");
+    var el=document.getElementById("fallback");
+    el.innerHTML='<div class="wrap"><div style="font-family:Cinzel,serif;letter-spacing:.3em;color:#d9b66d;font-size:12px">A DAY IN THE PAST</div><h1>'+T.h+'</h1><p class="note">'+T.note+'</p>'
+      +'<div class="fhalls"><a href="../">'+T.home+'</a><a href="../archive/">'+T.archive+'</a>'+halls+'</div>'
+      +'<div class="fgrid">'+cards+'</div></div>';
+    el.classList.remove("hidden");
+    var l=document.getElementById("loading"); if(l)l.classList.add("hidden");
+    var hud=document.getElementById("hud"); if(hud)hud.classList.add("hidden");
+  };
+  setTimeout(function(){ if(!window.__museumReady) window.__museumFallback("timeout"); }, 20000);
+  window.addEventListener("error",function(e){
+    if(!window.__museumReady && e && e.message && /three|museum3d|WebGL|module/i.test(e.message)) window.__museumFallback("load error");
+  });
+})();
+</script>
+<script type="module" src="../assets/museum3d.js"></script>
+</body>
+</html>
