@@ -2258,3 +2258,24 @@ body.report-reading.rr-topic-globe main footer p{color:#f2e8d8!important}
 html[data-theme="light"] body.report-reading.rr-topic-globe main footer,
 html[data-theme="light"] body.report-reading.rr-topic-globe main footer p{color:#2c2a1c!important}
 body.report-reading.rr-topic-globe .rr-reel-end-card h2{color:#c9d6f2!important}
+
+/* neolithic-ep7 topic: pottery / soil / copper */
+body.report-reading.rr-topic-pottery{
+  --rr-copper:#b06a3b; --rr-olive:#7a6a45; --rr-burgundy:#8a4a32;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(176,106,59,.26),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(138,74,50,.16),transparent 65%),
+    radial-gradient(800px 420px at 8% 900px,rgba(122,106,69,.14),transparent 65%),
+    linear-gradient(180deg,#1c130c 0,var(--rr-char) 340px,#100b07 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-pottery{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(176,106,59,.24),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(138,74,50,.16),transparent 65%),
+    linear-gradient(180deg,#f0e2cc 0,#e0cda6 340px,#c9b184 100%);
+}
+body.report-reading.rr-topic-pottery main footer,
+body.report-reading.rr-topic-pottery main footer p{color:#f2e8d8!important}
+html[data-theme="light"] body.report-reading.rr-topic-pottery main footer,
+html[data-theme="light"] body.report-reading.rr-topic-pottery main footer p{color:#3a2a18!important}
+body.report-reading.rr-topic-pottery .rr-reel-end-card h2{color:#eec9a3!important}
