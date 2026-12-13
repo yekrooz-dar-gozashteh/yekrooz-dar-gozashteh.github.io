@@ -990,3 +990,101 @@
       'بازسازی تصویری با هوش مصنوعی؛ عکس واقعی نیست';
   }
 })();
+
+/* v13 audit fixes (Hamed: check every detail) */
+(function () {
+  'use strict';
+  /* 1) Skip-link target: #main had no matching id */
+  var main = document.querySelector('main');
+  if (main && !main.id) main.id = 'main';
+  /* 2) Alt text: brand emblem + any image missing alt gets its
+        figcaption text (first sentence) so nothing is unlabelled */
+  document.querySelectorAll('img.brand-logo').forEach(function (i) {
+    if (!i.alt) i.alt = 'نشان یه روز در گذشته';
+  });
+  document.querySelectorAll('figure img:not([alt]), figure img[alt=""]')
+    .forEach(function (i) {
+      var cap = i.closest('figure').querySelector('figcaption');
+      if (cap) i.alt = cap.textContent.replace(/\s+/g, ' ').trim()
+        .split('عکس واقعی')[0].split('عکس تاریخی')[0].trim();
+    });
+  /* 3) Reading-time meta icon was a film strip (reel leftover);
+        replace with a clock */
+  var metaItems = document.querySelectorAll('.rr-meta-item');
+  metaItems.forEach(function (item) {
+    if (item.textContent.indexOf('زمان مطالعه') > -1) {
+      var svg = item.querySelector('svg');
+      if (svg) svg.outerHTML =
+        '<svg class="rr-ico" viewBox="0 0 24 24" fill="none" ' +
+        'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" ' +
+        'stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/>' +
+        '<path d="M12 7v5l3 2"/></svg>';
+    }
+  });
+  /* 4) Sources in four honest categories (upgrade directive) with
+        understandable link labels instead of raw URLs */
+  var sec = document.querySelector('#sources');
+  var list = sec && sec.querySelector('ol.sources, ul.sources, ol, ul');
+  if (list && !sec.querySelector('.rr-src-group')) {
+    var groups = [
+      { id: 'research', title: 'منابع پژوهشی',
+        test: /PNAS|Nature Ecology|Journal of Archaeological|Catching Fire|DOI/i },
+      { id: 'institutes', title: 'نهادها، دانشگاه‌ها و موزه‌ها',
+        test: /Smithsonian|Bar-Ilan|Weizmann|Harvard/i },
+      { id: 'media', title: 'گزارش‌های علمی و رسانه‌ای',
+        test: /National Geographic|Scientific American|New Scientist|Popular Archaeology|popular-archaeology/i }
+    ];
+    var items = Array.prototype.slice.call(list.querySelectorAll(':scope > li'));
+    var buckets = { research: [], institutes: [], media: [], other: [] };
+    items.forEach(function (li) {
+      var t = li.textContent;
+      var placed = false;
+      groups.forEach(function (g) {
+        if (!placed && g.test.test(t)) { buckets[g.id].push(li); placed = true; }
+      });
+      if (!placed) buckets.other.push(li);
+      li.querySelectorAll('a').forEach(function (a) {
+        var host = '';
+        try { host = new URL(a.href).hostname.replace(/^www\./, ''); } catch (e) {}
+        a.textContent = 'مشاهده منبع' + (host ? ' — ' + host : '');
+        a.setAttribute('aria-label', 'مشاهده منبع در ' + host);
+      });
+    });
+    if (buckets.other.length) {
+      groups.push({ id: 'other', title: 'منابع دیگر' });
+    }
+    var frag = document.createDocumentFragment();
+    groups.forEach(function (g) {
+      if (!buckets[g.id].length) return;
+      var h = document.createElement('h3');
+      h.className = 'rr-src-group';
+      h.textContent = g.title;
+      frag.appendChild(h);
+      var ol = document.createElement('ol');
+      ol.className = 'sources rr-src-list';
+      buckets[g.id].forEach(function (li) { ol.appendChild(li); });
+      frag.appendChild(ol);
+    });
+    /* Fourth category: image credits live with the gallery/archive */
+    var h4 = document.createElement('h3');
+    h4.className = 'rr-src-group';
+    h4.textContent = 'تصاویر و اعتبارها';
+    frag.appendChild(h4);
+    var p = document.createElement('p');
+    p.className = 'rr-src-images';
+    p.innerHTML = 'اعتبار هر عکس واقعی زیر همان عکس در بخش ' +
+      '<a href="#cat-images">تصاویر</a> و فهرست کامل اعتبارها در ' +
+      '<a href="#archive">آرشیو مستندات</a> آمده است.';
+    frag.appendChild(p);
+    list.replaceWith(frag);
+  }
+})();
+
+/* v13 audit: every remaining image gets an alt (era thumbnails in
+   the museum shell are decorative beside their labels) */
+(function () {
+  document.querySelectorAll('img:not([alt])').forEach(function (i) {
+    i.alt = '';
+    i.setAttribute('aria-hidden', 'true');
+  });
+})();

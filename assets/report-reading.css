@@ -1745,3 +1745,17 @@ body.report-reading main .rr-gallery h2.rr-gallery-title{
   color:#E9C87E!important;text-shadow:none!important}
 body.report-reading main .rr-gallery p.rr-gallery-sub{
   color:#D8CDB4!important;text-shadow:none!important}
+
+/* v13 audit fixes */
+body.report-reading main figcaption .credit{
+  display:block;margin-top:.45em;opacity:.82;font-size:.92em}
+body.report-reading main figcaption{font-size:.88rem;line-height:1.95}
+body.report-reading .rr-meta-label{font-size:.82rem}
+body.report-reading .rr-meta-value{font-size:.95rem}
+body.report-reading .rr-src-group{
+  color:#E9C87E;font-size:1.15rem;margin:26px 0 10px;text-shadow:none;
+  border-bottom:1px solid rgba(217,164,65,.35);padding-bottom:6px}
+body.report-reading .rr-src-list{margin:0 0 6px}
+body.report-reading .rr-src-images{line-height:2;text-shadow:none}
+body.report-reading main h2,body.report-reading main h3,
+body.report-reading main p,body.report-reading main li{text-shadow:none!important}

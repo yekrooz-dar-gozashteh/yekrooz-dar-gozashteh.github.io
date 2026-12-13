@@ -190,3 +190,22 @@ cream side edges narrowed and centre widened — main column
 1280->1400 (desktop grid 1340->1460, TOC 272->288), side padding
 28->18 desktop and 16->10 mobile, band/cards likewise, reading
 measure 72ch->78ch. No horizontal scroll at five widths.
+
+## v13 full audit (2026-12-13, Hamed: check every detail)
+Defects found and fixed: sources grouped into four categories
+(research 6 / institutes-museums 3 / science media 3 / images-credits)
+with understandable link labels instead of raw URLs; figcaption
+credit now on its own line (was run together with caption text);
+caption/meta font sizes raised; missing alt text filled (brand
+emblem, figure images, decorative era thumbnails); skip-link
+target #main added; reading-time meta icon changed from film
+strip to clock. Verified healthy: hero/meta/buttons, timeline
+4 stations, key-points/evidence cards, category filters with
+counts (story/era/images 14 photos/sources/quiz), TOC 10 open
+numbered, quiz score 4/4, prev/next, share, reading bar on
+scroll-up, no text-shadow, no horizontal scroll or JS errors at
+390/430/768/1024/1440, reel mentioned only in end card.
+Remaining: reel link awaiting Hamed; real iPhone/Safari test;
+some source hosts answer bots with 403/000 (PNAS, Popular
+Archaeology, Smithsonian, Weizmann) — links kept, not replaced
+without evidence.
