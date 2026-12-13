@@ -537,14 +537,35 @@ figure{margin:0}
   .brand{gap:9px}
   .brand-fa{font-size:.98rem}
 }
-body:has(.book-viewport) .site-header{
+/* Book-report shell fix (2026-12-13 morning, live-verified defect):
+   The rules above originally keyed on .book-viewport, but no such
+   element exists in the reports — it survives only as dead CSS from
+   book mode v3. The live book is .book-stage (created by the report
+   script), and a later report rule makes it position:relative, so
+   the shell header + breadcrumb + home-bar + footer all sat in flow
+   around it: breadcrumb hidden behind the home-bar emblem, emblem
+   clipped by the header, cover squeezed into a band, footer filling
+   half the first screen (seen live on hatshepsut + paleo-ep2).
+   Key on .book-stage instead: header takes the 64px slot, duplicate
+   home-bar/breadcrumb/footer are hidden (the book has its own last
+   leaf), and the stage is restored to fixed full-viewport. */
+body:has(.book-stage){display:block;height:100dvh;overflow:hidden}
+body:has(.book-stage) .site-header{
   position:fixed;top:0;inset-inline:0;height:64px;z-index:300;
 }
-body:has(.book-viewport) .nav-inner{min-height:64px;height:64px}
-body:has(.book-viewport) .brand-logo{width:44px;height:44px}
-body:has(.book-viewport) .yekrooz-home-bar{display:none!important}
-body:has(.book-viewport) .breadcrumb{display:none}
-body:has(.book-viewport) .book-viewport{top:64px}
+body:has(.book-stage) .nav-inner{min-height:64px;height:64px}
+body:has(.book-stage) .brand-logo{width:44px;height:44px}
+body:has(.book-stage) .yekrooz-home-bar{display:none!important}
+body:has(.book-stage) .breadcrumb{display:none}
+body:has(.book-stage) .site-footer{display:none}
+body:has(.book-stage) .back-to-top{display:none!important}
+body:has(.book-stage) .book-stage{position:fixed;inset:64px 0 0 0}
+@media (max-height:760px){
+  body:has(.book-stage) .book-cover{padding:22px 20px}
+  body:has(.book-stage) .book-cover img.cov-icon{height:78px;margin:10px 0 4px}
+  body:has(.book-stage) .book-cover h1{font-size:clamp(1.7rem,5vw,2.4rem)}
+  body:has(.book-stage) .book-cover .cov-hint{margin-top:12px}
+}
 @media (max-width:430px){
   .brand-logo{width:40px;height:40px}
   .brand-fa{font-size:.9rem}
