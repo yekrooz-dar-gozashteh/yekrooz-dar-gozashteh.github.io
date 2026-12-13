@@ -1,5 +1,9 @@
 /* ============================================================
-   یه روز در گذشته — Shared report reading system v1
+   یه روز در گذشته — Shared report reading system v2
+   Visual identity: the site's reference image — a deep-blue
+   museum hall, turquoise Earth-glow, glass vitrines, bronze and
+   gold detail, burgundy/copper/green accents, cream/ivory text.
+   Burnt-brown / uniform orange / dead colours are NOT the ground.
    Continuous scrollable report pages (no forced book flip).
    Loaded AFTER assets/museum.css and the report's own styles.
    Theme: html[data-theme="dark"|"light"], stored as
@@ -8,156 +12,551 @@
 
 html{scroll-behavior:smooth}
 html:has(body.report-reading){height:auto}
-body.report-reading{height:auto;overflow-x:hidden;overflow-y:visible;
-  display:block;padding-bottom:96px}
-body.report-reading main.wrap{max-width:980px;margin-inline:auto;padding-inline:18px}
+
+/* ---- Palette: remap the report's own variables to the reference
+   identity, so every existing component follows without touching
+   report content or markup. ---- */
+body.report-reading{
+  --bg:#060d16; --bg2:#0a1826; --surface:#0d2033; --surface2:#12304a;
+  --ink:#fdf6e3; --cream:#f4ead5; --soft:#d9e6ea; --muted:#9fb6c0;
+  --gold:#d9a441; --bright:#f0c96a; --deep:#b88727;
+  --line:rgba(120,190,190,.26);
+  --shadow:0 22px 54px rgba(0,0,0,.55);
+  --fact:#8fd694; --myth:#f2a79b; --warn:#e8cd76;
+  --rr-turquoise:#2fb3a6; --rr-turquoise-bright:#57d6c9;
+  --rr-green:#7fb069; --rr-burgundy:#a63d50; --rr-copper:#c47b4a;
+  --rr-bronze:#a67c44; --rr-navy:#0a1e2e;
+  --rr-scale:1;
+  height:auto;overflow-x:hidden;overflow-y:visible;display:block;
+  padding-bottom:84px;color:var(--cream);
+  background:
+    radial-gradient(900px 560px at 12% -6%,rgba(47,179,166,.28),transparent 62%),
+    radial-gradient(820px 620px at 96% 12%,rgba(38,96,160,.34),transparent 64%),
+    radial-gradient(760px 560px at 88% 58%,rgba(122,34,51,.20),transparent 62%),
+    radial-gradient(700px 520px at 4% 82%,rgba(196,123,74,.16),transparent 60%),
+    linear-gradient(180deg,#071423 0%,#060d16 34%,#081826 68%,#050b13 100%);
+  background-attachment:fixed;
+}
+body.report-reading main.wrap{max-width:1020px;margin-inline:auto;padding-inline:18px}
 body.report-reading section[id]{scroll-margin-top:104px}
 body.report-reading .toc{scroll-margin-top:104px}
-
-/* ---- Shared shell header fix (QA 2026-12-13) ----
-   Reports carry TWO headers: the museum shell (.site-header) and the
-   legacy fixed .yekrooz-home-bar with the wide watermark banner. The
-   legacy bar overlapped the shell brand/nav on mobile and desktop.
-   The shell is the one header; the legacy bar and its duplicate
-   progress line never render in the reading system. */
-body.report-reading .yekrooz-home-bar{display:none!important}
-body.report-reading .progress{display:none!important}
-/* The watermark is a wide banner (560x193: round seal + wordmark).
-   In the shell brand slot show only the seal, cropped square, next to
-   the readable brand text — never the whole banner squeezed/overflowing.
-   !important because the generic img rule below would break the size. */
-body.report-reading .brand-logo{width:48px!important;height:48px!important;
-  object-fit:cover!important;object-position:left center;border-radius:50%;
-  flex:0 0 auto}
-body.report-reading .site-header .nav-inner{min-width:0}
-body.report-reading .site-header .brand{min-width:0}
-body.report-reading .site-header .brand-fa{white-space:nowrap}
-body.report-reading .site-header .main-nav .nav-link{white-space:nowrap}
-/* Breadcrumb sits on the report's dark ground, compact, no empty band */
-body.report-reading .breadcrumb{padding:14px 20px 2px;max-width:1060px;
-  margin-inline:auto}
-body.report-reading .breadcrumb a{color:#d8cdb4}
-body.report-reading .breadcrumb [aria-current="page"]{color:#eebd63}
-
-/* Hero stays a cinematic cover at the top of the continuous page */
-body.report-reading header.hero{position:relative;overflow:hidden}
-body.report-reading .hero-grid{display:grid;grid-template-columns:1fr 440px;
-  gap:44px;align-items:center;max-width:1060px;margin:0 auto;
-  padding:64px 20px 54px;position:relative;z-index:2}
-body.report-reading .hero h1{line-height:1.35}
-body.report-reading .hero-sub{font-size:1.12rem;line-height:2.05}
-/* Continuous reading: sections are never hidden behind reveal states */
-body.report-reading .reveal{opacity:1!important;transform:none!important}
-
-/* Reading typography */
-body.report-reading .reading,
-body.report-reading section p,
-body.report-reading section li{font-size:1.08rem;line-height:2.1}
-body.report-reading section p{margin-block:0 1.05em}
-body.report-reading section h2{line-height:1.5;margin-block:.2em .7em}
-body.report-reading section h3{line-height:1.6;margin-block:1.4em .5em}
-body.report-reading ::selection{background:rgba(217,182,109,.45)}
+body.report-reading ::selection{background:rgba(87,214,201,.38);color:#fff}
 body.report-reading p,body.report-reading li,body.report-reading td,
 body.report-reading figcaption{-webkit-user-select:text;user-select:text}
+body.report-reading a{color:var(--rr-turquoise-bright)}
 
-/* Images: full, uncropped, responsive */
+/* ---- Shared shell header fix (QA 2026-12-13): one header only ---- */
+body.report-reading .yekrooz-home-bar{display:none!important}
+body.report-reading .scroll-progress{display:none!important}
+body.report-reading .brand-logo{width:48px!important;height:48px!important;
+  object-fit:cover!important;object-position:left center;border-radius:50%;
+  flex:0 0 auto;border:1px solid rgba(217,164,65,.55)}
+body.report-reading .site-header{background:rgba(5,13,22,.88);
+  backdrop-filter:blur(10px);border-bottom:1px solid rgba(217,164,65,.30)}
+body.report-reading .site-header .nav-inner{min-width:0}
+body.report-reading .site-header .brand{min-width:0}
+body.report-reading .site-header .brand-fa{white-space:nowrap;color:var(--cream)}
+body.report-reading .site-header .main-nav .nav-link{white-space:nowrap}
+body.report-reading .breadcrumb{padding:14px 20px 2px;max-width:1100px;
+  margin-inline:auto}
+body.report-reading .breadcrumb a{color:#bcd6dc}
+body.report-reading .breadcrumb [aria-current="page"]{color:var(--bright)}
+
+/* Reading progress: one thin luminous line, turquoise→gold→burgundy */
+body.report-reading .progress{display:block;position:fixed;top:0;
+  inset-inline:0;height:3px;z-index:80;background:rgba(255,255,255,.06)}
+body.report-reading .progress i{display:block;height:100%;width:0;
+  background:linear-gradient(to left,var(--rr-turquoise-bright),
+  var(--bright),var(--rr-burgundy))}
+
+/* ================= HERO — cinematic opening =================
+   The report's real index image is the main opening element,
+   large, in a glass-vitrine frame; never cropped. */
+body.report-reading header.hero{position:relative;overflow:hidden;
+  background:
+    radial-gradient(760px 480px at 85% 0%,rgba(47,179,166,.30),transparent 62%),
+    radial-gradient(640px 460px at 6% 108%,rgba(166,61,80,.24),transparent 60%),
+    linear-gradient(180deg,rgba(10,30,46,.72),rgba(6,13,22,.30) 70%,transparent)}
+body.report-reading .hero-grid{display:grid;grid-template-columns:1fr 1.02fr;
+  gap:40px;align-items:center;max-width:1120px;margin:0 auto;
+  padding:52px 22px 46px;position:relative;z-index:2}
+body.report-reading .chip{color:#bff0e8;border-color:rgba(87,214,201,.55);
+  background:rgba(8,34,44,.62)}
+body.report-reading .hero h1{line-height:1.3;
+  background:linear-gradient(180deg,#fdf6e3 8%,#f0c96a 58%,#c47b4a 105%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:none;filter:drop-shadow(0 8px 28px rgba(0,0,0,.55))}
+body.report-reading .hero-tag{color:var(--rr-turquoise-bright)}
+body.report-reading .hero-sub{font-size:1.13rem;line-height:2.1;color:#e9f1ec}
+body.report-reading .hero-meta{display:flex;flex-wrap:wrap;gap:8px}
+body.report-reading .hero-meta span{background:rgba(10,32,48,.66);
+  border:1px solid rgba(120,190,190,.34);border-radius:999px;
+  padding:6px 14px;color:#cfe2e6}
+body.report-reading .hero-meta b{color:var(--bright)}
+body.report-reading .hero-cta .btn{border-radius:999px}
+body.report-reading .hero-cta .btn.ghost{color:#bff0e8;
+  border-color:rgba(87,214,201,.6);
+  background:linear-gradient(180deg,rgba(16,52,66,.85),rgba(8,28,40,.9))}
+body.report-reading .hero-cover figure{
+  background:linear-gradient(165deg,rgba(24,64,88,.78),rgba(7,20,32,.94));
+  border:1px solid rgba(217,164,65,.45);border-radius:20px;padding:12px;
+  box-shadow:0 30px 70px rgba(0,0,0,.62),0 0 0 1px rgba(87,214,201,.10),
+  0 0 64px rgba(47,179,166,.20),inset 0 1px 0 rgba(244,234,213,.18)}
+body.report-reading .hero-cover img{width:100%;height:auto;max-height:540px;
+  object-fit:contain!important;border-radius:12px;background:#04101c}
+body.report-reading .hero-cover figcaption{color:#d9e6ea;padding:10px 6px 2px}
+body.report-reading .credit{color:var(--rr-turquoise-bright)}
+body.report-reading .reveal{opacity:1!important;transform:none!important}
+
+/* Key numbers — each with its own living accent */
+body.report-reading .nums{display:grid;grid-template-columns:repeat(4,1fr);
+  gap:14px;margin:8px 0 6px}
+body.report-reading .num{background:linear-gradient(165deg,
+  rgba(20,56,80,.85),rgba(8,22,36,.94));border:1px solid rgba(120,190,190,.30);
+  border-radius:16px;padding:20px 10px 14px;text-align:center;
+  box-shadow:inset 0 3px 0 var(--rr-turquoise),var(--shadow)}
+body.report-reading .num:nth-child(2){box-shadow:inset 0 3px 0 var(--rr-copper),var(--shadow)}
+body.report-reading .num:nth-child(3){box-shadow:inset 0 3px 0 var(--rr-burgundy),var(--shadow)}
+body.report-reading .num:nth-child(4){box-shadow:inset 0 3px 0 var(--rr-green),var(--shadow)}
+body.report-reading .num .v{color:var(--bright)}
+body.report-reading .num .l{color:#c4d8de}
+
+/* ---- Sections as glass vitrines with rotating living accents ---- */
+body.report-reading main.wrap>section,body.report-reading main.wrap>.toc{
+  background:linear-gradient(165deg,rgba(17,48,72,.80),rgba(7,19,31,.94));
+  border:1px solid rgba(150,190,190,.26);border-radius:22px;
+  padding:38px 40px;margin:30px 0;
+  box-shadow:inset 0 3px 0 var(--rr-turquoise),var(--shadow);
+  backdrop-filter:blur(6px)}
+body.report-reading main.wrap>section:nth-of-type(2){box-shadow:inset 0 3px 0 var(--rr-copper),var(--shadow)}
+body.report-reading main.wrap>section:nth-of-type(3){box-shadow:inset 0 3px 0 var(--rr-burgundy),var(--shadow)}
+body.report-reading main.wrap>section:nth-of-type(4){box-shadow:inset 0 3px 0 var(--rr-green),var(--shadow)}
+body.report-reading main.wrap>section:nth-of-type(5){box-shadow:inset 0 3px 0 var(--gold),var(--shadow)}
+body.report-reading main.wrap>section:nth-of-type(6){box-shadow:inset 0 3px 0 #4a90c4,var(--shadow)}
+body.report-reading main.wrap>section:nth-of-type(7){box-shadow:inset 0 3px 0 var(--rr-turquoise),var(--shadow)}
+body.report-reading main.wrap>section:nth-of-type(8){box-shadow:inset 0 3px 0 var(--rr-copper),var(--shadow)}
+body.report-reading main.wrap>section:nth-of-type(9){box-shadow:inset 0 3px 0 var(--rr-burgundy),var(--shadow)}
+body.report-reading main.wrap>section:nth-of-type(10){box-shadow:inset 0 3px 0 var(--rr-green),var(--shadow)}
+
+/* Reading typography */
+body.report-reading .reading,body.report-reading section p,
+body.report-reading section li{
+  font-size:calc(1.09rem * var(--rr-scale));line-height:2.12}
+body.report-reading section p{margin-block:0 1.05em;color:var(--soft);
+  max-width:46em}
+body.report-reading section p strong,body.report-reading section li strong{
+  color:var(--cream)}
+body.report-reading .lead{font-size:calc(1.16rem * var(--rr-scale))!important;
+  color:#eef3e9!important}
+body.report-reading .sec-num{color:var(--rr-turquoise-bright)}
+body.report-reading .sec-num::after{background:linear-gradient(to left,
+  var(--rr-turquoise),transparent)}
+body.report-reading section h2{line-height:1.5;margin-block:.2em .7em;
+  color:var(--ink)}
+body.report-reading section h3{line-height:1.6;margin-block:1.4em .5em;
+  color:#a8e6dc}
+body.report-reading .divider span{color:var(--rr-turquoise-bright)}
+body.report-reading .divider::before{background:linear-gradient(to right,
+  transparent,var(--rr-turquoise))}
+body.report-reading .divider::after{background:linear-gradient(to left,
+  transparent,var(--rr-copper))}
+
+/* Scene / article cards */
+body.report-reading .scene,body.report-reading article{
+  background:linear-gradient(165deg,rgba(22,58,84,.72),rgba(9,24,38,.92));
+  border:1px solid rgba(150,190,190,.24);border-radius:18px;
+  padding:28px 30px;margin:26px 0;box-shadow:var(--shadow)}
+body.report-reading .scene:nth-of-type(even){
+  background:linear-gradient(165deg,rgba(74,34,48,.55),rgba(10,24,38,.94))}
+body.report-reading .scene .meta{color:var(--bright)}
+body.report-reading .scene .onscreen{background:rgba(122,34,51,.28);
+  border:1px solid rgba(196,123,74,.45);color:var(--cream);border-radius:12px}
+body.report-reading .scene .voice{color:#bcd6dc;font-style:italic}
+body.report-reading .tag{border-radius:999px;padding:1px 10px;font-size:.85em;
+  border:1px solid currentColor}
+body.report-reading .tag.warn{color:var(--warn);background:rgba(232,205,118,.10)}
+body.report-reading .tag.ok{color:var(--fact);background:rgba(143,214,148,.10)}
+body.report-reading .tag.no{color:var(--myth);background:rgba(242,167,155,.10)}
+
+/* Notes, key-point boxes, pull quote */
+body.report-reading .note{background:linear-gradient(165deg,
+  rgba(14,64,66,.55),rgba(8,26,38,.92));
+  border:1px solid rgba(87,214,201,.32);border-inline-start:4px solid var(--rr-copper);
+  border-radius:14px;padding:18px 22px;margin:22px 0}
+body.report-reading .note:nth-of-type(even){
+  border-inline-start-color:var(--rr-turquoise)}
+body.report-reading .pull{text-align:center;padding:30px 18px;margin:34px 0;
+  background:radial-gradient(560px 240px at 50% 50%,rgba(122,34,51,.30),transparent 70%)}
+body.report-reading .pull .dm{color:var(--bright)}
+body.report-reading .pull p{background:linear-gradient(180deg,#fdf6e3,#f0c96a);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Images: large, full, uncropped, vitrine frame + caption + credit */
 body.report-reading img{max-width:100%;height:auto}
+body.report-reading figure{margin-block:22px}
 body.report-reading figure img,body.report-reading .report-img{
-  object-fit:contain!important;height:auto!important;max-height:none!important}
-body.report-reading figcaption{font-size:.92rem;line-height:1.9;margin-top:.55em}
+  object-fit:contain!important;height:auto!important;max-height:none!important;
+  width:100%;border-radius:14px;background:#04101c;
+  border:1px solid rgba(217,164,65,.35);
+  box-shadow:0 24px 54px rgba(0,0,0,.55),0 0 44px rgba(47,179,166,.14)}
+body.report-reading figcaption{font-size:.94rem;line-height:1.9;
+  margin-top:.6em;color:#cfe0e2}
+body.report-reading .realpair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 
-/* Tables: readable on small screens, scroll inside their wrapper only */
+/* Tables: dedicated readable design */
 body.report-reading .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;
-  border-radius:8px;margin-block:1em}
-body.report-reading table{border-collapse:collapse;min-width:520px;width:100%}
-body.report-reading th,body.report-reading td{padding:.65em .8em;line-height:1.8;
-  font-size:.98rem;vertical-align:top}
+  border-radius:14px;margin-block:18px;border:1px solid rgba(120,190,190,.30)}
+body.report-reading table{border-collapse:collapse;min-width:520px;width:100%;
+  background:rgba(8,24,38,.85)}
+body.report-reading th{background:linear-gradient(180deg,#14505a,#0d3a44);
+  color:#d8fff6;padding:.75em .85em;line-height:1.7;text-align:start}
+body.report-reading td{padding:.7em .85em;line-height:1.85;
+  font-size:.99rem;vertical-align:top;color:var(--soft);
+  border-top:1px solid rgba(120,190,190,.18)}
+body.report-reading tr:nth-child(even) td{background:rgba(47,179,166,.06)}
+body.report-reading td:first-child{color:var(--cream);font-weight:700}
+
+/* Timeline */
+body.report-reading .tl{position:relative;list-style:none;
+  padding-inline-start:34px}
+body.report-reading .tl::before{content:"";position:absolute;top:8px;bottom:8px;
+  inset-inline-start:11px;width:3px;border-radius:3px;
+  background:linear-gradient(180deg,var(--rr-turquoise-bright),var(--bright),
+  var(--rr-burgundy))}
+body.report-reading .tl li{position:relative;padding:14px 0}
+body.report-reading .tl li::before{content:"";position:absolute;top:22px;
+  inset-inline-start:-30px;width:15px;height:15px;border-radius:50%;
+  background:var(--rr-navy);border:3px solid var(--rr-turquoise-bright);
+  box-shadow:0 0 14px rgba(87,214,201,.55)}
+body.report-reading .tl li:nth-child(even)::before{border-color:var(--rr-copper);
+  box-shadow:0 0 14px rgba(196,123,74,.55)}
+body.report-reading .tl .when{color:var(--bright);font-weight:900}
+
+/* Cards, consensus/disputed, quiz, sources */
+body.report-reading .card{background:linear-gradient(165deg,
+  rgba(20,56,80,.82),rgba(8,22,36,.94));
+  border:1px solid rgba(150,190,190,.26);border-radius:16px;padding:24px;
+  box-shadow:var(--shadow)}
+body.report-reading .grid2 .card:nth-child(odd){
+  box-shadow:inset 0 3px 0 var(--rr-green),var(--shadow)}
+body.report-reading .grid2 .card:nth-child(even){
+  box-shadow:inset 0 3px 0 var(--rr-burgundy),var(--shadow)}
+body.report-reading .quiz .q,body.report-reading .q{
+  background:linear-gradient(165deg,rgba(74,34,48,.52),rgba(9,24,38,.94));
+  border:1px solid rgba(196,123,74,.36);border-radius:16px;
+  padding:24px;margin:18px 0;box-shadow:var(--shadow)}
+body.report-reading .q .qt{color:var(--cream)}
+body.report-reading .q button,body.report-reading .choices button{
+  font:inherit;cursor:pointer;border-radius:12px;min-height:48px;
+  border:1px solid rgba(87,214,201,.45);background:rgba(10,40,52,.8);
+  color:#e6f4f1;padding:.55em 1.1em;margin:4px}
+body.report-reading .sources{list-style:none;padding:0;counter-reset:src}
+body.report-reading .sources li{counter-increment:src;position:relative;
+  background:linear-gradient(165deg,rgba(16,50,74,.78),rgba(8,22,36,.94));
+  border:1px solid rgba(120,190,190,.26);border-radius:14px;
+  padding:16px 52px 16px 20px;margin:12px 0;line-height:1.95}
+body.report-reading .sources li::before{content:counter(src);
+  position:absolute;inset-inline-start:16px;top:16px;width:26px;height:26px;
+  border-radius:50%;display:grid;place-items:center;font-size:.85rem;
+  font-weight:800;color:#06222b;background:var(--rr-turquoise-bright)}
+body.report-reading .sources a{color:var(--rr-turquoise-bright);
+  overflow-wrap:anywhere}
+body.report-reading ul.clean li{border-bottom:1px dashed rgba(120,190,190,.28)}
 
 /* Collapsible table of contents */
-body.report-reading .toc-toggle{display:none;width:100%;min-height:52px;
-  font:inherit;font-weight:800;cursor:pointer;border-radius:8px;
-  border:1px solid rgba(150,115,55,.55);background:rgba(255,252,240,.55);
-  color:#3a2a14;padding:.7em 1em;margin-top:.8em}
+body.report-reading .toc-toggle{display:none;width:100%;min-height:50px;
+  font:inherit;font-weight:800;cursor:pointer;border-radius:12px;
+  border:1px solid rgba(87,214,201,.5);background:rgba(10,40,52,.85);
+  color:#d8fff6;padding:.7em 1em;margin-top:.8em}
 body.report-reading .toc ol{margin:0;padding-inline-start:0;list-style:none}
-body.report-reading .toc li a{display:flex;align-items:center;gap:.6em;
-  min-height:48px;padding:.45em .6em;border-radius:8px;text-decoration:none}
+body.report-reading .toc li a{display:flex;align-items:center;gap:.7em;
+  min-height:50px;padding:.5em .8em;margin:6px 0;border-radius:12px;
+  text-decoration:none;color:#e2eeea;
+  background:linear-gradient(180deg,rgba(20,56,80,.75),rgba(8,24,38,.9));
+  border:1px solid rgba(120,190,190,.24)}
 body.report-reading .toc li a:hover,body.report-reading .toc li a:focus-visible{
-  background:rgba(150,115,55,.16)}
+  border-color:rgba(87,214,201,.65);color:#fff}
+body.report-reading .toc .n{color:var(--rr-turquoise-bright);font-weight:800}
 
-/* Fixed reading bar — never covers text (body has bottom padding) */
-.reading-bar{position:fixed;inset-inline:0;bottom:0;z-index:60;
-  display:flex;gap:10px;justify-content:center;
-  padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
-  background:rgba(14,11,8,.92);backdrop-filter:blur(8px);
-  border-top:1px solid rgba(217,182,109,.35)}
-.reading-bar button{font:inherit;font-weight:800;cursor:pointer;
-  height:52px;min-width:132px;padding:.4em 1.1em;border-radius:999px;
-  white-space:nowrap;
-  border:1px solid rgba(217,182,109,.65);background:rgba(23,17,13,.9);
-  color:#f5ebdd}
+/* Chapter prev/next navigation (injected by JS) */
+.chapter-nav{display:flex;justify-content:space-between;gap:12px;margin:26px 0 4px}
+.chapter-nav a{flex:1;text-decoration:none;font-weight:700;font-size:.95rem;
+  color:#d8fff6;border:1px solid rgba(87,214,201,.4);border-radius:12px;
+  padding:12px 16px;background:rgba(10,40,52,.72);line-height:1.8}
+.chapter-nav a.next{text-align:end}
+.chapter-nav a:hover{border-color:rgba(87,214,201,.75)}
+
+/* ---- Compact floating reading bar: small, never over text ---- */
+.reading-bar{position:fixed;inset-inline:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));
+  z-index:70;display:flex;gap:6px;justify-content:center;align-items:center;
+  max-width:560px;margin-inline:auto;padding:6px;border-radius:999px;
+  background:rgba(5,16,26,.90);backdrop-filter:blur(12px);
+  border:1px solid rgba(87,214,201,.38);
+  box-shadow:0 16px 42px rgba(0,0,0,.55)}
+.reading-bar button{font:inherit;font-size:.86rem;font-weight:800;cursor:pointer;
+  height:40px;padding:.3em .9em;border-radius:999px;white-space:nowrap;
+  border:1px solid rgba(217,164,65,.5);background:rgba(13,36,54,.92);
+  color:#f4ead5}
 .reading-bar button:active{transform:translateY(1px)}
-/* Light theme keeps the report's dark identity (QA 2026-12-13): a cream
-   bar/band clashed with the dark hero and left an empty cream strip
-   above the reading bar. Light = warmer deep brown, never cream. */
-html[data-theme="light"] .reading-bar{background:rgba(36,26,16,.94);
-  border-top-color:rgba(217,182,109,.45)}
-html[data-theme="light"] .reading-bar button{background:rgba(46,34,20,.95);
-  color:#f5ebdd;border-color:rgba(217,182,109,.65)}
+.reading-bar .bar-font{min-width:44px;padding-inline:.5em}
 
 /* Resume-reading banner */
-.resume-banner{position:fixed;inset-inline:14px;bottom:92px;z-index:61;
+.resume-banner{position:fixed;inset-inline:14px;bottom:76px;z-index:71;
   max-width:640px;margin-inline:auto;display:flex;gap:10px;align-items:center;
-  justify-content:space-between;padding:12px 16px;border-radius:12px;
-  background:#1e1712;color:#f5ebdd;border:1px solid rgba(217,182,109,.6);
+  justify-content:space-between;padding:12px 16px;border-radius:14px;
+  background:rgba(7,24,38,.97);color:#f4ead5;
+  border:1px solid rgba(87,214,201,.55);
   box-shadow:0 18px 48px rgba(0,0,0,.55);font-size:1rem;line-height:1.8}
 .resume-banner button{font:inherit;font-weight:800;cursor:pointer;flex:none;
-  min-height:48px;padding:.5em 1.1em;border-radius:999px;border:0;
-  background:#d9b66d;color:#241a0c}
-.resume-banner .resume-dismiss{background:transparent;color:#f5ebdd;
-  border:1px solid rgba(217,182,109,.5)}
-html[data-theme="light"] .resume-banner{background:#2e2214;color:#f5ebdd}
+  min-height:44px;padding:.5em 1.1em;border-radius:999px;border:0;
+  background:linear-gradient(180deg,#f4cf7d,var(--gold));color:#241a0c}
+.resume-banner .resume-dismiss{background:transparent;color:#f4ead5;
+  border:1px solid rgba(87,214,201,.5)}
 
-/* Theme toggle injected into the report nav */
-.report-theme-toggle{font:inherit;font-weight:700;cursor:pointer;
-  min-height:44px;padding:.45em 1em;border-radius:999px;
-  border:1px solid rgba(217,182,109,.6);background:transparent;color:inherit}
-
-/* Light theme: warmer deep-brown ground; parchment section cards stay
-   readable. No cream body background — it showed as an empty cream
-   band under the header and above the reading bar (QA 2026-12-13). */
+/* ================= LIGHT THEME — real light, ivory + deep blue === */
 html[data-theme="light"] body.report-reading{
-  background:linear-gradient(180deg,#241a10,#1a120a 45%,#140d07)}
-html[data-theme="light"] body.report-reading .site-footer{color:#d8cdb4}
+  --bg:#f3ecdc; --bg2:#ece1c8; --surface:#fffaf0; --surface2:#f6eeda;
+  --ink:#12283c; --cream:#17344d; --soft:#33475c; --muted:#5d7183;
+  --line:rgba(18,80,90,.26); --shadow:0 18px 44px rgba(30,50,70,.20);
+  color:#17344d;
+  background:
+    radial-gradient(900px 560px at 12% -6%,rgba(87,214,201,.30),transparent 62%),
+    radial-gradient(820px 620px at 96% 12%,rgba(120,180,230,.32),transparent 64%),
+    radial-gradient(760px 560px at 88% 58%,rgba(196,140,150,.22),transparent 62%),
+    linear-gradient(180deg,#f7f0dd,#f1e7d2 45%,#e9dfc9);
+}
+html[data-theme="light"] body.report-reading .site-header{
+  background:rgba(250,244,228,.92);border-bottom-color:rgba(184,135,39,.4)}
+html[data-theme="light"] body.report-reading .site-header .brand-fa{color:#17344d}
+html[data-theme="light"] body.report-reading .breadcrumb a{color:#33566e}
+html[data-theme="light"] body.report-reading header.hero{
+  background:radial-gradient(760px 480px at 85% 0%,rgba(87,214,201,.34),transparent 62%),
+  radial-gradient(640px 460px at 6% 108%,rgba(196,123,74,.22),transparent 60%),
+  linear-gradient(180deg,rgba(220,238,240,.65),transparent)}
+html[data-theme="light"] body.report-reading .hero h1{
+  background:linear-gradient(180deg,#17344d 10%,#8a6414 70%,#a63d50 110%);
+  -webkit-background-clip:text;background-clip:text}
+html[data-theme="light"] body.report-reading .hero-tag{color:#0d7a6e}
+html[data-theme="light"] body.report-reading .hero-sub{color:#2c4356}
+html[data-theme="light"] body.report-reading .chip{color:#0d5a52;
+  background:rgba(255,250,240,.8);border-color:rgba(13,122,110,.5)}
+html[data-theme="light"] body.report-reading .hero-meta span{
+  background:rgba(255,250,240,.85);color:#33566e;border-color:rgba(18,80,90,.3)}
+html[data-theme="light"] body.report-reading .hero-meta b{color:#8a6414}
+html[data-theme="light"] body.report-reading .hero-cover figure{
+  background:linear-gradient(165deg,#fffaf0,#f1e7d2)}
+html[data-theme="light"] body.report-reading .hero-cover figcaption{color:#33475c}
+html[data-theme="light"] body.report-reading main.wrap>section,
+html[data-theme="light"] body.report-reading main.wrap>.toc{
+  background:linear-gradient(165deg,rgba(255,252,244,.94),rgba(246,238,218,.96))}
+html[data-theme="light"] body.report-reading .scene,
+html[data-theme="light"] body.report-reading article,
+html[data-theme="light"] body.report-reading .card,
+html[data-theme="light"] body.report-reading .num{
+  background:linear-gradient(165deg,#fffdf6,#f6eeda)}
+html[data-theme="light"] body.report-reading .scene:nth-of-type(even){
+  background:linear-gradient(165deg,#f9ecec,#f6eeda)}
+html[data-theme="light"] body.report-reading section h3{color:#0d7a6e}
+html[data-theme="light"] body.report-reading .lead{color:#223c52!important}
+html[data-theme="light"] body.report-reading .toc li a{
+  background:linear-gradient(180deg,#fffdf6,#f3ead6);color:#223c52}
+html[data-theme="light"] body.report-reading .toc .n{color:#0d7a6e}
+html[data-theme="light"] body.report-reading .note{
+  background:linear-gradient(165deg,rgba(214,242,238,.8),rgba(255,250,240,.95))}
+html[data-theme="light"] body.report-reading figcaption{color:#43586c}
+html[data-theme="light"] body.report-reading .credit{color:#0d7a6e}
+html[data-theme="light"] body.report-reading table{background:#fffdf6}
+html[data-theme="light"] body.report-reading td{color:#33475c}
+html[data-theme="light"] body.report-reading td:first-child{color:#17344d}
+html[data-theme="light"] body.report-reading .sources li{
+  background:linear-gradient(165deg,#fffdf6,#f3ead6)}
+html[data-theme="light"] body.report-reading .sources a{color:#0d7a6e}
+html[data-theme="light"] body.report-reading .q,
+html[data-theme="light"] body.report-reading .quiz .q{
+  background:linear-gradient(165deg,#f9ecec,#f6eeda)}
+html[data-theme="light"] body.report-reading a{color:#0d7a6e}
+html[data-theme="light"] .reading-bar{background:rgba(10,30,46,.94)}
+html[data-theme="light"] .resume-banner{background:rgba(10,30,46,.97)}
 
-/* Mobile nav: the shell's later .main-nav{display:flex} rule overrides
-   its own <=1024px hide rule, so the full nav overflowed the phone
-   header and was unreadable (QA 2026-12-13). Reading pages restore
-   the intended behaviour: drawer menu only. */
+/* Mobile nav drawer only (shell override fix) */
 @media (max-width:1024px){
   body.report-reading .site-header .main-nav{display:none!important}
   body.report-reading .site-header .menu-btn{display:inline-flex}
   body.report-reading .site-header .nav-actions{margin-inline-start:auto}
 }
 
-/* Mobile: one column, large targets, natural scroll */
+/* ================= MOBILE FIRST ================= */
 @media (max-width:760px){
-  /* Header stays one clean row on phones: seal + brand + actions */
   body.report-reading .brand-logo{width:40px!important;height:40px!important}
   body.report-reading .site-header .brand{gap:8px}
   body.report-reading .site-header .brand-fa{font-size:.98rem}
   body.report-reading .breadcrumb{padding:10px 14px 0}
+  /* Hero: index image FIRST and large, then title block */
+  body.report-reading .hero-grid{display:flex;flex-direction:column;
+    padding:26px 16px 30px;gap:22px;align-items:stretch}
+  body.report-reading .hero-cover{order:-1}
+  body.report-reading .hero-cover img{max-height:48vh}
+  body.report-reading .hero h1{font-size:clamp(2.6rem,13vw,3.6rem)}
   body.report-reading main.wrap{padding-inline:12px}
-  body.report-reading .wrap>section,body.report-reading .wrap>.toc{
-    padding:26px 20px;margin:22px 0}
+  body.report-reading main.wrap>section,body.report-reading main.wrap>.toc{
+    padding:26px 20px;margin:22px 0;border-radius:18px}
+  body.report-reading .scene,body.report-reading article{padding:22px 18px}
+  body.report-reading .nums{grid-template-columns:1fr 1fr}
   body.report-reading .reading,body.report-reading section p,
-  body.report-reading section li{font-size:1.05rem;line-height:2.05}
+  body.report-reading section li{line-height:2.08}
   body.report-reading .toc-toggle{display:block}
   body.report-reading .toc.toc-collapsed ol{display:none}
-  body.report-reading .grid2{grid-template-columns:1fr!important}
-  body.report-reading .hero-grid{grid-template-columns:1fr;padding:42px 20px 36px;gap:26px}
-  .reading-bar button{flex:1;min-width:0}
-  .resume-banner{flex-wrap:wrap}
+  body.report-reading .grid2,body.report-reading .realpair{
+    grid-template-columns:1fr!important}
+  .reading-bar{gap:4px;padding:5px}
+  .reading-bar button{flex:1;min-width:0;height:38px;font-size:.8rem;
+    padding-inline:.4em}
+  .reading-bar .bar-font{flex:0 0 42px}
+  .resume-banner{flex-wrap:wrap;bottom:70px}
+  .chapter-nav{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
 }
+
+/* v2 QA fixes: CTA text contrast, caption ground, light breadcrumb */
+body.report-reading .hero-cta .btn{color:#241806}
+body.report-reading .hero-cta .btn.ghost{color:#bff0e8}
+body.report-reading figcaption{background:transparent}
+body.report-reading .credit{background:transparent}
+html[data-theme="light"] body.report-reading .breadcrumb [aria-current="page"]{color:#8a6414}
+html[data-theme="light"] body.report-reading .hero-cta .btn.ghost{color:#0d5a52;
+  background:linear-gradient(180deg,#fffdf6,#eef6f2)}
+html[data-theme="light"] body.report-reading .site-header .icon-btn,
+html[data-theme="light"] body.report-reading .site-header .lang-toggle{
+  background:rgba(255,250,240,.9);color:#17344d;border-color:rgba(18,80,90,.35)}
+body.report-reading .hero-cta .btn.ghost{color:#bff0e8!important}
+body.report-reading .hero-cta .btn:not(.ghost){color:#241806!important}
+
+/* ---- Neutralise the legacy old-book parchment theme (inline,
+   !important) inside the reading system: body is a visual
+   documentary on the reference identity, not parchment leaves. */
+body.report-reading .wrap>section,body.report-reading .wrap>.toc{
+  color:var(--cream)}
+body.report-reading .wrap>section p,body.report-reading .wrap>section li,
+body.report-reading .wrap>.toc li,body.report-reading .wrap>section td{
+  color:var(--soft)!important}
+body.report-reading .wrap>section .lead{color:#eef3e9!important}
+body.report-reading .wrap>section strong,body.report-reading .wrap>section b{
+  color:var(--cream)!important}
+body.report-reading .wrap>section em{color:#a8e6dc!important}
+body.report-reading .wrap>section h2,body.report-reading .wrap>.toc h2{
+  color:var(--ink)!important}
+body.report-reading .wrap>section h3{color:#a8e6dc!important}
+body.report-reading .wrap>section a,body.report-reading .wrap>.toc a{
+  color:var(--rr-turquoise-bright)!important;text-decoration:none}
+body.report-reading .wrap>section a:hover{color:#fff!important}
+body.report-reading .sec-num{color:#06222b!important;
+  background:linear-gradient(100deg,var(--rr-turquoise-bright),var(--bright))!important;
+  border:0;border-radius:8px;padding:2px 12px}
+body.report-reading .sec-num::after{display:none}
+body.report-reading .wrap figure img{background:#04101c;padding:0;
+  border:1px solid rgba(217,164,65,.35);border-radius:14px}
+body.report-reading figcaption{color:#cfe0e2!important;font-style:normal;
+  text-align:start}
+body.report-reading .credit{color:var(--rr-turquoise-bright)!important;
+  font-style:normal;text-align:start;background:transparent;border:0;
+  padding:0;margin-top:2px}
+body.report-reading .hero figcaption{color:#d9e6ea!important;
+  background:transparent;border:0;padding:10px 6px 2px}
+body.report-reading .wrap .card,body.report-reading .wrap .scene,
+body.report-reading .wrap .note,body.report-reading .wrap .quiz .q{
+  color:var(--cream)}
+body.report-reading .wrap .scene .onscreen{color:var(--cream)!important}
+body.report-reading .wrap .scene .voice{color:#bcd6dc!important}
+body.report-reading .wrap code{background:rgba(87,214,201,.14);
+  color:#a8e6dc!important}
+body.report-reading .wrap mark{background:rgba(240,201,106,.35);
+  color:var(--cream)!important}
+html[data-theme="light"] body.report-reading .wrap>section p,
+html[data-theme="light"] body.report-reading .wrap>section li,
+html[data-theme="light"] body.report-reading .wrap>.toc li,
+html[data-theme="light"] body.report-reading .wrap>section td{
+  color:#33475c!important}
+html[data-theme="light"] body.report-reading .wrap>section .lead{
+  color:#223c52!important}
+html[data-theme="light"] body.report-reading .wrap>section strong,
+html[data-theme="light"] body.report-reading .wrap>section b{
+  color:#17344d!important}
+html[data-theme="light"] body.report-reading .wrap>section h2,
+html[data-theme="light"] body.report-reading .wrap>.toc h2{
+  color:#12283c!important}
+html[data-theme="light"] body.report-reading .wrap>section h3{
+  color:#0d7a6e!important}
+html[data-theme="light"] body.report-reading .wrap>section a,
+html[data-theme="light"] body.report-reading .wrap>.toc a{
+  color:#0d7a6e!important}
+html[data-theme="light"] body.report-reading figcaption{color:#43586c!important}
+html[data-theme="light"] body.report-reading .credit{color:#0d7a6e!important}
+html[data-theme="light"] body.report-reading .hero figcaption{color:#33475c!important}
+
+/* Legacy parchment variables/backgrounds reset (dark) */
+body.report-reading .wrap>section,body.report-reading .wrap>.toc{
+  --surface:#0d2033;--surface2:#12304a;--cream:#f4ead5;--ink:#fdf6e3;
+  --soft:#d9e6ea;--muted:#9fb6c0;--line:rgba(120,190,190,.26);
+  --shadow:0 22px 54px rgba(0,0,0,.55);
+  background:linear-gradient(165deg,rgba(17,48,72,.88),rgba(7,19,31,.96))!important;
+  border:1px solid rgba(150,190,190,.26)!important;border-radius:22px!important}
+body.report-reading .wrap .card,body.report-reading .wrap .scene,
+body.report-reading .wrap .note,body.report-reading .wrap .quiz .q{
+  background:linear-gradient(165deg,rgba(22,58,84,.80),rgba(9,24,38,.94))!important;
+  border:1px solid rgba(150,190,190,.26)!important;border-radius:16px!important;
+  color:var(--cream)!important}
+body.report-reading .wrap .scene:nth-of-type(even){
+  background:linear-gradient(165deg,rgba(74,34,48,.55),rgba(10,24,38,.94))!important}
+body.report-reading .onscreen{background:rgba(122,34,51,.30)!important;
+  border:1px solid rgba(196,123,74,.5)!important;color:var(--cream)!important}
+body.report-reading .onscreen span{color:#f0c96a!important}
+body.report-reading .voice{color:#bcd6dc!important;
+  border-inline-start:4px solid var(--rr-turquoise)}
+body.report-reading .meta,body.report-reading .dur{color:var(--bright)!important}
+body.report-reading .when{background:linear-gradient(100deg,#0d7a6e,#14505a);
+  color:#eafffa!important}
+body.report-reading .tl{border-inline-start:0}
+body.report-reading .tblwrap{background:rgba(8,24,38,.85)!important;
+  border:1px solid rgba(120,190,190,.30)!important}
+body.report-reading .tblwrap th,body.report-reading table th{
+  background:linear-gradient(180deg,#14505a,#0d3a44)!important;color:#d8fff6!important}
+body.report-reading .tblwrap td,body.report-reading table td{
+  color:var(--soft)!important;background:transparent!important;
+  border-top:1px solid rgba(120,190,190,.18)}
+body.report-reading .tblwrap tr:nth-child(even) td,
+body.report-reading table tr:nth-child(even) td{
+  background:rgba(47,179,166,.07)!important}
+body.report-reading .nums>div{background:linear-gradient(165deg,
+  rgba(20,56,80,.9),rgba(8,22,36,.96))!important;
+  border:1px solid rgba(120,190,190,.30)!important}
+body.report-reading .nums .v{color:var(--bright)!important}
+body.report-reading .nums .l{color:#c4d8de!important}
+body.report-reading .pull{background:radial-gradient(560px 240px at 50% 50%,
+  rgba(122,34,51,.30),transparent 70%)!important;border-inline-start:0;
+  color:var(--cream)!important}
+body.report-reading .quiz .qt{color:var(--cream)!important}
+body.report-reading .divider{background:none}
+html[data-theme="light"] body.report-reading .wrap>section,
+html[data-theme="light"] body.report-reading .wrap>.toc{
+  --surface:#fffaf0;--surface2:#f6eeda;--cream:#17344d;--ink:#12283c;
+  --soft:#33475c;--muted:#5d7183;--line:rgba(18,80,90,.26);
+  background:linear-gradient(165deg,rgba(255,252,244,.96),rgba(246,238,218,.97))!important}
+html[data-theme="light"] body.report-reading .wrap .card,
+html[data-theme="light"] body.report-reading .wrap .scene,
+html[data-theme="light"] body.report-reading .wrap .note,
+html[data-theme="light"] body.report-reading .wrap .quiz .q{
+  background:linear-gradient(165deg,#fffdf6,#f6eeda)!important;
+  color:#17344d!important}
+html[data-theme="light"] body.report-reading .onscreen{
+  background:rgba(249,236,236,.95)!important;color:#46320f!important}
+html[data-theme="light"] body.report-reading .tblwrap{background:#fffdf6!important}
+html[data-theme="light"] body.report-reading .tblwrap td,
+html[data-theme="light"] body.report-reading table td{color:#33475c!important}
+html[data-theme="light"] body.report-reading .nums>div{
+  background:linear-gradient(165deg,#fffdf6,#f3ead6)!important}
+html[data-theme="light"] body.report-reading .nums .l{color:#43586c!important}
+html[data-theme="light"] body.report-reading .quiz .qt{color:#17344d!important}
+body.report-reading .hero-cover img{aspect-ratio:auto;background:transparent}
+body.report-reading figure img{background:transparent}

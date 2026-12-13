@@ -1,4 +1,4 @@
-/* یه روز در گذشته — Shared report reading system v1
+/* یه روز در گذشته — Shared report reading system v2
    Continuous scroll, collapsible TOC, resume position, theme toggle.
    No content is created or removed; this only enhances the page. */
 (function () {
@@ -43,8 +43,10 @@
   var bar = document.createElement('div');
   bar.className = 'reading-bar';
   bar.innerHTML =
-    '<button type="button" data-reading-toc>فهرست مطالب</button>' +
-    '<button type="button" data-reading-top>بازگشت به بالا</button>' +
+    '<button type="button" data-reading-toc>فهرست</button>' +
+    '<button type="button" data-reading-top aria-label="بازگشت به بالا">↑ بالا</button>' +
+    '<button type="button" class="bar-font" data-font-dec aria-label="کوچک‌تر کردن متن">A−</button>' +
+    '<button type="button" class="bar-font" data-font-inc aria-label="بزرگ‌تر کردن متن">A＋</button>' +
     '<button type="button" data-reading-theme></button>';
   document.body.appendChild(bar);
   bar.querySelector('[data-reading-toc]').addEventListener('click', function () {
@@ -118,8 +120,60 @@
   }
 
   /* ---- Lazy images below the fold (attributes only) ---- */
+  var heroImg = document.querySelector('.hero-cover img');
+  if (heroImg) { heroImg.loading = 'eager'; heroImg.fetchPriority = 'high'; }
   document.querySelectorAll('img:not([loading])').forEach(function (img, i) {
     if (i > 1) { img.loading = 'lazy'; img.decoding = 'async'; }
+  });
+
+
+  /* ---- Font size control (persisted) ---- */
+  var scale = 1;
+  try { scale = parseFloat(localStorage.getItem('yekrooz-font-scale')) || 1; } catch (e) {}
+  scale = Math.min(1.3, Math.max(0.85, scale));
+  function paintScale() {
+    document.body.style.setProperty('--rr-scale', String(scale));
+    try { localStorage.setItem('yekrooz-font-scale', String(scale)); } catch (e) {}
+  }
+  bar.querySelector('[data-font-inc]').addEventListener('click', function () {
+    scale = Math.min(1.3, Math.round((scale + 0.07) * 100) / 100); paintScale();
+  });
+  bar.querySelector('[data-font-dec]').addEventListener('click', function () {
+    scale = Math.max(0.85, Math.round((scale - 0.07) * 100) / 100); paintScale();
+  });
+  paintScale();
+
+  /* ---- Reading-time chip in the hero meta (derived, ~160 wpm) ---- */
+  var meta = document.querySelector('.hero-meta');
+  var main = document.querySelector('main');
+  if (meta && main && !meta.querySelector('[data-reading-time]')) {
+    var words = (main.innerText || '').trim().split(/\s+/).length;
+    var mins = Math.max(1, Math.round(words / 160));
+    var chip = document.createElement('span');
+    chip.setAttribute('data-reading-time', '');
+    chip.innerHTML = 'زمان مطالعه: <b>حدود ' + fa(mins) + ' دقیقه</b>';
+    meta.appendChild(chip);
+  }
+
+  /* ---- Chapter prev/next navigation between sections ---- */
+  var sections = Array.prototype.slice.call(
+    document.querySelectorAll('main section[id]'));
+  sections.forEach(function (sec, i) {
+    if (i === sections.length - 1) return;
+    var nav = document.createElement('nav');
+    nav.className = 'chapter-nav';
+    nav.setAttribute('aria-label', 'ناوبری میان فصل‌ها');
+    var prev = sections[i - 1], next = sections[i + 1];
+    function titleOf(el) {
+      var h = el.querySelector('h2');
+      return h ? h.textContent.trim() : '';
+    }
+    nav.innerHTML =
+      (prev ? '<a class="prev" href="#' + prev.id + '">‹ فصل قبل: ' +
+        titleOf(prev) + '</a>' : '<span></span>') +
+      (next ? '<a class="next" href="#' + next.id + '">فصل بعد: ' +
+        titleOf(next) + ' ›</a>' : '');
+    sec.appendChild(nav);
   });
 
   /* Keep the Persian-digit helper available for future shared widgets. */
