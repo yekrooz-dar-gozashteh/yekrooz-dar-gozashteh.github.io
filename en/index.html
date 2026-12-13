@@ -20,7 +20,7 @@
 <link rel="icon" href="../images/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;700;800;900&amp;family=Vazirmatn:wght@400;500;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;700;800;900&amp;family=Vazirmatn:wght@400;500;700&amp;family=Cinzel:wght@500;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/museum.css">
 <link rel="preload" as="image" href="../images/hero-museum.jpg" fetchpriority="high">
 <link rel="alternate" hreflang="fa" href="https://yekrooz-dar-gozashteh.github.io/">
@@ -135,7 +135,7 @@
       <img class="brand-logo" src="../images/logo-watermark.png" alt="" width="52" height="52">
       <span class="brand-text"><span class="brand-fa">A Day in the Past</span><small class="brand-en" lang="fa">یه روز در گذشته</small></span>
     </a>
-    <nav class="main-nav" aria-label="Main navigation"><ul class="nav-links"><li><a class="nav-link is-active" aria-current="page" href="../en/" data-nav-home>Home</a></li><li><a class="nav-link" href="../eras/">Eras</a></li><li><a class="nav-link" href="../archive/">Archive</a></li><li><a class="nav-link" href="../timeline/">Timeline</a></li><li><a class="nav-link" href="../gallery/">Gallery</a></li><li><a class="nav-link" href="../sources/">Sources</a></li><li><a class="nav-link" href="../about/">About</a></li></ul></nav>
+    <nav class="main-nav" aria-label="Main navigation"><a class="nav-link is-active" aria-current="page" href="../en/" data-nav-home><span class="nav-fa">Home</span><span class="nav-en" lang="fa">خانه</span></a><a class="nav-link" href="../eras/"><span class="nav-fa">Periods</span><span class="nav-en" lang="fa">دوره‌ها</span></a><a class="nav-link" href="../sources/"><span class="nav-fa">Library</span><span class="nav-en" lang="fa">کتابخانه</span></a><a class="nav-link" href="../about/"><span class="nav-fa">About</span><span class="nav-en" lang="fa">درباره ما</span></a><a class="nav-link" href="../about/#contact"><span class="nav-fa">Contact</span><span class="nav-en" lang="fa">تماس با ما</span></a><ul class="nav-links"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul></nav>
     <div class="nav-actions">
       <button class="nav-search icon-btn" type="button" data-search-open aria-label="Search the museum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></button>
       <a class="lang-toggle nav-lang" href="../" lang="fa" hreflang="fa" aria-label="نسخه‌ی فارسی">فارسی</a>
@@ -152,7 +152,12 @@
     </a>
     <button class="icon-btn" type="button" data-drawer-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <nav class="drawer-nav" aria-label="Mobile menu"><a class="nav-link" href="../en/" data-nav-home aria-current="page">Home</a><a class="nav-link" href="../eras/">Eras</a><a class="nav-link" href="../archive/">Archive</a><a class="nav-link" href="../timeline/">Timeline</a><a class="nav-link" href="../gallery/">Gallery</a><a class="nav-link" href="../sources/">Sources</a><a class="nav-link" href="../about/">About</a></nav>
+  <nav class="drawer-nav" aria-label="Mobile menu"><a class="nav-link is-active" aria-current="page" href="../en/" data-nav-home><span class="nav-fa">Home</span><span class="nav-en" lang="fa">خانه</span></a>
+<a class="nav-link" href="../eras/"><span class="nav-fa">Periods</span><span class="nav-en" lang="fa">دوره‌ها</span></a>
+<a class="nav-link" href="../sources/"><span class="nav-fa">Library</span><span class="nav-en" lang="fa">کتابخانه</span></a>
+<a class="nav-link" href="../about/"><span class="nav-fa">About</span><span class="nav-en" lang="fa">درباره ما</span></a>
+<a class="nav-link" href="../about/#contact"><span class="nav-fa">Contact</span><span class="nav-en" lang="fa">تماس با ما</span></a>
+</nav>
   <div class="drawer-foot">
     <button class="nav-search icon-btn" type="button" data-search-open aria-label="Search the museum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></button>
     <a class="lang-toggle nav-lang" href="../" lang="fa" hreflang="fa">فارسی</a>
@@ -164,17 +169,84 @@
 <section class="page-hero hero">
   <div class="hero-media"><img src="../images/hero-museum.jpg" alt="The hall of the A Day in the Past museum" fetchpriority="high"></div>
   <div class="hero-content">
-    <p class="hero-plaque">Digital Museum</p>
-    <p class="hero-eyebrow hero-kicker">Every day, a window into the past</p>
-    <h1 class="hero-title">A Day in the Past</h1>
-    <p class="hero-eyebrow" lang="fa" dir="rtl">یه روز در گذشته</p>
-    <p class="hero-subtitle hero-lead">A documented narration of humanity's long journey of civilisation, from the earliest days of humankind to today's world.</p>
+    <p class="hero-plaque hero-eyebrow hero-kicker">Every day, a window into the past</p>
+    <h1 class="hero-title hero-en">A Day in the Past</h1>
+    <p class="hero-fa" lang="fa" dir="rtl">یه روز در گذشته</p>
+    <p class="hero-ornament" aria-hidden="true"><span class="hero-ornament-line"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21h16M6 21v-3h12v3M8 18v-8M12 18v-8M16 18v-8M5 10h14M12 3 4 8h16z"/></svg><span class="hero-ornament-line"></span></p>
+    <p class="hero-slogan">A Journey Through the History of Humanity</p>
+    <p class="hero-slogan-en" lang="fa" dir="rtl">سفری شگفت‌انگیز به دل تاریخ بشر</p>
     <p class="hero-actions">
-      <a class="btn btn-primary" href="../archive/">Enter the Museum</a>
-      <a class="btn btn-ghost" href="../timeline/">Explore the Timeline</a>
+      <a class="btn btn-primary btn--primary btn--pill" href="#reports">Start the Journey <span aria-hidden="true">▶</span></a>
     </p>
     <p class="card-date">The museum's episode reports are written in Persian; this page is the English entrance.</p>
+    <a class="hero-scroll-cue" href="#era-band" aria-label="Go to the eras band"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a>
   </div>
+</section>
+<nav class="era-band" id="era-band" aria-label="Eras of history"><div class="wrap">
+<div class="section-head reveal">
+  <p class="section-eyebrow">The Eras</p>
+  <h2 class="section-title">A Journey Through Eight Eras</h2>
+  <p class="section-lead">The first three eras are open, with their reports ready in the museum; the later eras are coming soon.</p>
+</div>
+<div class="era-arrows">
+<button class="era-arrow" type="button" data-era-scroll="-1" aria-label="Previous eras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+<button class="era-arrow" type="button" data-era-scroll="1" aria-label="Next eras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+</div>
+<div class="era-strip">
+<a class="era-node era-paleolithic is-active" style="--accent:#d99a3d" data-era="paleolithic" href="../eras/paleolithic/"><img src="../images/era-paleo.png" alt="Paleolithic era icon" loading="lazy" width="64" height="64"><span class="era-node-name">Paleolithic</span><span class="era-node-fa" lang="fa" dir="rtl">پارینه‌سنگی</span><span class="era-node-range">3.3 million to 11,700 years ago</span><span class="chip badge">Open</span></a>
+<a class="era-node era-neolithic" style="--accent:#7fae5a" data-era="neolithic" href="../eras/neolithic/"><img src="../images/era-neo.png" alt="Neolithic era icon" loading="lazy" width="64" height="64"><span class="era-node-name">Neolithic</span><span class="era-node-fa" lang="fa" dir="rtl">نوسنگی</span><span class="era-node-range">14,000 years ago to 3400 BCE</span><span class="chip badge">Open</span></a>
+<a class="era-node era-bronze" style="--accent:#3fa7a0" data-era="bronze" href="../eras/bronze/"><img src="../images/era-bronze.png" alt="Bronze Age era icon" loading="lazy" width="64" height="64"><span class="era-node-name">Bronze Age</span><span class="era-node-fa" lang="fa" dir="rtl">عصر برنز</span><span class="era-node-range">4000 to 1400 BCE</span><span class="chip badge">Open</span></a>
+<span class="era-node era-ancient is-soon" style="--accent:#b07cc6" data-era="ancient" aria-label="Ancient Era — Coming soon"><img src="../images/era-ancient.png" alt="Ancient Era era icon" loading="lazy" width="64" height="64"><span class="era-node-name">Ancient Era</span><span class="era-node-fa" lang="fa" dir="rtl">دوره‌های باستانی</span><span class="era-node-range">1200 to 500 BCE</span><span class="chip badge badge-soon">Coming soon</span></span>
+<span class="era-node era-classical is-soon" style="--accent:#6f9fd8" data-era="classical" aria-label="Classical Age — Coming soon"><img src="../images/era-classic.png" alt="Classical Age era icon" loading="lazy" width="64" height="64"><span class="era-node-name">Classical Age</span><span class="era-node-fa" lang="fa" dir="rtl">دوران کلاسیک</span><span class="era-node-range">500 BCE to 476 CE</span><span class="chip badge badge-soon">Coming soon</span></span>
+<span class="era-node era-medieval is-soon" style="--accent:#c65d4e" data-era="medieval" aria-label="Middle Ages — Coming soon"><img src="../images/era-medieval.png" alt="Middle Ages era icon" loading="lazy" width="64" height="64"><span class="era-node-name">Middle Ages</span><span class="era-node-fa" lang="fa" dir="rtl">دوران میانه</span><span class="era-node-range">476 to 1492 CE</span><span class="chip badge badge-soon">Coming soon</span></span>
+<span class="era-node era-modern is-soon" style="--accent:#d8c26f" data-era="modern" aria-label="Modern Age — Coming soon"><img src="../images/era-modern.png" alt="Modern Age era icon" loading="lazy" width="64" height="64"><span class="era-node-name">Modern Age</span><span class="era-node-fa" lang="fa" dir="rtl">دوران جدید</span><span class="era-node-range">1492 to 1945 CE</span><span class="chip badge badge-soon">Coming soon</span></span>
+<span class="era-node era-contemporary is-soon" style="--accent:#8fd0c5" data-era="contemporary" aria-label="Contemporary Era — Coming soon"><img src="../images/era-contemp.png" alt="Contemporary Era era icon" loading="lazy" width="64" height="64"><span class="era-node-name">Contemporary Era</span><span class="era-node-fa" lang="fa" dir="rtl">دنیای معاصر</span><span class="era-node-range">1945 to today</span><span class="chip badge badge-soon">Coming soon</span></span>
+</div>
+<div class="era-detail" aria-live="polite"><p><strong>Paleolithic</strong> <span lang="fa" dir="rtl">پارینه‌سنگی</span> · 3.3 million to 11,700 years ago · Open · 10 reports ready. <a class="card-link" href="../eras/paleolithic/">Enter the era hall (in Persian)</a></p></div>
+</div></nav>
+<section class="section feature-trio-section" id="features">
+<div class="wrap">
+<div class="feature-trio">
+<article class="feature-card feature-card--lead reveal">
+  <a class="feature-media" href="../hatshepsut/"><img src="../images/feat-egypt.jpg" alt="The pyramids of ancient Egypt — image for the Persian report on Hatshepsut" loading="lazy"></a>
+  <div class="feature-body">
+    <p class="feature-kicker">Latest Stories <span lang="fa" dir="rtl">آخرین روایت‌ها</span></p>
+    <h2 class="feature-title">Ancient Civilizations</h2>
+    <p class="feature-text">From ancient Egypt to the great empires</p>
+    <p class="feature-meta">Latest report (in Persian): <span lang="fa" dir="rtl">هتشپسوت</span> — Season 3 · Episode 15 · 1479–1458 BCE</p>
+    <a class="btn btn-primary btn--primary btn--pill" href="../hatshepsut/">Read more <span aria-hidden="true">›</span></a>
+  </div>
+</article>
+<article class="feature-card reveal">
+  <a class="feature-media" href="../sources/"><img src="../images/feat-library.jpg" alt="The History Library of the A Day in the Past museum" loading="lazy"></a>
+  <div class="feature-body">
+    <p class="feature-kicker" lang="fa" dir="rtl">کتابخانه تاریخی</p>
+    <h2 class="feature-title">History Library</h2>
+    <p class="feature-text">Valuable sources, articles and images</p>
+    <a class="btn btn-ghost btn--ghost btn--pill" href="../sources/">Enter the Library</a>
+  </div>
+</article>
+<article class="feature-card feature-card--timeline reveal">
+  <a class="feature-media" href="../timeline/"><img src="../images/hero-museum.jpg" alt="A lamassu in the hall of the A Day in the Past museum" loading="lazy"></a>
+  <span class="feature-timeline-line" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <div class="feature-body">
+    <p class="feature-kicker" lang="fa" dir="rtl">خط زمانی تعاملی</p>
+    <h2 class="feature-title">Interactive Timeline</h2>
+    <p class="feature-text">A journey through time, step by step</p>
+    <a class="btn btn-ghost btn--ghost btn--pill" href="../timeline/">View Timeline</a>
+  </div>
+</article>
+</div>
+</div>
+</section>
+<section class="advantage-strip" aria-label="Museum features">
+<div class="wrap advantage-inner">
+<div class="advantage-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg><p><strong>Based on Reliable Sources</strong><span lang="fa" dir="rtl">دانش معتبر تاریخی</span></p></div>
+<div class="advantage-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><p><strong>Bilingual Content</strong><span lang="fa" dir="rtl">دسترسی دو زبانه</span></p></div>
+<div class="advantage-item advantage-item--brand"><span class="advantage-diamond" aria-hidden="true">◆</span><p><strong>A Day in the Past</strong><span lang="fa" dir="rtl">یه روز در گذشته</span></p><span class="advantage-diamond" aria-hidden="true">◆</span></div>
+<div class="advantage-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21h18M5 21v-2h14v2M7 19v-8M12 19v-8M17 19v-8M4 11h16M12 3 3 8h18z"/></svg><p><strong>Rich Content</strong><span lang="fa" dir="rtl">محتوای غنی و جامع</span></p></div>
+<div class="advantage-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.5 15.3c1.7.7 2.7 2.2 3 4.7"/></svg><p><strong>Join Our Journey</strong><span lang="fa" dir="rtl">با ما همراه باشید</span></p></div>
+</div>
 </section>
 <section class="section" id="about">
 <div class="wrap">
@@ -187,23 +259,7 @@
 <p><a class="card-link" href="../about/">About the museum (in Persian)</a></p>
 </div>
 </section>
-<nav class="era-band" aria-label="Eras of history"><div class="wrap">
-<div class="section-head reveal">
-  <p class="section-eyebrow">The Eras</p>
-  <h2 class="section-title">A Journey Through Eight Eras</h2>
-  <p class="section-lead">The first three eras are open, with their reports ready in the museum; the later eras are coming soon.</p>
-</div>
-<div class="era-strip">
-<a class="era-node era-paleolithic" style="--accent:#d99a3d" data-era="paleolithic" href="../eras/paleolithic/"><img src="../images/era-paleo.png" alt="Paleolithic era icon" loading="lazy" width="64" height="64"><span class="era-node-name">Paleolithic</span><span class="era-node-range">3.3 million to 11,700 years ago</span><span class="chip badge">Open</span></a>
-<a class="era-node era-neolithic" style="--accent:#7fae5a" data-era="neolithic" href="../eras/neolithic/"><img src="../images/era-neo.png" alt="Neolithic era icon" loading="lazy" width="64" height="64"><span class="era-node-name">Neolithic</span><span class="era-node-range">14,000 years ago to 3400 BCE</span><span class="chip badge">Open</span></a>
-<a class="era-node era-bronze" style="--accent:#3fa7a0" data-era="bronze" href="../eras/bronze/"><img src="../images/era-bronze.png" alt="Bronze Age era icon" loading="lazy" width="64" height="64"><span class="era-node-name">Bronze Age</span><span class="era-node-range">4000 to 1400 BCE</span><span class="chip badge">Open</span></a>
-<span class="era-node era-ancient is-soon" style="--accent:#b07cc6" data-era="ancient" aria-label="Ancient Era — Coming soon"><img src="../images/era-ancient.png" alt="Ancient Era era icon" loading="lazy" width="64" height="64"><span class="era-node-name">Ancient Era</span><span class="era-node-range">1200 to 500 BCE</span><span class="chip badge badge-soon">Coming soon</span></span>
-<span class="era-node era-classical is-soon" style="--accent:#6f9fd8" data-era="classical" aria-label="Classical Age — Coming soon"><img src="../images/era-classic.png" alt="Classical Age era icon" loading="lazy" width="64" height="64"><span class="era-node-name">Classical Age</span><span class="era-node-range">500 BCE to 476 CE</span><span class="chip badge badge-soon">Coming soon</span></span>
-<span class="era-node era-medieval is-soon" style="--accent:#c65d4e" data-era="medieval" aria-label="Middle Ages — Coming soon"><img src="../images/era-medieval.png" alt="Middle Ages era icon" loading="lazy" width="64" height="64"><span class="era-node-name">Middle Ages</span><span class="era-node-range">476 to 1492 CE</span><span class="chip badge badge-soon">Coming soon</span></span>
-<span class="era-node era-modern is-soon" style="--accent:#d8c26f" data-era="modern" aria-label="Modern Age — Coming soon"><img src="../images/era-modern.png" alt="Modern Age era icon" loading="lazy" width="64" height="64"><span class="era-node-name">Modern Age</span><span class="era-node-range">1492 to 1945 CE</span><span class="chip badge badge-soon">Coming soon</span></span>
-<span class="era-node era-contemporary is-soon" style="--accent:#8fd0c5" data-era="contemporary" aria-label="Contemporary Era — Coming soon"><img src="../images/era-contemp.png" alt="Contemporary Era era icon" loading="lazy" width="64" height="64"><span class="era-node-name">Contemporary Era</span><span class="era-node-range">1945 to today</span><span class="chip badge badge-soon">Coming soon</span></span>
-</div>
-</div></nav>
+
 <section class="section" id="eras">
 <div class="wrap">
 <div class="section-head reveal">
@@ -432,10 +488,10 @@
 <div class="wrap">
 <div class="section-head reveal">
   <p class="section-eyebrow">Visit</p>
-  <h2 class="section-title">Where Will Your Journey Begin?</h2>
+  <h2 class="section-title">History Is Still Unfolding… Every Day, a New Window into the Past</h2>
   <p class="section-lead">Start with the first stone tool, or travel to any era on the timeline.</p>
 </div>
-<p class="hero-actions"><a class="btn btn-primary" href="../archive/">Enter the Museum</a> <a class="btn btn-ghost" href="../timeline/">Explore the Timeline</a></p>
+<p class="hero-actions"><a class="btn btn-primary btn--primary btn--pill" href="../archive/">Continue Exploring</a> <a class="btn btn-ghost btn--ghost btn--pill" href="../timeline/">View Timeline</a></p>
 <p>Follow us on Instagram: <a href="https://www.instagram.com/yekrooz.dar.gozashteh/" target="_blank" rel="noopener noreferrer">@yekrooz.dar.gozashteh</a></p>
 <p><a href="../" lang="fa" hreflang="fa">نسخه‌ی فارسی — Persian version</a></p>
 </div>
