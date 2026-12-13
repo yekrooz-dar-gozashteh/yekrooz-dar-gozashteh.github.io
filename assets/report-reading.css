@@ -2386,3 +2386,24 @@ body.report-reading.rr-topic-wheel main footer p{color:#f5ead8!important}
 html[data-theme="light"] body.report-reading.rr-topic-wheel main footer,
 html[data-theme="light"] body.report-reading.rr-topic-wheel main footer p{color:#2c2013!important}
 body.report-reading.rr-topic-wheel .rr-reel-end-card h2{color:#f7e3c8!important}
+
+/* bronze-ep4 topic: bronze / copper / tin */
+body.report-reading.rr-topic-bronze{
+  --rr-copper:#b87333; --rr-olive:#7d8a96; --rr-burgundy:#8c6a2f;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(184,115,51,.34),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(125,138,150,.24),transparent 65%),
+    radial-gradient(800px 420px at 8% 900px,rgba(140,106,47,.20),transparent 65%),
+    linear-gradient(180deg,#191009 0,var(--rr-char) 340px,#100c08 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-bronze{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(184,115,51,.26),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(125,138,150,.20),transparent 65%),
+    linear-gradient(180deg,#f0e2cc 0,#dfc9a4 340px,#c6a97c 100%);
+}
+body.report-reading.rr-topic-bronze main footer,
+body.report-reading.rr-topic-bronze main footer p{color:#f5ead8!important}
+html[data-theme="light"] body.report-reading.rr-topic-bronze main footer,
+html[data-theme="light"] body.report-reading.rr-topic-bronze main footer p{color:#2c2013!important}
+body.report-reading.rr-topic-bronze .rr-reel-end-card h2{color:#f7e3c8!important}
