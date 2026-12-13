@@ -589,3 +589,18 @@ body.report-reading .sec-num{font-size:.95rem;opacity:1}
 html{height:auto}
 body.report-reading{height:auto;min-height:100svh;overflow:visible;overflow-x:clip}
 body.report-reading .sec-num{color:var(--rr-burgundy);-webkit-text-fill-color:var(--rr-burgundy);background:none}
+
+/* v4 fix 3: reading bar never covers content — hidden over the hero,
+   shown only after scrolling past it, with real reserved bottom space */
+body.report-reading{padding-bottom:104px}
+html{scroll-padding-bottom:120px}
+body.report-reading .reading-bar.bar-hidden{visibility:hidden}
+/* hero is a full-bleed cinematic background: exempt from the global
+   uncropped-image rule that applies to documentary figures */
+body.report-reading .hero-cover img{
+  width:100%!important;height:112%!important;max-height:none!important;
+  aspect-ratio:auto!important;object-fit:cover!important;
+}
+/* the museum shell back-to-top circle duplicates the reading bar and
+   sits over body text; the bar already provides «بالا» */
+body.report-reading .back-to-top{display:none!important}

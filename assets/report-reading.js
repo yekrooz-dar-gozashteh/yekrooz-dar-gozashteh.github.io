@@ -41,7 +41,7 @@
 
   /* ---- Fixed reading bar: back to TOC / back to top ---- */
   var bar = document.createElement('div');
-  bar.className = 'reading-bar';
+  bar.className = 'reading-bar bar-hidden';
   bar.innerHTML =
     '<button type="button" data-reading-toc>فهرست</button>' +
     '<button type="button" data-reading-top aria-label="بازگشت به بالا">↑ بالا</button>' +
@@ -187,8 +187,16 @@
     var pct = max > 0 ? Math.round(Math.min(100, Math.max(0, window.scrollY / max * 100))) : 0;
     if (progressLabel) progressLabel.textContent = fa(pct) + '٪';
     var y = window.scrollY;
-    if (y > 500 && y > lastY + 6) bar.classList.add('bar-hidden');
-    else if (y < lastY - 4 || y < 300) bar.classList.remove('bar-hidden');
+    /* Never over the hero or its start button: the bar stays hidden until
+       the reader has scrolled well past the hero, then only reappears on
+       scroll-up; reserved bottom space keeps the page end clear too. */
+    if (y < 520) bar.classList.add('bar-hidden');
+    else if (y > lastY + 6) bar.classList.add('bar-hidden');
+    else if (y < lastY - 4) {
+      bar.classList.remove('bar-hidden');
+      clearTimeout(bar._idle);
+      bar._idle = setTimeout(function () { bar.classList.add('bar-hidden'); }, 3200);
+    }
     lastY = y;
   }
   window.addEventListener('scroll', paintBar, { passive: true });
