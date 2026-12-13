@@ -676,7 +676,17 @@
       flintImg = img;
       var fig = img.closest('figure');
       var cap = fig ? fig.querySelector('figcaption') : null;
-      flintCap = cap ? cap.textContent.replace(/\s+/g, ' ').trim() : '';
+      if (cap) {
+        /* caption and credit are separate elements with no space between
+           them in the source; join with a clear separator so they never
+           run together («سال پیشعکس واقعی») */
+        var capClone = cap.cloneNode(true);
+        var credit = capClone.querySelector('.credit');
+        var creditText = credit ? credit.textContent.replace(/\s+/g, ' ').trim() : '';
+        if (credit) credit.remove();
+        var capText = capClone.textContent.replace(/\s+/g, ' ').trim();
+        flintCap = creditText ? capText + ' — ' + creditText : capText;
+      }
     }
   });
 

@@ -120,3 +120,19 @@ third for the gold title) as images/hero-cave-fire.svg. Watermark circular
 untouched): 4,246 words, 15 unique images, 2 tables, 15 external links,
 11 main headings. Remaining differences from concept are listed in the PR
 comment; zero difference is NOT claimed. Not merged, not published.
+v9 body fix (Hamed: top excellent, from TOC down broken): whole body
+from TOC to end returned to the dark cinematic family of the concept
+top — dark navy-black TOC and chapter cards, fine gold frame, gold
+headings, readable Vazirmatn body text, dark tables/quiz/sources,
+uncropped documentary figures with separate caption/credit. Root
+cause: old-book !important layer in the report head (Noto Naskh/
+Nastaliq display text, brown ink, cream cards) — neutralised with
+higher-specificity overrides in report-reading.css. Parchment remains
+only as the timeline-band accent; light theme is a warmer dark, never
+a cream wall. Evidence caption/credit separator fixed («سال پیش —
+عکس واقعی», was run together). Mobile category cards are now a full
+2-column grid, nothing cut at the edge. Report HTML untouched;
+metrics unchanged: 4,246 words, 15 unique images, 2 tables, 15
+external links, 11 main headings. Tested 390/430/768/1024/1440: no
+horizontal scroll, no JS page errors, category filtering verified
+(sources shows only sources). Not merged, not published.

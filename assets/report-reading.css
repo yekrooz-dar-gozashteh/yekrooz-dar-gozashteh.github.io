@@ -1234,3 +1234,322 @@ body.report-reading .rr-evidence-fig img{
       linear-gradient(180deg,rgba(3,6,11,.66) 0%,transparent 26%,transparent 62%,rgba(3,6,11,.92) 100%);
   }
 }
+
+/* ================= v9: body in the same dark cinematic family =================
+   Hamed: top of page excellent, but from the TOC down it broke —
+   brown TOC box, cream/parchment wall body, display-looking text.
+   Whole body (TOC, chapters, text, tables, figures, quiz, sources,
+   prev/next) returns to the concept/top family: dark navy-black
+   cards, fine gold frame, gold headings, readable Vazirmatn body.
+   Parchment stays only as the timeline-band accent. Applies in both
+   themes (light theme = slightly warmer dark, never a cream wall). */
+body.report-reading,
+html[data-theme="light"] body.report-reading{
+  background:linear-gradient(180deg,#03060B 0,#07090E 420px,#05070B 100%);
+  color:var(--ink-cream,#F5EDD8);
+}
+html[data-theme="light"] body.report-reading{
+  background:linear-gradient(180deg,#171208 0,#120D07 420px,#0D0906 100%);
+}
+body.report-reading main.wrap,
+body.report-reading nav.toc,
+body.report-reading .rr-cats,
+body.report-reading .report-endnav{
+  font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;
+}
+
+/* TOC: compact dark navy panel, gold frame — same family as cards */
+body.report-reading nav.toc{
+  background:linear-gradient(170deg,#0B1622,#08111A 55%,#05070B);
+  border:1px solid rgba(138,106,69,.75);border-radius:18px;
+  box-shadow:0 22px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,247,215,.07);
+  color:var(--ink-cream,#F5EDD8);
+}
+body.report-reading nav.toc h2{
+  color:#F6C877;-webkit-text-fill-color:#F6C877;border:0;
+  font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;font-weight:900;
+}
+body.report-reading nav.toc h2::after{
+  background:linear-gradient(to left,rgba(138,106,69,.8),transparent);
+}
+body.report-reading nav.toc>p{color:rgba(245,237,216,.78)}
+body.report-reading nav.toc li{border-bottom:1px solid rgba(138,106,69,.25)}
+body.report-reading nav.toc a{color:var(--ink-cream,#F5EDD8);background:none;box-shadow:none}
+body.report-reading nav.toc a:hover{background:rgba(231,154,66,.1)}
+body.report-reading nav.toc a[aria-current="true"]{
+  background:linear-gradient(to left,rgba(231,154,66,.2),rgba(231,154,66,.06));
+  border-color:rgba(231,154,66,.55);color:var(--gold-100,#FFF7D7);
+}
+body.report-reading nav.toc .n{color:var(--gold-500,#E79A42)}
+body.report-reading .toc-toggle{
+  color:#F6C877;background:rgba(231,154,66,.08);
+  border:1px solid rgba(138,106,69,.7);border-radius:12px;
+  font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;
+}
+
+/* chapter bar + dark body card */
+body.report-reading .rr-secbar{
+  background:linear-gradient(170deg,#0D1826,#08111A 60%,#05070B);
+  border:1px solid rgba(138,106,69,.8);
+  box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,247,215,.08);
+}
+body.report-reading .rr-secbar h2{
+  color:#F6C877;-webkit-text-fill-color:#F6C877;
+  font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;font-weight:900;
+}
+body.report-reading .rr-secbar .sec-num{
+  color:var(--gold-500,#E79A42);-webkit-text-fill-color:var(--gold-500,#E79A42);
+}
+body.report-reading .rr-secbar-ico{color:var(--gold-500,#E79A42)}
+body.report-reading .rr-secbody{
+  background:
+    radial-gradient(900px 320px at 85% -80px,rgba(231,154,66,.09),transparent 60%),
+    linear-gradient(175deg,#0B1420 0%,#08111A 45%,#060B12 100%);
+  border:1px solid rgba(138,106,69,.65);border-radius:18px;
+  box-shadow:0 24px 54px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,247,215,.06);
+  color:var(--ink-cream,#F5EDD8);
+}
+body.report-reading main section h3{
+  color:#F6C877;-webkit-text-fill-color:#F6C877;
+  font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;font-weight:900;
+}
+body.report-reading main p,
+body.report-reading main li,
+body.report-reading main td{
+  color:rgba(245,237,216,.93);
+  font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;
+}
+body.report-reading .lead{color:var(--ink-cream,#F5EDD8)}
+body.report-reading main strong{color:var(--gold-100,#FFF7D7)}
+body.report-reading main a{color:var(--gold-500,#E79A42)}
+body.report-reading main a:hover{color:#F6C877}
+
+/* scenes, notes, cards inside the dark body */
+body.report-reading .scene{
+  border-top:1px solid rgba(138,106,69,.4)!important;
+}
+body.report-reading .scene .meta{color:var(--gold-500,#E79A42)}
+body.report-reading .onscreen{
+  background:rgba(231,154,66,.07);border-inline-start:3px solid var(--gold-500,#E79A42);
+  color:rgba(245,237,216,.92);
+}
+body.report-reading .onscreen span{color:#F6C877}
+body.report-reading .voice{
+  color:rgba(245,237,216,.75);border-inline-start:3px solid rgba(138,106,69,.8);
+}
+body.report-reading .note,body.report-reading .card{
+  background:linear-gradient(170deg,rgba(16,24,36,.85),rgba(7,12,16,.9));
+  border:1px solid rgba(138,106,69,.5);color:var(--ink-cream,#F5EDD8);
+  box-shadow:inset 0 1px 0 rgba(255,247,215,.05);
+}
+body.report-reading .note{border-inline-start:4px solid var(--gold-500,#E79A42)}
+body.report-reading .pull{color:var(--gold-100,#FFF7D7)}
+body.report-reading .tag.warn{
+  background:rgba(184,115,71,.16);color:#EFC39A;border:1px solid rgba(231,154,66,.5);
+}
+body.report-reading .dur{color:var(--gold-500,#E79A42)}
+body.report-reading .ok{color:#9CCB86}
+body.report-reading .dm{color:rgba(245,237,216,.7)}
+
+/* documentary figures: full, uncropped, caption + credit separate */
+body.report-reading main figure img{
+  background:#0A0A0A;border:1px solid rgba(138,106,69,.8);
+  box-shadow:0 18px 42px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,247,215,.05);
+}
+body.report-reading main figure img:hover{
+  box-shadow:0 24px 52px rgba(0,0,0,.65),0 0 30px rgba(231,154,66,.22);
+}
+body.report-reading main figcaption{
+  color:rgba(245,237,216,.85);line-height:1.95;
+  font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;
+}
+body.report-reading main .credit{
+  display:block;margin-top:4px;color:var(--gold-500,#E79A42);font-size:.82rem;
+}
+
+/* body timeline list on dark */
+body.report-reading ol.tl li::before{
+  background:#08111A;border-color:var(--gold-500,#E79A42);
+}
+body.report-reading ol.tl .when{color:#F6C877}
+body.report-reading .rr-tl-strip ol.tl .when{color:var(--gold-500,#E79A42)!important}
+
+/* tables on dark */
+body.report-reading .tblwrap{
+  border:1px solid rgba(138,106,69,.6);box-shadow:0 16px 38px rgba(0,0,0,.45);
+}
+body.report-reading table{background:rgba(8,17,26,.85)}
+body.report-reading th{
+  background:linear-gradient(180deg,#0D1826,#08111A);color:#F6C877;
+  border-bottom:1px solid rgba(138,106,69,.6);
+}
+body.report-reading td{border-top:1px solid rgba(138,106,69,.28)}
+body.report-reading tr:nth-child(even) td{background:rgba(231,154,66,.05)}
+
+/* quiz on dark */
+body.report-reading .quiz .q{
+  background:linear-gradient(170deg,rgba(16,24,36,.9),rgba(7,12,16,.92));
+  border:1px solid rgba(138,106,69,.55);
+  box-shadow:inset 0 1px 0 rgba(255,247,215,.05);
+}
+body.report-reading .quiz .qt{color:var(--ink-cream,#F5EDD8)}
+body.report-reading .choices .btn.ghost{
+  color:#F6C877!important;background:rgba(7,12,16,.72)!important;
+  border:1px solid rgba(138,106,69,.8)!important;
+}
+body.report-reading .quiz .ans{border-top:1px dashed rgba(138,106,69,.55)}
+body.report-reading .verdict.good{color:#9CCB86}
+body.report-reading .verdict.bad{color:#E8A09A}
+body.report-reading .score{color:#F6C877}
+
+/* sources register on dark */
+body.report-reading ol.sources li{color:rgba(245,237,216,.93)}
+body.report-reading ol.sources li::marker{color:var(--gold-500,#E79A42)}
+body.report-reading .credits li{color:rgba(245,237,216,.9)}
+
+/* chapter prev/next + ending on dark */
+body.report-reading .chapter-nav{border-top:1px solid rgba(138,106,69,.45)}
+body.report-reading .chapter-nav a{
+  color:#F6C877;background:rgba(7,12,16,.72);
+  border:1px solid rgba(138,106,69,.8);
+}
+body.report-reading .chapter-nav a:hover{background:rgba(231,154,66,.14)}
+body.report-reading main footer,
+html[data-theme="light"] body.report-reading main footer{
+  color:rgba(245,237,216,.75);
+}
+body.report-reading .nums{
+  background:linear-gradient(170deg,#0B1622,#05070B);
+  border-color:rgba(138,106,69,.7);
+}
+
+/* evidence caption: caption and credit never run together */
+body.report-reading .rr-evidence-cap{line-height:1.95}
+
+/* category cards on mobile: full grid, nothing cut at the edge */
+@media (max-width:760px){
+  body.report-reading nav.toc{padding:16px 16px 12px;margin-bottom:22px}
+  body.report-reading nav.toc h2{font-size:1.12rem}
+  body.report-reading .toc-toggle{padding:10px;margin-bottom:10px}
+  body.report-reading .rr-secbody{padding:24px 20px 22px}
+  body.report-reading .rr-cats-row{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    overflow:visible;padding-bottom:0;scroll-snap-type:none;
+  }
+  body.report-reading .rr-cat{flex:none;padding:15px 14px 13px}
+  body.report-reading .rr-cat b{font-size:.98rem}
+  body.report-reading .rr-cat span{font-size:.78rem;line-height:1.85}
+}
+
+/* v9b: neutralise the old-book !important layer inside the report body
+   (Noto Naskh/Nastaliq display text, brown ink, cream cards, orange
+   rules) — root cause of the broken body below the TOC. */
+body.report-reading main.wrap p,
+body.report-reading main.wrap li,
+body.report-reading main.wrap td,
+body.report-reading main.wrap figcaption,
+body.report-reading nav.toc p,
+body.report-reading nav.toc li,
+body.report-reading nav.toc a{
+  font-family:"Vazirmatn",Tahoma,system-ui,sans-serif!important;
+}
+body.report-reading main.wrap>section p,
+body.report-reading main.wrap>section li,
+body.report-reading main.wrap>.toc li{color:rgba(245,237,216,.93)!important}
+body.report-reading main.wrap>section .lead,
+body.report-reading main.wrap>section p.lead{color:var(--ink-cream,#F5EDD8)!important}
+body.report-reading main.wrap>section strong,
+body.report-reading main.wrap>section b{color:var(--gold-100,#FFF7D7)!important}
+body.report-reading main.wrap>section em{color:rgba(245,237,216,.85)!important}
+body.report-reading main.wrap>section h2,
+body.report-reading main.wrap>.toc h2{
+  font-family:"Vazirmatn",Tahoma,system-ui,sans-serif!important;
+  color:#F6C877!important;border-bottom:0!important;line-height:1.5!important;
+}
+body.report-reading main.wrap>section h3{
+  font-family:"Vazirmatn",Tahoma,system-ui,sans-serif!important;
+  color:#F6C877!important;line-height:1.7!important;
+}
+body.report-reading main.wrap>section a,
+body.report-reading main.wrap>.toc a{
+  color:var(--gold-500,#E79A42)!important;text-decoration:underline;
+  text-decoration-color:rgba(231,154,66,.5);text-underline-offset:4px;
+}
+body.report-reading main.wrap>section a:hover,
+body.report-reading main.wrap>.toc a:hover{color:#F6C877!important}
+body.report-reading nav.toc a{color:var(--ink-cream,#F5EDD8)!important;text-decoration:none}
+body.report-reading nav.toc a[aria-current="true"]{color:var(--gold-100,#FFF7D7)!important}
+body.report-reading .rr-secbar .sec-num{
+  background:none!important;border:0!important;box-shadow:none!important;
+  color:var(--gold-500,#E79A42)!important;
+  font-family:"Vazirmatn",Tahoma,system-ui,sans-serif!important;
+}
+body.report-reading main figcaption{color:rgba(245,237,216,.85)!important;font-style:normal}
+body.report-reading main .credit{
+  color:var(--gold-500,#E79A42)!important;background:none!important;
+  border:0!important;font-style:normal;
+}
+body.report-reading .wrap .card,body.report-reading .wrap .note,
+body.report-reading .wrap .quiz .q{
+  background:linear-gradient(170deg,rgba(16,24,36,.9),rgba(7,12,16,.92))!important;
+  border:1px solid rgba(138,106,69,.55)!important;
+  color:var(--ink-cream,#F5EDD8)!important;
+}
+body.report-reading .wrap .scene{
+  background:none!important;border:0!important;
+  border-top:1px solid rgba(138,106,69,.4)!important;
+  color:var(--ink-cream,#F5EDD8)!important;
+}
+body.report-reading .onscreen{
+  background:rgba(231,154,66,.07)!important;
+  border:0!important;border-inline-start:3px solid var(--gold-500,#E79A42)!important;
+  color:rgba(245,237,216,.92)!important;
+}
+body.report-reading .onscreen span{color:#F6C877!important}
+body.report-reading .voice{color:rgba(245,237,216,.75)!important;border-inline-start-color:rgba(138,106,69,.8)}
+body.report-reading .meta,body.report-reading .dur{color:var(--gold-500,#E79A42)!important}
+body.report-reading ol.tl .when{
+  background:none!important;color:#F6C877!important;border:0!important;box-shadow:none!important;
+}
+body.report-reading .tblwrap table,body.report-reading main table{
+  background:rgba(8,17,26,.85)!important;
+}
+body.report-reading .tblwrap th,body.report-reading main table th{
+  background:linear-gradient(180deg,#0D1826,#08111A)!important;color:#F6C877!important;
+  font-family:"Vazirmatn",Tahoma,system-ui,sans-serif!important;
+}
+body.report-reading .tblwrap td,body.report-reading main table td{
+  color:rgba(245,237,216,.93)!important;background:transparent!important;
+}
+body.report-reading .tblwrap tr:nth-child(even) td,
+body.report-reading main table tr:nth-child(even) td{background:rgba(231,154,66,.05)!important}
+body.report-reading .nums .v{color:#F6C877!important;font-family:"Vazirmatn",Tahoma,system-ui,sans-serif!important}
+body.report-reading .nums .l{color:rgba(245,237,216,.78)!important}
+body.report-reading .pull{
+  font-family:"Vazirmatn",Tahoma,system-ui,sans-serif!important;
+  color:var(--gold-100,#FFF7D7)!important;background:none!important;border:0!important;
+}
+body.report-reading .quiz .qt{color:var(--ink-cream,#F5EDD8)!important}
+body.report-reading .ans{color:rgba(245,237,216,.93)!important}
+body.report-reading .verdict.good{color:#9CCB86!important}
+body.report-reading .verdict.bad{color:#E8A09A!important}
+body.report-reading .score{
+  color:#F6C877!important;font-family:"Vazirmatn",Tahoma,system-ui,sans-serif!important;
+}
+body.report-reading .tag.warn{
+  background:rgba(184,115,71,.16)!important;color:#EFC39A!important;
+  border:1px solid rgba(231,154,66,.5)!important;
+}
+body.report-reading .toc ol li{border-bottom:1px solid rgba(138,106,69,.25)}
+body.report-reading .toc ol a{background:none!important}
+body.report-reading .toc ol a:hover{color:#F6C877!important}
+body.report-reading .toc>p{color:rgba(245,237,216,.78)!important}
+body.report-reading .toc ol{grid-template-columns:1fr!important}
+body.report-reading .sources li{color:rgba(245,237,216,.93)!important}
+body.report-reading .sources a{color:var(--gold-500,#E79A42)!important;word-break:normal}
+body.report-reading main footer,body.report-reading main footer *{
+  color:rgba(245,237,216,.75)!important;
+}
+@media (max-width:760px){
+  body.report-reading .grid2{grid-template-columns:1fr!important}
+}
