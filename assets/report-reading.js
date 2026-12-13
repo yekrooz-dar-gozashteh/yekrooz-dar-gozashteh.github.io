@@ -733,3 +733,155 @@
   var fig = document.querySelector('.hero-cover figure');
   if (cap && fig) { cap.classList.remove('hero-caption-inline'); fig.appendChild(cap); }
 })();
+
+/* ---- v7: circular emblem + category cards (Hamed's two fixes) ----
+   1) Watermark: the source file is a wide banner; cropping it to a
+      circle with object-fit distorted the emblem (triangular on his
+      phone). Swap every watermark instance to the dedicated circular
+      emblem file, with the original as fallback.
+   2) Sections side by side like homepage cards: reel explanations,
+      era explanations, images, sites & sources (plus quiz) are
+      separate categories; choosing one shows only that part, «همه
+      بخش‌ها» brings everything back. Nothing is deleted. */
+(function () {
+  'use strict';
+
+  /* 1) Circular emblem everywhere the watermark appears */
+  document.querySelectorAll('img.brand-logo, .yekrooz-home-bar .brand img')
+    .forEach(function (img) {
+      var original = img.getAttribute('src');
+      img.addEventListener('error', function once() {
+        img.removeEventListener('error', once);
+        if (original) img.src = original;
+      });
+      img.src = '../images/logo-emblem.png';
+      img.removeAttribute('width');
+      img.removeAttribute('height');
+    });
+
+  /* 2) Category cards */
+  var main = document.querySelector('main');
+  var cards = document.querySelector('.rr-cards');
+  if (!main || !cards) return;
+
+  var CATS = [
+    { id: 'all', title: 'همه بخش‌ها', desc: 'کل گزارش، به ترتیب',
+      sections: null },
+    { id: 'reel', title: 'توضیحات ریلز', desc: 'قسمت و صحنه‌به‌صحنه',
+      sections: ['episode', 'scenes'] },
+    { id: 'era', title: 'توضیحات دوره', desc: 'خط زمانی، شواهد و جهان هم‌زمان',
+      sections: ['timeline', 'how', 'keepers', 'world', 'consensus'] },
+    { id: 'images', title: 'تصاویر', desc: 'آرشیو مستندات و عکس‌های واقعی',
+      sections: ['archive'] },
+    { id: 'sources', title: 'سایت‌ها و منابع', desc: 'منابع پژوهشی و لینک‌های مستقیم',
+      sections: ['sources'] },
+    { id: 'quiz', title: 'آزمون', desc: 'حقیقت یا افسانه؟',
+      sections: ['quiz'] }
+  ];
+  var ICONS = {
+    all: '<path d="M4 5h16M4 12h16M4 19h16"/>',
+    reel: '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z"/>',
+    era: '<path d="M3 21h18M4 18h16M6 18v-7M10 18v-7M14 18v-7M18 18v-7M2 11l10-7 10 7z"/>',
+    images: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/>',
+    sources: '<path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/>',
+    quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12.5V14M12 17.5h.01"/>'
+  };
+  function icon(id) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ' +
+      'aria-hidden="true">' + ICONS[id] + '</svg>';
+  }
+
+  /* Tag every report section (and the stats strip) with its category */
+  var sectionCat = {};
+  CATS.forEach(function (c) {
+    (c.sections || []).forEach(function (id) { sectionCat[id] = c.id; });
+  });
+  var tagged = [];
+  main.querySelectorAll(':scope > section[id]').forEach(function (sec) {
+    var cat = sectionCat[sec.id];
+    if (cat) { sec.setAttribute('data-rr-cat', cat); tagged.push(sec); }
+  });
+  var nums = main.querySelector(':scope > .nums, .nums');
+  if (nums) { nums.setAttribute('data-rr-cat', 'reel'); tagged.push(nums); }
+  if (!tagged.length) return;
+
+  /* Build the card row under the key-points/evidence cards */
+  var nav = document.createElement('nav');
+  nav.className = 'rr-cats';
+  nav.id = 'report-categories';
+  nav.setAttribute('aria-label', 'دسته‌های گزارش');
+  nav.innerHTML =
+    '<h2 class="rr-cats-title">' + icon('all') + 'بخش‌های گزارش</h2>' +
+    '<div class="rr-cats-row" role="group" aria-label="انتخاب دسته"></div>' +
+    '<p class="rr-cat-status" role="status"></p>';
+  var row = nav.querySelector('.rr-cats-row');
+  var status = nav.querySelector('.rr-cat-status');
+  var buttons = {};
+  CATS.forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'rr-cat';
+    b.setAttribute('data-cat', c.id);
+    b.setAttribute('aria-pressed', c.id === 'all' ? 'true' : 'false');
+    b.innerHTML = icon(c.id) + '<b></b><span></span>';
+    b.querySelector('b').textContent = c.title;
+    b.querySelector('span').textContent = c.desc;
+    b.addEventListener('click', function () { select(c.id, true); });
+    row.appendChild(b);
+    buttons[c.id] = b;
+  });
+  cards.insertAdjacentElement('afterend', nav);
+
+  var current = 'all';
+  function select(id, scroll) {
+    if (!buttons[id]) id = 'all';
+    current = id;
+    tagged.forEach(function (el) {
+      el.hidden = id !== 'all' && el.getAttribute('data-rr-cat') !== id;
+    });
+    CATS.forEach(function (c) {
+      buttons[c.id].setAttribute('aria-pressed', c.id === id ? 'true' : 'false');
+    });
+    var cat = CATS.filter(function (c) { return c.id === id; })[0];
+    if (id === 'all') {
+      status.innerHTML = 'همه‌ی بخش‌های گزارش به ترتیب دیده می‌شوند.';
+    } else {
+      status.innerHTML = 'فقط بخش <b></b> دیده می‌شود. ' +
+        '<button type="button" class="rr-cat-reset">نمایش همه بخش‌ها</button>';
+      status.querySelector('b').textContent = cat.title;
+      status.querySelector('.rr-cat-reset').addEventListener('click', function () {
+        select('all', true);
+      });
+    }
+    if (history.replaceState) {
+      history.replaceState(null, '', id === 'all' ? '#report-categories' : '#cat-' + id);
+    }
+    if (scroll) {
+      var first = id === 'all' ? nav
+        : main.querySelector('[data-rr-cat="' + id + '"]:not([hidden])');
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  /* Deep links: #cat-reel etc., and section hashes open their category */
+  function fromHash() {
+    var h = (location.hash || '').slice(1);
+    if (h.indexOf('cat-') === 0) { select(h.slice(4), false); return; }
+    if (sectionCat[h] && current !== 'all' && sectionCat[h] !== current) {
+      select(sectionCat[h], false);
+    }
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+  /* TOC / in-page anchor clicks switch category when needed */
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var id = (a.getAttribute('href') || '').slice(1);
+      if (sectionCat[id] && current !== 'all' && sectionCat[id] !== current) {
+        select(sectionCat[id], false);
+      }
+    });
+  });
+})();

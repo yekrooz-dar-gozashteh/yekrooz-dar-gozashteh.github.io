@@ -81,3 +81,27 @@
 - حفظ محتوا: HTML گزارش در این مرحله دست نخورد؛ سنجه‌ها عین مبنای v5: ۴٬۲۴۶ کلمه، ۱۵ تصویر یکتا با همان هش‌ها، ۲ جدول، ۱۵ لینک خارجی، ۱۱ تیتر اصلی. کارت‌ها و باند از محتوای موجود صفحه در زمان اجرا ساخته می‌شوند و چیزی حذف نمی‌شود.
 - آزمایش پنج عرض ۳۹۰، ۴۳۰، ۷۶۸، ۱۰۲۴، ۱۴۴۰: بدون اسکرول افقی و بدون خطای JS صفحه؛ شروع مطالعه به فصل اول، فهرست مطالب به فهرست، مشاهده جزئیات به فصل شواهد، آزمون با امتیاز، لایت‌باکس و Escape، نوار مطالعه در ابتدای صفحه پنهان، واترمارک ۵۴×۵۴ دایره‌ای. کنتراست‌ها محاسبه و ثبت شدند. فونت اسکرین‌شات‌ها در محیط آزمایش آفلاین جایگزین است؛ آزمایش آیفون واقعی هنوز لازم است.
 - انحراف‌های صادقانه از تصویر مفهومی: صحنه هیرو دشت و غروب است نه دهانه غار (استیل واقعی قسمت)؛ تصویر شواهد عکس واقعی سنگ چخماق با پس‌زمینه خاکستری است نه سنگ برش‌خورده روی تیره؛ اعتبار تصویر شاخص روی هیرو می‌ماند؛ بدنه و فهرست کناری در تصویر مفهومی دیده نمی‌شوند و طبق پیشنهاد سند هم‌خانواده ساخته شده‌اند.
+
+## v7 — Hamed's two fixes (2026-12-13 evening)
+Hamed approved the v6 pilot («خوبه») with two fixes:
+1. Watermark came out triangular. Cause: the watermark source is a wide
+   560x193 banner and the circular emblem was cropped from it with
+   object-fit:cover + border-radius, which distorted on his phone.
+   Fix: dedicated circular emblem file `images/logo-emblem.png`
+   (cropped 1:1 from the banner's emblem, transparent corners), swapped
+   in by JS for every watermark instance with the original as fallback,
+   shown at true aspect with no stretch or clip.
+2. Sections side by side like homepage cards. Category card row under
+   the key-points/evidence cards: همه بخش‌ها / توضیحات ریلز (episode,
+   scenes) / توضیحات دوره (timeline, how, keepers, world, consensus) /
+   تصاویر (archive) / سایت‌ها و منابع (sources) / آزمون (quiz).
+   Selecting a category shows only that part; «همه بخش‌ها» and the
+   reset link bring everything back. Deep links #cat-reel, #cat-era,
+   #cat-images, #cat-sources, #cat-quiz; section hashes and TOC clicks
+   switch category when needed. Default: all sections, in order.
+Content preservation: report HTML untouched in this stage; metrics
+unchanged from v6 (4,246 words, 15 unique images, 2 tables,
+15 external links, 11 main headings). Tested at 390/430/768/1024/1440:
+no horizontal scroll, no JS errors, category filtering, reset, quiz
+and deep link verified; watermark 46x46 mobile / 54x54 desktop.
+Not merged, not published; fresh standalone preview sent to Hamed.

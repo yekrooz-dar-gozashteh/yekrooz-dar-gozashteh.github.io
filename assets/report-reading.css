@@ -1112,3 +1112,97 @@ body.report-reading .rr-band.rr-reveal{opacity:1;transform:none}
 @media (max-width:760px){
   body.report-reading .rr-actions .btn{width:min(74%,340px)!important;flex:none}
 }
+
+/* ================= v7: circular emblem + category cards =================
+   Hamed: watermark came out triangular; sections side by side like
+   homepage cards (reel / era / images / sources separate). */
+/* The watermark source is a wide 560x193 banner; cropping it into a
+   circle with object-fit distorted the emblem on some browsers.
+   A dedicated circular emblem file is used instead (JS swaps src),
+   shown at true 1:1 aspect, never stretched or clipped. */
+body.report-reading .brand-logo,
+body.report-reading .yekrooz-home-bar .brand img{
+  width:54px!important;height:54px!important;aspect-ratio:1/1;
+  border-radius:50%!important;object-fit:contain!important;
+  object-position:center!important;clip-path:none!important;
+  flex:none;background:transparent;
+  border:1px solid var(--watermark-ring,#916B3E);
+  box-shadow:0 4px 16px rgba(0,0,0,.5);
+}
+@media (max-width:760px){
+  body.report-reading .brand-logo,
+  body.report-reading .yekrooz-home-bar .brand img{width:46px!important;height:46px!important}
+}
+
+/* Category cards side by side, like the homepage episode cards */
+body.report-reading .rr-cats{
+  max-width:1280px;margin:34px auto 6px;padding:0 34px;
+}
+body.report-reading .rr-cats-title{
+  display:flex;align-items:center;gap:12px;margin:0 0 16px;
+  font-size:1.25rem;font-weight:900;color:var(--ink-cream,#F5EDD8);
+}
+body.report-reading .rr-cats-title svg{width:22px;height:22px;color:var(--gold-500,#E79A42)}
+body.report-reading .rr-cats-title::after{
+  content:"";flex:1;height:1px;
+  background:linear-gradient(to left,rgba(138,106,69,.7),transparent);
+}
+body.report-reading .rr-cats-row{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:14px;
+}
+body.report-reading .rr-cat{
+  appearance:none;cursor:pointer;text-align:right;font:inherit;
+  display:flex;flex-direction:column;gap:7px;padding:18px 16px 15px;
+  border-radius:18px;color:var(--ink-cream,#F5EDD8);
+  background:linear-gradient(165deg,#0B1420,#070C10 70%);
+  border:1px solid rgba(138,106,69,.55);
+  box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,247,215,.06);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+body.report-reading .rr-cat:hover{transform:translateY(-3px);border-color:var(--gold-500,#E79A42)}
+body.report-reading .rr-cat:focus-visible{outline:2px solid var(--gold-400,#D8892A);outline-offset:2px}
+body.report-reading .rr-cat svg{width:26px;height:26px;color:var(--gold-500,#E79A42)}
+body.report-reading .rr-cat b{font-size:1.04rem;font-weight:900;line-height:1.5}
+body.report-reading .rr-cat span{font-size:.82rem;line-height:1.9;color:rgba(245,237,216,.72)}
+body.report-reading .rr-cat[aria-pressed="true"]{
+  background:linear-gradient(180deg,var(--btn-gold-hi,#FFCF85),var(--btn-gold,#D98F2B) 55%,var(--btn-gold-edge,#AE6D1D));
+  color:var(--ink-on-gold,#1D1206);border-color:var(--btn-gold-edge,#AE6D1D);
+  box-shadow:0 16px 38px rgba(174,109,29,.35),inset 0 1px 0 rgba(255,247,215,.7);
+}
+body.report-reading .rr-cat[aria-pressed="true"] svg{color:var(--ink-on-gold,#1D1206)}
+body.report-reading .rr-cat[aria-pressed="true"] span{color:rgba(29,18,6,.78)}
+body.report-reading .rr-cat-status{
+  margin:14px 2px 0;font-size:.92rem;color:rgba(245,237,216,.8);
+}
+body.report-reading .rr-cat-status b{color:var(--gold-500,#E79A42)}
+body.report-reading .rr-cat-reset{
+  appearance:none;background:none;border:0;cursor:pointer;font:inherit;
+  color:var(--gold-400,#D8892A);font-weight:800;padding:0 4px;
+  text-decoration:underline;text-underline-offset:3px;
+}
+body.report-reading [data-rr-cat][hidden]{display:none!important}
+@media (max-width:1023px){
+  body.report-reading .rr-cats-row{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:760px){
+  body.report-reading .rr-cats{padding:0 16px;margin-top:26px}
+  body.report-reading .rr-cats-row{
+    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding-bottom:10px;scrollbar-width:none;
+  }
+  body.report-reading .rr-cats-row::-webkit-scrollbar{display:none}
+  body.report-reading .rr-cat{flex:0 0 158px;scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){
+  body.report-reading .rr-cat{transition:none}
+  body.report-reading .rr-cat:hover{transform:none}
+}
+/* category panel sits on a dark plate so its title stays readable
+   over the parchment body background */
+body.report-reading .rr-cats{
+  background:linear-gradient(170deg,#0A1119,#05070B 75%);
+  border:1px solid rgba(138,106,69,.55);border-radius:22px;
+  padding:22px 22px 18px;
+  box-shadow:0 22px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,247,215,.06);
+}
+@media (max-width:760px){body.report-reading .rr-cats{padding:18px 14px 14px;margin-inline:12px}}
