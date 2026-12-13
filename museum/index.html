@@ -38,12 +38,12 @@ button{cursor:pointer}
 #scene canvas{display:block;width:100%;height:100%;touch-action:none}
 .hidden{display:none!important}
 /* ---------- loading ---------- */
-#loading{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at 50% 35%,#2a1f10 0%,#0b0906 65%);text-align:center;padding:24px}
+#loading{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at 22% 30%,rgba(46,184,168,.20),transparent 55%),radial-gradient(ellipse at 80% 26%,rgba(122,92,255,.20),transparent 55%),radial-gradient(ellipse at 50% 88%,rgba(255,122,46,.16),transparent 60%),radial-gradient(ellipse at 50% 35%,#2a1f10 0%,#0b0e16 68%);text-align:center;padding:24px}
 #loading .en{font-family:Cinzel,serif;letter-spacing:.35em;color:var(--brass);font-size:13px}
 #loading h1{margin:0;font-size:clamp(26px,6vw,44px);font-weight:900}
 #loading p{margin:0;color:var(--muted);max-width:520px;line-height:1.9}
 .loadbar{width:min(420px,84vw);height:6px;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:rgba(255,255,255,.05)}
-.loadbar i{display:block;height:100%;width:4%;background:linear-gradient(90deg,var(--brass2),var(--brass));transition:width .35s ease}
+.loadbar i{display:block;height:100%;width:4%;background:linear-gradient(90deg,#ff7a2e,#d9b66d,#2eb8a8,#2e6fd8,#7a5cff);transition:width .35s ease}
 #loadStep{color:var(--brass);font-size:14px;min-height:1.4em}
 /* ---------- HUD ---------- */
 #hud{position:fixed;inset:0;z-index:20;pointer-events:none}
@@ -58,7 +58,7 @@ button{cursor:pointer}
 .hbtn.primary{background:linear-gradient(180deg,#e6c87e,#b88727);color:#1c1305;border-color:#e6c87e}
 .hbtn.primary:hover{color:#000}
 select.hbtn{appearance:none}
-#hallBadge{position:absolute;top:calc(86px + env(safe-area-inset-top));inset-inline-start:12px;background:var(--panel);border:1px solid var(--line);border-inline-start:4px solid var(--brass);border-radius:12px;padding:8px 14px;backdrop-filter:blur(8px);max-width:min(78vw,380px)}
+#hallBadge{position:absolute;top:calc(86px + env(safe-area-inset-top));inset-inline-start:12px;background:var(--panel);border:1px solid var(--line);border-inline-start:4px solid var(--brass);border-radius:12px;padding:8px 14px;backdrop-filter:blur(8px);max-width:min(78vw,380px);transition:border-color .45s ease}
 #hallBadge b{display:block;font-size:17px}
 #hallBadge span{font-size:12px;color:var(--muted)}
 #crosshair{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border:2px solid rgba(241,231,210,.9);border-radius:50%;box-shadow:0 0 8px rgba(0,0,0,.8)}
@@ -142,7 +142,17 @@ body.touch #prompt{bottom:calc(150px + env(safe-area-inset-bottom))}
 .fhalls{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .fhalls a{border:1px solid var(--line);border-radius:99px;padding:8px 16px;color:var(--cream);text-decoration:none;font-weight:700}
 .fhalls a:hover{color:var(--brass);border-color:var(--brass)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* cinematic hall transition + artifact-view glow (colour set per hall/era) */
+#hallFade{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;transition:opacity .24s ease;background:rgba(5,6,12,.97)}
+#hallFade.on{opacity:1}
+#hallFade.pulse{opacity:.55;transition:opacity .12s ease}
+.sheet{--glow:var(--brass)}
+.sheet.glow-on{border-color:var(--glow);box-shadow:0 0 0 1px var(--glow),0 0 44px -6px var(--glow),0 24px 70px rgba(0,0,0,.7)}
+.sheet.glow-on #modalImgWrap{border-color:var(--glow);box-shadow:0 0 26px -8px var(--glow)}
+.sheet.glow-on #modalImg{animation:artifactGlow .7s ease}
+@keyframes artifactGlow{from{transform:scale(1.035);filter:brightness(1.22)}to{transform:scale(1);filter:brightness(1)}}
+#mapSvg{background:radial-gradient(ellipse at 18% 22%,rgba(255,122,46,.14),transparent 50%),radial-gradient(ellipse at 82% 20%,rgba(126,200,232,.14),transparent 50%),radial-gradient(ellipse at 50% 88%,rgba(122,92,255,.14),transparent 55%),radial-gradient(ellipse at 50% 45%,#1c1a24,#0d0f16 78%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#hallFade{display:none}}
 </style>
 </head>
 <body>

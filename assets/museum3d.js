@@ -105,6 +105,7 @@ const DATA = window.MUSEUM_DATA || { reports: [], eras: [] };
 const url = p => (window.MuseumUrl ? window.MuseumUrl(p) : "../" + p);
 const SAVE_KEY = "yekrooz-museum3d-v1";
 const isTouch = matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const I18N = {
   fa: { home: "خانه", tour: "بازدید هدایت‌شده", map: "نقشه", help: "راهنما", brand: "یه روز در گذشته", brandSub: "موزه‌ی سه‌بعدی تاریخ بشر",
@@ -130,7 +131,8 @@ const I18N = {
       ["نقشه و سفر سریع", "<span class='kbd'>M</span>"], ["راهنما", "<span class='kbd'>H</span>"],
       ["تور هدایت‌شده", "<span class='kbd'>T</span> شروع/ادامه · دکمه‌های پایین صفحه: توقف، تالار بعد، خروج"],
       ["موبایل", "جوی‌استیک + کشیدن برای نگاه + دکمه‌ی «بررسی» + زدن روی زمین برای رفتن به آن نقطه"],
-      ["زبان و کیفیت", "از نوار بالا؛ انتخاب شما ذخیره می‌شود"]] },
+      ["زبان و کیفیت", "از نوار بالا؛ انتخاب شما ذخیره می‌شود"],
+      ["نمایش‌های نوری", "هولوگرام‌ها و نقش‌مایه‌های روی دیوار، نمایش نوری موزه‌اند؛ اثر تاریخی واقعی نیستند."]] },
   en: { home: "Home", tour: "Guided tour", map: "Map", help: "Help", brand: "A Day in the Past", brandSub: "3D Museum of Human History",
     loading: "3D Museum", loadText: "Preparing the halls, vitrines and museum lighting…",
     steps: ["Building halls…", "Placing vitrines…", "Lighting…", "Ready"],
@@ -154,7 +156,8 @@ const I18N = {
       ["Map & fast travel", "<span class='kbd'>M</span>"], ["Help", "<span class='kbd'>H</span>"],
       ["Guided tour", "<span class='kbd'>T</span> start/resume · on-screen buttons: pause, next hall, exit"],
       ["Mobile", "Joystick + drag to look + Examine button + tap the floor to walk there"],
-      ["Language & quality", "Top bar; your choice is saved"]] }
+      ["Language & quality", "Top bar; your choice is saved"],
+      ["Light displays", "Holograms and wall motifs are museum light projections, not real artifacts."]] }
 };
 
 let save = {};
@@ -176,7 +179,7 @@ const player = { x: 0, z: 38, yaw: 0, pitch: 0, vx: 0, vz: 0 };
 const EYE = 1.7, RADIUS = 0.45;
 let currentHall = null, keys = {}, joyVec = { x: 0, y: 0 }, tapTarget = null;
 let tour = { index: 0, phase: "idle", paused: false, total: 0, route: [], dwell: 0, movingTo: null };
-let modalOpen = false, overlayOpen = null, toastTimer = 0, fpsAcc = 0, fpsN = 0, fpsTime = 0, autoDowngraded = false;
+let modalOpen = false, overlayOpen = null, toastTimer = 0, fadeEl = null, transitioning = false, camEase = 0, booted = false, fpsAcc = 0, fpsN = 0, fpsTime = 0, autoDowngraded = false;
 
 function setLoad(pct, step) { $("loadBar").style.width = pct + "%"; if (step != null) $("loadStep").textContent = t().steps[step] || ""; }
 function toast(msg, ms = 3200) {
@@ -201,13 +204,31 @@ async function boot() {
   $("scene").appendChild(renderer.domElement);
 
   scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0b0906);
-  scene.fog = new THREE.Fog(0x0b0906, 55, 140);
+  scene.background = new THREE.Color(0x0b0e16);
+  scene.fog = new THREE.Fog(0x0b0e16, 55, 140);
+  // Multi-colour environment reflections (glass/brass/chrome) from a tiny
+  // procedural room: warm ceiling, teal / lapis / violet / ruby side glows.
+  try {
+    const env = new THREE.Scene();
+    env.background = new THREE.Color(0x14100c);
+    const glowBox = (color, x, y, z, w, h) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+        new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
+      m.position.set(x, y, z); m.lookAt(0, 1, 0); env.add(m);
+    };
+    glowBox(0xffe0b0, 0, 9, 0, 14, 14);
+    glowBox(0x2eb8a8, -9, 3, 0, 10, 6); glowBox(0x2e6fd8, 9, 3, -4, 10, 6);
+    glowBox(0x7a5cff, 4, 3, 9, 10, 6); glowBox(0xc22444, -5, 2.4, -9, 8, 5);
+    glowBox(0x3fae6a, 0, 2, -10, 8, 5);
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(env, 0.06).texture;
+    pmrem.dispose();
+  } catch (e) { /* reflections are an enhancement, never a blocker */ }
   camera = new THREE.PerspectiveCamera(68, innerWidth / innerHeight, 0.08, 300);
 
   setLoad(34, 1);
   try {
-    museum = buildMuseum(THREE, { data: DATA, lang, baseUrl: "../", quality: effectiveQuality() });
+    museum = buildMuseum(THREE, { data: DATA, lang, baseUrl: "../", quality: effectiveQuality(), reducedMotion: REDUCED });
   } catch (e) { console.error(e); window.__museumFallback("scene build failed"); return; }
   if (museum && museum.group) scene.add(museum.group);
   colliders = (museum && museum.colliders) || [];
@@ -224,7 +245,7 @@ async function boot() {
   clock = new THREE.Clock();
   renderer.setAnimationLoop(tick);
   setLoad(100, 3);
-  window.__museumReady = true;
+  window.__museumReady = true; booted = true; ensureFade();
   setTimeout(() => { $("loading").classList.add("hidden"); $("hud").classList.remove("hidden"); showEnterHint(); }, 350);
   if (params.get("tour") === "1") setTimeout(() => startTour(true), 600);
   else if (save.tour && save.tour.index > 0 && save.tour.phase !== "done") toast(t().tourResumed + " — " + t().tour, 4500);
@@ -242,6 +263,7 @@ function applyQuality(announce = true) {
     renderer.shadowMap.enabled = q !== "economy";
     scene && scene.traverse(o => { if (o.material) o.material.needsUpdate = true; });
   }
+  if (renderer) renderer.toneMappingExposure = q === "high" ? 1.16 : q === "medium" ? 1.12 : 1.08;
   try { museum && museum.setQuality && museum.setQuality(q); } catch (e) { /* scene optional */ }
   $("qualitySel").value = qualityPref;
   if (announce) toast(t().qualitySet(q));
@@ -258,7 +280,29 @@ function teleport(x, z, yaw) {
   if (yaw != null) { player.yaw = yaw; player.pitch = 0; }
   updateHallBadge(true); persistPos();
 }
-function goHall(id) { const h = hallById[id]; if (!h) return false; const s = spawnOf(h); teleport(s.x, s.z, s.yaw); return true; }
+function ensureFade() {
+  if (fadeEl) return fadeEl;
+  fadeEl = document.createElement("div"); fadeEl.id = "hallFade"; fadeEl.setAttribute("aria-hidden", "true");
+  document.body.appendChild(fadeEl); return fadeEl;
+}
+function goHall(id) {
+  const h = hallById[id]; if (!h) return false;
+  const s = spawnOf(h);
+  if (REDUCED || transitioning || !booted) { teleport(s.x, s.z, s.yaw); return true; }
+  // Cinematic fast-travel: fade through the destination hall's colour,
+  // teleport at the darkest point, ease the camera back in.
+  transitioning = true;
+  const el = ensureFade();
+  el.style.background = "radial-gradient(ellipse at 50% 45%, " + (h.accent || "#d9b66d") + "55, rgba(5,6,12,.97) 72%)";
+  el.classList.add("on");
+  setTimeout(() => {
+    teleport(s.x, s.z, s.yaw);
+    camEase = 1;
+    el.classList.remove("on");
+    setTimeout(() => { transitioning = false; }, 260);
+  }, 190);
+  return true;
+}
 
 function placeInitial() {
   const want = PURE.resolveHallId(params.get("hall"), halls);
@@ -296,7 +340,17 @@ function updateHallBadge(force) {
   const h = nearestHall();
   if (!h) return;
   if (force || h.id !== currentHall) {
+    const crossed = booted && currentHall && h.id !== currentHall && !transitioning;
     currentHall = h.id;
+    const badge = $("hallBadge");
+    if (badge && h.accent) badge.style.borderInlineStartColor = h.accent;
+    if (crossed && !REDUCED) { // walking through a threshold: soft colour pulse + camera ease
+      const el = ensureFade();
+      el.style.background = "radial-gradient(ellipse at 50% 45%, " + (h.accent || "#d9b66d") + "33, rgba(5,6,12,.55) 78%)";
+      el.classList.add("pulse");
+      camEase = Math.max(camEase, 0.55);
+      setTimeout(() => el.classList.remove("pulse"), 120);
+    }
     $("hallName").textContent = hallName(h);
     const range = lang === "en" ? (h.range_en || h.range || "") : (h.range || h.range_fa || "");
     $("hallRange").textContent = [range, h.floor ? t().floor + " " + h.floor : ""].filter(Boolean).join(" · ");
@@ -400,11 +454,21 @@ function openModal(item) {
   const slug = (r && r.slug) || d.slug;
   const link = $("modalReport");
   if (slug) { link.href = url(slug + "/"); link.classList.remove("hidden"); } else link.classList.add("hidden");
+  const sheet = $("modal").querySelector(".sheet");
+  const hall = hallById[(d.hall || (r && r.hall) || currentHall)] || nearestHall();
+  const glow = (era && era.accent) || (hall && hall.accent) || "#d9b66d";
+  if (sheet) { sheet.style.setProperty("--glow", glow); sheet.classList.add("glow-on"); }
+  try { museum && museum.setHighlight && item.position && museum.setHighlight(item.position.x, item.position.z, glow); } catch (e) {}
   $("modal").classList.remove("hidden");
   if (item.id) { viewed.add(String(item.id)); persist(); }
   $("modalClose").focus();
 }
-function closeModal() { modalOpen = false; $("modal").classList.add("hidden"); }
+function closeModal() {
+  modalOpen = false; $("modal").classList.add("hidden");
+  const sheet = $("modal").querySelector(".sheet");
+  if (sheet) sheet.classList.remove("glow-on");
+  try { museum && museum.clearHighlight && museum.clearHighlight(); } catch (e) {}
+}
 
 /* ---------------- map ---------------- */
 function mapTransform() {
@@ -433,11 +497,11 @@ function buildMap() {
     const x = tr.x(c.x) - w / 2, y = tr.y(c.z) - hh / 2;
     g += `<g class="maphall" data-hall="${esc(h.id)}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(hallName(h))}">
       <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" rx="12"
-        fill="${h.id === currentHall ? "rgba(217,182,109,.35)" : "rgba(28,21,13,.92)"}" stroke="#d9b66d" stroke-width="${h.id === currentHall ? 3 : 1.5}"/>
+        fill="${esc(h.accent || "#d9b66d")}" fill-opacity="${h.id === currentHall ? 0.42 : 0.16}" stroke="${esc(h.accent || "#d9b66d")}" stroke-width="${h.id === currentHall ? 3.5 : 1.8}"/>
       <text x="${tr.x(c.x).toFixed(1)}" y="${(tr.y(c.z) - 2).toFixed(1)}" text-anchor="middle" fill="#f1e7d2" font-size="19" font-weight="800" stroke="rgba(0,0,0,.65)" stroke-width="3" paint-order="stroke">${esc(hallName(h))}</text>
       <text x="${tr.x(c.x).toFixed(1)}" y="${(tr.y(c.z) + 17).toFixed(1)}" text-anchor="middle" fill="#e3d3ae" font-size="13.5" font-weight="700">${esc(h.floor ? t().floor + " " + h.floor : "")}</text></g>`;
   }
-  g += `<circle id="mapDot" r="8" fill="#ffe9a8" stroke="#b88727" stroke-width="3"><title>${esc(t().youAreHere)}</title></circle>`;
+  g += `<circle id="mapDot" r="8" fill="#ffffff" stroke="#2eb8a8" stroke-width="3"><title>${esc(t().youAreHere)}</title></circle>`;
   svg.innerHTML = g;
   mapPlayerDot = svg.querySelector("#mapDot");
   svg.querySelectorAll(".maphall").forEach(el => {
@@ -462,6 +526,7 @@ function buildMapList() {
     for (const h of halls.filter(h => (h.floor || 1) === f)) {
       const b = document.createElement("button"); b.type = "button"; b.dataset.hall = h.id;
       b.textContent = hallName(h); b.classList.toggle("here", h.id === currentHall);
+      if (h.accent) b.style.borderColor = h.accent;
       b.addEventListener("click", () => { closeOverlay(); if (goHall(h.id)) toast(hallName(h)); });
       list.appendChild(b);
     }
@@ -692,6 +757,11 @@ function tick() {
     }
     updateTour(dt);
   }
+  if (camEase > 0 && !REDUCED) {
+    camEase = Math.max(0, camEase - dt * 1.5);
+    const fov = 68 - Math.sin(Math.min(1, camEase) * Math.PI) * 4.5;
+    if (Math.abs(camera.fov - fov) > 0.05) { camera.fov = fov; camera.updateProjectionMatrix(); }
+  } else if (camera.fov !== 68) { camera.fov = 68; camera.updateProjectionMatrix(); }
   camera.position.set(player.x, EYE, player.z);
   camera.rotation.order = "YXZ";
   camera.rotation.y = player.yaw; camera.rotation.x = player.pitch;

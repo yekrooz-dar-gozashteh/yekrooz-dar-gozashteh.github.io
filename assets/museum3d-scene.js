@@ -8,7 +8,11 @@
 
    Export: buildMuseum(THREE, opts) -> { group, colliders, interactables,
      halls, bounds, setQuality(q), update(t, dt) }
-   opts: { data, lang, baseUrl, quality, fontFamily, imageBase }
+   opts: { data, lang, baseUrl, quality, fontFamily, imageBase, reducedMotion }
+   Colour/VFX (2026-12-13): exclusive black+gold is forbidden. Each hall has
+   a civilization palette + signature VFX (volumetric cones, luminous dust,
+   projection panels, holograms). Holograms/projections are visual light
+   displays only, labelled as such where they carry text — never artifacts.
    Coordinates: meters, y up, player eye 1.7, yaw 0 = facing -Z (north).
    Plan (open atrium, halls around a central lobby):
      entrance S -> lobby (globe, balcony ring, bridges) ->
@@ -40,6 +44,7 @@ export function buildMuseum(THREE, opts = {}) {
   };
   const FA_FONT = opts.fontFamily || "'Estedad','Vazirmatn',Tahoma,sans-serif";
   const EN_FONT = "'Cinzel',Georgia,serif";
+  let reducedMotion = !!opts.reducedMotion;
 
   /* ---------------- deterministic rng ---------------- */
   let seed = 20261213;
@@ -50,9 +55,12 @@ export function buildMuseum(THREE, opts = {}) {
   const decor = new THREE.Group(); decor.name = "decor-quality"; group.add(decor);
   const shaftGroup = new THREE.Group(); shaftGroup.name = "light-shafts"; group.add(shaftGroup);
   const glowGroup = new THREE.Group(); glowGroup.name = "glow-discs"; group.add(glowGroup);
+  const coneGroup = new THREE.Group(); coneGroup.name = "vfx-cones"; group.add(coneGroup);
+  const particleGroup = new THREE.Group(); particleGroup.name = "vfx-particles"; group.add(particleGroup);
+  const holoGroup = new THREE.Group(); holoGroup.name = "vfx-holograms"; group.add(holoGroup);
   const colliders = [];
   const interactables = [];
-  const animated = { portals: [], flicker: [], spinners: [] };
+  const animated = { portals: [], flicker: [], spinners: [], holograms: [], projections: [], flames: [], particles: [], coneMats: [] };
   const allTextures = [];
 
   const addCollider = (minX, maxX, minZ, maxZ) => { colliders.push({ minX, maxX, minZ, maxZ }); };
@@ -194,13 +202,13 @@ export function buildMuseum(THREE, opts = {}) {
   }
   const glowTex = canvasTex(256, 256, (ctx, w, h) => {
     const g = ctx.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
-    g.addColorStop(0, "rgba(255,214,150,.85)"); g.addColorStop(0.4, "rgba(255,190,110,.32)"); g.addColorStop(1, "rgba(255,180,90,0)");
+    g.addColorStop(0, "rgba(255,255,255,.9)"); g.addColorStop(0.4, "rgba(255,255,255,.34)"); g.addColorStop(1, "rgba(255,255,255,0)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   });
   // Stylised armillary globe skin: dark ocean, brass graticule + continent masses.
   const globeTex = canvasTex(1024, 512, (ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, "#16283d"); g.addColorStop(0.5, "#1d3a56"); g.addColorStop(1, "#101f30");
+    g.addColorStop(0, "#123a4d"); g.addColorStop(0.5, "#17556b"); g.addColorStop(1, "#0d2c40");
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
     const px = lon => (lon + 180) / 360 * w, py = lat => (90 - lat) / 180 * h;
     const land = [
@@ -210,14 +218,16 @@ export function buildMuseum(THREE, opts = {}) {
       [[-9, 37], [-9, 43], [-2, 49], [0, 51], [5, 53], [8, 55], [8, 57], [18, 56], [21, 60], [25, 66], [32, 70], [45, 68], [60, 69], [75, 72], [95, 76], [110, 74], [130, 72], [150, 70], [170, 67], [178, 65], [162, 60], [156, 51], [142, 50], [140, 40], [129, 33], [122, 31], [120, 25], [108, 15], [104, 8], [100, 6], [98, 10], [92, 16], [89, 22], [80, 13], [77, 8], [72, 20], [66, 25], [57, 26], [52, 25], [48, 30], [44, 29], [43, 12], [39, 21], [35, 29], [36, 36], [30, 36], [27, 37], [22, 37], [19, 40], [15, 38], [10, 44], [3, 43], [0, 39], [-2, 37]],
       [[113, -22], [114, -28], [115, -34], [118, -35], [124, -33], [130, -32], [136, -35], [140, -38], [145, -38], [150, -37], [153, -30], [153, -25], [151, -20], [146, -19], [142, -11], [142, -14], [136, -15], [132, -11], [126, -14], [122, -17], [117, -20]],
     ];
-    for (const poly of land) {
+    const landCols = ["rgba(201,162,90,.95)", "rgba(122,168,92,.95)", "rgba(196,120,64,.95)",
+      "rgba(216,190,120,.95)", "rgba(94,178,164,.95)"];
+    land.forEach((poly, li) => {
       ctx.beginPath();
       poly.forEach(([lon, lat], i) => i ? ctx.lineTo(px(lon), py(lat)) : ctx.moveTo(px(lon), py(lat)));
       ctx.closePath();
-      ctx.fillStyle = "rgba(201,162,90,.92)"; ctx.fill();
-      ctx.strokeStyle = "rgba(255,226,160,.8)"; ctx.lineWidth = 1.6; ctx.stroke();
-    }
-    ctx.strokeStyle = "rgba(217,182,109,.35)"; ctx.lineWidth = 1;
+      ctx.fillStyle = landCols[li % landCols.length]; ctx.fill();
+      ctx.strokeStyle = "rgba(255,240,200,.85)"; ctx.lineWidth = 1.6; ctx.stroke();
+    });
+    ctx.strokeStyle = "rgba(160,225,220,.4)"; ctx.lineWidth = 1;
     for (let lon = -180; lon < 180; lon += 20) { ctx.beginPath(); ctx.moveTo(px(lon), 0); ctx.lineTo(px(lon), h); ctx.stroke(); }
     for (let lat = -60; lat <= 60; lat += 20) { ctx.beginPath(); ctx.moveTo(0, py(lat)); ctx.lineTo(w, py(lat)); ctx.stroke(); }
   });
@@ -290,23 +300,34 @@ export function buildMuseum(THREE, opts = {}) {
     brassDark: std({ color: 0x8a6a33, metalness: 0.85, roughness: 0.45 }),
     ironDark: std({ color: 0x2a2622, metalness: 0.72, roughness: 0.5 }),
     chrome: std({ color: 0xb8c4c9, metalness: 0.95, roughness: 0.18 }),
-    wallLobby: std({ map: surfaceTex("panel", "#241b11", ["#d9b66d", "#000000", "#5a4630"]), color: 0xbfae96, roughness: 0.86 }),
-    wallPre: std({ map: surfaceTex("rough", "#4a3a28", ["#6b543a", "#2e2114", "#8a6f4d", "#1c130b"]), color: 0xcbb59a, roughness: 0.98 }),
-    wallAncient: std({ map: surfaceTex("stone", "#6d5636", ["#8a6f45", "#4c3a22", "#a8895a"]), color: 0xd8c4a2, roughness: 0.92 }),
-    wallClassical: std({ map: surfaceTex("marble", "#8d9299", ["#c9ced4", "#5d646c", "#e8ecf0"]), color: 0xd6dade, roughness: 0.55 }),
-    wallMedieval: std({ map: surfaceTex("stone", "#3d3a38", ["#57534f", "#262422", "#6e6862"]), color: 0xb9b2aa, roughness: 0.96 }),
-    wallModern: std({ map: surfaceTex("wood", "#3c2817", ["#5d3f22", "#241608", "#7a552e"]), color: 0xc8a87e, roughness: 0.72 }),
-    wallContemp: std({ map: surfaceTex("panel", "#1c2226", ["#8fd0c5", "#000000", "#39434a"]), color: 0xaebfc4, roughness: 0.6, metalness: 0.25 }),
-    wallLibrary: std({ map: surfaceTex("wood", "#33220f", ["#523818", "#1c1005", "#6d4a24"]), color: 0xbd9c72, roughness: 0.78 }),
-    wallGallery: std({ map: surfaceTex("panel", "#2b2620", ["#d9b66d", "#000000", "#4c4438"]), color: 0xcabfa8, roughness: 0.84 }),
+    wallLobby: std({ map: surfaceTex("panel", "#241b11", ["#d9b66d", "#1d4a4a", "#5a4630", "#4a2a3a"]), color: 0xbfae96, roughness: 0.86 }),
+    wallPre: std({ map: surfaceTex("rough", "#54331c", ["#8a5a30", "#3a2110", "#b07a3e", "#6e3a1e"]), color: 0xd8b490, roughness: 0.98 }),
+    wallAncient: std({ map: surfaceTex("stone", "#7d6238", ["#a8895a", "#5a4626", "#c9a86a", "#2e5a6e"]), color: 0xe2cda4, roughness: 0.92 }),
+    wallClassical: std({ map: surfaceTex("marble", "#a8b4bc", ["#e8f0f4", "#7a94a4", "#ffffff", "#4a7a9e"]), color: 0xeef2f4, roughness: 0.5 }),
+    wallMedieval: std({ map: surfaceTex("stone", "#3c3444", ["#5a4e6e", "#28222e", "#6e5e7e", "#4a2e3e"]), color: 0xc0b4c8, roughness: 0.96 }),
+    wallModern: std({ map: surfaceTex("wood", "#4c341c", ["#7a552e", "#32200e", "#9e7440", "#6e4a2a"]), color: 0xd8b88e, roughness: 0.72 }),
+    wallContemp: std({ map: surfaceTex("panel", "#1c1e33", ["#6a5cff", "#101222", "#2e8a9e", "#3a2e6e"]), color: 0xb4bce0, roughness: 0.42, metalness: 0.45 }),
+    wallLibrary: std({ map: surfaceTex("wood", "#2e2a14", ["#4a5226", "#1c1a08", "#6d6a34", "#3a4a2a"]), color: 0xc4bc8e, roughness: 0.78 }),
+    wallGallery: std({ map: surfaceTex("panel", "#2e2c28", ["#c9c2b2", "#16140f", "#5a564c"]), color: 0xd4cec0, roughness: 0.84 }),
     stone: std({ map: surfaceTex("stone", "#5c4a32", ["#7a6242", "#3d2f1e", "#99805c"]), color: 0xcdbb9c, roughness: 0.94 }),
     marble: std({ map: surfaceTex("marble", "#9aa0a6", ["#d4d9de", "#6a7076", "#f0f3f5"]), color: 0xe2e6ea, roughness: 0.42 }),
     woodDark: std({ map: surfaceTex("wood", "#2e1d0e", ["#4a3016", "#180d04", "#5f3f1e"]), color: 0xb08c5e, roughness: 0.7 }),
     pedestalDark: std({ color: 0x1e1a16, roughness: 0.5, metalness: 0.3 }),
     pedestalStone: std({ map: surfaceTex("rough", "#55452f", ["#72603f", "#382b1a", "#8f7752"]), color: 0xc9b48f, roughness: 0.95 }),
     pedestalWhite: std({ color: 0xd8d5cc, roughness: 0.38, metalness: 0.08 }),
-    clothRed: std({ color: 0x6e1f24, roughness: 0.92 }),
+    clothRed: std({ color: 0x8e2432, roughness: 0.92 }),
     clothTeal: std({ color: 0x14504c, roughness: 0.92 }),
+    clothSapphire: std({ color: 0x24408e, roughness: 0.92 }),
+    clothEmerald: std({ color: 0x1e6e46, roughness: 0.92 }),
+    clothPurple: std({ color: 0x4e2e7e, roughness: 0.92 }),
+    copper: std({ color: 0xb06a3a, metalness: 0.9, roughness: 0.32 }),
+    lapis: std({ color: 0x24449e, emissive: 0x1c3a8e, emissiveIntensity: 0.55, roughness: 0.4, metalness: 0.2 }),
+    turquoise: std({ color: 0x2eb8a8, emissive: 0x1e8a7e, emissiveIntensity: 0.6, roughness: 0.4, metalness: 0.2 }),
+    parchment: std({ color: 0xd8c096, roughness: 0.9 }),
+    darkGlass: new THREE.MeshPhysicalMaterial({ color: 0x2a2e52, metalness: 0.35, roughness: 0.1,
+      clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 1.8, side: THREE.DoubleSide }),
+    emissiveViolet: std({ color: 0xcabfff, emissive: 0x7a5cff, emissiveIntensity: 2.2, roughness: 0.4 }),
+    emissiveTeal: std({ color: 0xbff5ec, emissive: 0x2ed8c4, emissiveIntensity: 2.0, roughness: 0.4 }),
     carpet: std({ map: carpetTex, color: 0xd8c8c0, roughness: 0.98 }),
     carpetTeal: std({ color: 0x123c3a, roughness: 0.98 }),
     ceiling: std({ map: surfaceTex("coffer", "#241a10", []), color: 0xc9b183, roughness: 0.9, side: THREE.DoubleSide }),
@@ -315,10 +336,17 @@ export function buildMuseum(THREE, opts = {}) {
     emissiveCool: std({ color: 0xd8f4ee, emissive: 0x9fe0d4, emissiveIntensity: 2.0, roughness: 0.4 }),
     coal: std({ color: 0x2a1408, emissive: 0xff5a18, emissiveIntensity: 1.6, roughness: 1 }),
     glass: new THREE.MeshPhysicalMaterial({
-      color: 0xcfe4e2, metalness: 0, roughness: 0.06, transparent: true, opacity: 0.16,
-      side: THREE.DoubleSide, depthWrite: false,
+      color: 0xd8f0ee, metalness: 0, roughness: 0.05, transparent: true, opacity: 0.16,
+      clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.7,
+      specularIntensity: 1.2, side: THREE.DoubleSide, depthWrite: false,
     }),
   };
+  const ENV_MATS = [[MAT.brass, 0.95], [MAT.brassDark, 0.8], [MAT.chrome, 1.55], [MAT.copper, 1.15],
+    [MAT.ironDark, 0.55], [MAT.marble, 0.55], [MAT.stone, 0.25], [MAT.wallClassical, 0.4],
+    [MAT.wallContemp, 0.85], [MAT.wallLobby, 0.3], [MAT.wallAncient, 0.28], [MAT.wallMedieval, 0.22],
+    [MAT.wallModern, 0.3], [MAT.wallLibrary, 0.25], [MAT.wallGallery, 0.3], [MAT.wallPre, 0.18],
+    [MAT.pedestalWhite, 0.5], [MAT.pedestalDark, 0.45], [MAT.woodDark, 0.3], [MAT.glass, 1.7], [MAT.darkGlass, 1.8]];
+  for (const [m, v] of ENV_MATS) m.envMapIntensity = v;
   const accentMat = hex => std({ color: new THREE.Color(hex || "#d9b66d"), emissive: new THREE.Color(hex || "#d9b66d"), emissiveIntensity: 0.55, roughness: 0.5, metalness: 0.4 });
 
   /* ---------------- static geometry merging ----------------
@@ -517,15 +545,15 @@ export function buildMuseum(THREE, opts = {}) {
       img: hall.img || "", era: hall.era || "",
     }, meshes);
   }
-  function glowDisc(x, z, r, opacity = 0.5, y = 0.03) {
+  function glowDisc(x, z, r, opacity = 0.5, y = 0.03, color = 0xffd9a0) {
     if (!glowTex) return;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2),
-      new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending }));
+      new THREE.MeshBasicMaterial({ map: glowTex, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending }));
     m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); glowGroup.add(m);
   }
-  function lightShaft(x, y, z, ry, len = 2.6, rad = 1.05) {
+  function lightShaft(x, y, z, ry, len = 2.6, rad = 1.05, color = 0xffd9a0) {
     const m = new THREE.Mesh(new THREE.ConeGeometry(rad, len, 20, 1, true),
-      new THREE.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: 0.055,
+      new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.055,
         depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
     const [px, pz] = off(x, z, ry, 0, 0.55);
     m.position.set(px, y, pz); m.rotation.x = 0.32; m.rotation.y = ry;
@@ -546,7 +574,7 @@ export function buildMuseum(THREE, opts = {}) {
     const [lx, lz] = off(x, z, ry, 0, 0.34);
     addCyl(MAT.brass, 0.045, 0.045, w * 0.82, 10, lx, y + h / 2 + 0.34, lz, 0, ry, Math.PI / 2);
     inst.sconces.push({ x: lx, y: y + h / 2 + 0.34, z: lz, sx: 0.7, sy: 0.7, sz: 0.7 });
-    lightShaft(x, y + h / 2 - 0.5, z, ry, 2.4, w * 0.42);
+    lightShaft(x, y + h / 2 - 0.5, z, ry, 2.4, w * 0.42, new THREE.Color(accent));
     const meshes = [imgMesh];
     if (title) {
       const ptex = plaqueTex(title, sub || "", accent);
@@ -605,7 +633,7 @@ export function buildMuseum(THREE, opts = {}) {
       const pm = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.86, W * 0.86 * 224 / 768), pmat);
       pm.position.set(px, 0.62, pz); pm.rotation.y = ry; group.add(pm); meshes.push(pm);
     }
-    glowDisc(x, z, Math.max(W, D) * 1.15, 0.34);
+    glowDisc(x, z, Math.max(W, D) * 1.15, 0.34, 0.03, new THREE.Color(accent));
     const hx = Math.abs(Math.cos(ry)) * (W / 2 + 0.14) + Math.abs(Math.sin(ry)) * (D / 2 + 0.14);
     const hz = Math.abs(Math.sin(ry)) * (W / 2 + 0.14) + Math.abs(Math.cos(ry)) * (D / 2 + 0.14);
     boxCollider(x, z, hx, hz);
@@ -679,27 +707,276 @@ export function buildMuseum(THREE, opts = {}) {
       x, 2.1, z, 3.0, { fa, en, title_fa: fa, title_en: en, target: targetHall, hall: targetHall }, meshes);
   }
 
+
+  /* ---------------- colour / VFX systems ----------------
+     Volumetric cones (additive, depthWrite off), per-hall luminous dust
+     (Points), projection panels (procedural canvas motifs, labelled as
+     light projections) and holograms (translucent wireframe + projector
+     ring/beam, clearly a projection — never presented as an artifact).
+     None of these add colliders or interactables. */
+  function coneOfLight(x, y, z, color, rad = 2.2, len = 5.2, opacity = 0.07, tiltX = 0, tiltZ = 0) {
+    const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity,
+      depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
+    mat.userData.baseOpacity = opacity; animated.coneMats.push(mat); animated.coneCount = (animated.coneCount || 0) + 1;
+    const m = new THREE.Mesh(new THREE.ConeGeometry(rad, len, 24, 1, true), mat);
+    m.position.set(x, y, z); m.rotation.set(tiltX, 0, tiltZ); m.renderOrder = 5;
+    coneGroup.add(m); return m;
+  }
+  function dustField(cx, cz, w, d, color, count = 220, size = 0.06, opacity = 0.55, rise = 0, yMax = 6.4) {
+    const pos = new Float32Array(count * 3), base = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      base[i * 3] = cx + rr(-w / 2, w / 2); base[i * 3 + 1] = rr(0.35, yMax); base[i * 3 + 2] = cz + rr(-d / 2, d / 2);
+    }
+    pos.set(base);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const pts = new THREE.Points(g, new THREE.PointsMaterial({ color, size, transparent: true,
+      opacity, depthWrite: false, blending: THREE.AdditiveBlending }));
+    pts.userData = { base, count, rise, phase: rng() * Math.PI * 2, cx, cz };
+    particleGroup.add(pts); animated.particles.push(pts); return pts;
+  }
+  function projectionPanel(tex, w, h, x, y, z, ry, opacity = 0.92, additive = false) {
+    if (!tex) return null;
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity,
+      depthWrite: false, side: THREE.FrontSide,
+      blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending });
+    mat.userData.baseOpacity = opacity; animated.projections.push(mat);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    m.position.set(x, y, z); m.rotation.y = ry; m.renderOrder = 4; group.add(m); return m;
+  }
+  const projLabel = (ctx, w, h, fa) => {
+    ctx.direction = "rtl"; ctx.textAlign = "center"; ctx.fillStyle = "rgba(240,248,255,.92)";
+    fitFont(ctx, fa + " · نمایش نوری", "700", 34, FA_FONT, w - 80);
+    ctx.fillText(fa + " · نمایش نوری", w / 2, h - 34);
+    ctx.direction = "ltr"; ctx.fillStyle = "rgba(200,230,255,.75)";
+    fitFont(ctx, "LIGHT PROJECTION", "600", 24, EN_FONT, w - 80);
+    ctx.fillText("LIGHT PROJECTION", w / 2, h - 66);
+  };
+  // Ancient motif projection: cuneiform-like wedges + hieroglyph-like signs.
+  const ancientProjTex = canvasTex(1024, 384, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "rgba(18,42,110,.96)"); g.addColorStop(0.55, "rgba(16,84,110,.96)"); g.addColorStop(1, "rgba(24,110,104,.96)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(120,240,225,.8)"; ctx.lineWidth = 4; ctx.strokeRect(16, 16, w - 32, h - 32);
+    for (let row = 0; row < 4; row++) for (let col = 0; col < 12; col++) { // wedge clusters
+      const x = 70 + col * 62, y = 58 + row * 62;
+      ctx.fillStyle = row % 2 ? "rgba(255,214,140,.9)" : "rgba(160,245,235,.9)";
+      for (let k = 0; k < 3; k++) {
+        ctx.save(); ctx.translate(x + (k % 2) * 20, y + k * 13); ctx.rotate((k - 1) * 0.5);
+        ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(26, 0); ctx.lineTo(0, 6); ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+    }
+    for (let i = 0; i < 5; i++) { // sun discs, eyes, waves, ankh-like signs (motifs only)
+      const x = 850, y = 62 + i * 56; ctx.strokeStyle = "rgba(255,214,140,.95)"; ctx.lineWidth = 4;
+      if (i % 3 === 0) { ctx.beginPath(); ctx.arc(x, y, 20, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2); ctx.stroke(); }
+      else if (i % 3 === 1) { ctx.beginPath(); ctx.ellipse(x, y, 30, 14, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "rgba(255,214,140,.95)"; ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill(); }
+      else { ctx.beginPath(); ctx.arc(x, y - 12, 11, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x, y - 1); ctx.lineTo(x, y + 26); ctx.moveTo(x - 15, y + 8); ctx.lineTo(x + 15, y + 8); ctx.stroke(); }
+    }
+    projLabel(ctx, w, h, "نقش‌مایه‌های باستانی");
+  });
+  // Cave-art motif projection (ochre hand/spiral/animal silhouettes, scenery).
+  const caveProjTex = canvasTex(768, 512, (ctx, w, h) => {
+    const g = ctx.createRadialGradient(w / 2, h / 2, 40, w / 2, h / 2, w * 0.62);
+    g.addColorStop(0, "rgba(122,62,26,.95)"); g.addColorStop(1, "rgba(46,24,12,.97)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(255,176,102,.9)"; ctx.lineWidth = 5;
+    for (const [cx, cy, r] of [[190, 170, 74], [560, 150, 54], [380, 300, 44]]) {
+      ctx.beginPath();
+      for (let a = 0; a < Math.PI * 5.2; a += 0.12) {
+        const rr2 = r * a / (Math.PI * 5.2), x = cx + Math.cos(a) * rr2, y = cy + Math.sin(a) * rr2;
+        a === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      } ctx.stroke();
+    }
+    ctx.fillStyle = "rgba(255,150,80,.85)"; // hand-like stencil motif
+    ctx.beginPath(); ctx.ellipse(150, 360, 34, 44, 0.2, 0, Math.PI * 2); ctx.fill();
+    for (let i = 0; i < 5; i++) { ctx.save(); ctx.translate(122 + i * 15, 312 - Math.abs(i - 2) * -6);
+      ctx.rotate((i - 2) * 0.22); ctx.fillRect(-6, -52, 12, 56); ctx.restore(); }
+    ctx.strokeStyle = "rgba(255,205,150,.9)"; ctx.lineWidth = 6; // bison-like outline motif
+    ctx.beginPath(); ctx.moveTo(470, 360); ctx.quadraticCurveTo(540, 300, 620, 340);
+    ctx.quadraticCurveTo(660, 360, 646, 392); ctx.lineTo(620, 392); ctx.lineTo(612, 432);
+    ctx.moveTo(500, 392); ctx.lineTo(494, 432); ctx.moveTo(646, 352); ctx.quadraticCurveTo(678, 330, 672, 306); ctx.stroke();
+    projLabel(ctx, w, h, "هنر غار");
+  });
+  // Stained-glass projection: ruby / sapphire / emerald / amber panes.
+  const stainedTex = canvasTex(512, 768, (ctx, w, h) => {
+    ctx.fillStyle = "#17121f"; ctx.fillRect(0, 0, w, h);
+    const cols = ["#c22444", "#24449e", "#1e8a5a", "#e09a2e", "#6e2ea8", "#1e7a9e"];
+    const arch = (x, y, aw, ah) => { ctx.beginPath(); ctx.moveTo(x, y + ah); ctx.lineTo(x, y + aw / 2);
+      ctx.quadraticCurveTo(x + aw / 2, y - aw * 0.28, x + aw, y + aw / 2); ctx.lineTo(x + aw, y + ah); ctx.closePath(); };
+    for (let c = 0; c < 3; c++) {
+      const x = 42 + c * 150, aw = 128;
+      ctx.save(); arch(x, 36, aw, h - 120); ctx.clip();
+      for (let r2 = 0; r2 < 9; r2++) for (let k = 0; k < 2; k++) {
+        ctx.fillStyle = cols[(r2 * 2 + k + c * 3) % cols.length];
+        ctx.globalAlpha = 0.88; ctx.fillRect(x + k * aw / 2, 20 + r2 * 76, aw / 2, 76);
+      }
+      ctx.globalAlpha = 1; ctx.fillStyle = "rgba(255,240,200,.9)";
+      ctx.beginPath(); ctx.arc(x + aw / 2, 210, 30, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(10,8,14,.95)"; ctx.lineWidth = 7;
+      for (let r2 = 0; r2 <= 9; r2++) { ctx.beginPath(); ctx.moveTo(x, 20 + r2 * 76); ctx.lineTo(x + aw, 20 + r2 * 76); ctx.stroke(); }
+      ctx.beginPath(); ctx.moveTo(x + aw / 2, 0); ctx.lineTo(x + aw / 2, h); ctx.stroke();
+      ctx.restore();
+      arch(x, 36, aw, h - 120); ctx.strokeStyle = "rgba(230,210,170,.9)"; ctx.lineWidth = 6; ctx.stroke();
+    }
+    projLabel(ctx, w, h, "شیشه‌های رنگی");
+  });
+  // Sepia map projection: coast/contour lines + compass rose (motif only).
+  const mapProjTex = canvasTex(1024, 640, (ctx, w, h) => {
+    const g = ctx.createRadialGradient(w / 2, h / 2, 60, w / 2, h / 2, w * 0.6);
+    g.addColorStop(0, "rgba(214,178,118,.96)"); g.addColorStop(1, "rgba(146,104,58,.97)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(110,72,36,.55)"; ctx.lineWidth = 2;
+    for (let i = 1; i < 8; i++) { ctx.beginPath(); ctx.moveTo(w * i / 8, 0); ctx.lineTo(w * i / 8, h); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, h * i / 8); ctx.lineTo(w, h * i / 8); ctx.stroke(); }
+    ctx.strokeStyle = "rgba(84,50,22,.92)"; ctx.lineWidth = 5;
+    for (const [cx, cy, r] of [[330, 300, 190], [700, 260, 140], [560, 430, 100]]) {
+      for (let k = 0; k < 4; k++) { ctx.beginPath();
+        for (let a = 0; a <= Math.PI * 2 + 0.1; a += 0.14) {
+          const wob = 1 + 0.16 * Math.sin(a * 3 + k) + 0.09 * Math.sin(a * 7 + cx);
+          const x = cx + Math.cos(a) * r * (1 - k * 0.2) * wob, y = cy + Math.sin(a) * r * 0.68 * (1 - k * 0.2) * wob;
+          a === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        } ctx.stroke(); }
+    }
+    ctx.save(); ctx.translate(860, 140); ctx.fillStyle = "rgba(84,50,22,.95)";
+    for (let i = 0; i < 8; i++) { ctx.save(); ctx.rotate(i * Math.PI / 4);
+      ctx.beginPath(); ctx.moveTo(0, -64); ctx.lineTo(10, 0); ctx.lineTo(-10, 0); ctx.closePath(); ctx.fill(); ctx.restore(); }
+    ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = "rgba(84,50,22,.9)"; ctx.lineWidth = 4; ctx.strokeRect(18, 18, w - 36, h - 36);
+    projLabel(ctx, w, h, "نقشه‌ی جهان");
+  });
+  // Hologram: translucent wireframe + solid ghost + projector ring and beam.
+  function hologram(x, y, z, kind, color, scale = 1, floorY = 0) {
+    const grp = new THREE.Group(); grp.position.set(x, y, z); holoGroup.add(grp);
+    const wire = new THREE.MeshBasicMaterial({ color, wireframe: true, transparent: true,
+      opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+    const ghost = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.13,
+      depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
+    const add = (geo, mat, ry = 0, rx = 0) => { const m = new THREE.Mesh(geo, mat);
+      m.rotation.set(rx, ry, 0); m.renderOrder = 6; grp.add(m); return m; };
+    if (kind === "pyramid") {
+      add(new THREE.ConeGeometry(1.05 * scale, 1.5 * scale, 4), ghost, Math.PI / 4);
+      add(new THREE.ConeGeometry(1.05 * scale, 1.5 * scale, 4), wire, Math.PI / 4);
+      add(new THREE.SphereGeometry(0.3 * scale, 18, 12), wire).position.y = 1.05 * scale;
+    } else if (kind === "armillary") {
+      add(new THREE.SphereGeometry(0.52 * scale, 22, 16), ghost);
+      add(new THREE.SphereGeometry(0.52 * scale, 14, 10), wire);
+      for (const [rx, ry] of [[0, 0], [Math.PI / 2, 0], [0.7, 0.9], [-0.7, -0.9]]) {
+        const ring = add(new THREE.TorusGeometry(1.02 * scale, 0.022 * scale, 8, 56), wire);
+        ring.rotation.set(rx, ry, 0);
+      }
+    } else if (kind === "spire") {
+      add(new THREE.ConeGeometry(0.72 * scale, 1.9 * scale, 6), ghost);
+      add(new THREE.ConeGeometry(0.72 * scale, 1.9 * scale, 6), wire);
+      add(new THREE.OctahedronGeometry(0.34 * scale), wire).position.y = 1.25 * scale;
+    } else if (kind === "frame") {
+      add(new THREE.BoxGeometry(1.5 * scale, 1.05 * scale, 0.08), ghost);
+      add(new THREE.BoxGeometry(1.5 * scale, 1.05 * scale, 0.08), wire);
+      add(new THREE.OctahedronGeometry(0.3 * scale), wire);
+    } else { // orb / icosahedron
+      add(new THREE.IcosahedronGeometry(0.85 * scale, 0), ghost);
+      add(new THREE.IcosahedronGeometry(0.85 * scale, 1), wire);
+      const ring = add(new THREE.TorusGeometry(1.18 * scale, 0.02 * scale, 8, 56), wire);
+      ring.rotation.x = Math.PI / 2.4;
+    }
+    // projector: floor ring + rising beam cone (reads as a light display)
+    const ringMat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.85,
+      depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.85 * scale, 1.02 * scale, 44), ringMat);
+    ring.rotation.x = -Math.PI / 2; ring.position.set(x, floorY + 0.045, z); ring.renderOrder = 5; holoGroup.add(ring);
+    const beamH = Math.max(0.6, y - floorY - 0.55 * scale);
+    coneOfLight(x, floorY + beamH / 2, z, color, 0.95 * scale, beamH, 0.05, Math.PI, 0);
+    glowDisc(x, z, 2.1 * scale, 0.4, floorY + 0.04, color);
+    grp.userData = { baseY: y, phase: rng() * Math.PI * 2, speed: rr(0.25, 0.45) };
+    animated.holograms.push(grp); return grp;
+  }
+  function flameCone(x, y, z, color, rad, len, phase) {
+    const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.32,
+      depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
+    const m = new THREE.Mesh(new THREE.ConeGeometry(rad, len, 18, 1, true), mat);
+    m.position.set(x, y, z); m.renderOrder = 6; m.userData.flame = true; coneGroup.add(m);
+    animated.flames.push({ m, mat, baseY: y, phase }); return m;
+  }
+  // Artifact-view highlight (shown while an info panel is open).
+  const highlight = new THREE.Group(); highlight.visible = false; group.add(highlight);
+  const hlRingMat = new THREE.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: 0.9,
+    depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
+  const hlRing = new THREE.Mesh(new THREE.RingGeometry(1.25, 1.45, 48), hlRingMat);
+  hlRing.rotation.x = -Math.PI / 2; hlRing.position.y = 0.05; highlight.add(hlRing);
+  const hlDisc = glowTex ? new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.6),
+    new THREE.MeshBasicMaterial({ map: glowTex, color: 0xffd9a0, transparent: true, opacity: 0.55,
+      depthWrite: false, blending: THREE.AdditiveBlending })) : null;
+  if (hlDisc) { hlDisc.rotation.x = -Math.PI / 2; hlDisc.position.y = 0.04; highlight.add(hlDisc); }
+  // Merge static additive VFX (glow discs / cones / panel shafts) into one
+  // draw call each, baking colour+opacity into vertex RGBA. Animated flames
+  // stay individual. This keeps mobile draw calls near the pre-VFX level.
+  function mergeAdditive(grp, useGlowTex) {
+    const meshes = grp.children.filter(c => c.isMesh && !c.userData.flame);
+    if (!meshes.length) return;
+    let total = 0;
+    const parts = meshes.map(m => {
+      m.updateMatrix();
+      let g = m.geometry.index && m.geometry.toNonIndexed ? m.geometry.toNonIndexed() : m.geometry.clone();
+      g.applyMatrix4(m.matrix);
+      total += g.attributes.position.count;
+      return { g, color: m.material.color, opacity: m.material.opacity };
+    });
+    const pos = new Float32Array(total * 3), uv = new Float32Array(total * 2), col = new Float32Array(total * 4);
+    let o = 0;
+    for (const { g, color, opacity } of parts) {
+      const n = g.attributes.position.count;
+      pos.set(g.attributes.position.array, o * 3);
+      if (g.attributes.uv) uv.set(g.attributes.uv.array, o * 2);
+      for (let i = 0; i < n; i++) {
+        col[(o + i) * 4] = color.r; col[(o + i) * 4 + 1] = color.g;
+        col[(o + i) * 4 + 2] = color.b; col[(o + i) * 4 + 3] = opacity;
+      }
+      o += n; if (g.dispose) g.dispose();
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    geo.setAttribute("color", new THREE.BufferAttribute(col, 4));
+    const mat = new THREE.MeshBasicMaterial({ map: useGlowTex ? glowTex : null, vertexColors: true,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide, fog: false });
+    const merged = new THREE.Mesh(geo, mat);
+    merged.renderOrder = 5; merged.name = grp.name + "-merged";
+    for (const m of meshes) grp.remove(m);
+    grp.add(merged);
+    return mat;
+  }
+  function setHighlight(x, z, color) {
+    if (!isFinite(x) || !isFinite(z)) return;
+    highlight.position.set(x, 0, z);
+    if (color) { hlRingMat.color.set(color); if (hlDisc) hlDisc.material.color.set(color); }
+    highlight.visible = true;
+  }
+  function clearHighlight() { highlight.visible = false; }
+
   /* ---------------- halls ---------------- */
   const paleo = eraOf("paleolithic"), neo = eraOf("neolithic"), bronze = eraOf("bronze");
   const HALLS = [
-    { id: "entrance", fa: "ورودی", en: "Entrance", range: "", floor: 1, accent: "#d9b66d",
+    { id: "entrance", fa: "ورودی", en: "Entrance", range: "", floor: 1, accent: "#2eb8a8",
       center: { x: 0, z: 36 }, spawn: { x: 0, z: 41, yaw: 0 },
       bounds: { minX: -14, maxX: 14, minZ: 26, maxZ: 46 },
       note_fa: "آغاز سفر در تاریخ بشر؛ از نخستین ابزار سنگی تا دنیای امروز.",
       note_en: "The journey through human history begins here." },
-    { id: "lobby", fa: "تالار مرکزی", en: "Central Lobby", range: "", floor: 1, accent: "#d9b66d",
+    { id: "lobby", fa: "تالار مرکزی", en: "Central Lobby", range: "", floor: 1, accent: "#d9b66d", palette: ["#ff7a2e","#2e6fd8","#7ec8e8","#c22444","#c97b3f","#7a5cff","#3fae6a"],
       center: { x: 0, z: 0 }, spawn: { x: 0, z: 10.5, yaw: 0 },
       bounds: { minX: -28, maxX: 28, minZ: -26, maxZ: 26 },
       note_fa: "کره‌ی زمین در مرکز موزه و ورودی همه‌ی تالارها پیرامون آن است.",
       note_en: "The globe stands at the centre, with every hall around it." },
     { id: "prehistory", fa: "پیشاتاریخ", en: "Prehistory", era: "paleolithic", floor: 1,
-      range: paleo.range_fa + " · " + neo.range_fa, accent: paleo.accent, img: paleo.img,
+      range: paleo.range_fa + " · " + neo.range_fa, accent: "#ff7a2e", img: paleo.img,
       center: { x: -35.5, z: -33.5 }, spawn: { x: -23.5, z: -20.5, yaw: Math.PI / 4 },
       bounds: { minX: -52, maxX: -19, minZ: -50, maxZ: -17 },
       note_fa: "پارینه‌سنگی و نوسنگی: از نخستین ابزار سنگی تا نخستین روستاها.",
       note_en: "Paleolithic and Neolithic: from the first stone tools to the first villages." },
     { id: "ancient", fa: "تمدن‌های باستان", en: "Ancient Civilizations", era: "bronze", floor: 1,
-      range: bronze.range_fa, accent: bronze.accent, img: bronze.img,
+      range: bronze.range_fa, accent: "#2e6fd8", img: bronze.img,
       center: { x: 0, z: -38 }, spawn: { x: 0, z: -28.5, yaw: 0 },
       bounds: { minX: -19, maxX: 19, minZ: -50, maxZ: -26 },
       note_fa: "عصر برنز و تمدن‌های باستان؛ گزارش‌های منتشرشده و قسمت‌های آینده.",
@@ -728,47 +1005,58 @@ export function buildMuseum(THREE, opts = {}) {
       bounds: { minX: 19, maxX: 52, minZ: 15, maxZ: 46 },
       note_fa: "این تالار در دست آماده‌سازی است و به‌زودی گشایش می‌یابد.",
       note_en: "This hall is being prepared and will open soon." },
-    { id: "library", fa: "کتابخانه و آرشیو", en: "Library & Archive", floor: 2, accent: "#d8c26f",
+    { id: "library", fa: "کتابخانه و آرشیو", en: "Library & Archive", floor: 2, accent: "#3fae6a",
       range: "", img: "images/feat-library.jpg",
       center: { x: -35.5, z: 30.5 }, spawn: { x: -23.5, z: 19.5, yaw: 3 * Math.PI / 4 },
       bounds: { minX: -52, maxX: -19, minZ: 15, maxZ: 46 },
       note_fa: "کتابخانه‌ی تاریخی موزه؛ منابع و گزارش‌های پژوهشی قسمت‌ها.",
       note_en: "The museum library: sources and research reports." },
-    { id: "gallery", fa: "نگارخانه", en: "Gallery", floor: 3, accent: "#d9b66d",
+    { id: "gallery", fa: "نگارخانه", en: "Gallery", floor: 3, accent: "#e8e2d4",
       range: "", img: "images/hero-museum.jpg",
       center: { x: 69, z: -1 }, spawn: { x: 60.5, z: 0, yaw: -Math.PI / 2 },
       bounds: { minX: 52, maxX: 86, minZ: -16, maxZ: 14 },
       note_fa: "نگارخانه‌ی تصاویر قسمت‌های منتشرشده و آینده‌ی سری.",
       note_en: "Gallery of images from published and upcoming episodes." },
   ];
+  const HALL_ACCENT = { classical: "#7ec8e8", medieval: "#c22444", modern: "#c97b3f", contemporary: "#7a5cff" };
+  for (const h of HALLS) if (HALL_ACCENT[h.id]) h.accent = HALL_ACCENT[h.id];
   const hallById = {}; for (const h of HALLS) hallById[h.id] = h;
   const bounds = { minX: -51.6, maxX: 85.6, minZ: -49.6, maxZ: 45.6 };
 
   /* ---------------- lights ---------------- */
   const hallLights = [];
   function buildLights() {
-    group.add(new THREE.HemisphereLight(0xffe2b8, 0x2e1d0e, 1.2));
-    group.add(new THREE.AmbientLight(0xffd9ae, 0.52));
-    const point = (x, y, z, color, intensity, dist, hallId) => {
+    group.add(new THREE.HemisphereLight(0xffe8c8, 0x1c2438, 1.2));
+    group.add(new THREE.AmbientLight(0xe8dcc8, 0.52));
+    const point = (x, y, z, color, intensity, dist, hallId, secondary = false) => {
       const L = new THREE.PointLight(color, intensity, dist, 1.85);
       L.position.set(x, y, z); group.add(L);
-      hallLights.push({ L, base: intensity, hallId });
+      hallLights.push({ L, base: intensity, hallId, secondary });
       return L;
     };
     point(0, 8.6, 0, 0xffd9a0, 390, 54, "lobby");
     point(0, 6.2, 36, 0xffd9a0, 215, 38, "entrance");
     // accent wash at every labeled hall entrance so portals read from the lobby
-    for (const [x, z, hallId] of [[0,-21.5,"ancient"],[-21.5,-16.5,"prehistory"],[21.5,-16.5,"classical"],
-        [-23.5,0,"medieval"],[23.5,0,"modern"],[-20,16.5,"library"],[20,16.5,"contemporary"],[0,23,"entrance"]])
-      point(x, 5.4, z, 0xffcf8a, 68, 19, hallId);
-    point(-35, 6.0, -33, 0xffb066, 190, 40, "prehistory");
-    point(0, 6.2, -38, 0xffcf92, 210, 42, "ancient");
-    point(35, 6.2, -33, 0xcfe0ff, 170, 40, "classical");
-    point(-40, 5.6, -1, 0xff9a5c, 150, 38, "medieval");
-    point(40, 6.0, -1, 0xffd9a0, 180, 40, "modern");
-    point(35, 6.2, 30, 0xbdf0e6, 170, 40, "contemporary");
-    point(-35, 6.0, 30, 0xffd9a0, 180, 40, "library");
-    point(72, 6.2, -1, 0xfff0d0, 210, 44, "gallery");
+    for (const [x, z, hallId, col] of [[0,-21.5,"ancient",0x5a9eff],[-21.5,-16.5,"prehistory",0xff8a3e],
+        [21.5,-16.5,"classical",0x9ed8f4],[-23.5,0,"medieval",0xe04a6e],[23.5,0,"modern",0xe09a5a],
+        [-20,16.5,"library",0x6ed89a],[20,16.5,"contemporary",0x9a7aff],[0,23,"entrance",0x5ad8c8]])
+      point(x, 5.4, z, col, 74, 19, hallId);
+    point(-35, 6.0, -33, 0xff9a4e, 195, 40, "prehistory");
+    point(0, 6.2, -38, 0x9ec8ff, 205, 42, "ancient");
+    point(35, 6.2, -33, 0xbfe4ff, 190, 40, "classical");
+    point(-40, 5.6, -1, 0xb47ae0, 155, 38, "medieval");
+    point(40, 6.0, -1, 0xffc98a, 185, 40, "modern");
+    point(35, 6.2, 30, 0x9a8aff, 180, 40, "contemporary");
+    point(-35, 6.0, 30, 0xffe0a8, 180, 40, "library");
+    point(72, 6.2, -1, 0xfff4e0, 215, 44, "gallery");
+    // secondary colour layer per hall (multi-layer lighting, limited range)
+    point(-35.5, 3.2, -42, 0xff6a26, 70, 24, "prehistory", true);
+    point(-11, 4.4, -38, 0x2eb8a8, 66, 24, "ancient", true);
+    point(35.5, 3.4, -44, 0x4a9ed8, 72, 26, "classical", true);
+    point(-47, 4.2, -1, 0xc22444, 62, 24, "medieval", true);
+    point(40, 3.6, -10.5, 0xc97b3f, 60, 22, "modern", true);
+    point(44, 4.2, 36, 0x2ed8c4, 66, 24, "contemporary", true);
+    point(-38, 3.0, 33.5, 0x3fae6a, 58, 22, "library", true);
     // one shadow-casting spot over the globe (economy turns it off)
     const spot = new THREE.SpotLight(0xffe0b0, 520, 34, 0.95, 0.65, 1.5);
     spot.position.set(0, 10.2, 6); spot.castShadow = true;
@@ -786,7 +1074,7 @@ export function buildMuseum(THREE, opts = {}) {
   function buildShell() {
     const floorTex = surfaceTex("floor", "#171310", ["#d9b66d", "#3a2f22", "#000000"]);
     if (floorTex) floorTex.repeat.set(26, 24);
-    const floorMat = std({ map: floorTex, color: 0xcfc2ae, roughness: 0.24, metalness: 0.42 });
+    const floorMat = std({ map: floorTex, color: 0xd8ccb8, roughness: 0.18, metalness: 0.5, envMapIntensity: 0.85 });
     flatPlane(104.6, 96.6, floorMat, 0, 0, -2);                    // main building
     flatPlane(34.6, 30.6, floorMat, 72, 0, -1);                    // gallery wing
     flatPlane(7, 6.6, floorMat, 55, 0, 0);                         // gallery corridor
@@ -796,7 +1084,7 @@ export function buildMuseum(THREE, opts = {}) {
       const b = h.bounds, w = b.maxX - b.minX - 1.2, d = b.maxZ - b.minZ - 1.2;
       const cx = (b.minX + b.maxX) / 2, cz = (b.minZ + b.maxZ) / 2;
       const tint = new THREE.Mesh(new THREE.PlaneGeometry(w, d),
-        new THREE.MeshBasicMaterial({ color: new THREE.Color(h.accent), transparent: true, opacity: 0.055, depthWrite: false }));
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(h.accent), transparent: true, opacity: 0.11, depthWrite: false }));
       tint.rotation.x = -Math.PI / 2; tint.position.set(cx, 0.015, cz); group.add(tint);
       const am = accentMat(h.accent);
       addBox(am, w, 0.035, 0.14, cx, 0.02, cz - d / 2); addBox(am, w, 0.035, 0.14, cx, 0.02, cz + d / 2);
@@ -809,10 +1097,11 @@ export function buildMuseum(THREE, opts = {}) {
       m.rotation.set(Math.PI / 2, 0, 0);
       return m;
     };
-    ceil(33, 33, -35.5, -33.5); ceil(38, 24, 0, -38); ceil(33, 33, 35.5, -33.5);
-    ceil(24, 32, -40, -1); ceil(24, 32, 40, -1);
-    ceil(33, 31, 35.5, 30.5); ceil(33, 31, -35.5, 30.5);
-    ceil(28.6, 30.6, 72, -1); ceil(7, 6.6, 55, 0, MAT.ceilingDark, 5.6);
+    const ceilTint = hex => { const m = MAT.ceiling.clone(); m.color = new THREE.Color(hex); return m; };
+    ceil(33, 33, -35.5, -33.5, ceilTint(0xd8a878)); ceil(38, 24, 0, -38, ceilTint(0xa8c4e8));
+    ceil(33, 33, 35.5, -33.5, ceilTint(0xdcecf4)); ceil(24, 32, -40, -1, ceilTint(0xb8a4cc));
+    ceil(24, 32, 40, -1, ceilTint(0xe0c096)); ceil(33, 31, 35.5, 30.5, ceilTint(0xa4a8e0));
+    ceil(33, 31, -35.5, 30.5, ceilTint(0xbcc49a)); ceil(28.6, 30.6, 72, -1, ceilTint(0xe4ded0)); ceil(7, 6.6, 55, 0, MAT.ceilingDark, 5.6);
     // high dark lid over walkways, with a square well over the lobby dome
     ceil(104.6, 30.4, 0, -34.8, MAT.ceilingDark, 10.6);
     ceil(104.6, 26.4, 0, 32.8, MAT.ceilingDark, 10.6);
@@ -923,7 +1212,7 @@ export function buildMuseum(THREE, opts = {}) {
       addBox(MAT.brassDark, 7.2, 0.035, 0.13, Math.cos(a) * 10.1, 0.03, Math.sin(a) * 10.1, -a);
     }
     const disc = new THREE.Mesh(new THREE.CircleGeometry(13.5, 56),
-      std({ color: 0x1d1710, roughness: 0.16, metalness: 0.55 }));
+      std({ color: 0x1d1a24, roughness: 0.12, metalness: 0.6, envMapIntensity: 0.95 }));
     disc.rotation.x = -Math.PI / 2; disc.position.y = 0.012; disc.receiveShadow = true; group.add(disc);
     glowDisc(0, 0, 9, 0.55, 0.04);
 
@@ -939,10 +1228,11 @@ export function buildMuseum(THREE, opts = {}) {
         emissive: 0xffffff, emissiveMap: globeTex, emissiveIntensity: 0.52 }));
     sphere.castShadow = true; globeGroup.add(sphere);
     globeRings = new THREE.Group(); globeGroup.add(globeRings);
-    for (const [rx, ry] of [[0, 0], [0, Math.PI / 2], [Math.PI / 2.6, Math.PI / 5]]) {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(2.58, 0.05, 10, 64), MAT.brass);
+    const ringMats = [MAT.brass, MAT.turquoise, MAT.copper];
+    [[0, 0], [0, Math.PI / 2], [Math.PI / 2.6, Math.PI / 5]].forEach(([rx, ry], ri) => {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(2.58, 0.05, 10, 64), ringMats[ri]);
       ring.rotation.set(rx, ry, 0); globeRings.add(ring);
-    }
+    });
     const axis = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 5.3, 10), MAT.brass);
     globeGroup.add(axis);
     animated.globe = sphere;
@@ -1017,6 +1307,15 @@ export function buildMuseum(THREE, opts = {}) {
     hallEntrance(-24.5, 20.5, 3 * Math.PI / 4, 9, hallById.library, { mat: MAT.wallLibrary, columnMat: MAT.woodDark });
     hallEntrance(24.5, 20.5, -3 * Math.PI / 4, 9, hallById.contemporary, { mat: MAT.wallContemp, columnMat: MAT.chrome });
     lamassu(-10.5, -23.6, false); lamassu(10.5, -23.6, true);
+    // era-coloured entrance glows: the lobby previews every hall palette
+    for (const [x, z, hallId] of [[0, -24.2, "ancient"], [-24.2, -18.6, "prehistory"], [24.2, -18.6, "classical"],
+        [-26.2, 0, "medieval"], [26.2, 0, "modern"], [-22.4, 18.6, "library"], [22.4, 18.6, "contemporary"]]) {
+      const col = new THREE.Color(hallById[hallId].accent);
+      glowDisc(x, z, 4.6, 0.5, 0.035, col);
+      coneOfLight(x, 5.6, z, col, 2.5, 5.6, 0.05);
+    }
+    coneOfLight(0, 8.4, 0, 0xffd9a0, 4.6, 7.6, 0.045); // dome shaft over the globe
+    dustField(0, 0, 30, 30, 0x9ad8e8, 170, 0.05, 0.4, 0, 8.2);
 
     /* relief panels on lobby-facing walls (real site imagery) */
     panel({ x: -27.6, z: -11, ry: Math.PI / 2, w: 3.4, img: "images/banner-paleo.jpg", aspect: 2.5,
@@ -1128,6 +1427,10 @@ export function buildMuseum(THREE, opts = {}) {
         note_fa: "اینستاگرام: @yekrooz.dar.gozashteh", note_en: "Instagram: @yekrooz.dar.gozashteh" } });
     waySign(0, 24.5, Math.PI, "تالار مرکزی", "Central Lobby", "lobby");
     glowDisc(0, 36, 7, 0.45);
+    coneOfLight(-6, 5.4, 36, 0x2eb8a8, 2.6, 6.2, 0.05, 0, 0.16);
+    coneOfLight(6, 5.4, 36, 0xffb066, 2.6, 6.2, 0.055, 0, -0.16);
+    coneOfLight(0, 5.8, 30, 0x7a5cff, 2.2, 6.4, 0.04);
+    dustField(0, 36, 20, 16, 0xffd9a0, 130, 0.055, 0.5, 0, 6.2);
   }
 
   /* ---------------- era halls ---------------- */
@@ -1237,6 +1540,17 @@ export function buildMuseum(THREE, opts = {}) {
     bench(-35.5, -22.5, 0, MAT.pedestalStone);
     waySign(-21.5, -38, -Math.PI / 2, "تمدن‌های باستان", "Ancient Civilizations", "ancient", bronze.accent);
     waySign(-40, -19.5, Math.PI, "دوران میانه", "Middle Ages", "medieval", eraOf("medieval").accent);
+    // ember / ochre / rust VFX: living firelight, rising ash, cave-art projection
+    flameCone(fx, 1.25, fz, 0xff7a26, 0.85, 1.9, 0);
+    flameCone(fx + 0.3, 1.05, fz - 0.25, 0xffb03e, 0.55, 1.45, 2.1);
+    flameCone(fx - 0.32, 0.95, fz + 0.28, 0xe04a1e, 0.48, 1.25, 4.2);
+    coneOfLight(fx, 4.6, fz, 0xff8a3e, 3.4, 5.6, 0.06, Math.PI, 0); // warm cave glow rising
+    coneOfLight(-44, 5.6, -44, 0xd87a3a, 2.8, 6.4, 0.045, 0.14, 0.1);
+    coneOfLight(-27, 5.6, -44, 0xb85a2e, 2.8, 6.4, 0.045, 0.14, -0.1);
+    dustField(-35.5, -33.5, 27, 27, 0xffa050, 300, 0.07, 0.65, 0.55, 6.6); // embers + ash
+    dustField(-35.5, -40, 24, 14, 0x9a8a7a, 140, 0.09, 0.3, 0.3, 6.8);     // smoke haze
+    projectionPanel(caveProjTex, 6.4, 4.27, -19.5, 3.9, -40.5, -Math.PI / 2, 0.94);
+    glowDisc(-35.5, -33.5, 11, 0.34, 0.03, 0xff7a2e);
   }
 
   function buildAncient() {
@@ -1247,6 +1561,7 @@ export function buildMuseum(THREE, opts = {}) {
       const s = 9.5 - i * 2.1;
       addBox(MAT.wallAncient, s, 0.95, s * 0.72, zx, 0.48 + i * 0.95, zz);
       addBox(MAT.brassDark, s + 0.16, 0.1, s * 0.72 + 0.16, zx, 0.95 + i * 0.95, zz);
+      addBox(i % 2 ? MAT.turquoise : MAT.lapis, s * 0.92, 0.14, 0.08, zx, 0.62 + i * 0.95, zz + s * 0.36 + 0.05);
     }
     addBox(MAT.woodDark, 2.2, 1.25, 1.7, zx, 4.42, zz);
     addCone(MAT.brassDark, 1.65, 0.8, 4, zx, 5.45, zz, 0, Math.PI / 4, 0);
@@ -1256,6 +1571,7 @@ export function buildMuseum(THREE, opts = {}) {
       plinth(s * 10.5, -29.5, 1.15, 0.7, MAT.stone);
       addBox(MAT.wallAncient, 0.72, 3.9, 0.72, s * 10.5, 2.85, -29.5);
       addCone(MAT.brass, 0.62, 0.85, 4, s * 10.5, 5.2, -29.5, 0, Math.PI / 4, 0);
+      addSphere(MAT.turquoise, 0.2, s * 10.5, 5.78, -29.5);
       column(s * 15.5, -33, WALL_H, MAT.wallAncient, 0.44, "palm");
       column(s * 15.5, -43, WALL_H, MAT.wallAncient, 0.44, "palm");
     }
@@ -1291,6 +1607,15 @@ export function buildMuseum(THREE, opts = {}) {
         id: "upcoming-vitrine-bronze-" + u.episode, dataObj: reportData(u, "ancient") });
     });
     bench(0, -30.5, 0);
+    // lapis + turquoise + sandstone + copper VFX
+    projectionPanel(ancientProjTex, 9.5, 3.56, -11.5, 5.35, -26.45, Math.PI, 0.95);
+    projectionPanel(ancientProjTex, 9.5, 3.56, 11.5, 5.35, -26.45, Math.PI, 0.95);
+    for (const gx of [-9, 0, 9]) coneOfLight(gx, 5.2, -38, gx === 0 ? 0xffe0b0 : 0x7ec8ff, 2.7, 6.8, 0.06, 0.18, gx * 0.012);
+    coneOfLight(-15.5, 5.4, -38, 0x2eb8a8, 2.2, 6.4, 0.05, 0, 0.14);
+    coneOfLight(15.5, 5.4, -38, 0x2e6fd8, 2.2, 6.4, 0.05, 0, -0.14);
+    dustField(0, -38, 32, 20, 0x8ec8ff, 260, 0.06, 0.55, 0.12, 6.6);
+    hologram(0, 3.35, -34.5, "pyramid", 0x4a9eff, 1.05);
+    glowDisc(0, -38, 12, 0.3, 0.03, 0x2e6fd8);
     waySign(-16.5, -38, Math.PI / 2, "پیشاتاریخ", "Prehistory", "prehistory", paleo.accent);
     waySign(16.5, -38, -Math.PI / 2, "دوران کلاسیک", "Classical Age", "classical", eraOf("classical").accent);
   }
@@ -1325,6 +1650,14 @@ export function buildMuseum(THREE, opts = {}) {
     eraVitrine(35.5, -33, 0, "classical", "classical", MAT.pedestalWhite, true);
     emptyVitrines([[27, -33, 0], [44, -33, 0], [27, -26.5, 0], [44, -26.5, 0]], "classical", "classical", MAT.pedestalWhite);
     bench(35.5, -28.5, 0, MAT.marble);
+    // marble white + Aegean blue: bright shafts through the colonnade
+    for (const cx2 of [26, 32, 38, 44])
+      coneOfLight(cx2, 4.9, -43.6, 0xd8f0ff, 1.9, 7.4, 0.085, 0.42, 0);
+    coneOfLight(35.5, 5.4, -33, 0x9ed8f4, 3.4, 6.6, 0.055);
+    addBox(MAT.turquoise, 24, 0.09, 0.12, 35.5, 0.38, -40.05); // Aegean inlay on the dais edge
+    dustField(35.5, -35, 28, 26, 0xcfeaff, 240, 0.055, 0.55, 0.08, 6.6);
+    hologram(35.5, 3.7, -33, "orb", 0x9ed8f4, 0.95);
+    glowDisc(35.5, -36, 12, 0.32, 0.03, 0x4a9ed8);
     waySign(40, -19.5, Math.PI, "دوران جدید", "Modern Age", "modern", eraOf("modern").accent);
   }
 
@@ -1337,11 +1670,12 @@ export function buildMuseum(THREE, opts = {}) {
     }
     for (const [x, z] of [[-50.5, -12], [-50.5, 10], [-29.5, -12], [-29.5, 10]])
       column(x, z, 6.4, MAT.wallMedieval, 0.5, "pointed");
-    for (const z of [-11, 9]) { // plain cloth banners, no invented heraldry
-      addBox(MAT.clothRed, 0.1, 4.4, 1.9, -51.55, 4.3, z);
-      addBox(MAT.brass, 0.14, 0.12, 2.1, -51.55, 6.55, z);
-      addCone(MAT.clothRed, 0.95, 1.1, 4, -51.55, 1.55, z, Math.PI, Math.PI / 4, 0);
-    }
+    const bannerMats = [MAT.clothRed, MAT.clothSapphire, MAT.clothEmerald, MAT.clothPurple];
+    [[-51.55, -11, 0], [-51.55, 9, 1], [-28.45, -11, 2], [-28.45, 9, 3]].forEach(([bx, bz, bi]) => {
+      addBox(bannerMats[bi], 0.1, 4.4, 1.9, bx, 4.3, bz); // plain cloth, no invented heraldry
+      addBox(MAT.brass, 0.14, 0.12, 2.1, bx, 6.55, bz);
+      addCone(bannerMats[bi], 0.95, 1.1, 4, bx, 1.55, bz, Math.PI, Math.PI / 4, 0);
+    });
     // armour-stand silhouette + plain shield (scenery, unlabeled)
     const top = plinth(-40, -11.5, 1.7, 0.8, MAT.pedestalDark);
     const torsoPts = [];
@@ -1365,6 +1699,22 @@ export function buildMuseum(THREE, opts = {}) {
     emptyVitrines([[-46, -6, Math.PI / 2], [-46, 8, Math.PI / 2], [-34, -6, -Math.PI / 2], [-34, 8, -Math.PI / 2]],
       "medieval", "medieval", MAT.woodDark);
     bench(-40, -4.5, Math.PI / 2, MAT.woodDark);
+    // stained-glass colour projections + candle warmth + purple depth
+    projectionPanel(stainedTex, 3.1, 4.65, -51.5, 3.9, -5.5, Math.PI / 2, 0.96);
+    projectionPanel(stainedTex, 3.1, 4.65, -51.5, 3.9, 4.5, Math.PI / 2, 0.96);
+    const poolCols = [0xc22444, 0x2e5ae0, 0x1e9e62, 0xe09a2e];
+    [-8, -3.5, 1.5, 6.5].forEach((pz, i) => {
+      glowDisc(-44.5, pz, 3.6, 0.55, 0.035, poolCols[i]);
+      coneOfLight(-48.5, 4.4, pz, poolCols[i], 2.1, 7.2, 0.06, 0, -0.52);
+    });
+    coneOfLight(-40, 5.4, -1, 0x8a5ae0, 3.6, 6.4, 0.05);
+    const candle = new THREE.PointLight(0xffb066, 26, 15, 1.9);
+    candle.position.set(-40, 2.3, -4.5); group.add(candle);
+    animated.flicker.push({ L: candle, base: 26 });
+    for (const cz of [-7, -4.5, -2]) inst.sconces.push({ x: -40, y: 1.35, z: cz, sx: 0.65, sy: 0.65, sz: 0.65 });
+    dustField(-40, -1, 20, 28, 0xd8a8ff, 220, 0.06, 0.5, 0.1, 6.4);
+    hologram(-40, 3.8, 1.5, "spire", 0xe04a7e, 0.95);
+    glowDisc(-40, -1, 10, 0.28, 0.03, 0x6e2ea8);
     waySign(-40, 12.5, Math.PI, "کتابخانه و آرشیو", "Library & Archive", "library", "#d8c26f");
   }
 
@@ -1402,6 +1752,16 @@ export function buildMuseum(THREE, opts = {}) {
     bench(40, -4.5, Math.PI / 2, MAT.woodDark);
     // gallery doorway dressing on the east wall
     hallEntrance(52, 0, -Math.PI / 2, 6.4, hallById.gallery, { mat: MAT.wallGallery });
+    // sepia / copper / parchment: map-projection glow + armillary hologram
+    const mapFloor = projectionPanel(mapProjTex, 11, 6.9, 40, 0.05, -1, 0, 0.5, true);
+    if (mapFloor) { mapFloor.rotation.set(-Math.PI / 2, 0, Math.PI / 2); }
+    projectionPanel(mapProjTex, 8.6, 5.4, 40, 4.1, 14.55, Math.PI, 0.9);
+    hologram(40, 4.35, -10.5, "armillary", 0xe09a5a, 1.25, top + 0.2);
+    coneOfLight(40, 5.4, -10.5, 0xffc98a, 2.6, 6.2, 0.055);
+    coneOfLight(34, 5.4, 4, 0xc97b3f, 2.4, 6.4, 0.045, 0.12, 0.1);
+    coneOfLight(46, 5.4, 4, 0xe0b878, 2.4, 6.4, 0.045, 0.12, -0.1);
+    dustField(40, -1, 20, 28, 0xe8b878, 200, 0.06, 0.5, 0.08, 6.4);
+    glowDisc(40, -1, 10, 0.3, 0.03, 0xc97b3f);
     waySign(40, 12.5, Math.PI, "دنیای معاصر", "Contemporary Era", "contemporary", eraOf("contemporary").accent);
   }
 
@@ -1409,11 +1769,12 @@ export function buildMuseum(THREE, opts = {}) {
     const e = eraOf("contemporary");
     // sleek dark-glass hall: emissive light strips, curved feature wall, chrome sculpture
     for (let i = 0; i < 6; i++)
-      addBox(MAT.emissiveCool, 0.09, 5.6, 0.09, 51.55, 3.4, 20 + i * 4.4);
+      addBox(i % 2 ? MAT.emissiveViolet : MAT.emissiveTeal, 0.09, 5.6, 0.09, 51.55, 3.4, 20 + i * 4.4);
     for (let i = 0; i < 5; i++)
-      addBox(MAT.emissiveCool, 7.5, 0.07, 0.12, 35.5, WALL_H - 0.32, 20 + i * 5.6);
-    const curve = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 6.4, 32, 1, true, 0.5, 1.15),
-      std({ color: 0x232b30, roughness: 0.32, metalness: 0.55, side: THREE.DoubleSide }));
+      addBox(i % 2 ? MAT.emissiveTeal : MAT.emissiveViolet, 7.5, 0.07, 0.12, 35.5, WALL_H - 0.32, 20 + i * 5.6);
+    for (let i = 0; i < 5; i++)
+      addBox(i % 2 ? MAT.emissiveViolet : MAT.emissiveCool, 0.09, 5.6, 0.09, 19.45, 3.4, 29 + i * 3.6);
+    const curve = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 6.4, 32, 1, true, 0.5, 1.15), MAT.darkGlass);
     curve.position.set(43, 3.2, 36); group.add(curve);
     for (const th of [0.62, 0.95, 1.28, 1.58])
       boxCollider(43 + Math.sin(th) * 9, 36 + Math.cos(th) * 9, 0.55, 0.55);
@@ -1430,6 +1791,14 @@ export function buildMuseum(THREE, opts = {}) {
     eraVitrine(28, 36, 0, "contemporary", "contemporary", MAT.pedestalWhite, true);
     emptyVitrines([[43, 27, 0], [28, 27, 0], [43, 41, Math.PI]], "contemporary", "contemporary", MAT.pedestalWhite);
     bench(35.5, 31.5, 0, MAT.pedestalWhite);
+    // electric blue / violet holograms, reflective dark glass, teal accents
+    hologram(35.5, 4.9, 36, "orb", 0x8a6aff, 1.1, top + 0.2);
+    hologram(28, 3.6, 36, "orb", 0x2ed8c4, 0.8);
+    coneOfLight(35.5, 5.6, 30, 0x7a5cff, 3.2, 6.6, 0.06);
+    coneOfLight(28, 5.4, 41, 0x2e9eff, 2.4, 6.4, 0.05, 0.1, 0.12);
+    coneOfLight(43, 5.4, 27, 0x2ed8c4, 2.4, 6.4, 0.05, 0.1, -0.12);
+    dustField(35.5, 30.5, 28, 26, 0x9a8aff, 260, 0.055, 0.6, 0.15, 6.6);
+    glowDisc(35.5, 30.5, 12, 0.34, 0.03, 0x5a4ae0);
   }
 
   /* ---------------- library & gallery ---------------- */
@@ -1514,7 +1883,15 @@ export function buildMuseum(THREE, opts = {}) {
     });
     portal(-24.5, 42.5, -2.47, "lobby", "تالار مرکزی", "Central Lobby", 1);
     waySign(-40, 18.5, Math.PI, "دوران میانه", "Middle Ages", "medieval", eraOf("medieval").accent);
-    glowDisc(-38, 33, 8, 0.4);
+    glowDisc(-38, 33, 8, 0.4, 0.03, 0x9ed88a);
+    // warm green / amber reading-lamp glow over wood
+    for (const tz of [25.5, 33.5, 41]) {
+      coneOfLight(-38, 3.1, tz, 0x7ed89a, 2.5, 3.4, 0.06);
+      glowDisc(-38, tz, 3.4, 0.42, 0.87, 0xffe0a8);
+    }
+    coneOfLight(-35.5, 5.6, 30.5, 0xffd9a0, 3.6, 6.4, 0.045);
+    dustField(-35.5, 30.5, 28, 26, 0xcfe8a8, 180, 0.055, 0.45, 0.06, 6.2);
+    hologram(-38, 3.15, 33.5, "frame", 0x7ed89a, 0.9, 0.85);
   }
   function buildGallery() {
     // track-light bars + framed real images on both long walls
@@ -1562,7 +1939,19 @@ export function buildMuseum(THREE, opts = {}) {
       fa: "نگارخانه", en: "Gallery", title_fa: "نگارخانه", hall: "gallery",
       note_fa: hallById.gallery.note_fa, note_en: hallById.gallery.note_en, img: "images/hero-museum.jpg",
     }, meshes);
-    glowDisc(72, -1, 9, 0.42);
+    glowDisc(72, -1, 9, 0.42, 0.03, 0xfff0d8);
+    // neutral museum spots; each artwork keeps its era colour accent
+    for (let i = 0; i < 5; i++) {
+      coneOfLight(63.5 + i * 4.6, 5.2, -13.4, 0xfff4e0, 1.7, 5.6, 0.06, -0.3, 0);
+      coneOfLight(63.5 + i * 4.6, 5.2, 11.4, 0xfff4e0, 1.7, 5.6, 0.06, 0.3, 0);
+    }
+    const accentCols = [0xff7a2e, 0x7fae5a, 0x3fa7a0, 0x2e6fd8, 0xc22444];
+    for (let i = 0; i < 5; i++) {
+      glowDisc(63.5 + i * 4.6, -13.6, 2.3, 0.5, 0.035, accentCols[i]);
+      glowDisc(63.5 + i * 4.6, 11.6, 2.3, 0.5, 0.035, accentCols[(i + 2) % 5]);
+    }
+    dustField(72, -1, 26, 24, 0xf0e8d8, 160, 0.05, 0.42, 0.06, 6.2);
+    hologram(74, 3.6, -1, "frame", 0xe8e2d4, 1.0);
   }
 
   /* ---------------- build ---------------- */
@@ -1578,6 +1967,10 @@ export function buildMuseum(THREE, opts = {}) {
   buildContemporary();
   buildLibrary();
   buildGallery();
+  mergeAdditive(glowGroup, true);
+  mergeAdditive(shaftGroup, false);
+  const coneMergedMat = mergeAdditive(coneGroup, false);
+  if (coneMergedMat) { coneMergedMat.userData.baseOpacity = 1; animated.coneMats = [coneMergedMat]; }
   mergeBuckets();
   buildInstanced();
   group.userData = { halls: HALLS, interactables, colliders, bounds };
@@ -1586,22 +1979,41 @@ export function buildMuseum(THREE, opts = {}) {
   let quality = opts.quality || "high";
   function setQuality(q) {
     quality = ["high", "medium", "economy"].includes(q) ? q : "high";
-    decor.visible = quality === "high";                  // dust
-    shaftGroup.visible = quality === "high";             // fake light shafts
-    glowGroup.visible = quality !== "economy";           // floor glow discs
-    if (dust) dust.visible = quality === "high";
+    decor.visible = quality !== "economy";               // lobby dust
+    shaftGroup.visible = quality === "high";             // per-panel light shafts
+    coneGroup.visible = quality !== "economy";           // volumetric hall cones
+    glowGroup.visible = quality !== "economy";           // floor glow discs / pools
+    particleGroup.visible = quality !== "economy";       // per-hall luminous dust
+    holoGroup.visible = true;                            // holograms are hall identity
+    if (dust) dust.visible = quality !== "economy";
+    // particle counts scale by draw range; cone opacity scales down on medium
+    const frac = quality === "high" ? 1 : quality === "medium" ? 0.45 : 0;
+    for (const pts of animated.particles)
+      if (pts.geometry && pts.geometry.setDrawRange)
+        pts.geometry.setDrawRange(0, Math.floor(pts.userData.count * frac));
+    const coneFrac = quality === "high" ? 1 : 0.62;
+    for (const m of animated.coneMats) m.opacity = (m.userData.baseOpacity || 0.06) * coneFrac;
     MAT.glass.opacity = quality === "high" ? 0.16 : quality === "medium" ? 0.13 : 0.1;
+    const envFrac = quality === "high" ? 1 : quality === "medium" ? 0.7 : 0.35;
+    for (const [m, v] of ENV_MATS) m.envMapIntensity = v * envFrac;
     if (animated.spot) animated.spot.castShadow = quality !== "economy";
-    for (const { L, base, hallId } of hallLights)
+    for (const { L, base, hallId, secondary } of hallLights) {
+      L.visible = !(quality === "economy" && secondary); // fewer lights to shade
       L.intensity = quality === "economy" && hallId !== "lobby" ? base * 0.62 : base;
+    }
     const aniso = quality === "high" ? 8 : quality === "medium" ? 4 : 2;
     for (const t of allTextures) { t.anisotropy = aniso; t.needsUpdate = true; }
     return quality;
   }
+  function setReducedMotion(v) { reducedMotion = !!v; return reducedMotion; }
   setQuality(quality);
 
   function update(t = 0, dt = 0.016) {
     const step = Math.min(Math.max(dt, 0), 0.05);
+    if (reducedMotion) { // static scene: no particle/camera/object animation
+      for (const f of animated.flicker) f.L.intensity = f.base;
+      return;
+    }
     if (animated.globe) animated.globe.rotation.y += step * 0.055;
     if (globeRings) {
       globeRings.rotation.y -= step * 0.028;
@@ -1620,11 +2032,55 @@ export function buildMuseum(THREE, opts = {}) {
       dust.rotation.y += step * 0.008;
       dust.position.y = Math.sin(t * 0.24) * 0.16;
     }
+    // holograms rotate + bob (slower on medium, still on economy)
+    const holoSpeed = quality === "economy" ? 0 : quality === "medium" ? 0.55 : 1;
+    for (const h of animated.holograms) {
+      h.rotation.y += step * h.userData.speed * holoSpeed;
+      h.position.y = h.userData.baseY + Math.sin(t * 0.9 + h.userData.phase) * 0.09 * holoSpeed;
+    }
+    // projection panels breathe very subtly
+    for (let i = 0; i < animated.projections.length; i++) {
+      const m = animated.projections[i];
+      m.opacity = (m.userData.baseOpacity || 0.9) * (0.94 + 0.06 * Math.sin(t * 0.7 + i * 1.9));
+    }
+    // fire flames flicker in scale + opacity
+    for (const f of animated.flames) {
+      const k = 0.88 + 0.16 * Math.sin(t * 9.1 + f.phase) + 0.08 * Math.sin(t * 17.3 + f.phase * 2);
+      f.m.scale.set(2 - k > 1.18 ? 1.18 : 2 - k, k, 2 - k > 1.18 ? 1.18 : 2 - k);
+      f.mat.opacity = 0.26 + 0.1 * Math.sin(t * 11.7 + f.phase);
+    }
+    // per-hall dust: rising embers/ash where rise>0, gentle drift elsewhere
+    if (particleGroup.visible) for (const pts of animated.particles) {
+      const u = pts.userData;
+      if (u.rise > 0) {
+        const arr = pts.geometry.attributes.position.array;
+        const n = quality === "medium" ? Math.floor(u.count * 0.45) : u.count;
+        for (let i = 0; i < n; i++) {
+          let y = arr[i * 3 + 1] + step * u.rise * (0.6 + (i % 7) * 0.09);
+          if (y > 6.8) y = 0.35;
+          arr[i * 3 + 1] = y;
+          arr[i * 3] = u.base[i * 3] + Math.sin(t * 0.6 + i) * 0.14;
+        }
+        pts.geometry.attributes.position.needsUpdate = true;
+      } else {
+        pts.rotation.y = Math.sin(t * 0.05 + u.phase) * 0.02;
+        pts.position.y = Math.sin(t * 0.3 + u.phase) * 0.12;
+      }
+    }
+    if (highlight.visible) {
+      const p = 1 + Math.sin(t * 2.6) * 0.07;
+      highlight.scale.set(p, 1, p);
+      hlRingMat.opacity = 0.72 + 0.24 * Math.sin(t * 2.6);
+    }
   }
 
   return {
     group, colliders, interactables, halls: HALLS, bounds, setQuality, update,
-    environment: { background: 0x0b0906, fog: { color: 0x0b0906, near: 55, far: 140 } },
+    setReducedMotion, setHighlight, clearHighlight,
+    vfx: { particles: animated.particles.reduce((a, p2) => a + p2.userData.count, 0),
+      holograms: animated.holograms.length, cones: animated.coneCount || 0,
+      projections: animated.projections.length, lights: hallLights.length },
+    environment: { background: 0x0b0e16, fog: { color: 0x0b0e16, near: 55, far: 140 } },
   };
 }
 export default buildMuseum;
