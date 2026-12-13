@@ -1770,3 +1770,26 @@ body.report-reading main p,body.report-reading main li{text-shadow:none!importan
 .rr-book-meta{color:#d8a441;font-size:.92rem}
 .rr-book-note{font-size:.9rem;opacity:.85}
 .rr-book-nocover{border-style:dashed}
+
+/* v16: card contrast audit — no text may drown in its card.
+   Root cause of the unreadable stat cards: the old inline layer
+   painted each .num cream while the number/label colours were
+   designed for the dark strip (measured 1.50 / 1.09). */
+body.report-reading .nums .num{
+  background:linear-gradient(170deg,#0D1A2A,#071019)!important;
+  border-inline-start:1px solid rgba(201,163,92,.28)!important;
+}
+body.report-reading .nums .num:first-child{border-inline-start:0!important}
+body.report-reading .nums .num .v{color:#F6C877!important;text-shadow:none!important}
+body.report-reading .nums .num .l{color:rgba(245,237,216,.94)!important;text-shadow:none!important}
+/* TOC close label was dark ink on the dark panel (1.17) */
+body.report-reading .toc-toggle-label{color:#F6C877!important;text-shadow:none!important}
+/* consensus tag: dark green on dark green (2.30) -> light green on dark */
+body.report-reading .tag.ok{
+  background:rgba(76,140,74,.20)!important;color:#B7E3AC!important;
+  border:1px solid rgba(140,200,130,.55)!important;text-shadow:none!important;
+}
+/* end card container inherits dark ink; children are styled, pin it anyway */
+body.report-reading .rr-reel-end,body.report-reading .rr-reel-end-card{color:rgba(245,237,216,.94)}
+/* v16b: nav chevron sat at 4.45 — lift it clear */
+body.report-reading .nav-chevron{color:#E9C87E!important}

@@ -209,3 +209,16 @@ Remaining: reel link awaiting Hamed; real iPhone/Safari test;
 some source hosts answer bots with 403/000 (PNAS, Popular
 Archaeology, Smithsonian, Weizmann) — links kept, not replaced
 without evidence.
+
+## v16 card contrast audit (2026-12-13, Hamed: stat card text drowned)
+Measured every card pair (dark+light themes, worst gradient stop):
+stat cards were cream from the old inline layer with light text
+designed for dark — number 1.50, label 1.09. Fixed: stat cards
+dark navy like the strip, gold number 11.22, cream label 13.31.
+Also fixed: TOC close label dark-on-dark 1.17 -> gold; consensus
+tag dark-green-on-dark 2.30 -> light green; nav chevron 4.45 ->
+clear. All other cards already >=7 (key points, evidence,
+categories, parchment band stations 15.19/10.67, books, tables,
+quiz, sources, end card button 11.63). Generic text scan at
+390/430/768/1024/1440: zero low-contrast text nodes, no
+horizontal scroll, no JS errors. Not merged, not published.
