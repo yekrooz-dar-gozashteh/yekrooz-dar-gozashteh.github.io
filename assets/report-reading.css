@@ -2237,3 +2237,24 @@ body.report-reading.rr-topic-clay main footer p{color:#f2e8d8!important}
 html[data-theme="light"] body.report-reading.rr-topic-clay main footer,
 html[data-theme="light"] body.report-reading.rr-topic-clay main footer p{color:#3a2a18!important}
 body.report-reading.rr-topic-clay .rr-reel-end-card h2{color:#eec9a3!important}
+
+/* neolithic-ep6 topic: global centers — lapis / olive / copper / burgundy */
+body.report-reading.rr-topic-globe{
+  --rr-copper:#b06a3b; --rr-olive:#5f7a4a; --rr-burgundy:#7a3b4a;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(38,64,120,.30),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(95,122,74,.16),transparent 65%),
+    radial-gradient(800px 420px at 8% 900px,rgba(122,59,74,.14),transparent 65%),
+    linear-gradient(180deg,#101623 0,var(--rr-char) 340px,#0d0f14 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-globe{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(38,64,120,.22),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(95,122,74,.18),transparent 65%),
+    linear-gradient(180deg,#e8e4d4 0,#ddd6bd 340px,#c9bd9c 100%);
+}
+body.report-reading.rr-topic-globe main footer,
+body.report-reading.rr-topic-globe main footer p{color:#f2e8d8!important}
+html[data-theme="light"] body.report-reading.rr-topic-globe main footer,
+html[data-theme="light"] body.report-reading.rr-topic-globe main footer p{color:#2c2a1c!important}
+body.report-reading.rr-topic-globe .rr-reel-end-card h2{color:#c9d6f2!important}
