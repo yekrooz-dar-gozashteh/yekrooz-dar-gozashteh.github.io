@@ -202,7 +202,7 @@ export function buildMuseum(THREE, opts = {}) {
   }
   const glowTex = canvasTex(256, 256, (ctx, w, h) => {
     const g = ctx.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
-    g.addColorStop(0, "rgba(255,255,255,.9)"); g.addColorStop(0.4, "rgba(255,255,255,.34)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    g.addColorStop(0, "rgba(255,255,255,.52)"); g.addColorStop(0.32, "rgba(255,255,255,.24)"); g.addColorStop(0.62, "rgba(255,255,255,.08)"); g.addColorStop(0.85, "rgba(255,255,255,.02)"); g.addColorStop(1, "rgba(255,255,255,0)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   });
   // Stylised armillary globe skin: dark ocean, brass graticule + continent masses.
@@ -284,7 +284,7 @@ export function buildMuseum(THREE, opts = {}) {
     texCache.set(url, tex);
     return tex;
   }
-  function imageMat(path, glow = 0.5) {
+  function imageMat(path, glow = 0.64) {
     const tex = imageTex(path);
     return new THREE.MeshStandardMaterial({
       map: tex || null, color: tex ? 0xffffff : 0x3a2f1e,
@@ -300,7 +300,7 @@ export function buildMuseum(THREE, opts = {}) {
     brassDark: std({ color: 0x8a6a33, metalness: 0.85, roughness: 0.45 }),
     ironDark: std({ color: 0x2a2622, metalness: 0.72, roughness: 0.5 }),
     chrome: std({ color: 0xb8c4c9, metalness: 0.95, roughness: 0.18 }),
-    wallLobby: std({ map: surfaceTex("panel", "#241b11", ["#d9b66d", "#1d4a4a", "#5a4630", "#4a2a3a"]), color: 0xbfae96, roughness: 0.86 }),
+    wallLobby: std({ map: surfaceTex("panel", "#3a2c1c", ["#d9b66d", "#1d4a4a", "#5a4630", "#4a2a3a"]), color: 0xe0cdaa, roughness: 0.86 }),
     wallPre: std({ map: surfaceTex("rough", "#54331c", ["#8a5a30", "#3a2110", "#b07a3e", "#6e3a1e"]), color: 0xd8b490, roughness: 0.98 }),
     wallAncient: std({ map: surfaceTex("stone", "#7d6238", ["#a8895a", "#5a4626", "#c9a86a", "#2e5a6e"]), color: 0xe2cda4, roughness: 0.92 }),
     wallClassical: std({ map: surfaceTex("marble", "#a8b4bc", ["#e8f0f4", "#7a94a4", "#ffffff", "#4a7a9e"]), color: 0xeef2f4, roughness: 0.5 }),
@@ -330,8 +330,8 @@ export function buildMuseum(THREE, opts = {}) {
     emissiveTeal: std({ color: 0xbff5ec, emissive: 0x2ed8c4, emissiveIntensity: 2.0, roughness: 0.4 }),
     carpet: std({ map: carpetTex, color: 0xd8c8c0, roughness: 0.98 }),
     carpetTeal: std({ color: 0x123c3a, roughness: 0.98 }),
-    ceiling: std({ map: surfaceTex("coffer", "#241a10", []), color: 0xc9b183, roughness: 0.9, side: THREE.DoubleSide }),
-    ceilingDark: std({ color: 0x171310, roughness: 0.95, side: THREE.DoubleSide }),
+    ceiling: std({ map: surfaceTex("coffer", "#45331f", []), color: 0xe2cc9e, roughness: 0.9, side: THREE.DoubleSide }),
+    ceilingDark: std({ map: surfaceTex("coffer", "#33291d", []), color: 0xcbb58c, roughness: 0.95, side: THREE.DoubleSide }),
     emissiveWarm: std({ color: 0xffd9a0, emissive: 0xffbe6e, emissiveIntensity: 2.4, roughness: 0.4 }),
     emissiveCool: std({ color: 0xd8f4ee, emissive: 0x9fe0d4, emissiveIntensity: 2.0, roughness: 0.4 }),
     coal: std({ color: 0x2a1408, emissive: 0xff5a18, emissiveIntensity: 1.6, roughness: 1 }),
@@ -547,8 +547,11 @@ export function buildMuseum(THREE, opts = {}) {
   }
   function glowDisc(x, z, r, opacity = 0.5, y = 0.03, color = 0xffd9a0) {
     if (!glowTex) return;
+    // soft light pool: pull saturation toward warm stone, gentler opacity,
+    // radial texture falloff blends the colour into the stone floor
+    const poolCol = new THREE.Color(color).lerp(new THREE.Color(0xd8c8b0), 0.48);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2),
-      new THREE.MeshBasicMaterial({ map: glowTex, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending }));
+      new THREE.MeshBasicMaterial({ map: glowTex, color: poolCol, transparent: true, opacity: opacity * 0.58, depthWrite: false, blending: THREE.AdditiveBlending }));
     m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); glowGroup.add(m);
   }
   function lightShaft(x, y, z, ry, len = 2.6, rad = 1.05, color = 0xffd9a0) {
@@ -1026,8 +1029,8 @@ export function buildMuseum(THREE, opts = {}) {
   /* ---------------- lights ---------------- */
   const hallLights = [];
   function buildLights() {
-    group.add(new THREE.HemisphereLight(0xffe8c8, 0x1c2438, 1.2));
-    group.add(new THREE.AmbientLight(0xe8dcc8, 0.52));
+    group.add(new THREE.HemisphereLight(0xffe8c8, 0x2a3448, 1.42));
+    group.add(new THREE.AmbientLight(0xe8dcc8, 0.68));
     const point = (x, y, z, color, intensity, dist, hallId, secondary = false) => {
       const L = new THREE.PointLight(color, intensity, dist, 1.85);
       L.position.set(x, y, z); group.add(L);
@@ -1040,7 +1043,7 @@ export function buildMuseum(THREE, opts = {}) {
     for (const [x, z, hallId, col] of [[0,-21.5,"ancient",0x5a9eff],[-21.5,-16.5,"prehistory",0xff8a3e],
         [21.5,-16.5,"classical",0x9ed8f4],[-23.5,0,"medieval",0xe04a6e],[23.5,0,"modern",0xe09a5a],
         [-20,16.5,"library",0x6ed89a],[20,16.5,"contemporary",0x9a7aff],[0,23,"entrance",0x5ad8c8]])
-      point(x, 5.4, z, col, 74, 19, hallId);
+      point(x, 5.4, z, col, 48, 19, hallId);
     point(-35, 6.0, -33, 0xff9a4e, 195, 40, "prehistory");
     point(0, 6.2, -38, 0x9ec8ff, 205, 42, "ancient");
     point(35, 6.2, -33, 0xbfe4ff, 190, 40, "classical");
@@ -1084,7 +1087,7 @@ export function buildMuseum(THREE, opts = {}) {
       const b = h.bounds, w = b.maxX - b.minX - 1.2, d = b.maxZ - b.minZ - 1.2;
       const cx = (b.minX + b.maxX) / 2, cz = (b.minZ + b.maxZ) / 2;
       const tint = new THREE.Mesh(new THREE.PlaneGeometry(w, d),
-        new THREE.MeshBasicMaterial({ color: new THREE.Color(h.accent), transparent: true, opacity: 0.11, depthWrite: false }));
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(h.accent), transparent: true, opacity: 0.065, depthWrite: false }));
       tint.rotation.x = -Math.PI / 2; tint.position.set(cx, 0.015, cz); group.add(tint);
       const am = accentMat(h.accent);
       addBox(am, w, 0.035, 0.14, cx, 0.02, cz - d / 2); addBox(am, w, 0.035, 0.14, cx, 0.02, cz + d / 2);
@@ -1221,16 +1224,16 @@ export function buildMuseum(THREE, opts = {}) {
     addCyl(MAT.pedestalDark, 2.45, 2.85, 0.62, 36, 0, 0.73, 0);
     addTorus(MAT.brass, 2.5, 0.09, 0, 1.06, 0, Math.PI / 2, 0, 0);
     addCyl(MAT.brassDark, 0.34, 0.62, 1.55, 20, 0, 1.82, 0);
-    globeGroup = new THREE.Group(); globeGroup.position.set(0, 4.6, 0);
+    globeGroup = new THREE.Group(); globeGroup.position.set(0, 4.95, 0);
     globeGroup.rotation.z = 0.41; group.add(globeGroup);
-    const sphere = new THREE.Mesh(new THREE.SphereGeometry(2.28, 48, 32),
+    const sphere = new THREE.Mesh(new THREE.SphereGeometry(2.42, 48, 32),
       std({ map: globeTex, color: 0xffffff, roughness: 0.38, metalness: 0.22,
         emissive: 0xffffff, emissiveMap: globeTex, emissiveIntensity: 0.52 }));
     sphere.castShadow = true; globeGroup.add(sphere);
     globeRings = new THREE.Group(); globeGroup.add(globeRings);
     const ringMats = [MAT.brass, MAT.turquoise, MAT.copper];
     [[0, 0], [0, Math.PI / 2], [Math.PI / 2.6, Math.PI / 5]].forEach(([rx, ry], ri) => {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(2.58, 0.05, 10, 64), ringMats[ri]);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(2.72, 0.05, 10, 64), ringMats[ri]);
       ring.rotation.set(rx, ry, 0); globeRings.add(ring);
     });
     const axis = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 5.3, 10), MAT.brass);
@@ -1253,7 +1256,7 @@ export function buildMuseum(THREE, opts = {}) {
       column(Math.cos(a) * 15.2, Math.sin(a) * 15.2, 10.4, MAT.stone, 0.52, "classic");
     }
     const balcony = new THREE.Mesh(new THREE.RingGeometry(16.1, 19.8, 64),
-      std({ color: 0x241b11, roughness: 0.5, metalness: 0.35, side: THREE.DoubleSide }));
+      std({ color: 0x453322, roughness: 0.5, metalness: 0.35, side: THREE.DoubleSide }));
     balcony.rotation.x = -Math.PI / 2; balcony.position.y = 4.55; group.add(balcony);
     addGeo(MAT.woodDark, new THREE.CylinderGeometry(19.8, 19.8, 0.5, 64, 1, true), 0, 4.32, 0); // open fascia drum
     addTorus(MAT.brass, 16.15, 0.07, 0, 5.52, 0, Math.PI / 2, 0, 0);
@@ -1276,10 +1279,10 @@ export function buildMuseum(THREE, opts = {}) {
     }
     // dome with oculus + radial ribs
     const dome = new THREE.Mesh(new THREE.SphereGeometry(15.5, 48, 20, 0, Math.PI * 2, 0, 0.92),
-      std({ map: surfaceTex("coffer", "#2b1f13", []), color: 0xd0b586, roughness: 0.85, side: THREE.DoubleSide }));
+      std({ map: surfaceTex("coffer", "#4a3822", []), color: 0xe6d0a2, roughness: 0.85, side: THREE.DoubleSide }));
     dome.scale.y = 0.42; dome.position.y = 8.1; group.add(dome);
     const domeRing = new THREE.Mesh(new THREE.RingGeometry(12.2, 20.4, 56),
-      std({ color: 0x1d160e, roughness: 0.9, side: THREE.DoubleSide }));
+      std({ color: 0x4a3a26, roughness: 0.9, side: THREE.DoubleSide }));
     domeRing.rotation.x = Math.PI / 2; domeRing.position.y = 10.55; group.add(domeRing);
     addGeo(MAT.wallLobby, new THREE.CylinderGeometry(12.35, 12.35, 1.9, 48, 1, true), 0, 11.15, 0);
     addTorus(MAT.brass, 12.4, 0.16, 0, 10.35, 0, Math.PI / 2, 0, 0);
@@ -1311,8 +1314,8 @@ export function buildMuseum(THREE, opts = {}) {
     for (const [x, z, hallId] of [[0, -24.2, "ancient"], [-24.2, -18.6, "prehistory"], [24.2, -18.6, "classical"],
         [-26.2, 0, "medieval"], [26.2, 0, "modern"], [-22.4, 18.6, "library"], [22.4, 18.6, "contemporary"]]) {
       const col = new THREE.Color(hallById[hallId].accent);
-      glowDisc(x, z, 4.6, 0.5, 0.035, col);
-      coneOfLight(x, 5.6, z, col, 2.5, 5.6, 0.05);
+      glowDisc(x, z, 5.4, 0.42, 0.035, col);
+      coneOfLight(x, 5.6, z, col, 2.5, 5.6, 0.03);
     }
     coneOfLight(0, 8.4, 0, 0xffd9a0, 4.6, 7.6, 0.045); // dome shaft over the globe
     dustField(0, 0, 30, 30, 0x9ad8e8, 170, 0.05, 0.4, 0, 8.2);
@@ -1425,7 +1428,7 @@ export function buildMuseum(THREE, opts = {}) {
       dataObj: { fa: "یه روز در گذشته", en: "A Day in the Past", title_fa: "یه روز در گذشته",
         img: "images/logo-watermark.png", hall: "entrance",
         note_fa: "اینستاگرام: @yekrooz.dar.gozashteh", note_en: "Instagram: @yekrooz.dar.gozashteh" } });
-    waySign(0, 24.5, Math.PI, "تالار مرکزی", "Central Lobby", "lobby");
+    waySign(5.6, 24.5, Math.PI, "تالار مرکزی", "Central Lobby", "lobby"); // off-axis: keeps entrance->globe sightline clear
     glowDisc(0, 36, 7, 0.45);
     coneOfLight(-6, 5.4, 36, 0x2eb8a8, 2.6, 6.2, 0.05, 0, 0.16);
     coneOfLight(6, 5.4, 36, 0xffb066, 2.6, 6.2, 0.055, 0, -0.16);
