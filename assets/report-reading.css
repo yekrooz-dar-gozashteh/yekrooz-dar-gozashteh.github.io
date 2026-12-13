@@ -1829,3 +1829,41 @@ body.report-reading main footer,body.report-reading main footer p{
 html[data-theme="light"] body.report-reading.rr-topic-stone main footer,
 html[data-theme="light"] body.report-reading.rr-topic-stone main footer p{
   color:#3a2a14!important}
+
+/* Topic colour — paleo-ep1 (flint / chalk / ochre).
+   Scoped to this report's body class only; fire and intro unchanged.
+   Flint grey-blue and chalk bone over the same dark cinematic family
+   and gold title; ochre is the knapped-edge accent. */
+body.report-reading.rr-topic-flint{
+  --rr-copper:#b07a3e; --rr-olive:#6f7a72; --rr-burgundy:#5d5148;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(122,138,150,.16),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(176,122,62,.12),transparent 65%),
+    linear-gradient(180deg,#14161a 0,var(--rr-char) 340px,#0e0f11 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-flint{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(122,138,150,.20),transparent 62%),
+    linear-gradient(180deg,#e7e2d4 0,#ddd5c0 340px,#cfc4a8 100%);
+}
+body.report-reading.rr-topic-flint .hero::before{
+  background:
+    radial-gradient(760px 420px at 72% 88%,rgba(214,178,110,.16),transparent 64%),
+    radial-gradient(560px 340px at 24% 96%,rgba(122,138,150,.18),transparent 66%),
+    linear-gradient(to left,rgba(8,9,11,.72) 0%,rgba(8,9,11,.34) 46%,rgba(8,9,11,.08) 72%),
+    linear-gradient(180deg,rgba(8,9,11,.52) 0%,transparent 26%,transparent 52%,rgba(8,9,11,.86) 100%);
+}
+body.report-reading.rr-topic-flint .rr-card-key{
+  background:linear-gradient(180deg,#161a1e,#0e1114 60%,#090b0d)}
+body.report-reading.rr-topic-flint .nums .num{
+  background:linear-gradient(170deg,#1a1d20,#101214)!important}
+html[data-theme="light"] body.report-reading.rr-topic-flint main footer,
+html[data-theme="light"] body.report-reading.rr-topic-flint main footer p{
+  color:#33302a!important}
+
+/* ep1 audit: archive document list inherited old-book brown ink on the
+   dark card (measured 1.34) — pin cream text and gold licence. */
+body.report-reading .docs li{color:rgba(245,237,216,.94)!important;text-shadow:none!important}
+body.report-reading .docs .dur{color:#E9C87E!important;text-shadow:none!important}
+body.report-reading .docs li span{color:rgba(245,237,216,.94)!important;text-shadow:none!important}
+body.report-reading .docs li span.dur{color:#E9C87E!important}
