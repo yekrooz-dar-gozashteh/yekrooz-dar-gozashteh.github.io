@@ -1,3 +1,11 @@
+/* Per-report config: window.RR_CONFIG set by the report page before this
+   script. Every default below is the approved fire report (v16) behaviour,
+   so a page without config renders exactly as before. */
+window.__rr = function (k, d) {
+  var c = window.RR_CONFIG || {};
+  return c[k] !== undefined ? c[k] : d;
+};
+
 /* یه روز در گذشته — Shared report reading system v2
    Continuous scroll, collapsible TOC, resume position, theme toggle.
    No content is created or removed; this only enhances the page. */
@@ -371,7 +379,8 @@
   var cta = document.querySelector('.hero-cta');
   if (meta) {
     var period = document.createElement('span');
-    period.innerHTML = icon('period') + 'دوره: <b>پارینه‌سنگی</b>';
+    period.innerHTML = icon('period') + 'دوره: <b>' +
+      window.__rr('period', 'پارینه‌سنگی') + '</b>';
     meta.insertBefore(period, meta.firstChild);
     var names = ['calendar', 'film', 'sound', 'clock'];
     meta.querySelectorAll(':scope > span').forEach(function (span, i) {
@@ -467,7 +476,8 @@
   var crumb = document.querySelector('nav.breadcrumb');
   if (crumb && heroText) {
     var last = crumb.querySelector('li[aria-current]');
-    if (last) last.textContent = 'تسخیر آتش';
+    var crumbLast = window.__rr('crumbLast', 'تسخیر آتش');
+    if (last && crumbLast) last.textContent = crumbLast;
     heroText.insertBefore(crumb, heroText.firstChild);
   }
 
@@ -478,7 +488,8 @@
     if (cut > 0) {
       var rest = full.slice(cut + 2).trim();
       heroSub.textContent = full.slice(0, cut + 1);
-      var reading = document.querySelector('#episode .reading');
+      var reading = document.querySelector(
+        window.__rr('heroRest', '#episode .reading'));
       if (reading && rest) {
         var p = document.createElement('p');
         p.className = 'lead rr-hero-rest';
@@ -489,7 +500,9 @@
     var flame = document.createElement('div');
     flame.className = 'rr-flame';
     flame.setAttribute('aria-hidden', 'true');
-    flame.innerHTML = '<span></span>' + FLAME + '<span></span>';
+    flame.innerHTML = '<span></span>' +
+      (window.__rr('bandIcon', 'flame') === 'flame' ? FLAME : LANDMARK) +
+      '<span></span>';
     heroSub.insertAdjacentElement('afterend', flame);
   }
 
@@ -526,9 +539,11 @@
      it is moved, not copied or deleted (scene 4 keeps its second figure) */
   var qesem = null;
   document.querySelectorAll('main figure img').forEach(function (img) {
-    if (!qesem && (img.alt || '').indexOf('کاوش درون غار قِسِم') > -1) qesem = img.closest('figure');
+    var splitAlt = window.__rr('splitAlt', 'کاوش درون غار قِسِم');
+    if (splitAlt && !qesem && (img.alt || '').indexOf(splitAlt) > -1) qesem = img.closest('figure');
   });
-  var epBody = document.querySelector('#episode .rr-secbody');
+  var epBody = document.querySelector(
+    window.__rr('splitTarget', '#episode .rr-secbody'));
   if (qesem && epBody) {
     qesem.classList.add('rr-split-fig');
     epBody.insertBefore(qesem, epBody.firstChild);
@@ -551,7 +566,7 @@
 
   /* Episode stats strip sits after the intro chapter, not before the TOC */
   var nums = document.querySelector('main .nums');
-  var episode = document.getElementById('episode');
+  var episode = document.getElementById(window.__rr('statsAfter', 'episode'));
   if (nums && episode) episode.insertAdjacentElement('afterend', nums);
 })();
 
@@ -612,11 +627,20 @@
         return n.replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }) + ' عکس واقعی';
       }
     }
-    return '';
+    var seen = {}, n = 0;
+    document.querySelectorAll('main figure img').forEach(function (img) {
+      var src = img.getAttribute('src') || '';
+      if (!src || src.indexOf('data:') !== 0) return;
+      var key = src.length + ':' + src.slice(-80);
+      if (!seen[key]) { seen[key] = true; n++; }
+    });
+    return n ? String(n).replace(/[0-9]/g, function (d) {
+      return '۰۱۲۳۴۵۶۷۸۹'[d]; }) + ' عکس واقعی' : '';
   }
   var metaData = [
     { label: 'دوره:', value: valueOf(period, ['دوره:']), ico: period && period.ico },
-    { label: 'انتشار', value: valueOf(published, ['انتشار گزارش:', 'انتشار قسمت:', '، ساعت ۲۱:۰۰']), ico: published && published.ico },
+    { label: 'انتشار', value: valueOf(published, ['انتشار گزارش:', 'انتشار قسمت:',
+      'انتشار مقدمه:', 'انتشار:', '، ساعت ۲۱:۰۰']), ico: published && published.ico },
     { label: 'زمان مطالعه', value: valueOf(reading, ['زمان مطالعه:']), ico: reading && reading.ico },
     { label: 'تصاویر مستند', value: docImages(), ico: '<svg class="rr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg>' }
   ];
@@ -647,25 +671,30 @@
 
   /* --- Curved parchment timeline band + plaque (D12–D15) ---
      Four real stations derived from the report's own timeline list. */
-  var stationDefs = [
+  var stationDefs = window.__rr('stations', [
     { match: 'واندرورک', when: '~۱٬۰۰۰٬۰۰۰ سال پیش', label: 'غار واندرورک — کهن‌ترین مدرک امن سوختن' },
     { match: 'گشر بنوت یعقوب', when: '~۷۸۰٬۰۰۰ سال پیش', label: 'گشر بنوت یعقوب — کهن‌ترین مدرک پخت غذا' },
     { match: 'بیچز پیت', when: '~۴۰۰٬۰۰۰ سال پیش', label: 'بیچز پیت و شونینگن — آغاز استفاده‌ی عادتی در اروپا' },
     { match: 'قِسِم', when: '~۳۰۰٬۰۰۰ سال پیش', label: 'غار قِسِم — اجاق مرکزی و استفاده‌ی مکرر' }
-  ];
+  ]);
+  var bandTitle = window.__rr('bandTitle', 'خط زمانی آتش');
+  var BANDICON = window.__rr('bandIcon', 'flame') === 'flame' ? FLAME :
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' +
+    '<path d="M3 21h18M4 18h16M6 18v-7M10 18v-7M14 18v-7M18 18v-7M2 11l10-7 10 7z"/></svg>';
   var tlItems = Array.prototype.slice.call(document.querySelectorAll('ol.tl > li'));
   var stations = stationDefs.filter(function (d) {
     return tlItems.some(function (li) { return li.textContent.indexOf(d.match) > -1; });
   });
   var band = document.createElement('section');
   band.className = 'rr-band';
-  band.setAttribute('aria-label', 'خط زمانی آتش');
+  band.setAttribute('aria-label', bandTitle);
   band.innerHTML = '<div class="rr-band-inner">' +
-    '<div class="rr-plaque">' + FLAME + '<span>خط زمانی آتش</span></div>' +
+    '<div class="rr-plaque">' + BANDICON + '<span></span></div>' +
     '<ol class="rr-stations">' + stations.map(function (d) {
       return '<li><span class="rr-station-dot" aria-hidden="true"></span>' +
         '<b class="rr-station-when"></b><span class="rr-station-label"></span></li>';
     }).join('') + '</ol></div>';
+  band.querySelector('.rr-plaque span').textContent = bandTitle;
   band.querySelectorAll('.rr-stations li').forEach(function (li, i) {
     li.querySelector('.rr-station-when').textContent = stations[i].when;
     li.querySelector('.rr-station-label').textContent = stations[i].label;
@@ -682,15 +711,16 @@
     }
     return '';
   }
-  var points = [
-    consensusPoint('استفاده‌ی عادتی از آتش دیر آمد'),
-    consensusPoint('کهن‌ترین مدرک پخت غذا'),
-    consensusPoint('اجاق مرکزی غار قِسِم')
-  ].filter(Boolean);
+  var points = window.__rr('keyPoints', [
+    'استفاده‌ی عادتی از آتش دیر آمد',
+    'کهن‌ترین مدرک پخت غذا',
+    'اجاق مرکزی غار قِسِم'
+  ]).map(consensusPoint).filter(Boolean);
 
   var flintImg = null, flintCap = '';
   document.querySelectorAll('main figure img').forEach(function (img) {
-    if (!flintImg && (img.alt || '').indexOf('سنگ چخماق سوخته') > -1) {
+    if (!flintImg && (img.alt || '').indexOf(
+        window.__rr('evidenceImgAlt', 'سنگ چخماق سوخته')) > -1) {
       flintImg = img;
       var fig = img.closest('figure');
       var cap = fig ? fig.querySelector('figcaption') : null;
@@ -712,7 +742,7 @@
   cards.className = 'rr-cards';
   cards.innerHTML =
     '<article class="rr-card rr-card-key">' +
-      '<h2 class="rr-card-title">' + FLAME + 'نکات کلیدی</h2>' +
+      '<h2 class="rr-card-title">' + BANDICON + 'نکات کلیدی</h2>' +
       '<ul class="rr-points">' + points.map(function () {
         return '<li>' + CHECK + '<span></span></li>';
       }).join('') + '</ul></article>' +
@@ -721,7 +751,8 @@
         '<h2 class="rr-card-title">شواهد تاریخی</h2>' +
         '<p class="rr-evidence-lead"></p>' +
         '<p class="rr-evidence-cap"></p>' +
-        '<a class="rr-evidence-link" href="#keepers">مشاهده جزئیات ←</a>' +
+        '<a class="rr-evidence-link" href="' +
+        window.__rr('evidenceLink', '#keepers') + '">مشاهده جزئیات ←</a>' +
       '</div>' +
       '<figure class="rr-evidence-fig"><img alt=""></figure>' +
     '</article>';
@@ -729,8 +760,9 @@
     s.textContent = points[i];
   });
   cards.querySelector('.rr-evidence-lead').textContent =
-    consensusPoint('اجاق مرکزی غار قِسِم') + ' ' +
-    consensusPoint('کهن‌ترین مدرک پخت غذا');
+    window.__rr('evidenceLead', ['اجاق مرکزی غار قِسِم',
+      'کهن‌ترین مدرک پخت غذا']).map(consensusPoint)
+      .filter(Boolean).join(' ');
   cards.querySelector('.rr-evidence-cap').textContent = flintCap;
   if (flintImg) {
     var evImg = cards.querySelector('.rr-evidence-fig img');
@@ -792,7 +824,7 @@
   var cards = document.querySelector('.rr-cards');
   if (!main || !cards) return;
 
-  var CATS = [
+  var CATS = window.__rr('cats', [
     { id: 'all', title: 'همه بخش‌ها', desc: 'کل گزارش، به ترتیب',
       sections: null },
     { id: 'story', title: 'داستان آتش', desc: 'پنج ایستگاه، از اخگر تا نیزه',
@@ -807,7 +839,7 @@
       sections: ['books'] },
     { id: 'quiz', title: 'آزمون', desc: 'حقیقت یا افسانه؟',
       sections: ['quiz'] }
-  ];
+  ]);
   var ICONS = {
     all: '<path d="M4 5h16M4 12h16M4 19h16"/>',
     story: '<path d="M12 3c1 2.6-1.4 4-2.4 5.4C8.7 9.6 8 10.8 8 12.2a4 4 0 0 0 8 0c0-1-.3-1.9-1-2.7-.3.8-.8 1.4-1.5 1.8.2-2.4-.5-5.3-1.5-8.3z"/><path d="M5 21h14"/>',
@@ -842,7 +874,20 @@
      category so «همه بخش‌ها» never duplicates them. */
   var gallery = null, galleryCount = 0;
   var archiveSec = main.querySelector(':scope > section#archive');
-  if (archiveSec) {
+  /* If the archive section already holds every documentary figure
+     (intro report), it IS the full gallery; building a clone gallery
+     would duplicate all photos on screen. Fire archive holds one
+     figure, so its clone gallery is still built. */
+  var archiveFigs = archiveSec ?
+    archiveSec.querySelectorAll('figure img').length : 0;
+  var uniqueFigs = {}, uniqueCount = 0;
+  main.querySelectorAll(':scope > section[id] figure img').forEach(
+    function (img) {
+      var src = img.getAttribute('src') || '';
+      var key = src.length + ':' + src.slice(-80);
+      if (src && !uniqueFigs[key]) { uniqueFigs[key] = true; uniqueCount++; }
+    });
+  if (archiveSec && archiveFigs < uniqueCount) {
     gallery = document.createElement('section');
     gallery.id = 'report-gallery';
     gallery.className = 'rr-gallery';
@@ -978,6 +1023,7 @@
    replacing the wide plain/sunset gathering frame. */
 (function () {
   'use strict';
+  if (!window.__rr('heroSwap', true)) return;
   var img = document.querySelector('.hero-cover img');
   if (!img) return;
   var original = img.getAttribute('src');
@@ -1031,11 +1077,11 @@
   if (list && !sec.querySelector('.rr-src-group')) {
     var groups = [
       { id: 'research', title: 'منابع پژوهشی',
-        test: /PNAS|Nature Ecology|Journal of Archaeological|Catching Fire|DOI/i },
+        test: /PNAS|Nature|Science|Journal|Antiquity|Catching Fire|Kindred|World Before Us|DOI/i },
       { id: 'institutes', title: 'نهادها، دانشگاه‌ها و موزه‌ها',
-        test: /Smithsonian|Bar-Ilan|Weizmann|Harvard|Natural History Museum/i },
+        test: /National Museum|Bar-Ilan|Weizmann|Harvard|Natural History Museum|British Museum|UNESCO|موزه‌ی|دانشگاه/i },
       { id: 'media', title: 'گزارش‌های علمی و رسانه‌ای',
-        test: /National Geographic|Scientific American|New Scientist|Popular Archaeology|popular-archaeology/i }
+        test: /National Geographic|Scientific American|New Scientist|Popular Archaeology|popular-archaeology|Smithsonian Magazine|History\.com/i }
     ];
     var items = Array.prototype.slice.call(list.querySelectorAll(':scope > li'));
     var buckets = { research: [], institutes: [], media: [], other: [] };

@@ -1793,3 +1793,39 @@ body.report-reading .tag.ok{
 body.report-reading .rr-reel-end,body.report-reading .rr-reel-end-card{color:rgba(245,237,216,.94)}
 /* v16b: nav chevron sat at 4.45 — lift it clear */
 body.report-reading .nav-chevron{color:#E9C87E!important}
+
+/* Topic colour — paleo-intro (stone / ochre / savanna olive).
+   Scoped to this report's body class only; fire report unchanged.
+   The season opener is about the first stone and the open savanna,
+   so the warm fire copper gives way to ochre + olive over the same
+   dark cinematic family and gold title. */
+body.report-reading.rr-topic-stone{
+  --rr-copper:#a9713a; --rr-olive:#77813f; --rr-burgundy:#6e3b2a;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(169,113,58,.17),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(119,129,63,.10),transparent 65%),
+    linear-gradient(180deg,#181209 0,var(--rr-char) 340px,#100d08 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-stone{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(169,113,58,.20),transparent 62%),
+    linear-gradient(180deg,#e9dec4 0,#ded1b4 340px,#d4c5a4 100%);
+}
+body.report-reading.rr-topic-stone .hero::before{
+  background:
+    radial-gradient(760px 420px at 72% 88%,rgba(214,164,90,.18),transparent 64%),
+    radial-gradient(560px 340px at 24% 96%,rgba(119,129,63,.16),transparent 66%),
+    linear-gradient(to left,rgba(10,8,3,.72) 0%,rgba(10,8,3,.34) 46%,rgba(10,8,3,.08) 72%),
+    linear-gradient(180deg,rgba(10,8,3,.52) 0%,transparent 26%,transparent 52%,rgba(10,8,3,.86) 100%);
+}
+body.report-reading.rr-topic-stone .rr-card-key{
+  background:linear-gradient(180deg,#141a10,#0d120b 60%,#090d07)}
+body.report-reading.rr-topic-stone .nums .num{
+  background:linear-gradient(170deg,#1a1c10,#101208)!important}
+
+/* intro audit: report footer inside main inherits dark ink (1.11) */
+body.report-reading main footer,body.report-reading main footer p{
+  color:rgba(245,237,216,.94)!important;text-shadow:none!important}
+html[data-theme="light"] body.report-reading.rr-topic-stone main footer,
+html[data-theme="light"] body.report-reading.rr-topic-stone main footer p{
+  color:#3a2a14!important}
