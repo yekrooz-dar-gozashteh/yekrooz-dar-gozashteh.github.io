@@ -2279,3 +2279,24 @@ body.report-reading.rr-topic-pottery main footer p{color:#f2e8d8!important}
 html[data-theme="light"] body.report-reading.rr-topic-pottery main footer,
 html[data-theme="light"] body.report-reading.rr-topic-pottery main footer p{color:#3a2a18!important}
 body.report-reading.rr-topic-pottery .rr-reel-end-card h2{color:#eec9a3!important}
+
+/* neolithic-ep9 topic: sahara / stone / olive */
+body.report-reading.rr-topic-sahara{
+  --rr-copper:#a8763e; --rr-olive:#6d7a45; --rr-burgundy:#7a4a2a;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(168,118,62,.26),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(109,122,69,.16),transparent 65%),
+    radial-gradient(800px 420px at 8% 900px,rgba(122,74,42,.14),transparent 65%),
+    linear-gradient(180deg,#1a1409 0,var(--rr-char) 340px,#100c06 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-sahara{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(168,118,62,.24),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(109,122,69,.18),transparent 65%),
+    linear-gradient(180deg,#f0e4c8 0,#e0d0a4 340px,#c9b37e 100%);
+}
+body.report-reading.rr-topic-sahara main footer,
+body.report-reading.rr-topic-sahara main footer p{color:#f2e8d8!important}
+html[data-theme="light"] body.report-reading.rr-topic-sahara main footer,
+html[data-theme="light"] body.report-reading.rr-topic-sahara main footer p{color:#38301a!important}
+body.report-reading.rr-topic-sahara .rr-reel-end-card h2{color:#e8d9a8!important}
