@@ -2649,3 +2649,47 @@ html[data-theme="light"] body.report-reading.rr-topic-thutmose main footer,
 html[data-theme="light"] body.report-reading.rr-topic-thutmose main footer p{color:#16233c!important}
 body.report-reading.rr-topic-thutmose .rr-reel-end-card h2{color:#f7e3c8!important}
 html[data-theme="light"] body.report-reading.rr-topic-thutmose .site-footer{background:#0a1220!important}
+
+/* copper season topic: copper / verdigris (oxidised copper) / sand — same system, distinct from bronze */
+body.report-reading.rr-topic-copper{
+  --rr-copper:#b87333; --rr-olive:#2e7d6b; --rr-burgundy:#14524a;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(20,82,74,.48),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(184,115,51,.30),transparent 65%),
+    radial-gradient(800px 420px at 8% 900px,rgba(46,125,107,.28),transparent 65%),
+    linear-gradient(180deg,#06110f 0,var(--rr-char,#0d0d0d) 340px,#0a0c0a 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-copper{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(46,125,107,.28),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(184,115,51,.22),transparent 65%),
+    linear-gradient(180deg,#dde3d2 0,#d3d0ba 340px,#b9b69c 100%);
+}
+body.report-reading.rr-topic-copper main footer,
+body.report-reading.rr-topic-copper main footer p{color:#f7ecd4!important}
+html[data-theme="light"] body.report-reading.rr-topic-copper main footer,
+html[data-theme="light"] body.report-reading.rr-topic-copper main footer p{color:#123b34!important}
+body.report-reading.rr-topic-copper .rr-reel-end-card h2{color:#f7e3c8!important}
+html[data-theme="light"] body.report-reading.rr-topic-copper .site-footer{background:#0a1a16!important}
+
+/* mesolithic topic: forest green / lake blue / hazel gold */
+body.report-reading.rr-topic-mesolithic{
+  --rr-copper:#2e6b4f; --rr-olive:#4a7c59; --rr-burgundy:#1d4e5e;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(29,78,94,.48),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(46,107,79,.34),transparent 65%),
+    radial-gradient(800px 420px at 8% 900px,rgba(184,135,39,.20),transparent 65%),
+    linear-gradient(180deg,#06110d 0,var(--rr-char) 340px,#08100c 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-mesolithic{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(29,78,94,.24),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(46,107,79,.20),transparent 65%),
+    linear-gradient(180deg,#dde5d8 0,#cfd8c2 340px,#b3bfa4 100%);
+}
+body.report-reading.rr-topic-mesolithic main footer,
+body.report-reading.rr-topic-mesolithic main footer p{color:#f2ecd8!important}
+html[data-theme="light"] body.report-reading.rr-topic-mesolithic main footer,
+html[data-theme="light"] body.report-reading.rr-topic-mesolithic main footer p{color:#12291f!important}
+body.report-reading.rr-topic-mesolithic .rr-reel-end-card h2{color:#e8f0d8!important}
+html[data-theme="light"] body.report-reading.rr-topic-mesolithic .site-footer{background:#0a1a14!important}
