@@ -1,0 +1,16 @@
+#!/bin/sh
+# .githooks/pre-commit — keep sitemap.xml current in EVERY commit, so it
+# ships inside the same push that publishes new pages (branch-based Pages
+# then rebuilds normally; no Actions permission needed).
+#
+# Enable once per clone:   git config core.hooksPath .githooks
+# Bypass once (emergency): git commit --no-verify
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+python3 scripts/generate_sitemap.py >/dev/null
+if ! git diff --quiet -- sitemap.xml; then
+  git add sitemap.xml
+  echo "pre-commit: sitemap.xml regenerated and staged"
+fi
+# Final gate: never commit a stale sitemap.
+python3 scripts/generate_sitemap.py --check >/dev/null
