@@ -37,3 +37,12 @@ html[data-theme="light"] .yk{--yk-bg:#fdf8ec;--yk-card:#fffdf6;--yk-text:#2f2416
 .yk-card .yk-season{color:var(--yk-muted);font-size:.85rem}
 .yk-card h3{margin:.35rem 0 0;font-size:1.05rem;line-height:1.7;color:var(--yk-text)}
 @media (max-width:480px){.yk-overlay{padding:8px}.yk-dialog{max-height:94vh}.yk-btn{flex:1 1 auto;justify-content:center}}
+
+/* comments (EchoThread) — Persian, RTL, site font, both themes */
+.yk-comments{margin-top:1.4rem;background:var(--yk-bg);border:1px solid var(--yk-line);
+  border-radius:16px;padding:1.1rem 1rem .6rem;max-width:100%;overflow-x:hidden}
+.yk-comments .yk-note{margin:0 0 .9rem}
+.yk-comments #echothread{direction:rtl;text-align:right;font-family:inherit;max-width:100%}
+.yk-comments #echothread *{font-family:inherit;box-sizing:border-box}
+.yk-comments #echothread img,.yk-comments #echothread iframe{max-width:100%}
+@media (max-width:560px){.yk-comments{padding:.9rem .6rem .4rem;border-radius:12px}}
