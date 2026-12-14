@@ -2539,3 +2539,25 @@ html[data-theme="light"] body.report-reading.rr-topic-fallur main footer,
 html[data-theme="light"] body.report-reading.rr-topic-fallur main footer p{color:#2c2013!important}
 body.report-reading.rr-topic-fallur .rr-reel-end-card h2{color:#f7e3c8!important}
 html[data-theme="light"] body.report-reading.rr-topic-fallur .site-footer{background:#1a1014!important}
+
+/* bronze-ep10 topic: canal teal / date palm / clay / lapis */
+body.report-reading.rr-topic-isinlarsa{
+  --rr-copper:#1f7a72; --rr-olive:#7a8b3d; --rr-burgundy:#a9713f;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(31,122,114,.34),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(122,139,61,.26),transparent 65%),
+    radial-gradient(800px 420px at 8% 900px,rgba(169,113,63,.22),transparent 65%),
+    linear-gradient(180deg,#0c1413 0,var(--rr-char) 340px,#0a100f 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-isinlarsa{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(31,122,114,.24),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(122,139,61,.18),transparent 65%),
+    linear-gradient(180deg,#e3ece2 0,#cfe0cd 340px,#b3c4a8 100%);
+}
+body.report-reading.rr-topic-isinlarsa main footer,
+body.report-reading.rr-topic-isinlarsa main footer p{color:#f7ecd4!important}
+html[data-theme="light"] body.report-reading.rr-topic-isinlarsa main footer,
+html[data-theme="light"] body.report-reading.rr-topic-isinlarsa main footer p{color:#22301c!important}
+body.report-reading.rr-topic-isinlarsa .rr-reel-end-card h2{color:#f7e3c8!important}
+html[data-theme="light"] body.report-reading.rr-topic-isinlarsa .site-footer{background:#101a16!important}
