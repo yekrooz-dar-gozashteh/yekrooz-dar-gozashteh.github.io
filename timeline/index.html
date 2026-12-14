@@ -1,201 +1,49 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="dark">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="../images/favicon.svg"><link rel="icon" type="image/png" sizes="192x192" href="../images/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem('yekrooz-theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <title>خط زمانی | یه روز در گذشته</title>
-<meta name="description" content="خط زمانی تعاملی موزه‌ی یه روز در گذشته: هشت دوره و همه‌ی قسمت‌های آماده و آینده، با تاریخ روایت هر قسمت.">
-<link rel="canonical" href="https://yekrooz-dar-gozashteh.github.io/timeline/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="یه روز در گذشته">
-<meta property="og:title" content="خط زمانی | یه روز در گذشته">
-<meta property="og:description" content="خط زمانی تعاملی موزه‌ی یه روز در گذشته: هشت دوره و همه‌ی قسمت‌های آماده و آینده، با تاریخ روایت هر قسمت.">
-<meta property="og:url" content="https://yekrooz-dar-gozashteh.github.io/timeline/">
-<meta property="og:image" content="https://yekrooz-dar-gozashteh.github.io/images/hero-museum.jpg">
-<meta property="og:locale" content="fa_IR">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="خط زمانی | یه روز در گذشته">
-<meta name="twitter:description" content="خط زمانی تعاملی موزه‌ی یه روز در گذشته: هشت دوره و همه‌ی قسمت‌های آماده و آینده، با تاریخ روایت هر قسمت.">
-<meta name="twitter:image" content="https://yekrooz-dar-gozashteh.github.io/images/hero-museum.jpg">
-<link rel="icon" href="../images/favicon.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;700;800;900&amp;family=Vazirmatn:wght@400;500;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/museum.css">
+<meta name="description" content="خط زمانی دوازده دوره‌ی «یه روز در گذشته»؛ پنج فصل ساخته‌شده و هفت دوره‌ی هنوز ساخته‌نشده.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-.section,.breadcrumb{width:min(1240px,100% - 40px);margin-inline:auto}
-@media(max-width:430px){.section,.breadcrumb{width:calc(100% - 28px)}}
-.card-media img{object-fit:contain!important;background:#100c08}
-.section>h2{font-size:clamp(1.5rem,3.5vw,2.2rem);margin-bottom:16px}
-.section ul:not(.era-list){list-style:disc;padding-inline-start:1.4rem;display:grid;gap:.5rem}
-.filter-bar label{display:flex;flex-direction:column;gap:.35rem;font-weight:700}
-.timeline-event{background:#100c08;border:1px solid rgba(244,236,217,.1);border-radius:14px;padding:16px 18px}
-.timeline-event h3{margin-bottom:4px}.timeline-date{color:var(--accent,#d9b66d);font-weight:800}
-.gallery-item{background:#100c08;border:1px solid rgba(244,236,217,.1);border-radius:16px;overflow:hidden}
-.gallery-item figcaption{padding:14px 16px}
+:root{--bg:#100b05;--surface:#1c1409;--ink:#f4ecd9;--muted:#d8cdb4;--gold:#f0d488;--link:#f0d488;--line:#8a6d1f}
+html[data-theme=light]{--bg:#faf6ec;--surface:#fffdf6;--ink:#241a0e;--muted:#4a3a22;--gold:#7a5510;--link:#7a5510;--line:#b88727}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9;overflow-x:hidden}
+a{color:var(--link)} .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);padding:18px 0} .brand{font-weight:900;font-size:20px;text-decoration:none;color:var(--ink)}
+.brand img{width:44px;height:44px;border-radius:50%;vertical-align:middle;margin-inline-end:10px}
+nav.main{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px} nav.main a{text-decoration:none;font-weight:700}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.35;margin:34px 0 8px;color:var(--gold)}
+.lead{color:var(--muted);font-size:17px;max-width:760px}
+.status{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:2px 16px;font-weight:700;color:var(--gold);margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:26px 0 44px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink);display:block}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:9px;display:block}
+.card h3{margin:10px 0 4px;font-size:17px;line-height:1.6}.card p{margin:0;color:var(--muted);font-size:14px}
+.era-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0;text-decoration:none;color:var(--ink)}
+.era-row b{color:var(--gold);font-size:18px}.era-row span{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;margin-top:20px;color:var(--muted);font-size:14px}
+footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.btn{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:8px 24px;text-decoration:none;font-weight:700;margin:8px 6px 8px 0}
 </style>
-<style>.timeline-era{border-inline-start:4px solid var(--era-accent,#d9b66d);padding-inline-start:1rem;margin-block:2rem}.timeline-era header{display:flex;gap:1rem;align-items:center}.timeline-events{list-style:none;padding:0;display:grid;gap:.75rem}.timeline-event a{display:block}.badge badge-soon soon-badge{display:inline-block}</style>
+<link rel="canonical" href="https://yekrooz-dar-gozashteh.github.io/timeline/"><meta property="og:url" content="https://yekrooz-dar-gozashteh.github.io/timeline/"><meta property="og:locale" content="fa_IR"><meta property="og:title" content="خط زمانی | یه روز در گذشته"><meta property="og:description" content="خط زمانی دوازده دوره‌ی «یه روز در گذشته»؛ پنج فصل ساخته‌شده و هفت دوره‌ی هنوز ساخته‌نشده."><meta property="og:type" content="website"><meta property="og:image" content="https://yekrooz-dar-gozashteh.github.io/images/hero-museum.jpg"><meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
-<div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
-<header class="site-nav site-header">
-  <div class="nav-inner">
-    <a class="nav-brand brand" href="../" aria-label="یه روز در گذشته — خانه">
-      <img class="brand-logo" src="../images/logo-watermark.png" alt="" width="52" height="52">
-      <span class="brand-text"><span class="brand-fa">یه روز در گذشته</span><span class="brand-en">A Day in the Past</span></span>
-    </a>
-    <nav class="main-nav" aria-label="ناوبری اصلی"><ul><li><a class="nav-link" data-nav-home href="../"><span class="nav-fa">خانه</span><span class="nav-en latin" lang="en">Home</span></a></li><li><a class="nav-link" href="../eras/"><span class="nav-fa">دوره‌ها</span><span class="nav-en latin" lang="en">Periods</span></a></li><li><a class="nav-link" href="../sources/"><span class="nav-fa">کتابخانه</span><span class="nav-en latin" lang="en">Library</span></a></li><li><a class="nav-link" href="../about/"><span class="nav-fa">درباره ما</span><span class="nav-en latin" lang="en">About</span></a></li><li><a class="nav-link" href="../about/#contact"><span class="nav-fa">تماس با ما</span><span class="nav-en latin" lang="en">Contact</span></a></li></ul></nav>
-    <div class="nav-actions">
-      <button class="nav-search icon-btn" type="button" data-search-open aria-label="جست‌وجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>جست‌وجو</span></button>
-      <a class="nav-lang lang-toggle" href="../en/" hreflang="en" aria-label="English version">EN</a>
-      <button class="nav-toggle menu-btn" type="button" data-nav-toggle data-menu-btn aria-expanded="false" aria-controls="mobile-drawer" aria-label="باز کردن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    </div>
-  </div>
-</header>
-<div class="drawer-backdrop" data-drawer-backdrop aria-hidden="true"></div>
-<aside class="nav-drawer mobile-drawer" id="mobile-drawer" data-mobile-drawer aria-hidden="true" aria-label="منوی موبایل">
-  <div class="drawer-head">
-    <a class="brand" href="../"><img class="brand-logo" src="../images/logo-watermark.png" alt="" width="44" height="44">
-    <span class="brand-text"><span class="brand-fa">یه روز در گذشته</span><span class="brand-en">A Day in the Past</span></span></a>
-    <button class="icon-btn" type="button" data-drawer-close aria-label="بستن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </div>
-  <nav class="drawer-nav" aria-label="ناوبری موبایل"><a class="nav-link" data-nav-home href="../"><span class="nav-fa">خانه</span><span class="nav-en latin" lang="en">Home</span></a><a class="nav-link" href="../eras/"><span class="nav-fa">دوره‌ها</span><span class="nav-en latin" lang="en">Periods</span></a><a class="nav-link" href="../sources/"><span class="nav-fa">کتابخانه</span><span class="nav-en latin" lang="en">Library</span></a><a class="nav-link" href="../about/"><span class="nav-fa">درباره ما</span><span class="nav-en latin" lang="en">About</span></a><a class="nav-link" href="../about/#contact"><span class="nav-fa">تماس با ما</span><span class="nav-en latin" lang="en">Contact</span></a></nav>
-  <div class="drawer-foot">موزه‌ی یه روز در گذشته</div>
-</aside>
-<main id="main">
-<nav class="breadcrumb wrap" aria-label="مسیر صفحه"><ol>
-<li><a href="../">خانه</a></li><li aria-current="page">خط زمانی</li></ol></nav><section class="page-hero hero hero--page"><div class="hero-media"><img src="../images/hero-museum.jpg" alt="" fetchpriority="high"></div><div class="hero-content"><span class="hero-plaque">موزه‌ی یه روز در گذشته</span><p class="hero-kicker hero-eyebrow">خط زمانی تعاملی · Timeline Explorer</p><h1 class="hero-title">خط زمانی سفر در تاریخ</h1><p class="hero-lead hero-subtitle">هشت دوره، از پارینه‌سنگی تا دنیای معاصر؛ قسمت‌های آماده به گزارششان پیوند دارند و قسمت‌های آینده با نشان «به‌زودی» مشخص‌اند.</p><div class="hero-actions"><a class="btn btn--primary btn-primary" href="../eras/paleolithic/">شروع از نخستین دوره</a><a class="btn btn--ghost btn-ghost" href="../archive/">کتابخانه و آرشیو تاریخ</a></div></div></section>
-<section class="section"><div class="filter-bar"><div class="chip-group filter-group" role="group" aria-label="نمایش دوره"><button class="chip filter-chip is-active" type="button" data-filter-era data-era-filter="all" aria-pressed="true">همه‌ی دوره‌ها</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="paleolithic" aria-pressed="false" style="--accent:#c99a5b;--era-accent:#c99a5b">پارینه‌سنگی</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="neolithic" aria-pressed="false" style="--accent:#8aa873;--era-accent:#8aa873">نوسنگی</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="bronze" aria-pressed="false" style="--accent:#5da39a;--era-accent:#5da39a">عصر برنز</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="ancient" aria-pressed="false" style="--accent:#cbb27a;--era-accent:#cbb27a">دوره‌های باستانی</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="classical" aria-pressed="false" style="--accent:#7fa3c4;--era-accent:#7fa3c4">دوران کلاسیک</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="medieval" aria-pressed="false" style="--accent:#c07a82;--era-accent:#c07a82">دوران میانه</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="modern" aria-pressed="false" style="--accent:#c98d5a;--era-accent:#c98d5a">دوران جدید</button><button class="chip filter-chip" type="button" data-filter-era data-era-filter="contemporary" aria-pressed="false" style="--accent:#7fb3ac;--era-accent:#7fb3ac">دنیای معاصر</button></div></div>
-<p class="filter-count" id="timeline-count" role="status" aria-live="polite"></p><div id="timeline"><section class="timeline-era" data-era-section="paleolithic" style="--accent:#c99a5b;--era-accent:#c99a5b" aria-labelledby="era-paleolithic">
-<header><img src="../images/era-paleo.png" alt="نشان دوره‌ی پارینه‌سنگی" loading="lazy" width="72" height="72">
-<div><h2 id="era-paleolithic"><a href="../eras/paleolithic/">پارینه‌سنگی</a> <small lang="en" dir="ltr">Paleolithic</small></h2>
-<p>۳٫۳ میلیون تا ۱۱٬۷۰۰ سال پیش</p></div></header>
-<ol class="timeline-events"><li class="timeline-event is-ready"><a href="../paleo-intro/"><p class="timeline-date">~۳٫۳ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش</p><h3>معرفی فصل</h3><p class="card-subtitle">نمای کلی فصل پارینه‌سنگی</p>
-<p class="card-meta">فصل ۱ · مقدمه</p><span class="card-link">ورود به گزارش</span></a></li><li class="timeline-event is-ready"><a href="../paleo-ep1/"><p class="timeline-date">~۳٫۳ میلیون سال پیش</p><h3>ابزار سنگی</h3><p class="card-subtitle">نخستین ابزارهای انسان</p>
-<p class="card-meta">فصل ۱ · قسمت ۱</p><span class="card-link">ورود به گزارش</span></a></li><li class="timeline-event is-ready"><a href="../paleo-ep2/"><p class="timeline-date">~۱ میلیون سال پیش</p><h3>آتش</h3><p class="card-subtitle">تسخیر آتش</p>
-<p class="card-meta">فصل ۱ · قسمت ۲</p><span class="card-link">ورود به گزارش</span></a></li><li class="timeline-event is-ready"><a href="../paleo-ep3/"><p class="timeline-date">~۴۵٬۰۰۰ سال پیش</p><h3>شکار ماموت</h3><p class="card-subtitle">شکار بزرگ‌ترین جانور عصر یخبندان</p>
-<p class="card-meta">فصل ۱ · قسمت ۳</p><span class="card-link">ورود به گزارش</span></a></li><li class="timeline-event is-ready"><a href="../paleo-ep4/"><p class="timeline-date">~۴۵٬۰۰۰ سال پیش</p><h3>نئاندرتال‌ها در برابر انسان خردمند</h3><p class="card-subtitle">برخورد دو انسان</p>
-<p class="card-meta">فصل ۱ · قسمت ۴</p><span class="card-link">ورود به گزارش</span></a></li><li class="timeline-event is-ready"><a href="../paleo-ep5/"><p class="timeline-date">~۵۱٬۲۰۰ سال پیش</p><h3>هنر غار</h3><p class="card-subtitle">نخستین نقاشی‌های انسان</p>
-<p class="card-meta">فصل ۱ · قسمت ۵</p><span class="card-link">ورود به گزارش</span></a></li><li class="timeline-event is-ready"><a href="../paleo-ep6/"><p class="timeline-date">~۱۰۰٬۰۰۰ سال پیش</p><h3>تدفین</h3><p class="card-subtitle">نخستین آیین‌های خاکسپاری</p>
-<p class="card-meta">فصل ۱ · قسمت ۶</p><span class="card-link">ورود به گزارش</span></a></li><li class="timeline-event is-ready"><a href="../paleo-ep7/"><p class="timeline-date">~۷۰٬۰۰۰ سال پیش</p><h3>مهاجرت بزرگ</h3><p class="card-subtitle">سفر انسان به سراسر جهان</p>
-<p class="card-meta">فصل ۱ · قسمت ۷</p><span class="card-link">ورود به گزارش</span></a></li><li class="timeline-event is-ready"><a href="../paleo-ep8/"><p class="timeline-date">پارینه‌سنگی پسین</p><h3>زبان</h3><p class="card-subtitle">از اشاره تا سخن</p>
-<p class="card-meta">فصل ۱ · قسمت ۸</p><span class="card-link">ورود به گزارش</span></a></li><li class="timeline-event is-ready"><a href="../paleo-ep9/"><p class="timeline-date">~۴۲٬۰۰۰ سال پیش</p><h3>ماهیگیری</h3><p class="card-subtitle">ماهیگیری و ابزارهای استخوانی</p>
-<p class="card-meta">فصل ۱ · قسمت ۹</p><span class="card-link">ورود به گزارش</span></a></li></ol></section>
-<section class="timeline-era" data-era-section="neolithic" style="--accent:#8aa873;--era-accent:#8aa873" aria-labelledby="era-neolithic">
-<header><img src="../images/era-neo.png" alt="نشان دوره‌ی نوسنگی" loading="lazy" width="72" height="72">
-<div><h2 id="era-neolithic"><a href="../eras/neolithic/">نوسنگی</a> <small lang="en" dir="ltr">Neolithic</small></h2>
-<p>۱۴ هزار سال پیش تا ۳٫۴ هزار پیش از میلاد</p></div></header>
-<ol class="timeline-events"><li class="timeline-event is-ready"><a href="../neolithic-ep1/"><p class="timeline-date">~۱۴٬۰۰۰ سال پیش</p><h3>یخ‌ها عقب می‌نشینند</h3><p class="card-subtitle">از پایان عصر یخبندان تا ناتوفی‌ها</p>
-<p class="card-meta">فصل ۲ · قسمت ۱</p><span class="card-link">ورود به گزارش</span></a></li><li class="timeline-event is-soon" aria-label="نخستین بناهای بزرگ — به‌زودی"><p class="timeline-date">~۹٬۶۰۰ پیش از میلاد</p><h3>نخستین بناهای بزرگ</h3><p class="card-subtitle">گوبکلی‌تپه و اریحا</p>
-<p class="card-meta">فصل ۲ · قسمت ۲</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="دانه‌هایی که ماندند — به‌زودی"><p class="timeline-date">~۹٬۵۰۰ پیش از میلاد</p><h3>دانه‌هایی که ماندند</h3><p class="card-subtitle">از برداشت غلات وحشی تا هشت گیاه بنیان‌گذار</p>
-<p class="card-meta">فصل ۲ · قسمت ۳</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="نخستین گله‌ها — به‌زودی"><p class="timeline-date">~۱۱٬۰۰۰ سال پیش</p><h3>نخستین گله‌ها</h3><p class="card-subtitle">سگ نخست آمد — همراه، نه دام</p>
-<p class="card-meta">فصل ۲ · قسمت ۴</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="نخستین روستاها — به‌زودی"><p class="timeline-date">~۸٬۸۰۰ پیش از میلاد</p><h3>نخستین روستاها</h3><p class="card-subtitle">از خانه‌ی گرد تا شهری بدون خیابان</p>
-<p class="card-meta">فصل ۲ · قسمت ۵</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="پیچیدگی — به‌زودی"><p class="timeline-date">~۹٬۰۰۰–۷٬۰۰۰ پیش از میلاد</p><h3>پیچیدگی</h3><p class="card-subtitle">مراکز مستقل کشاورزی در سراسر جهان</p>
-<p class="card-meta">فصل ۲ · قسمت ۶</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="جعبه‌ابزار — به‌زودی"><p class="timeline-date">~۷٬۰۰۰ پیش از میلاد</p><h3>جعبه‌ابزار</h3><p class="card-subtitle">سفال و ابزارهای تازه</p>
-<p class="card-meta">فصل ۲ · قسمت ۷</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="نوسنگی پسین — به‌سوی برنز — به‌زودی"><p class="timeline-date">~۵٬۰۰۰–۳٬۴۰۰ پیش از میلاد</p><h3>نوسنگی پسین — به‌سوی برنز</h3><p class="card-subtitle">مگالیت‌ها و نخستین شهرها</p>
-<p class="card-meta">فصل ۲ · قسمت ۸</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="صحرا سبز — به‌زودی"><p class="timeline-date">~۹٬۰۰۰–۵٬۰۰۰ پیش از میلاد</p><h3>صحرا سبز</h3><p class="card-subtitle">وقتی صحرا سبز بود</p>
-<p class="card-meta">فصل ۲ · قسمت ۹</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="کشاورزی به غرب می‌آید — به‌زودی"><p class="timeline-date">~۷٬۰۰۰ پیش از میلاد</p><h3>کشاورزی به غرب می‌آید</h3><p class="card-subtitle">کشاورزی به اروپا می‌رسد</p>
-<p class="card-meta">فصل ۲ · قسمت ۱۰</p><span class="badge badge-soon soon-badge">به‌زودی</span></li></ol></section>
-<section class="timeline-era" data-era-section="bronze" style="--accent:#5da39a;--era-accent:#5da39a" aria-labelledby="era-bronze">
-<header><img src="../images/era-bronze.png" alt="نشان دوره‌ی عصر برنز" loading="lazy" width="72" height="72">
-<div><h2 id="era-bronze"><a href="../eras/bronze/">عصر برنز</a> <small lang="en" dir="ltr">Bronze Age</small></h2>
-<p>۴ هزار تا ۱٫۴ هزار پیش از میلاد</p></div></header>
-<ol class="timeline-events"><li class="timeline-event is-soon" aria-label="سومر — به‌زودی"><p class="timeline-date">~۴٬۰۰۰ پیش از میلاد</p><h3>سومر</h3><p class="card-subtitle">نخستین شهرها</p>
-<p class="card-meta">فصل ۳ · قسمت ۱</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="اوروک — به‌زودی"><p class="timeline-date">~۳٬۵۰۰ پیش از میلاد</p><h3>اوروک</h3><p class="card-subtitle">نخستین شهر بزرگ</p>
-<p class="card-meta">فصل ۳ · قسمت ۲</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="چرخ و تجارت — به‌زودی"><p class="timeline-date">~۳٬۵۰۰ پیش از میلاد</p><h3>چرخ و تجارت</h3><p class="card-subtitle">از چرخ سفال تا کاروان‌های بازرگانی</p>
-<p class="card-meta">فصل ۳ · قسمت ۳</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="برنز — به‌زودی"><p class="timeline-date">~۳٬۳۰۰ پیش از میلاد</p><h3>برنز</h3><p class="card-subtitle">فلز برنز</p>
-<p class="card-meta">فصل ۳ · قسمت ۴</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="گیلگمش — به‌زودی"><p class="timeline-date">~۲٬۷۰۰ پیش از میلاد</p><h3>گیلگمش</h3><p class="card-subtitle">پادشاه اوروک</p>
-<p class="card-meta">فصل ۳ · قسمت ۵</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="مقبره‌های سلطنتی اور — به‌زودی"><p class="timeline-date">~۲٬۶۰۰ پیش از میلاد</p><h3>مقبره‌های سلطنتی اور</h3><p class="card-subtitle">گنجینه‌های اور</p>
-<p class="card-meta">فصل ۳ · قسمت ۶</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="شهر سوخته — به‌زودی"><p class="timeline-date">~۳٬۲۰۰–۱٬۸۰۰ پیش از میلاد</p><h3>شهر سوخته</h3><p class="card-subtitle">قسمت ویژه</p>
-<p class="card-meta">فصل ۳ · ویژه</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="سارگون — به‌زودی"><p class="timeline-date">~۲٬۳۳۴ پیش از میلاد</p><h3>سارگون</h3><p class="card-subtitle">نخستین امپراتوری</p>
-<p class="card-meta">فصل ۳ · قسمت ۷</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="اور-نامو — به‌زودی"><p class="timeline-date">~۲٬۱۱۲ پیش از میلاد</p><h3>اور-نامو</h3><p class="card-subtitle">بازسازی سومر</p>
-<p class="card-meta">فصل ۳ · قسمت ۸</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="سقوط اور — به‌زودی"><p class="timeline-date">~۲٬۰۰۴ پیش از میلاد</p><h3>سقوط اور</h3><p class="card-subtitle">پایان یک دوران</p>
-<p class="card-meta">فصل ۳ · قسمت ۹</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="ایسین-لارسا — به‌زودی"><p class="timeline-date">~۲٬۰۰۰–۱۷۶۳ پیش از میلاد</p><h3>ایسین-لارسا</h3><p class="card-subtitle">پس از سقوط اور</p>
-<p class="card-meta">فصل ۳ · قسمت ۱۰</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="حمورابی — به‌زودی"><p class="timeline-date">۱۷۹۲–۱۷۵۰ پیش از میلاد</p><h3>حمورابی</h3><p class="card-subtitle">قدرت از راه قانون</p>
-<p class="card-meta">فصل ۳ · قسمت ۱۱</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="سامسو-ایلونا — به‌زودی"><p class="timeline-date">۱۷۴۹–۱۷۱۲ پیش از میلاد</p><h3>سامسو-ایلونا</h3><p class="card-subtitle">امپراتوری پس از حمورابی</p>
-<p class="card-meta">فصل ۳ · قسمت ۱۲</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-soon" aria-label="آزادی مصر — به‌زودی"><p class="timeline-date">~۱۵۵۰ پیش از میلاد</p><h3>آزادی مصر</h3><p class="card-subtitle">احمس و آزادی مصر</p>
-<p class="card-meta">فصل ۳ · قسمت ۱۳</p><span class="badge badge-soon soon-badge">به‌زودی</span></li><li class="timeline-event is-ready"><a href="../three-kings/"><p class="timeline-date">~۱۵۲۵–۱۴۷۹ پیش از میلاد</p><h3>سه پادشاه</h3><p class="card-subtitle">آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود</p>
-<p class="card-meta">فصل ۳ · قسمت ۱۴</p><span class="card-link">ورود به گزارش</span></a></li><li class="timeline-event is-ready"><a href="../hatshepsut/"><p class="timeline-date">۱۴۷۹–۱۴۵۸ پیش از میلاد</p><h3>هتشپسوت</h3><p class="card-subtitle">زنی که فرعون شد — داستان کامل، با منابع و جزئیات</p>
-<p class="card-meta">فصل ۳ · قسمت ۱۵</p><span class="card-link">ورود به گزارش</span></a></li><li class="timeline-event is-soon" aria-label="تحوتموس سوم — به‌زودی"><p class="timeline-date">۱۴۷۹–۱۴۲۵ پیش از میلاد</p><h3>تحوتموس سوم</h3><p class="card-subtitle">پادشاهی که با جنگ امپراتوری را ساخت</p>
-<p class="card-meta">فصل ۳ · قسمت ۱۶</p><span class="badge badge-soon soon-badge">به‌زودی</span></li></ol></section>
-<section class="timeline-era" data-era-section="ancient" style="--accent:#cbb27a;--era-accent:#cbb27a" aria-labelledby="era-ancient">
-<header><img src="../images/era-ancient.png" alt="نشان دوره‌ی دوره‌های باستانی" loading="lazy" width="72" height="72">
-<div><h2 id="era-ancient"><a href="../eras/ancient/">دوره‌های باستانی</a> <small lang="en" dir="ltr">Ancient Era</small></h2>
-<p>۱٫۲ هزار تا ۵۰۰ پیش از میلاد</p><p class="badge badge-soon soon-badge">به‌زودی</p></div></header>
-<ol class="timeline-events"><li class="timeline-event is-soon"><p>این دوره در ادامه‌ی سفر موزه گشوده می‌شود.</p><span class="badge badge-soon soon-badge">به‌زودی</span></li></ol></section>
-<section class="timeline-era" data-era-section="classical" style="--accent:#7fa3c4;--era-accent:#7fa3c4" aria-labelledby="era-classical">
-<header><img src="../images/era-classic.png" alt="نشان دوره‌ی دوران کلاسیک" loading="lazy" width="72" height="72">
-<div><h2 id="era-classical"><a href="../eras/classical/">دوران کلاسیک</a> <small lang="en" dir="ltr">Classical Age</small></h2>
-<p>۵۰۰ پیش از میلاد تا ۴۷۶ میلادی</p><p class="badge badge-soon soon-badge">به‌زودی</p></div></header>
-<ol class="timeline-events"><li class="timeline-event is-soon"><p>این دوره در ادامه‌ی سفر موزه گشوده می‌شود.</p><span class="badge badge-soon soon-badge">به‌زودی</span></li></ol></section>
-<section class="timeline-era" data-era-section="medieval" style="--accent:#c07a82;--era-accent:#c07a82" aria-labelledby="era-medieval">
-<header><img src="../images/era-medieval.png" alt="نشان دوره‌ی دوران میانه" loading="lazy" width="72" height="72">
-<div><h2 id="era-medieval"><a href="../eras/medieval/">دوران میانه</a> <small lang="en" dir="ltr">Middle Ages</small></h2>
-<p>۴۷۶ تا ۱۴۹۲ میلادی</p><p class="badge badge-soon soon-badge">به‌زودی</p></div></header>
-<ol class="timeline-events"><li class="timeline-event is-soon"><p>این دوره در ادامه‌ی سفر موزه گشوده می‌شود.</p><span class="badge badge-soon soon-badge">به‌زودی</span></li></ol></section>
-<section class="timeline-era" data-era-section="modern" style="--accent:#c98d5a;--era-accent:#c98d5a" aria-labelledby="era-modern">
-<header><img src="../images/era-modern.png" alt="نشان دوره‌ی دوران جدید" loading="lazy" width="72" height="72">
-<div><h2 id="era-modern"><a href="../eras/modern/">دوران جدید</a> <small lang="en" dir="ltr">Modern Age</small></h2>
-<p>۱۴۹۲ تا ۱۹۴۵ میلادی</p><p class="badge badge-soon soon-badge">به‌زودی</p></div></header>
-<ol class="timeline-events"><li class="timeline-event is-soon"><p>این دوره در ادامه‌ی سفر موزه گشوده می‌شود.</p><span class="badge badge-soon soon-badge">به‌زودی</span></li></ol></section>
-<section class="timeline-era" data-era-section="contemporary" style="--accent:#7fb3ac;--era-accent:#7fb3ac" aria-labelledby="era-contemporary">
-<header><img src="../images/era-contemp.png" alt="نشان دوره‌ی دنیای معاصر" loading="lazy" width="72" height="72">
-<div><h2 id="era-contemporary"><a href="../eras/contemporary/">دنیای معاصر</a> <small lang="en" dir="ltr">Contemporary Era</small></h2>
-<p>۱۹۴۵ تا امروز</p><p class="badge badge-soon soon-badge">به‌زودی</p></div></header>
-<ol class="timeline-events"><li class="timeline-event is-soon"><p>این دوره در ادامه‌ی سفر موزه گشوده می‌شود.</p><span class="badge badge-soon soon-badge">به‌زودی</span></li></ol></section>
-</div></section>
-
+<header class="top"><div class="wrap">
+<a class="brand" href="../"><img src="../images/favicon.png" alt="" width="44" height="44">یه روز در گذشته</a>
+<nav class="main"><a href="../">خانه</a><a href="../eras/">دوره‌ها</a><a href="../archive/">آرشیو</a><a href="../timeline/">خط زمانی</a><a href="../gallery/">گالری</a><a href="../sources/">منابع</a><a href="../about/">درباره</a></nav>
+</div></header>
+<main class="wrap">
+<h1>خط زمانی</h1>
+<p class="lead">سری به ترتیب زمان پیش می‌رود، نه جغرافیا. دوازده دوره در خط زمانی هست؛ پنج فصل نخست ساخته شده‌اند و هفت دوره‌ی بعدی هنوز ساخته نشده‌اند. روی هر دوره بزنید تا وضعیت و گزارش‌هایش را ببینید.</p>
+<a class="era-row" href="../eras/paleolithic/"><b>پارینه‌سنگی</b><span>۳٫۳ میلیون تا ۱۱٬۷۰۰ سال پیش</span><span>فصل ساخته‌شده — 10 گزارش</span></a><a class="era-row" href="../eras/mesolithic/"><b>میان‌سنگی</b><span>حدود ۹٬۷۰۰ تا ۴٬۰۰۰ پیش از میلاد، منطقه‌ای</span><span>فصل ساخته‌شده — 4 گزارش</span></a><a class="era-row" href="../eras/neolithic/"><b>نوسنگی</b><span>حدود ۸٬۰۰۰ تا ۵٬۰۰۰ پیش از میلاد</span><span>فصل ساخته‌شده — 10 گزارش</span></a><a class="era-row" href="../eras/copper/"><b>عصر مس</b><span>حدود ۵٬۲۰۰ تا ۲٬۹۰۰ پیش از میلاد، منطقه‌ای</span><span>فصل ساخته‌شده — 4 گزارش</span></a><a class="era-row" href="../eras/bronze/"><b>عصر برنز</b><span>حدود ۴٬۰۰۰ تا ۱٬۲۰۰ پیش از میلاد</span><span>فصل ساخته‌شده — 17 گزارش</span></a><a class="era-row" href="../eras/iron/"><b>عصر آهن</b><span>حدود ۱٬۲۰۰ تا ۵۵۰ پیش از میلاد</span><span>هنوز ساخته نشده</span></a><a class="era-row" href="../eras/ancient/"><b>دوره‌های باستانی</b><span>حدود ۵۵۰ تا ۳۳۰ پیش از میلاد</span><span>هنوز ساخته نشده</span></a><a class="era-row" href="../eras/classical/"><b>دوران کلاسیک</b><span>حدود ۳۳۰ پیش از میلاد تا ۴۷۶ میلادی</span><span>هنوز ساخته نشده</span></a><a class="era-row" href="../eras/medieval/"><b>دوران میانه</b><span>۴۷۶ تا ۱۴۹۲ میلادی</span><span>هنوز ساخته نشده</span></a><a class="era-row" href="../eras/early-modern/"><b>دوران جدید آغازین</b><span>۱۴۹۲ تا ۱۷۸۹ میلادی</span><span>هنوز ساخته نشده</span></a><a class="era-row" href="../eras/modern/"><b>دوران جدید</b><span>۱۷۸۹ تا ۱۹۴۵ میلادی</span><span>هنوز ساخته نشده</span></a><a class="era-row" href="../eras/contemporary/"><b>دنیای معاصر</b><span>۱۹۴۵ تا امروز</span><span>هنوز ساخته نشده</span></a>
 </main>
-<footer class="site-footer">
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <a class="brand" href="../"><img class="brand-logo" src="../images/logo-watermark.png" alt="" width="52" height="52">
-      <span class="brand-text"><span class="brand-fa">یه روز در گذشته</span><span class="brand-en">A Day in the Past</span></span></a>
-      <p>موزه‌ی یه روز در گذشته — تاریخ بشر، به ترتیب زمان، قسمت‌به‌قسمت.</p>
-      <div class="footer-social"><a class="icon-btn" href="https://www.instagram.com/yekrooz.dar.gozashteh/" target="_blank" rel="noopener" aria-label="اینستاگرام یه روز در گذشته"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span class="latin" dir="ltr">@yekrooz.dar.gozashteh</span></a></div>
-    </div>
-    <nav class="footer-col" aria-label="دسترسی سریع"><h3>دسترسی سریع</h3><div class="footer-links"><a href="../">خانه</a><a href="../archive/">آرشیو</a><a href="../timeline/">خط زمانی</a><a href="../gallery/">گالری</a><a href="../sources/">منابع</a><a href="../about/">درباره ما</a><a href="../about/#contact">تماس با ما</a></div></nav>
-    <nav class="footer-col" aria-label="دوره‌ها"><h3>دوره‌ها</h3><div class="footer-links"><a href="../eras/paleolithic/">پارینه‌سنگی</a><a href="../eras/neolithic/">نوسنگی</a><a href="../eras/bronze/">عصر برنز</a><a href="../eras/ancient/">دوره‌های باستانی</a><a href="../eras/classical/">دوران کلاسیک</a><a href="../eras/medieval/">دوران میانه</a><a href="../eras/modern/">دوران جدید</a><a href="../eras/contemporary/">دنیای معاصر</a></div></nav>
-    <div class="footer-col"><h3>موزه</h3><div class="footer-links">
-      <a href="../eras/">همه‌ی دوره‌ها</a>
-      <a href="https://www.instagram.com/yekrooz.dar.gozashteh/" target="_blank" rel="noopener">اینستاگرام</a>
-      <a href="../en/" hreflang="en">English</a>
-    </div></div>
-  </div>
-  <div class="footer-bottom"><div class="footer-bottom-inner">
-    <span>© <span data-year>2026</span> یه روز در گذشته — موزه‌ی یه روز در گذشته</span>
-    <span class="latin">A Day in the Past</span>
-  </div></div>
-</footer>
-<button class="back-to-top" type="button" data-back-to-top aria-label="بازگشت به بالا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
-<div class="search-overlay" data-search-overlay aria-hidden="true">
-  <div class="search-panel" role="dialog" aria-modal="true" aria-label="جست‌وجو در موزه">
-    <div class="search-head"><div class="search-input-wrap">
-      <label class="visually-hidden" for="museum-search-input">جست‌وجو در موزه</label>
-      <input class="search-input" id="museum-search-input" data-search-input class="filter-search" type="search" placeholder="جست‌وجو: آتش، هتشپسوت، عصر برنز…" aria-label="جست‌وجو در موزه" role="combobox" aria-expanded="true" aria-controls="museum-search-results" autocomplete="off">
-    </div><button type="button" class="icon-btn" data-search-close aria-label="بستن جست‌وجو">✕</button></div>
-    <div class="search-results" id="museum-search-results" data-search-results role="listbox" aria-label="نتایج جست‌وجو"></div>
-    <p class="visually-hidden" data-search-status role="status" aria-live="polite"></p>
-    <div class="search-foot"><span>↑ ↓ انتخاب</span><span>Enter باز کردن</span><span>Esc بستن</span></div>
-  </div>
-</div>
-<div class="lightbox" data-lightbox-overlay aria-hidden="true" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر">
-  <figure class="lightbox-figure"><img class="lightbox-img" data-lightbox-img src="" alt="">
-  <figcaption class="lightbox-caption" data-lightbox-caption></figcaption><span class="lightbox-counter" data-lightbox-counter aria-hidden="true"></span></figure>
-  <button type="button" class="lightbox-btn lightbox-prev" data-lightbox-prev aria-label="تصویر قبلی">‹</button>
-  <button type="button" class="lightbox-btn lightbox-next" data-lightbox-next aria-label="تصویر بعدی">›</button>
-  <button type="button" class="lightbox-btn lightbox-close" data-lightbox-close aria-label="بستن نمایش بزرگ">✕</button>
-</div>
-<script>window.MUSEUM_BASE="../";</script>
-<script src="../assets/data.js"></script>
-<script src="../assets/museum.js" defer></script>
-<script>(function(){var secs=[].slice.call(document.querySelectorAll('[data-era-section]')),
-count=document.getElementById('timeline-count');
-function apply(id){var n=0;secs.forEach(function(s){var on=id==='all'||s.dataset.eraSection===id;s.hidden=!on;if(on)n++;});
- count.textContent=n.toLocaleString('fa-IR')+' دوره نمایش داده می‌شود.';}
-document.querySelectorAll('[data-era-filter]').forEach(function(b){b.addEventListener('click',function(){
- document.querySelectorAll('[data-era-filter]').forEach(function(x){x.classList.toggle('is-active',x===b);
- x.setAttribute('aria-pressed',x===b?'true':'false');});apply(b.dataset.eraFilter);});});apply('all');})();</script>
+<footer><div class="wrap">
+<p><strong>دوره‌ها</strong></p><ul><li><a href="../eras/paleolithic/">پارینه‌سنگی</a> <span>(۳٫۳ میلیون تا ۱۱٬۷۰۰ سال پیش)</span></li><li><a href="../eras/mesolithic/">میان‌سنگی</a> <span>(حدود ۹٬۷۰۰ تا ۴٬۰۰۰ پیش از میلاد، منطقه‌ای)</span></li><li><a href="../eras/neolithic/">نوسنگی</a> <span>(حدود ۸٬۰۰۰ تا ۵٬۰۰۰ پیش از میلاد)</span></li><li><a href="../eras/copper/">عصر مس</a> <span>(حدود ۵٬۲۰۰ تا ۲٬۹۰۰ پیش از میلاد، منطقه‌ای)</span></li><li><a href="../eras/bronze/">عصر برنز</a> <span>(حدود ۴٬۰۰۰ تا ۱٬۲۰۰ پیش از میلاد)</span></li><li><a href="../eras/iron/">عصر آهن</a> <span>(حدود ۱٬۲۰۰ تا ۵۵۰ پیش از میلاد)</span></li><li><a href="../eras/ancient/">دوره‌های باستانی</a> <span>(حدود ۵۵۰ تا ۳۳۰ پیش از میلاد)</span></li><li><a href="../eras/classical/">دوران کلاسیک</a> <span>(حدود ۳۳۰ پیش از میلاد تا ۴۷۶ میلادی)</span></li><li><a href="../eras/medieval/">دوران میانه</a> <span>(۴۷۶ تا ۱۴۹۲ میلادی)</span></li><li><a href="../eras/early-modern/">دوران جدید آغازین</a> <span>(۱۴۹۲ تا ۱۷۸۹ میلادی)</span></li><li><a href="../eras/modern/">دوران جدید</a> <span>(۱۷۸۹ تا ۱۹۴۵ میلادی)</span></li><li><a href="../eras/contemporary/">دنیای معاصر</a> <span>(۱۹۴۵ تا امروز)</span></li></ul>
+<p>© یه روز در گذشته — موزه‌ی یه روز در گذشته · <a href="https://www.instagram.com/yekrooz.dar.gozashteh/" target="_blank" rel="noopener noreferrer" dir="ltr">@yekrooz.dar.gozashteh</a></p>
+</div></footer>
 </body>
 </html>
