@@ -259,6 +259,8 @@
     "Please enter a valid email or leave it blank.": "ایمیل درست بنویسید یا آن را خالی بگذارید.",
     "Please sign in to comment.": "برای نظر دادن وارد شوید.",
     "Only image files can be attached.": "فقط فایل عکس می‌توان پیوست کرد.",
+    "Comments by": "نظرها با", "· Share": "· اشتراک‌گذاری",
+    "Guest · Sign in (optional)": "مهمان · ورود (اختیاری)",
     "Comments by EchoThread": "نظرها با EchoThread", "Privacy": "حریم خصوصی",
     "Feedback": "بازخورد", "Tell EchoThread what you think": "نظرتان را به EchoThread بگویید",
     "How does commenting feel?": "نظر دادن چطور است؟",
@@ -338,9 +340,9 @@
     "Preview without badge": "پیش‌نمایش بدون نشان"
   };
   var FA_PATTERNS = [
-    [/^(\d+) Comments?$/, function (m) { return m[1] + " نظر"; }],
-    [/^View (\d+) repl(?:y|ies)$/, function (m) { return "دیدن " + m[1] + " پاسخ"; }],
-    [/^Load more comments \((\d+) remaining\)$/, function (m) { return "نظرهای بیشتر (" + m[1] + " نظر دیگر)"; }],
+    [/^(\d+) Comments?$/, function (m) { return faDigits(m[1]) + " نظر"; }],
+    [/^View (\d+) repl(?:y|ies)$/, function (m) { return "دیدن " + faDigits(m[1]) + " پاسخ"; }],
+    [/^Load more comments \((\d+) remaining\)$/, function (m) { return "نظرهای بیشتر (" + faDigits(m[1]) + " نظر دیگر)"; }],
     [/^Replying to (.+), tap to cancel$/, function (m) { return "پاسخ به " + m[1] + "، برای لغو بزنید"; }],
     [/^Replying to (.+)\. Tap to view parent\.$/, function (m) { return "پاسخ به " + m[1] + ". برای دیدن نظر اصلی بزنید."; }],
     [/^Replying to (.+)$/, function (m) { return "پاسخ به " + m[1]; }],
@@ -368,6 +370,7 @@
     [/^an hour ago$/, function () { return "یک ساعت پیش"; }],
     [/^yesterday$/, function () { return "دیروز"; }]
   ];
+  function faDigits(s) { return String(s).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); }
   function faUIText(raw) {
     var t = raw.trim();
     if (!t) return null;

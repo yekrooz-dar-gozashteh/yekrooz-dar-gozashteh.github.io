@@ -43,6 +43,6 @@ html[data-theme="light"] .yk{--yk-bg:#fdf8ec;--yk-card:#fffdf6;--yk-text:#2f2416
   border-radius:16px;padding:1.1rem 1rem .6rem;max-width:100%;overflow-x:hidden}
 .yk-comments .yk-note{margin:0 0 .9rem}
 .yk-comments #echothread{direction:rtl;text-align:right;font-family:inherit;max-width:100%}
-.yk-comments #echothread *{font-family:inherit;box-sizing:border-box}
+.yk-comments #echothread,.yk-comments #echothread *{font-family:inherit!important;box-sizing:border-box}
 .yk-comments #echothread img,.yk-comments #echothread iframe{max-width:100%}
 @media (max-width:560px){.yk-comments{padding:.9rem .6rem .4rem;border-radius:12px}}
