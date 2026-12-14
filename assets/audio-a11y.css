@@ -39,8 +39,6 @@ html[data-theme="light"] .aa-bar button,html[data-theme="light"] .aa-bar select{
 .aa-status{flex:1 1 100%;margin:0;font-size:14px;color:#d8cdb4}
 html[data-theme="light"] .aa-status{color:#4a3512}
 .aa-progress{font-variant-numeric:tabular-nums;font-weight:700}
-.aa-help{flex:1 1 100%;font-size:14px}
-.aa-help summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
 .aa-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
   clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
