@@ -3175,3 +3175,22 @@ html[data-theme="light"] body.report-reading .site-footer a{color:#6F4F14!import
 html[data-theme="light"] body.report-reading .site-footer .brand-fa{color:#2F2416!important}
 html[data-theme="light"] body.report-reading .site-footer .brand-en{color:#6F4F14!important}
 html[data-theme="light"] body.report-reading .footer-col h3{color:#5C4212!important}
+
+/* Reel end card readability (Hamed, 2026-12-14): the generic
+   "main.wrap>section a" gold-link rule (!important) was overriding the
+   button's dark ink, leaving orange text on the gold button
+   (measured 1.21-1.60:1 dark, 2.64-5.10:1 light). Pin the button ink
+   in both themes; #2A1A05 on the gold gradient stops measures
+   11.63:1 (#FFCF85) and 6.03:1 (#D8892A). */
+body.report-reading main.wrap>section.rr-reel-end a.rr-reel-end-btn,
+body.report-reading main.wrap>section.rr-reel-end a.rr-reel-end-btn:hover,
+body.report-reading main.wrap>section.rr-reel-end a.rr-reel-end-btn:focus-visible,
+html[data-theme="light"] body.report-reading main.wrap>section.rr-reel-end a.rr-reel-end-btn,
+html[data-theme="light"] body.report-reading main.wrap>section.rr-reel-end a.rr-reel-end-btn:hover,
+html[data-theme="light"] body.report-reading main.wrap>section.rr-reel-end a.rr-reel-end-btn:focus-visible{
+  color:#2A1A05!important;-webkit-text-fill-color:#2A1A05;
+  text-decoration:none!important;font-size:17px;font-weight:800;
+}
+body.report-reading .rr-reel-end-card p{
+  font-size:16px;line-height:1.9;font-weight:500;
+}

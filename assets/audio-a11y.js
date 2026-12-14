@@ -19,7 +19,6 @@
     reading: 'در حال خواندن', paused: 'مکث کرد', stopped: 'خواندن متوقف شد', done: 'خواندن گزارش تمام شد',
     part: function (i, n) { return 'بخش ' + i + ' از ' + n; },
     newTab: '(در پنجره جدید باز می‌شود)',
-    help: 'راهنمای صفحه‌کلید', helpText: 'Tab حرکت بین دکمه‌ها؛ همه دکمه‌ها با Enter یا Space هم کار می‌کنند.'
   } : {
     skip: 'Skip to main content', bar: 'Audio reading and accessibility tools',
     play: '▶ Read this report', pause: '⏸ Pause', resume: '▶ Resume', stop: '⏹ Stop',
@@ -32,7 +31,6 @@
     reading: 'Reading', paused: 'Paused', stopped: 'Reading stopped', done: 'Finished reading the report',
     part: function (i, n) { return 'Section ' + i + ' of ' + n; },
     newTab: '(opens in a new window)',
-    help: 'Keyboard help', helpText: 'Tab moves between buttons; Alt+P play/pause; Alt+S stop. Enter or Space activates any button.'
   };
 
   /* ---------- preferences ---------- */
@@ -202,11 +200,8 @@
      toggle(T.spacing, 'spacing'), toggle(T.motion, 'motion')].forEach(function (n) { g2.appendChild(n); });
 
     var status = el('p', 'aa-status'); status.setAttribute('aria-live', 'polite'); status.setAttribute('role', 'status');
-    var help = el('details', 'aa-help');
-    help.appendChild(el('summary', '', T.help));
-    help.appendChild(el('p', '', T.helpText));
     /* Persian pages: no audio reading controls at all (Hamed, 2026-12-14); visual accessibility only. */
-    (fa ? [g2, help] : [g1, g2, status, help]).forEach(function (n) { bar.appendChild(n); });
+    (fa ? [g2] : [g1, g2, status]).forEach(function (n) { bar.appendChild(n); });
     main.insertBefore(bar, main.firstChild);
     return { bar: bar, play: play, stop: stop, prev: prev, next: next, prog: prog,
              rate: rate, voice: voice, status: status, smaller: smaller, reset: reset, bigger: bigger };
