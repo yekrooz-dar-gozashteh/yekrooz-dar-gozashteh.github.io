@@ -2451,3 +2451,25 @@ html[data-theme="light"] body.report-reading.rr-topic-ur main footer,
 html[data-theme="light"] body.report-reading.rr-topic-ur main footer p{color:#2c2013!important}
 body.report-reading.rr-topic-ur .rr-reel-end-card h2{color:#f7e3c8!important}
 html[data-theme="light"] body.report-reading.rr-topic-ur .site-footer{background:#1a1408!important}
+
+/* bronze-special topic: sistan / burnt ochre / lapis / sand */
+body.report-reading.rr-topic-sistan{
+  --rr-copper:#b85c2e; --rr-olive:#2a4d9b; --rr-burgundy:#c9a227;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(184,92,46,.34),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(42,77,155,.28),transparent 65%),
+    radial-gradient(800px 420px at 8% 900px,rgba(201,162,39,.18),transparent 65%),
+    linear-gradient(180deg,#180f07 0,var(--rr-char) 340px,#100c07 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-sistan{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(184,92,46,.24),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(42,77,155,.18),transparent 65%),
+    linear-gradient(180deg,#f0e2cc 0,#e0cda6 340px,#c9ae84 100%);
+}
+body.report-reading.rr-topic-sistan main footer,
+body.report-reading.rr-topic-sistan main footer p{color:#f7ecd4!important}
+html[data-theme="light"] body.report-reading.rr-topic-sistan main footer,
+html[data-theme="light"] body.report-reading.rr-topic-sistan main footer p{color:#2c2013!important}
+body.report-reading.rr-topic-sistan .rr-reel-end-card h2{color:#f7e3c8!important}
+html[data-theme="light"] body.report-reading.rr-topic-sistan .site-footer{background:#1a1408!important}
