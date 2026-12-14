@@ -8,7 +8,7 @@
   var lang = (document.documentElement.lang || 'fa').slice(0, 2).toLowerCase();
   var fa = lang !== 'en';
   var T = fa ? {
-    skip: 'پرش به محتوای اصلی', bar: 'ابزار خواندن صوتی و دسترس‌پذیری',
+    skip: 'پرش به محتوای اصلی', bar: 'ابزار دسترس‌پذیری دیداری',
     play: '▶ خواندن گزارش', pause: '⏸ مکث', resume: '▶ ادامه', stop: '⏹ توقف',
     prev: 'بخش قبلی', next: 'بخش بعدی', rate: 'سرعت', voice: 'صدا',
     font: 'اندازه متن', fontSmaller: 'متن کوچک‌تر', fontReset: 'متن پیش‌فرض', fontBigger: 'متن بزرگ‌تر',
@@ -19,7 +19,7 @@
     reading: 'در حال خواندن', paused: 'مکث کرد', stopped: 'خواندن متوقف شد', done: 'خواندن گزارش تمام شد',
     part: function (i, n) { return 'بخش ' + i + ' از ' + n; },
     newTab: '(در پنجره جدید باز می‌شود)',
-    help: 'راهنمای صفحه‌کلید', helpText: 'Tab حرکت بین دکمه‌ها؛ Alt+P پخش/مکث؛ Alt+S توقف. همه دکمه‌ها با Enter یا Space هم کار می‌کنند.'
+    help: 'راهنمای صفحه‌کلید', helpText: 'Tab حرکت بین دکمه‌ها؛ همه دکمه‌ها با Enter یا Space هم کار می‌کنند.'
   } : {
     skip: 'Skip to main content', bar: 'Audio reading and accessibility tools',
     play: '▶ Read this report', pause: '⏸ Pause', resume: '▶ Resume', stop: '⏹ Stop',
@@ -205,7 +205,8 @@
     var help = el('details', 'aa-help');
     help.appendChild(el('summary', '', T.help));
     help.appendChild(el('p', '', T.helpText));
-    [g1, g2, status, help].forEach(function (n) { bar.appendChild(n); });
+    /* Persian pages: no audio reading controls at all (Hamed, 2026-12-14); visual accessibility only. */
+    (fa ? [g2, help] : [g1, g2, status, help]).forEach(function (n) { bar.appendChild(n); });
     main.insertBefore(bar, main.firstChild);
     return { bar: bar, play: play, stop: stop, prev: prev, next: next, prog: prog,
              rate: rate, voice: voice, status: status, smaller: smaller, reset: reset, bigger: bigger };
@@ -222,6 +223,7 @@
     ui.smaller.addEventListener('click', function () { setFont(-1); });
     ui.bigger.addEventListener('click', function () { setFont(1); });
     ui.reset.addEventListener('click', function () { prefs.font = ''; applyPrefs(); savePrefs(); });
+    if (fa) return;  // no Persian audio reading; visual tools above stay
 
     if (!('speechSynthesis' in window)) {
       ui.play.disabled = ui.prev.disabled = ui.next.disabled = true;
