@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Day in the Past</title>
 <meta name="description" content="A virtual museum of human history — documented Persian reports for every episode of “A Day in the Past” (English card titles; reports in Persian), with sources, real images and museum documentation.">
-<link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="../images/favicon.svg"><link rel="icon" type="image/png" sizes="192x192" href="../images/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="../images/favicon.svg"><link rel="icon" type="image/png" sizes="512x512" href="../images/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="../images/favicon.png">
 <meta property="og:title" content="A Day in the Past">
 <meta property="og:description" content="A virtual museum of human history — documented Persian reports for every episode, with sources, real images and museum documentation.">
 <meta property="og:type" content="website">
@@ -166,7 +166,7 @@ a.card:hover .card-media img{transform:scale(1.11)}
  color:var(--cream);font-family:Vazirmatn,Tahoma,sans-serif;font-size:16.5px;outline:none;transition:.3s}
 .search-box input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.16),0 0 30px rgba(212,175,55,.4)}
 .search-box svg{position:absolute;top:50%;inset-inline-start:20px;transform:translateY(-50%);color:var(--gold2)}
-#searchStatus{text-align:center;color:var(--muted);font-size:14px;min-height:24px;margin-bottom:22px}
+#archiveSearchStatus{text-align:center;color:var(--muted);font-size:14px;min-height:24px;margin-bottom:22px}
 .hidden-card{display:none!important}
 footer{margin-top:64px;border-top:1px solid var(--line2);background:linear-gradient(180deg,transparent,rgba(212,175,55,.06));text-align:center;padding:36px 20px 40px}
 footer .mark{font-family:Estedad,Vazirmatn,sans-serif;font-weight:900;font-size:21px;color:var(--gold2)}
@@ -406,8 +406,8 @@ html[data-theme="light"] .strip-in .st-rose{color:#9e2b3a}
 html[data-theme="light"] .strip-in small{color:#6d5a3a}
 html[data-theme="light"] .s-paleo{--acc:#9a5a12;--acc2:#b03a1e;--tint:rgba(255,140,60,.14)}
 html[data-theme="light"] .s-meso{--acc:#2e6b4f;--acc2:#1d4e5e;--tint:rgba(74,124,89,.16)}
-.s-neo{--acc:#3f6d1e;--acc2:#1e7a4a;--tint:rgba(120,200,90,.16)}
-.s-copper{--acc:#9a4f1e;--acc2:#14524a;--tint:rgba(184,115,51,.16)}
+html[data-theme="light"] .s-neo{--acc:#3f6d1e;--acc2:#1e7a4a;--tint:rgba(120,200,90,.16)}
+html[data-theme="light"] .s-copper{--acc:#9a4f1e;--acc2:#14524a;--tint:rgba(184,115,51,.16)}
 html[data-theme="light"] .s-bronze{--acc:#0f6f66;--acc2:#9a5a12;--tint:rgba(47,179,166,.16)}
 html[data-theme="light"] .s-lib{--acc:#2456a6;--acc2:#5d3a9e;--tint:rgba(94,168,232,.16)}
 html[data-theme="light"] .season-head h2{background:linear-gradient(95deg,#3a2a10,var(--acc) 58%,var(--acc2));-webkit-background-clip:text;background-clip:text}
@@ -442,6 +442,38 @@ html[data-theme="light"] .mobile-menu a{color:#2a1e10}
 body,.card,.about-box,.search-box input,.topnav{transition:background-color .4s ease,color .4s ease}
 @media (prefers-reduced-motion:reduce){body,.card,.about-box,.search-box input,.topnav{transition:none}}
 .en-note{max-width:1060px;margin:26px auto 0;padding:14px 22px;border:1.5px solid #d4af37;border-radius:14px;background:#171008;color:#f4ecd9;text-align:center;font-size:15.5px;line-height:1.8}.en-note strong{color:#f0d488}
+
+/* FINAL-AUDIT-STATIC 2026-12-14: nav must not overflow at 768/390; light-label contrast */
+#archiveSearchStatus{text-align:center;color:var(--muted);font-size:14px;min-height:24px;margin-bottom:22px}
+.card-date{font-weight:700}
+html[data-theme="light"] .fcard .k{background:rgba(5,3,1,.88);color:#ffd98a}
+html[data-theme="light"] .fcard.f-teal .k{color:#8ff0e2}
+html[data-theme="light"] .fcard.f-sky .k{color:#bcd9f5}
+html[data-theme="light"] .fcard .go{background:rgba(5,3,1,.78)}
+html[data-theme="light"] .fcard.f-amber .go{color:#ffd98a;border-color:#ffd98a}
+html[data-theme="light"] .fcard.f-teal .go{color:#8ff0e2;border-color:#8ff0e2}
+html[data-theme="light"] .fcard.f-sky .go{color:#bcd9f5;border-color:#bcd9f5}
+html[data-theme="light"] footer p,html[data-theme="light"] footer .copy{color:#5d4c33}
+@media (max-width:900px){
+ .nav-in{padding:10px 10px;gap:8px;box-sizing:border-box;width:100%}
+ .logo{flex:0 1 auto;min-width:0}
+ .logo-wm{height:38px;max-width:24vw;object-fit:contain}
+ .menu{flex:1 1 auto;min-width:0;justify-content:center;gap:0}
+ .menu a{padding:5px clamp(3px,1vw,10px);font-size:clamp(11px,2vw,15px);white-space:nowrap}
+ .menu a small{display:none}
+ .nav-tools{gap:7px;flex:0 0 auto}
+ .lang-link{font-size:13px;white-space:nowrap}
+ .icon-btn{width:36px;height:36px}
+}
+@media (max-width:640px){
+ html[lang="fa"] .lang-fa,html[lang="fa"] .lang-sep{display:none}
+ html[lang="en"] .lang-en,html[lang="en"] .lang-sep{display:none}
+ .nav-in{flex-wrap:wrap;row-gap:2px}
+ .menu{order:3;flex-basis:100%}
+ .menu a{font-size:12.5px;padding:4px 6px}
+ .logo-wm{height:34px;max-width:34vw}
+ .icon-btn{width:34px;height:34px}
+}
 </style>
 <style>
 .lang-link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1.5px solid rgba(255,217,138,.9);border-radius:999px;background:rgba(8,5,2,.72);color:#ffe9b0!important;font-size:14px;font-weight:800;line-height:1;white-space:nowrap;text-decoration:none}
@@ -463,11 +495,11 @@ html[data-theme="light"] .topnav.scrolled .lang-link{background:#fff8e6;color:#5
       <img class="logo-wm" src="../images/logo-watermark.png" alt="A Day in the Past">
     </a>
     <div class="menu">
-      <a href="#top" class="on">Home<small>Home</small></a>
-      <a href="#eras">Periods<small>Periods</small></a>
-      <a href="#library">Library<small>Library</small></a>
-      <a href="#about">About Us<small>About</small></a>
-      <a href="#contact">Contact Us<small>Contact</small></a>
+      <a href="#top" class="on">Home</a>
+      <a href="#eras">Periods</a>
+      <a href="#library">Library</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact Us</a>
     </div>
     <div class="nav-tools">
       <a class="lang-link" href="../" lang="fa" hreflang="fa" aria-label="Persian version — نسخه‌ی فارسی"><span class="lang-en">English</span><span class="lang-sep"> / </span><span class="lang-fa">فارسی</span></a>
@@ -484,12 +516,12 @@ html[data-theme="light"] .topnav.scrolled .lang-link{background:#fff8e6;color:#5
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#top">Home <small>Home</small></a>
-    <a href="#eras">Periods <small>Periods</small></a>
-    <a href="#paleo">Seasons <small>Seasons</small></a>
-    <a href="#library">Library <small>Library</small></a>
-    <a href="#about">About Us <small>About</small></a>
-    <a href="#contact">Contact Us <small>Contact</small></a>
+    <a href="#top">Home</a>
+    <a href="#eras">Periods</a>
+    <a href="#paleo">Seasons</a>
+    <a href="#library">Library</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact Us</a>
   </div>
 </nav>
 
@@ -539,12 +571,12 @@ html[data-theme="light"] .topnav.scrolled .lang-link{background:#fff8e6;color:#5
 <section class="feat" id="feat">
   <div class="wrap">
     <div class="feat-grid">
-      <a class="fcard f-amber reveal" href="../hatshepsut/">
-        <img loading="eager" src="../images/feat-egypt.jpg" alt="The pyramids of Egypt and the Nile at sunset">
+      <a class="fcard f-amber reveal" href="../bronze-ep16/">
+        <img loading="eager" src="../images/card-bronze-16.jpg" alt="Thutmose III">
         <span class="fcard-in">
-          <span class="k">Latest Report<small>Latest Report</small></span>
-          <h3>Hatshepsut</h3>
-          <p>The woman who became pharaoh — the full story, with sources and museum documentation.</p>
+          <span class="k">Latest Report</span>
+          <h3>Thutmose III</h3>
+          <p>Bronze Season, Episode 16 — the king who built an empire through war, with sources and museum documentation.</p>
           <span class="go">Read the Report (in Persian) ›</span>
         </span>
       </a>
@@ -715,91 +747,115 @@ html[data-theme="light"] .topnav.scrolled .lang-link{background:#fff8e6;color:#5
       </div>
       <p id="archiveSearchStatus" role="status"></p>
       <div class="grid" id="archiveGrid">
-        <a class="card archive reveal" href="../paleo-intro/" data-kw="Introduction — Season Overview An overview of the Paleolithic season Paleolithic ~3.3 million years ago — 11,700 years ago گزارش introduction paleolithic" data-season="paleo">
+<a class="card archive reveal" href="../paleo-intro/" data-kw="Introduction — Season Overview An overview of the Paleolithic season Paleolithic ~3.3 million years ago — 11,700 years ago گزارش introduction paleolithic episode Intro مقدمه — معرفی فصل نمای کلی فصل پارینه‌سنگی پارینه‌سنگی ~۳٫۳ میلیون سال پیش — ۱۱٬۷۰۰ سال پیش introduction paleolithic" data-season="paleo">
       <span class="card-media"><img src="../images/card-paleo-intro.jpg" alt="Introduction — Season Overview" loading="lazy"><span class="card-shade"></span><span class="card-num">Intro</span></span>
       <span class="card-body"><span class="card-date">Paleolithic · ~3.3 million years ago — 11,700 years ago</span><h3>Full Report (in Persian) — Introduction — Season Overview</h3><span class="card-sub">An overview of the Paleolithic season</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../paleo-ep1/" data-kw="Stone Tools The first human tools Paleolithic ~3.3 million years ago گزارش stone tools oldowan" data-season="paleo">
+<a class="card archive reveal" href="../paleo-ep1/" data-kw="Stone Tools The first human tools Paleolithic ~3.3 million years ago گزارش stone tools oldowan episode 1 ابزار سنگی نخستین ابزارهای انسان پارینه‌سنگی ~۳٫۳ میلیون سال پیش stone tools oldowan" data-season="paleo">
       <span class="card-media"><img src="../images/card-paleo-1.jpg" alt="Stone Tools" loading="lazy"><span class="card-shade"></span><span class="card-num">1</span></span>
       <span class="card-body"><span class="card-date">Paleolithic · ~3.3 million years ago</span><h3>Full Report (in Persian) — Stone Tools</h3><span class="card-sub">The first human tools</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../paleo-ep2/" data-kw="Fire Taming Fire Paleolithic ~1 million years ago گزارش fire" data-season="paleo">
+<a class="card archive reveal" href="../paleo-ep2/" data-kw="Fire Taming Fire Paleolithic ~1 million years ago گزارش fire episode 2 آتش تسخیر آتش پارینه‌سنگی ~۱ میلیون سال پیش fire" data-season="paleo">
       <span class="card-media"><img src="../images/card-paleo-2.jpg" alt="Fire" loading="lazy"><span class="card-shade"></span><span class="card-num">2</span></span>
       <span class="card-body"><span class="card-date">Paleolithic · ~1 million years ago</span><h3>Full Report (in Persian) — Fire</h3><span class="card-sub">Taming Fire</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../paleo-ep3/" data-kw="Mammoth Hunt Hunting the largest animal of the Ice Age Paleolithic ~45,000 years ago گزارش mammoth hunt" data-season="paleo">
+<a class="card archive reveal" href="../paleo-ep3/" data-kw="Mammoth Hunt Hunting the largest animal of the Ice Age Paleolithic ~45,000 years ago گزارش mammoth hunt episode 3 شکار ماموت شکار بزرگ‌ترین جانور عصر یخبندان پارینه‌سنگی ~۴۵٬۰۰۰ سال پیش mammoth hunt" data-season="paleo">
       <span class="card-media"><img src="../images/card-paleo-3.jpg" alt="Mammoth Hunt" loading="lazy"><span class="card-shade"></span><span class="card-num">3</span></span>
       <span class="card-body"><span class="card-date">Paleolithic · ~45,000 years ago</span><h3>Full Report (in Persian) — Mammoth Hunt</h3><span class="card-sub">Hunting the largest animal of the Ice Age</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../paleo-ep4/" data-kw="Neanderthals vs. Homo Sapiens When two humans met Paleolithic ~45,000 years ago گزارش neanderthal homo sapiens" data-season="paleo">
+<a class="card archive reveal" href="../paleo-ep4/" data-kw="Neanderthals vs. Homo Sapiens When two humans met Paleolithic ~45,000 years ago گزارش neanderthal homo sapiens episode 4 نئاندرتال‌ها در برابر انسان خردمند برخورد دو انسان پارینه‌سنگی ~۴۵٬۰۰۰ سال پیش neanderthal homo sapiens" data-season="paleo">
       <span class="card-media"><img src="../images/card-paleo-4.jpg" alt="Neanderthals vs. Homo Sapiens" loading="lazy"><span class="card-shade"></span><span class="card-num">4</span></span>
       <span class="card-body"><span class="card-date">Paleolithic · ~45,000 years ago</span><h3>Full Report (in Persian) — Neanderthals vs. Homo Sapiens</h3><span class="card-sub">When two humans met</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../paleo-ep5/" data-kw="Cave Art The first human paintings Paleolithic ~51,200 years ago گزارش cave art" data-season="paleo">
+<a class="card archive reveal" href="../paleo-ep5/" data-kw="Cave Art The first human paintings Paleolithic ~51,200 years ago گزارش cave art episode 5 هنر غار نخستین نقاشی‌های انسان پارینه‌سنگی ~۵۱٬۲۰۰ سال پیش cave art" data-season="paleo">
       <span class="card-media"><img src="../images/card-paleo-5.jpg" alt="Cave Art" loading="lazy"><span class="card-shade"></span><span class="card-num">5</span></span>
       <span class="card-body"><span class="card-date">Paleolithic · ~51,200 years ago</span><h3>Full Report (in Persian) — Cave Art</h3><span class="card-sub">The first human paintings</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../paleo-ep6/" data-kw="Burial The first burial rites Paleolithic ~100,000 years ago گزارش burial" data-season="paleo">
+<a class="card archive reveal" href="../paleo-ep6/" data-kw="Burial The first burial rites Paleolithic ~100,000 years ago گزارش burial episode 6 تدفین نخستین آیین‌های خاکسپاری پارینه‌سنگی ~۱۰۰٬۰۰۰ سال پیش burial" data-season="paleo">
       <span class="card-media"><img src="../images/card-paleo-6.jpg" alt="Burial" loading="lazy"><span class="card-shade"></span><span class="card-num">6</span></span>
       <span class="card-body"><span class="card-date">Paleolithic · ~100,000 years ago</span><h3>Full Report (in Persian) — Burial</h3><span class="card-sub">The first burial rites</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../paleo-ep7/" data-kw="The Great Migration Humanity’s journey across the world Paleolithic ~70,000 years ago گزارش migration" data-season="paleo">
+<a class="card archive reveal" href="../paleo-ep7/" data-kw="The Great Migration Humanity’s journey across the world Paleolithic ~70,000 years ago گزارش migration episode 7 مهاجرت بزرگ سفر انسان به سراسر جهان پارینه‌سنگی ~۷۰٬۰۰۰ سال پیش migration" data-season="paleo">
       <span class="card-media"><img src="../images/card-paleo-7.jpg" alt="The Great Migration" loading="lazy"><span class="card-shade"></span><span class="card-num">7</span></span>
       <span class="card-body"><span class="card-date">Paleolithic · ~70,000 years ago</span><h3>Full Report (in Persian) — The Great Migration</h3><span class="card-sub">Humanity’s journey across the world</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../paleo-ep8/" data-kw="Language From gesture to speech Paleolithic Late Paleolithic گزارش language" data-season="paleo">
+<a class="card archive reveal" href="../paleo-ep8/" data-kw="Language From gesture to speech Paleolithic Late Paleolithic گزارش language episode 8 زبان از اشاره تا سخن پارینه‌سنگی پارینه‌سنگی پسین language" data-season="paleo">
       <span class="card-media"><img src="../images/card-paleo-8.jpg" alt="Language" loading="lazy"><span class="card-shade"></span><span class="card-num">8</span></span>
       <span class="card-body"><span class="card-date">Paleolithic · Late Paleolithic</span><h3>Full Report (in Persian) — Language</h3><span class="card-sub">From gesture to speech</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../paleo-ep9/" data-kw="Fishing Fishing and bone tools Paleolithic ~42,000 years ago گزارش fishing" data-season="paleo">
+<a class="card archive reveal" href="../paleo-ep9/" data-kw="Fishing Fishing and bone tools Paleolithic ~42,000 years ago گزارش fishing episode 9 ماهیگیری ماهیگیری و ابزارهای استخوانی پارینه‌سنگی ~۴۲٬۰۰۰ سال پیش fishing" data-season="paleo">
       <span class="card-media"><img src="../images/card-paleo-9.jpg" alt="Fishing" loading="lazy"><span class="card-shade"></span><span class="card-num">9</span></span>
       <span class="card-body"><span class="card-date">Paleolithic · ~42,000 years ago</span><h3>Full Report (in Persian) — Fishing</h3><span class="card-sub">Fishing and bone tools</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../mesolithic-ep1/" data-kw="The Forest Replaced the Ice Star Carr and the Maglemosian forest hunters Mesolithic ~9700–6000 BCE star carr maglemosian گزارش" data-season="mesolithic">
+<a class="card archive reveal" href="../mesolithic-ep1/" data-kw="The Forest Replaced the Ice Star Carr and the Maglemosian forest hunters Mesolithic ~9700–6000 BCE star carr maglemosian گزارش episode 1 جنگل جای یخ را گرفت استار کار و ماگلموسی؛ شکارچی جنگل و دریاچه میان‌سنگی ~۹٬۷۰۰ تا ~۶٬۰۰۰ پیش از میلاد star carr maglemosian" data-season="mesolithic">
       <span class="card-media"><img src="../images/card-mesolithic-ep1.svg" alt="The Forest Replaced the Ice" loading="lazy"><span class="card-shade"></span><span class="card-num">1</span></span>
       <span class="card-body"><span class="card-date">Mesolithic · ~9700–6000 BCE</span><h3>Full Report (in Persian) — The Forest Replaced the Ice</h3><span class="card-sub">Star Carr and the Maglemosian forest hunters</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../mesolithic-ep2/" data-kw="The Land the Sea Ate Doggerland, the lost land under the North Sea Mesolithic ~10000–5000 BCE doggerland گزارش" data-season="mesolithic">
+<a class="card archive reveal" href="../mesolithic-ep2/" data-kw="The Land the Sea Ate Doggerland, the lost land under the North Sea Mesolithic ~10000–5000 BCE doggerland گزارش episode 2 سرزمینی که دریا خورد داگرلند؛ خشکی گمشده زیر دریای شمال میان‌سنگی ~۱۰٬۰۰۰ تا ~۵٬۰۰۰ پیش از میلاد doggerland" data-season="mesolithic">
       <span class="card-media"><img src="../images/card-mesolithic-ep2.svg" alt="The Land the Sea Ate" loading="lazy"><span class="card-shade"></span><span class="card-num">2</span></span>
       <span class="card-body"><span class="card-date">Mesolithic · ~10000–5000 BCE</span><h3>Full Report (in Persian) — The Land the Sea Ate</h3><span class="card-sub">Doggerland, the lost land under the North Sea</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../mesolithic-ep3/" data-kw="Cemeteries and Territory Skateholm and Ofnet: the dead, dogs and boundaries Mesolithic ~6500–4000 BCE skateholm ofnet گزارش" data-season="mesolithic">
+<a class="card archive reveal" href="../mesolithic-ep3/" data-kw="Cemeteries and Territory Skateholm and Ofnet: the dead, dogs and boundaries Mesolithic ~6500–4000 BCE skateholm ofnet گزارش episode 3 گورستان و قلمرو اسکات‌هلم و اوفنت؛ مردگان، سگ‌ها و مرزها میان‌سنگی ~۶٬۵۰۰ تا ~۴٬۰۰۰ پیش از میلاد skateholm ofnet" data-season="mesolithic">
       <span class="card-media"><img src="../images/card-mesolithic-ep3.svg" alt="Cemeteries and Territory" loading="lazy"><span class="card-shade"></span><span class="card-num">3</span></span>
       <span class="card-body"><span class="card-date">Mesolithic · ~6500–4000 BCE</span><h3>Full Report (in Persian) — Cemeteries and Territory</h3><span class="card-sub">Skateholm and Ofnet: the dead, dogs and boundaries</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../mesolithic-ep4/" data-kw="Mesolithic Iran Zarzian Zagros and Caspian Mesolithic Mesolithic ~18000–7000 BCE, regional zarzian caspian گزارش" data-season="mesolithic">
+<a class="card archive reveal" href="../mesolithic-ep4/" data-kw="Mesolithic Iran Zarzian Zagros and Caspian Mesolithic Mesolithic ~18000–7000 BCE, regional zarzian caspian گزارش episode 4 ایران میان‌سنگی زرزی زاگرس و میان‌سنگی کاسپین خزر میان‌سنگی ~۱۸٬۰۰۰ تا ~۷٬۰۰۰ پیش از میلاد، منطقه‌ای zarzian caspian" data-season="mesolithic">
       <span class="card-media"><img src="../images/card-mesolithic-ep4.svg" alt="Mesolithic Iran" loading="lazy"><span class="card-shade"></span><span class="card-num">4</span></span>
       <span class="card-body"><span class="card-date">Mesolithic · ~18000–7000 BCE, regional</span><h3>Full Report (in Persian) — Mesolithic Iran</h3><span class="card-sub">Zarzian Zagros and Caspian Mesolithic</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../neolithic-ep1/" data-kw="The Ice Retreats From the end of the Ice Age to the Natufians Neolithic ~14,000 years ago گزارش ice age natufian" data-season="neo">
+<a class="card archive reveal" href="../neolithic-ep1/" data-kw="The Ice Retreats From the end of the Ice Age to the Natufians Neolithic ~14,000 years ago گزارش ice age natufian episode 1 یخ‌ها عقب می‌نشینند از پایان عصر یخبندان تا ناتوفی‌ها نوسنگی ~۱۴٬۰۰۰ سال پیش ice age natufian" data-season="neo">
       <span class="card-media"><img src="../images/card-neo-1.jpg" alt="The Ice Retreats" loading="lazy"><span class="card-shade"></span><span class="card-num">1</span></span>
       <span class="card-body"><span class="card-date">Neolithic · ~14,000 years ago</span><h3>Full Report (in Persian) — The Ice Retreats</h3><span class="card-sub">From the end of the Ice Age to the Natufians</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../copper-ep1/" data-kw="Ghassulian Levant Underground villages, ossuaries and Faynan copper Copper Age c. 4500–3800 BCE ghassulian faynan گزارش" data-season="copper">
+<a class="card archive reveal" href="../neolithic-ep2/" data-kw="The First Great Buildings Göbekli Tepe and Jericho Neolithic ~9,600 BCE gobekli tepe jericho گزارش episode 2 نخستین بناهای بزرگ گوبکلی‌تپه و اریحا نوسنگی ~۹٬۶۰۰ پیش از میلاد gobekli tepe jericho" data-season="neo"><span class="card-media"><img src="../images/card-neo-2.jpg" alt="The First Great Buildings" loading="lazy"><span class="card-shade"></span><span class="card-num">2</span></span><span class="card-body"><span class="card-date">Neolithic · ~9,600 BCE</span><h3>Full Report (in Persian) — The First Great Buildings</h3><span class="card-sub">Göbekli Tepe and Jericho</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../neolithic-ep3/" data-kw="The Seeds That Stayed From harvesting wild grains to the eight founder crops Neolithic ~9,500 BCE farming wheat گزارش episode 3 دانه‌هایی که ماندند از برداشت غلات وحشی تا هشت گیاه بنیان‌گذار نوسنگی ~۹٬۵۰۰ پیش از میلاد farming wheat" data-season="neo"><span class="card-media"><img src="../images/card-neo-3.jpg" alt="The Seeds That Stayed" loading="lazy"><span class="card-shade"></span><span class="card-num">3</span></span><span class="card-body"><span class="card-date">Neolithic · ~9,500 BCE</span><h3>Full Report (in Persian) — The Seeds That Stayed</h3><span class="card-sub">From harvesting wild grains to the eight founder crops</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../neolithic-ep4/" data-kw="The First Herds The dog came first — a companion, not livestock Neolithic ~11,000 years ago domestication dog sheep goat گزارش episode 4 نخستین گله‌ها سگ نخست آمد — همراه، نه دام نوسنگی ~۱۱٬۰۰۰ سال پیش domestication dog sheep goat" data-season="neo"><span class="card-media"><img src="../images/card-neo-4.jpg" alt="The First Herds" loading="lazy"><span class="card-shade"></span><span class="card-num">4</span></span><span class="card-body"><span class="card-date">Neolithic · ~11,000 years ago</span><h3>Full Report (in Persian) — The First Herds</h3><span class="card-sub">The dog came first — a companion, not livestock</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../neolithic-ep5/" data-kw="The First Villages From round houses to a city without streets Neolithic ~8,800 BCE villages catalhoyuk گزارش episode 5 نخستین روستاها از خانه‌ی گرد تا شهری بدون خیابان نوسنگی ~۸٬۸۰۰ پیش از میلاد villages catalhoyuk" data-season="neo"><span class="card-media"><img src="../images/card-neo-5.jpg" alt="The First Villages" loading="lazy"><span class="card-shade"></span><span class="card-num">5</span></span><span class="card-body"><span class="card-date">Neolithic · ~8,800 BCE</span><h3>Full Report (in Persian) — The First Villages</h3><span class="card-sub">From round houses to a city without streets</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../neolithic-ep6/" data-kw="Complexity Independent centres of farming across the world Neolithic ~9,000–7,000 BCE agriculture centers گزارش episode 6 پیچیدگی مراکز مستقل کشاورزی در سراسر جهان نوسنگی ~۹٬۰۰۰–۷٬۰۰۰ پیش از میلاد agriculture centers" data-season="neo"><span class="card-media"><img src="../images/card-neo-6.jpg" alt="Complexity" loading="lazy"><span class="card-shade"></span><span class="card-num">6</span></span><span class="card-body"><span class="card-date">Neolithic · ~9,000–7,000 BCE</span><h3>Full Report (in Persian) — Complexity</h3><span class="card-sub">Independent centres of farming across the world</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../neolithic-ep7/" data-kw="The Toolkit Pottery and new tools Neolithic ~7,000 BCE pottery tools گزارش episode 7 جعبه‌ابزار سفال و ابزارهای تازه نوسنگی ~۷٬۰۰۰ پیش از میلاد pottery tools" data-season="neo"><span class="card-media"><img src="../images/card-neo-7.jpg" alt="The Toolkit" loading="lazy"><span class="card-shade"></span><span class="card-num">7</span></span><span class="card-body"><span class="card-date">Neolithic · ~7,000 BCE</span><h3>Full Report (in Persian) — The Toolkit</h3><span class="card-sub">Pottery and new tools</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../neolithic-ep8/" data-kw="Late Neolithic — Towards Bronze Megaliths and the first cities Neolithic ~5,000–3,400 BCE megaliths late neolithic گزارش episode 8 نوسنگی پسین — به‌سوی برنز مگالیت‌ها و نخستین شهرها نوسنگی ~۵٬۰۰۰–۳٬۴۰۰ پیش از میلاد megaliths late neolithic" data-season="neo"><span class="card-media"><img src="../images/card-neo-8.jpg" alt="Late Neolithic — Towards Bronze" loading="lazy"><span class="card-shade"></span><span class="card-num">8</span></span><span class="card-body"><span class="card-date">Neolithic · ~5,000–3,400 BCE</span><h3>Full Report (in Persian) — Late Neolithic — Towards Bronze</h3><span class="card-sub">Megaliths and the first cities</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../neolithic-ep9/" data-kw="The Green Sahara Cattle and the rock art of the Sahara Neolithic ~9,000–5,000 BCE green sahara cattle rock art گزارش episode 9 صحرا سبز گاو و سنگ‌نگاره‌های صحرا نوسنگی ~۹٬۰۰۰–۵٬۰۰۰ پیش از میلاد green sahara cattle rock art" data-season="neo"><span class="card-media"><img src="../images/card-neo-9.jpg" alt="The Green Sahara" loading="lazy"><span class="card-shade"></span><span class="card-num">9</span></span><span class="card-body"><span class="card-date">Neolithic · ~9,000–5,000 BCE</span><h3>Full Report (in Persian) — The Green Sahara</h3><span class="card-sub">Cattle and the rock art of the Sahara</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../neolithic-ep10/" data-kw="Farming Comes West Farming reaches Europe Neolithic ~7,000 BCE farming europe گزارش episode 10 کشاورزی به غرب می‌آید کشاورزی به اروپا می‌رسد نوسنگی ~۷٬۰۰۰ پیش از میلاد farming europe" data-season="neo"><span class="card-media"><img src="../images/card-neo-10.jpg" alt="Farming Comes West" loading="lazy"><span class="card-shade"></span><span class="card-num">10</span></span><span class="card-body"><span class="card-date">Neolithic · ~7,000 BCE</span><h3>Full Report (in Persian) — Farming Comes West</h3><span class="card-sub">Farming reaches Europe</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../copper-ep1/" data-kw="Ghassulian Levant Underground villages, ossuaries and Faynan copper Copper Age c. 4500–3800 BCE ghassulian faynan گزارش episode 1 شام غسولی روستاهای زیرزمینی، استخوان‌دان و مس فینان عصر مس ~۴٬۵۰۰ تا ~۳٬۸۰۰ پیش از میلاد ghassulian faynan" data-season="copper">
       <span class="card-media"><img src="../images/card-copper-ep1.svg" alt="Ghassulian Levant" loading="lazy"><span class="card-shade"></span><span class="card-num">1</span></span>
       <span class="card-body"><span class="card-date">Copper Age · c. 4500–3800 BCE</span><h3>Full Report (in Persian) — Ghassulian Levant</h3><span class="card-sub">Underground villages, ossuaries and Faynan copper</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../copper-ep2/" data-kw="Ötzi the Iceman The copper axe and Copper Age Europe Copper Age c. 3350–3100 BCE otzi iceman گزارش" data-season="copper">
+<a class="card archive reveal" href="../copper-ep2/" data-kw="Ötzi the Iceman The copper axe and Copper Age Europe Copper Age c. 3350–3100 BCE otzi iceman گزارش episode 2 اوتسی، مرد یخی تبر مسی و اروپای عصر مس عصر مس ~۳٬۳۵۰ تا ~۳٬۱۰۰ پیش از میلاد otzi iceman" data-season="copper">
       <span class="card-media"><img src="../images/card-copper-ep2.svg" alt="Ötzi the Iceman" loading="lazy"><span class="card-shade"></span><span class="card-num">2</span></span>
       <span class="card-body"><span class="card-date">Copper Age · c. 3350–3100 BCE</span><h3>Full Report (in Persian) — Ötzi the Iceman</h3><span class="card-sub">The copper axe and Copper Age Europe</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../copper-ep3/" data-kw="Arslantepe and Kura-Araxes Palace, seals and copper swords in Anatolia and the Caucasus Copper Age c. 3600–3000 BCE arslantepe kura araxes گزارش" data-season="copper">
+<a class="card archive reveal" href="../copper-ep3/" data-kw="Arslantepe and Kura-Araxes Palace, seals and copper swords in Anatolia and the Caucasus Copper Age c. 3600–3000 BCE arslantepe kura araxes گزارش episode 3 ارسلان‌تپه و کورا–ارس کاخ و مهر و شمشیر مسی در آناتولی و قفقاز عصر مس ~۳٬۶۰۰ تا ~۳٬۰۰۰ پیش از میلاد arslantepe kura araxes" data-season="copper">
       <span class="card-media"><img src="../images/card-copper-ep3.svg" alt="Arslantepe and Kura-Araxes" loading="lazy"><span class="card-shade"></span><span class="card-num">3</span></span>
       <span class="card-body"><span class="card-date">Copper Age · c. 3600–3000 BCE</span><h3>Full Report (in Persian) — Arslantepe and Kura-Araxes</h3><span class="card-sub">Palace, seals and copper swords in Anatolia and the Caucasus</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../copper-ep4/" data-kw="The Iranian Plateau in Depth Cheshmeh Ali, Tal-i Iblis, Arisman and Proto-Elamite administration Copper Age c. 5200–2900 BCE cheshmeh ali sialk arisman گزارش" data-season="copper">
+<a class="card archive reveal" href="../copper-ep4/" data-kw="The Iranian Plateau in Depth Cheshmeh Ali, Tal-i Iblis, Arisman and Proto-Elamite administration Copper Age c. 5200–2900 BCE cheshmeh ali sialk arisman گزارش episode 4 ایران فلات در عمق چشمه‌علی، تل ابلیس، اریسمان و اداره‌ی پیشاایلامی عصر مس ~۵٬۲۰۰ تا ~۲٬۹۰۰ پیش از میلاد cheshmeh ali sialk arisman" data-season="copper">
       <span class="card-media"><img src="../images/card-copper-ep4.svg" alt="The Iranian Plateau in Depth" loading="lazy"><span class="card-shade"></span><span class="card-num">4</span></span>
       <span class="card-body"><span class="card-date">Copper Age · c. 5200–2900 BCE</span><h3>Full Report (in Persian) — The Iranian Plateau in Depth</h3><span class="card-sub">Cheshmeh Ali, Tal-i Iblis, Arisman and Proto-Elamite administration</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../three-kings/" data-kw="Three Kings Amenhotep I, Thutmose I and Thutmose II — Egypt becomes an empire Bronze ~1525–1479 BCE گزارش three kings thutmose amenhotep" data-season="bronze">
+<a class="card archive reveal" href="../bronze-ep1/" data-kw="Sumer The first cities Bronze ~4,000 BCE sumer گزارش episode 1 سومر نخستین شهرها برنز ~۴٬۰۰۰ پیش از میلاد sumer" data-season="bronze"><span class="card-media"><img src="../images/card-bronze-1.jpg" alt="Sumer" loading="lazy"><span class="card-shade"></span><span class="card-num">1</span></span><span class="card-body"><span class="card-date">Bronze · ~4,000 BCE</span><h3>Full Report (in Persian) — Sumer</h3><span class="card-sub">The first cities</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../bronze-ep2/" data-kw="Uruk The first great city Bronze ~3,500 BCE uruk گزارش episode 2 اوروک نخستین شهر بزرگ برنز ~۳٬۵۰۰ پیش از میلاد uruk" data-season="bronze"><span class="card-media"><img src="../images/card-bronze-2.jpg" alt="Uruk" loading="lazy"><span class="card-shade"></span><span class="card-num">2</span></span><span class="card-body"><span class="card-date">Bronze · ~3,500 BCE</span><h3>Full Report (in Persian) — Uruk</h3><span class="card-sub">The first great city</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../bronze-ep3/" data-kw="Wheel and Trade From the potter’s wheel to trade caravans Bronze ~3,500 BCE wheel trade گزارش episode 3 چرخ و تجارت از چرخ سفال تا کاروان‌های بازرگانی برنز ~۳٬۵۰۰ پیش از میلاد wheel trade" data-season="bronze"><span class="card-media"><img src="../images/card-bronze-3.jpg" alt="Wheel and Trade" loading="lazy"><span class="card-shade"></span><span class="card-num">3</span></span><span class="card-body"><span class="card-date">Bronze · ~3,500 BCE</span><h3>Full Report (in Persian) — Wheel and Trade</h3><span class="card-sub">From the potter’s wheel to trade caravans</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../bronze-ep4/" data-kw="Bronze The metal that bound the world together Bronze ~3,300 BCE bronze گزارش episode 4 برنز فلزی که جهان را به هم بست برنز ~۳٬۳۰۰ پیش از میلاد bronze" data-season="bronze"><span class="card-media"><img src="../images/card-bronze-4.jpg" alt="Bronze" loading="lazy"><span class="card-shade"></span><span class="card-num">4</span></span><span class="card-body"><span class="card-date">Bronze · ~3,300 BCE</span><h3>Full Report (in Persian) — Bronze</h3><span class="card-sub">The metal that bound the world together</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../bronze-ep5/" data-kw="Gilgamesh The search for immortality پادشاه Uruk Bronze ~2,700 BCE gilgamesh گزارش episode 5 گیلگمش جستجوی جاودانگی پادشاه اوروک برنز ~۲٬۷۰۰ پیش از میلاد gilgamesh" data-season="bronze"><span class="card-media"><img src="../images/card-bronze-5.jpg" alt="Gilgamesh" loading="lazy"><span class="card-shade"></span><span class="card-num">5</span></span><span class="card-body"><span class="card-date">Bronze · ~2,700 BCE</span><h3>Full Report (in Persian) — Gilgamesh</h3><span class="card-sub">The search for immortality</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../bronze-ep6/" data-kw="The Royal Tombs of Ur The treasures of Ur پوابی گودال مرگ Bronze ~2,600 BCE royal tombs ur puabi گزارش episode 6 مقبره‌های سلطنتی اور گنجینه‌های اور پوابی گودال مرگ برنز ~۲٬۶۰۰ پیش از میلاد royal tombs ur puabi" data-season="bronze"><span class="card-media"><img src="../images/card-bronze-6.jpg" alt="The Royal Tombs of Ur" loading="lazy"><span class="card-shade"></span><span class="card-num">6</span></span><span class="card-body"><span class="card-date">Bronze · ~2,600 BCE</span><h3>Full Report (in Persian) — The Royal Tombs of Ur</h3><span class="card-sub">The treasures of Ur</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../bronze-special/" data-kw="Shahr-e Sukhteh Special episode Bronze ~3,200–1,800 BCE shahr-e sukhteh burned city گزارش episode Special شهر سوخته قسمت ویژه برنز ~۳٬۲۰۰–۱٬۸۰۰ پیش از میلاد shahr-e sukhteh burned city" data-season="bronze"><span class="card-media"><img src="../images/card-bronze-special.jpg" alt="Shahr-e Sukhteh" loading="lazy"><span class="card-shade"></span><span class="card-num">Special</span></span><span class="card-body"><span class="card-date">Bronze · ~3,200–1,800 BCE</span><h3>Full Report (in Persian) — Shahr-e Sukhteh</h3><span class="card-sub">Special episode</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../bronze-ep7/" data-kw="Sargon The first empire Bronze ~2,334 BCE sargon akkad empire گزارش episode 7 سارگون نخستین امپراتوری برنز ~۲٬۳۳۴ پیش از میلاد sargon akkad empire" data-season="bronze"><span class="card-media"><img src="../images/card-bronze-7.jpg" alt="Sargon" loading="lazy"><span class="card-shade"></span><span class="card-num">7</span></span><span class="card-body"><span class="card-date">Bronze · ~2,334 BCE</span><h3>Full Report (in Persian) — Sargon</h3><span class="card-sub">The first empire</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../bronze-ep8/" data-kw="Ur-Nammu Rebuilding Sumer Bronze ~2,112 BCE ur-nammu ziggurat گزارش episode 8 اور-نامو بازسازی سومر برنز ~۲٬۱۱۲ پیش از میلاد ur-nammu ziggurat" data-season="bronze"><span class="card-media"><img src="../images/card-bronze-8.jpg" alt="Ur-Nammu" loading="lazy"><span class="card-shade"></span><span class="card-num">8</span></span><span class="card-body"><span class="card-date">Bronze · ~2,112 BCE</span><h3>Full Report (in Persian) — Ur-Nammu</h3><span class="card-sub">Rebuilding Sumer</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../bronze-ep9/" data-kw="The Fall of Ur The end of an era Bronze ~2,004 BCE fall of ur گزارش episode 9 سقوط اور پایان یک دوران برنز ~۲٬۰۰۴ پیش از میلاد fall of ur" data-season="bronze"><span class="card-media"><img src="../images/card-bronze-9.jpg" alt="The Fall of Ur" loading="lazy"><span class="card-shade"></span><span class="card-num">9</span></span><span class="card-body"><span class="card-date">Bronze · ~2,004 BCE</span><h3>Full Report (in Persian) — The Fall of Ur</h3><span class="card-sub">The end of an era</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../bronze-ep10/" data-kw="Isin-Larsa After the fall of Ur Bronze ~2,000–1763 BCE isin larsa گزارش episode 10 ایسین-لارسا پس از سقوط اور برنز ~۲٬۰۰۰–۱۷۶۳ پیش از میلاد isin larsa" data-season="bronze"><span class="card-media"><img src="../images/card-bronze-10.jpg" alt="Isin-Larsa" loading="lazy"><span class="card-shade"></span><span class="card-num">10</span></span><span class="card-body"><span class="card-date">Bronze · ~2,000–1763 BCE</span><h3>Full Report (in Persian) — Isin-Larsa</h3><span class="card-sub">After the fall of Ur</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../bronze-ep11/" data-kw="Hammurabi Power through law Bronze 1792–1750 BCE hammurabi law babylon گزارش episode 11 حمورابی قدرت از راه قانون برنز ۱۷۹۲–۱۷۵۰ پیش از میلاد hammurabi law babylon" data-season="bronze"><span class="card-media"><img src="../images/card-bronze-11.jpg" alt="Hammurabi" loading="lazy"><span class="card-shade"></span><span class="card-num">11</span></span><span class="card-body"><span class="card-date">Bronze · 1792–1750 BCE</span><h3>Full Report (in Persian) — Hammurabi</h3><span class="card-sub">Power through law</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../bronze-ep12/" data-kw="Samsu-iluna The empire after Hammurabi Bronze 1749–1712 BCE samsu-iluna گزارش episode 12 سامسو-ایلونا امپراتوری پس از حمورابی برنز ۱۷۴۹–۱۷۱۲ پیش از میلاد samsu-iluna" data-season="bronze"><span class="card-media"><img src="../images/card-bronze-12.jpg" alt="Samsu-iluna" loading="lazy"><span class="card-shade"></span><span class="card-num">12</span></span><span class="card-body"><span class="card-date">Bronze · 1749–1712 BCE</span><h3>Full Report (in Persian) — Samsu-iluna</h3><span class="card-sub">The empire after Hammurabi</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../bronze-ep13/" data-kw="THE PHARAOH WHO TOOK EGYPT BACK Ahmose and the liberation of Egypt Bronze ~1550 BCE ahmose egypt hyksos THE PHARAOH WHO TOOK EGYPT BACK گزارش episode 13 فرعونی که مصر را پس گرفت احمس و آزادی مصر برنز ~۱۵۵۰ پیش از میلاد ahmose egypt hyksos THE PHARAOH WHO TOOK EGYPT BACK" data-season="bronze"><span class="card-media"><img src="../images/card-bronze-13.jpg" alt="THE PHARAOH WHO TOOK EGYPT BACK" loading="lazy"><span class="card-shade"></span><span class="card-num">13</span></span><span class="card-body"><span class="card-date">Bronze · ~1550 BCE</span><h3>Full Report (in Persian) — THE PHARAOH WHO TOOK EGYPT BACK</h3><span class="card-sub">Ahmose and the liberation of Egypt</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+<a class="card archive reveal" href="../three-kings/" data-kw="Three Kings Amenhotep I, Thutmose I and Thutmose II — Egypt becomes an empire Bronze ~1525–1479 BCE گزارش three kings thutmose amenhotep episode 14 سه پادشاه آمنحوتپ اول، تحوتموس اول و تحوتموس دوم — مصر امپراتوری می‌شود برنز ~۱۵۲۵–۱۴۷۹ پیش از میلاد three kings thutmose amenhotep" data-season="bronze">
       <span class="card-media"><img src="../images/card-bronze-14-kings.jpg" alt="Three Kings" loading="lazy"><span class="card-shade"></span><span class="card-num">14</span></span>
       <span class="card-body"><span class="card-date">Bronze · ~1525–1479 BCE</span><h3>Full Report (in Persian) — Three Kings</h3><span class="card-sub">Amenhotep I, Thutmose I and Thutmose II — Egypt becomes an empire</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-        <a class="card archive reveal" href="../hatshepsut/" data-kw="Hatshepsut The woman who became pharaoh — the full story, with sources and details Bronze 1479–1458 BCE گزارش hatshepsut egypt queen" data-season="bronze">
+<a class="card archive reveal" href="../hatshepsut/" data-kw="Hatshepsut The woman who became pharaoh — the full story, with sources and details Bronze 1479–1458 BCE گزارش hatshepsut egypt queen episode 15 هتشپسوت زنی که فرعون شد — داستان کامل، با منابع و جزئیات برنز ۱۴۷۹–۱۴۵۸ پیش از میلاد hatshepsut egypt queen" data-season="bronze">
       <span class="card-media"><img src="../images/card-bronze-14.jpg" alt="Hatshepsut" loading="lazy"><span class="card-shade"></span><span class="card-num">15</span></span>
       <span class="card-body"><span class="card-date">Bronze · 1479–1458 BCE</span><h3>Full Report (in Persian) — Hatshepsut</h3><span class="card-sub">The woman who became pharaoh — the full story, with sources and details</span><span class="pill ready">Report in Persian <i>‹</i></span></span>
     </a>
-      </div>
+<a class="card archive reveal" href="../bronze-ep16/" data-kw="Thutmose III The king who built an empire through war Bronze 1479–1425 BCE thutmose iii گزارش episode 16 تحوتموس سوم پادشاهی که با جنگ امپراتوری را ساخت برنز ۱۴۷۹–۱۴۲۵ پیش از میلاد thutmose iii" data-season="bronze"><span class="card-media"><img src="../images/card-bronze-16.jpg" alt="Thutmose III" loading="lazy"><span class="card-shade"></span><span class="card-num">16</span></span><span class="card-body"><span class="card-date">Bronze · 1479–1425 BCE</span><h3>Full Report (in Persian) — Thutmose III</h3><span class="card-sub">The king who built an empire through war</span><span class="pill ready">Report in Persian <i>‹</i></span></span></a>
+</div>
     </div>
   </section>
 </main>
@@ -876,15 +932,16 @@ html[data-theme="light"] .topnav.scrolled .lang-link{background:#fff8e6;color:#5
      requestAnimationFrame(tick);
    })(0);
  }
+ function norm(s){return (s||'').toLowerCase().replace(/ي/g,'ی').replace(/ى/g,'ی').replace(/ك/g,'ک').replace(/ة/g,'ه').replace(/[\u064b-\u0652\u0640]/g,'').replace(/\u200c/g,'').replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/\s+/g,' ').trim()}
  var input=document.getElementById('archiveSearch'),status=document.getElementById('archiveSearchStatus');
  var cards=[].slice.call(document.querySelectorAll('.card[data-kw]'));
  function faNum(n){return String(n).replace(/\d/g,function(d){return '0123456789'[d]})}
  function applySearch(){
-   var q=input?input.value.trim().toLowerCase():'',shown=0;
+   var q=input?norm(input.value):'',shown=0;
    cards.forEach(function(c){
      var inArchive=c.classList.contains('archive');
      var filterHit=!inArchive||activeFilter==='all'||c.getAttribute('data-season')===activeFilter;
-     var qHit=!q||(c.getAttribute('data-kw')||'').toLowerCase().indexOf(q)>-1;
+     var kw=norm(c.getAttribute('data-kw'));var qHit=!q||q.split(' ').every(function(w){return kw.indexOf(w)>-1});
      var hit=filterHit&&qHit;
      c.classList.toggle('hidden-card',!hit);
      if(hit&&inArchive)shown++;
@@ -893,7 +950,7 @@ html[data-theme="light"] .topnav.scrolled .lang-link{background:#fff8e6;color:#5
      var any=[].some.call(s.querySelectorAll('.card'),function(c){return !c.classList.contains('hidden-card')});
      s.style.display=(!q||any)?'':'none';
    });
-   if(status)status.textContent=!q?'':(shown?faNum(shown)+' reports found.':'No report found for this search.');
+   if(status)status.textContent=!q?'':(shown?shown+' reports found.':'No report found for this search.');
  }
  if(input)input.addEventListener('input',applySearch);
 
