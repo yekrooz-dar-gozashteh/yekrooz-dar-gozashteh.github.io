@@ -84,7 +84,7 @@ a{color:inherit;text-decoration:none}
 .era-inner{max-width:1460px;margin:0 auto;display:flex;align-items:flex-start;gap:8px}
 .era-arrow{flex:0 0 auto;width:44px;height:44px;margin-top:34px;border-radius:50%;border:1.6px solid var(--line);display:grid;place-items:center;
  color:var(--gold2);background:rgba(10,7,3,.7);font-size:20px;box-shadow:0 0 18px rgba(212,175,55,.25)}
-.era-track{position:relative;flex:1;display:grid;grid-template-columns:repeat(11,minmax(0,1fr))}
+.era-track{position:relative;flex:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
 .era-track::before{content:"";position:absolute;top:96px;right:3%;left:3%;height:2px;
  background:linear-gradient(90deg,transparent,var(--gold3),var(--gold) 22%,var(--gold2) 50%,var(--gold) 78%,var(--gold3),transparent);
  box-shadow:0 0 16px rgba(212,175,55,.85),0 0 42px rgba(212,175,55,.4)}
@@ -235,7 +235,9 @@ a.era:hover .era-fa{color:var(--ec)}
 .strip-in .mark{color:#ffd98a}
 /* seasons: color identity per season */
 .s-paleo{--acc:#ffb347;--acc2:#ff7e5c;--tint:rgba(255,140,60,.07)}
+.s-meso{--acc:#7fc98a;--acc2:#57b8c9;--tint:rgba(74,124,89,.08)}
 .s-neo{--acc:#9ed66e;--acc2:#57c98a;--tint:rgba(120,200,90,.07)}
+.s-copper{--acc:#e08a4c;--acc2:#2e9d8a;--tint:rgba(184,115,51,.08)}
 .s-bronze{--acc:#3ec6b8;--acc2:#f0a05a;--tint:rgba(47,179,166,.08)}
 .s-lib{--acc:#5ea8e8;--acc2:#9b6dd6;--tint:rgba(94,168,232,.08)}
 .season::before{background:radial-gradient(ellipse 72% 42% at 50% 0%,var(--tint),transparent 66%)}
@@ -326,7 +328,7 @@ footer .copy{margin-top:10px;font-size:12.5px;color:#9a8c6e}
  .era{flex:0 0 72px;padding:0 2px}
  .era-ic{height:clamp(34px,11vw,88px)}
  .era-ic img{max-height:clamp(34px,11vw,88px);max-width:100%}
- .era-track::before{top:calc(clamp(34px,11vw,88px) + 8px);width:calc(11*72px);right:0;left:auto}
+ .era-track::before{top:calc(clamp(34px,11vw,88px) + 8px);width:calc(12*72px);right:0;left:auto}
  .era-track::after{top:calc(clamp(34px,11vw,88px) + 4px)}
  .era-arrow{display:grid!important;width:clamp(26px,7vw,44px);height:clamp(26px,7vw,44px);margin-top:clamp(14px,4vw,34px);font-size:16px}
  .era-fa{font-size:clamp(8.5px,2.4vw,17px)}
@@ -403,7 +405,9 @@ html[data-theme="light"] .strip-in .st-violet{color:#5d3a9e}
 html[data-theme="light"] .strip-in .st-rose{color:#9e2b3a}
 html[data-theme="light"] .strip-in small{color:#6d5a3a}
 html[data-theme="light"] .s-paleo{--acc:#9a5a12;--acc2:#b03a1e;--tint:rgba(255,140,60,.14)}
-html[data-theme="light"] .s-neo{--acc:#3f6d1e;--acc2:#1e7a4a;--tint:rgba(120,200,90,.16)}
+html[data-theme="light"] .s-meso{--acc:#2e6b4f;--acc2:#1d4e5e;--tint:rgba(74,124,89,.16)}
+.s-neo{--acc:#3f6d1e;--acc2:#1e7a4a;--tint:rgba(120,200,90,.16)}
+.s-copper{--acc:#9a4f1e;--acc2:#14524a;--tint:rgba(184,115,51,.16)}
 html[data-theme="light"] .s-bronze{--acc:#0f6f66;--acc2:#9a5a12;--tint:rgba(47,179,166,.16)}
 html[data-theme="light"] .s-lib{--acc:#2456a6;--acc2:#5d3a9e;--tint:rgba(94,168,232,.16)}
 html[data-theme="light"] .season-head h2{background:linear-gradient(95deg,#3a2a10,var(--acc) 58%,var(--acc2));-webkit-background-clip:text;background-clip:text}
@@ -504,8 +508,9 @@ html[data-theme="light"] .topnav.scrolled .lang-link{background:#fff8e6;color:#5
       <button type="button" class="era-arrow" id="eraPrev" aria-label="Previous periods">›</button>
       <div class="era-track">
           <button type="button" class="era active" style="--ec:#ffb347" data-era="Paleolithic" data-range="3.3 million to 11,700 years ago" data-desc="From the first stone tool to cave art and the Great Migration; humans survived in a frozen world and spread across the Earth." data-href="#paleo" aria-label="Paleolithic"><span class="era-ic"><img src="../images/era-paleo.png" alt="Paleolithic"></span><span class="era-dot"></span><span class="era-fa">Paleolithic</span><span class="era-en">Paleolithic</span><span class="era-range">3.3 million to 11,700 years ago</span></button>
+          <button type="button" class="era active" style="--ec:#7fc98a" data-era="Mesolithic" data-range="c. 9,700 to 4,000 BCE, regional" data-desc="After the Ice Age, hunter-gatherer-fishers stayed in forests and on coasts; in West Asia this stage is the Epipaleolithic, and it ends in each region when farming arrives." data-href="#mesolithic" aria-label="Mesolithic"><span class="era-ic"><img class="era-photo" src="../images/card-mesolithic-ep1.svg" alt="Mesolithic"></span><span class="era-dot"></span><span class="era-fa">Mesolithic</span><span class="era-en">Mesolithic</span><span class="era-range">c. 9,700 to 4,000 BCE, regional</span></button>
           <button type="button" class="era active" style="--ec:#9ed66e" data-era="Neolithic" data-range="c. 8,000 to 5,000 BCE" data-desc="Farming, domesticated animals and the first villages and great buildings; humans settled down for the first time. Farming began earlier in the Fertile Crescent, and our Neolithic season tells that transition too." data-href="#neo" aria-label="Neolithic"><span class="era-ic"><img src="../images/era-neo.png" alt="Neolithic"></span><span class="era-dot"></span><span class="era-fa">Neolithic</span><span class="era-en">Neolithic</span><span class="era-range">c. 8,000 to 5,000 BCE</span></button>
-          <button type="button" class="era soon" style="--ec:#e08a4c" data-era="Chalcolithic" data-range="c. 5,000 to 4,000 BCE" data-desc="The first copper metalworking alongside stone; larger villages and the road towards cities and bronze." data-href="" aria-label="Chalcolithic"><span class="era-ic"><img class="era-photo" src="../images/card-neo-7.jpg" alt="Chalcolithic"></span><span class="era-dot"></span><span class="era-fa">Chalcolithic</span><span class="era-en">Chalcolithic</span><span class="era-range">c. 5,000 to 4,000 BCE</span><span class="era-soon">Coming soon</span></button>
+          <button type="button" class="era active" style="--ec:#e08a4c" data-era="Copper Age" data-range="c. 5,200 to 2,900 BCE, regional" data-desc="The first copper metalworking alongside stone; larger villages, inequality and the road towards cities and bronze. Its start and end differ by region." data-href="#copper" aria-label="Copper Age"><span class="era-ic"><img class="era-photo" src="../images/card-copper-ep1.svg" alt="Copper Age"></span><span class="era-dot"></span><span class="era-fa">Copper Age</span><span class="era-en">Chalcolithic</span><span class="era-range">c. 5,200 to 2,900 BCE, regional</span></button>
           <button type="button" class="era active" style="--ec:#f0a05a" data-era="Bronze Age" data-range="c. 4,000 to 1,200 BCE" data-desc="Cities, writing and the first empires; from Sumer and Uruk to New Kingdom Egypt." data-href="#bronze" aria-label="Bronze Age"><span class="era-ic"><img src="../images/era-bronze.png" alt="Bronze Age"></span><span class="era-dot"></span><span class="era-fa">Bronze Age</span><span class="era-en">Bronze Age</span><span class="era-range">c. 4,000 to 1,200 BCE</span></button>
           <button type="button" class="era soon" style="--ec:#b8c4d4" data-era="Iron Age" data-range="c. 1,200 to 550 BCE" data-desc="Iron became cheaper and more widespread; new kingdoms, war and trade across the Near East and the Mediterranean." data-href="" aria-label="Iron Age"><span class="era-ic"><img class="era-photo" src="../images/card-bronze-4.jpg" alt="Iron Age"></span><span class="era-dot"></span><span class="era-fa">Iron Age</span><span class="era-en">Iron Age</span><span class="era-range">c. 1,200 to 550 BCE</span><span class="era-soon">Coming soon</span></button>
           <button type="button" class="era soon" style="--ec:#57d8c9" data-era="Ancient Era" data-range="c. 550 to 330 BCE" data-desc="The great empires of the Near East; from the Achaemenids to the threshold of the Hellenistic world." data-href="" aria-label="Ancient Era"><span class="era-ic"><img src="../images/era-ancient.png" alt="Ancient Era"></span><span class="era-dot"></span><span class="era-fa">Ancient Era</span><span class="era-en">Ancient Era</span><span class="era-range">c. 550 to 330 BCE</span><span class="era-soon">Coming soon</span></button>
@@ -596,10 +601,27 @@ html[data-theme="light"] .topnav.scrolled .lang-link{background:#fff8e6;color:#5
       </div>
     </div>
   </section>
-  <section class="season s-neo" id="neo">
+  <section class="season s-meso" id="mesolithic">
     <div class="wrap">
       <header class="season-head reveal">
         <span class="season-label">Season 2</span>
+        <h2>Mesolithic</h2>
+        <p class="season-tag">Forest, lakes and coasts — the hunters who stayed after the ice</p>
+        <p class="season-range">~9,700–4,000 BCE, regional</p>
+        <span class="head-rule"><i></i><b>◆</b><i></i></span>
+      </header>
+      <div class="grid">
+        <a class="card reveal" href="../mesolithic-ep1/" data-kw="The Forest Replaced the Ice Star Carr and the Maglemosian forest hunters Mesolithic ~9700–6000 BCE star carr maglemosian"><span class="card-media"><img src="../images/card-mesolithic-ep1.svg" alt="The Forest Replaced the Ice" loading="lazy"><span class="card-shade"></span><span class="card-num">1</span></span><span class="card-body"><span class="card-date">~9700–6000 BCE</span><h3>The Forest Replaced the Ice</h3><span class="card-sub">Star Carr and the Maglemosian forest hunters</span><span class="pill ready">Report ready <i>‹</i></span></span></a>
+        <a class="card reveal" href="../mesolithic-ep2/" data-kw="The Land the Sea Ate Doggerland, the lost land under the North Sea Mesolithic ~10000–5000 BCE doggerland"><span class="card-media"><img src="../images/card-mesolithic-ep2.svg" alt="The Land the Sea Ate" loading="lazy"><span class="card-shade"></span><span class="card-num">2</span></span><span class="card-body"><span class="card-date">~10000–5000 BCE</span><h3>The Land the Sea Ate</h3><span class="card-sub">Doggerland, the lost land under the North Sea</span><span class="pill ready">Report ready <i>‹</i></span></span></a>
+        <a class="card reveal" href="../mesolithic-ep3/" data-kw="Cemeteries and Territory Skateholm and Ofnet: the dead, dogs and boundaries Mesolithic ~6500–4000 BCE skateholm ofnet"><span class="card-media"><img src="../images/card-mesolithic-ep3.svg" alt="Cemeteries and Territory" loading="lazy"><span class="card-shade"></span><span class="card-num">3</span></span><span class="card-body"><span class="card-date">~6500–4000 BCE</span><h3>Cemeteries and Territory</h3><span class="card-sub">Skateholm and Ofnet: the dead, dogs and boundaries</span><span class="pill ready">Report ready <i>‹</i></span></span></a>
+        <a class="card reveal" href="../mesolithic-ep4/" data-kw="Mesolithic Iran Zarzian Zagros and Caspian Mesolithic Mesolithic ~18000–7000 BCE, regional zarzian caspian"><span class="card-media"><img src="../images/card-mesolithic-ep4.svg" alt="Mesolithic Iran" loading="lazy"><span class="card-shade"></span><span class="card-num">4</span></span><span class="card-body"><span class="card-date">~18000–7000 BCE, regional</span><h3>Mesolithic Iran</h3><span class="card-sub">Zarzian Zagros and Caspian Mesolithic</span><span class="pill ready">Report ready <i>‹</i></span></span></a>
+      </div>
+    </div>
+  </section>
+  <section class="season s-neo" id="neo">
+    <div class="wrap">
+      <header class="season-head reveal">
+        <span class="season-label">Season 3</span>
         <h2>Neolithic</h2>
         <p class="season-tag">Earth, villages and stone pillars — from the first village to the first city</p>
         <p class="season-range">~14,000 years ago — ~3,400 BCE</p>
@@ -619,10 +641,27 @@ html[data-theme="light"] .topnav.scrolled .lang-link{background:#fff8e6;color:#5
       </div>
     </div>
   </section>
+  <section class="season s-copper" id="copper">
+    <div class="wrap">
+      <header class="season-head reveal">
+        <span class="season-label">Season 4</span>
+        <h2>Copper Age</h2>
+        <p class="season-tag">The first metal and the great villages — from the Ghassulian Levant to the Iranian plateau</p>
+        <p class="season-range">~5,200–2,900 BCE, regional</p>
+        <span class="head-rule"><i></i><b>◆</b><i></i></span>
+      </header>
+      <div class="grid">
+        <a class="card reveal" href="../copper-ep1/" data-kw="Ghassulian Levant Underground villages, ossuaries and Faynan copper Copper Age c. 4500–3800 BCE ghassulian faynan"><span class="card-media"><img src="../images/card-copper-ep1.svg" alt="Ghassulian Levant" loading="lazy"><span class="card-shade"></span><span class="card-num">1</span></span><span class="card-body"><span class="card-date">c. 4500–3800 BCE</span><h3>Ghassulian Levant</h3><span class="card-sub">Underground villages, ossuaries and Faynan copper</span><span class="pill ready">Report ready <i>‹</i></span></span></a>
+        <a class="card reveal" href="../copper-ep2/" data-kw="Ötzi the Iceman The copper axe and Copper Age Europe Copper Age c. 3350–3100 BCE otzi iceman"><span class="card-media"><img src="../images/card-copper-ep2.svg" alt="Ötzi the Iceman" loading="lazy"><span class="card-shade"></span><span class="card-num">2</span></span><span class="card-body"><span class="card-date">c. 3350–3100 BCE</span><h3>Ötzi the Iceman</h3><span class="card-sub">The copper axe and Copper Age Europe</span><span class="pill ready">Report ready <i>‹</i></span></span></a>
+        <a class="card reveal" href="../copper-ep3/" data-kw="Arslantepe and Kura-Araxes Palace, seals and copper swords in Anatolia and the Caucasus Copper Age c. 3600–3000 BCE arslantepe kura araxes"><span class="card-media"><img src="../images/card-copper-ep3.svg" alt="Arslantepe and Kura-Araxes" loading="lazy"><span class="card-shade"></span><span class="card-num">3</span></span><span class="card-body"><span class="card-date">c. 3600–3000 BCE</span><h3>Arslantepe and Kura-Araxes</h3><span class="card-sub">Palace, seals and copper swords in Anatolia and the Caucasus</span><span class="pill ready">Report ready <i>‹</i></span></span></a>
+        <a class="card reveal" href="../copper-ep4/" data-kw="The Iranian Plateau in Depth Cheshmeh Ali, Tal-i Iblis, Arisman and Proto-Elamite administration Copper Age c. 5200–2900 BCE cheshmeh ali sialk arisman"><span class="card-media"><img src="../images/card-copper-ep4.svg" alt="The Iranian Plateau in Depth" loading="lazy"><span class="card-shade"></span><span class="card-num">4</span></span><span class="card-body"><span class="card-date">c. 5200–2900 BCE</span><h3>The Iranian Plateau in Depth</h3><span class="card-sub">Cheshmeh Ali, Tal-i Iblis, Arisman and Proto-Elamite administration</span><span class="pill ready">Report ready <i>‹</i></span></span></a>
+      </div>
+    </div>
+  </section>
   <section class="season s-bronze" id="bronze">
     <div class="wrap">
       <header class="season-head reveal">
-        <span class="season-label">Season 3</span>
+        <span class="season-label">Season 5</span>
         <h2>Bronze</h2>
         <p class="season-tag">Earth, pillars and golden light — from Sumer to New Kingdom Egypt</p>
         <p class="season-range">~4,000 BCE — ~1425 BCE</p>
@@ -665,7 +704,9 @@ html[data-theme="light"] .topnav.scrolled .lang-link{background:#fff8e6;color:#5
       <div class="lib-filters reveal" role="group" aria-label="Season filter">
         <button type="button" class="chip-f on" data-filter="all">All</button>
         <button type="button" class="chip-f" data-filter="paleo">Paleolithic</button>
+        <button type="button" class="chip-f" data-filter="mesolithic">Mesolithic</button>
         <button type="button" class="chip-f" data-filter="neo">Neolithic</button>
+        <button type="button" class="chip-f" data-filter="copper">Copper Age</button>
         <button type="button" class="chip-f" data-filter="bronze">Bronze</button>
       </div>
       <p id="archiveSearchStatus" role="status"></p>
@@ -710,9 +751,41 @@ html[data-theme="light"] .topnav.scrolled .lang-link{background:#fff8e6;color:#5
       <span class="card-media"><img src="../images/card-paleo-9.jpg" alt="Fishing" loading="lazy"><span class="card-shade"></span><span class="card-num">9</span></span>
       <span class="card-body"><span class="card-date">Paleolithic · ~42,000 years ago</span><h3>Full Report — Fishing</h3><span class="card-sub">Fishing and bone tools</span><span class="pill ready">Report ready <i>‹</i></span></span>
     </a>
+        <a class="card archive reveal" href="../mesolithic-ep1/" data-kw="The Forest Replaced the Ice Star Carr and the Maglemosian forest hunters Mesolithic ~9700–6000 BCE star carr maglemosian گزارش" data-season="mesolithic">
+      <span class="card-media"><img src="../images/card-mesolithic-ep1.svg" alt="The Forest Replaced the Ice" loading="lazy"><span class="card-shade"></span><span class="card-num">1</span></span>
+      <span class="card-body"><span class="card-date">Mesolithic · ~9700–6000 BCE</span><h3>Full Report — The Forest Replaced the Ice</h3><span class="card-sub">Star Carr and the Maglemosian forest hunters</span><span class="pill ready">Report ready <i>‹</i></span></span>
+    </a>
+        <a class="card archive reveal" href="../mesolithic-ep2/" data-kw="The Land the Sea Ate Doggerland, the lost land under the North Sea Mesolithic ~10000–5000 BCE doggerland گزارش" data-season="mesolithic">
+      <span class="card-media"><img src="../images/card-mesolithic-ep2.svg" alt="The Land the Sea Ate" loading="lazy"><span class="card-shade"></span><span class="card-num">2</span></span>
+      <span class="card-body"><span class="card-date">Mesolithic · ~10000–5000 BCE</span><h3>Full Report — The Land the Sea Ate</h3><span class="card-sub">Doggerland, the lost land under the North Sea</span><span class="pill ready">Report ready <i>‹</i></span></span>
+    </a>
+        <a class="card archive reveal" href="../mesolithic-ep3/" data-kw="Cemeteries and Territory Skateholm and Ofnet: the dead, dogs and boundaries Mesolithic ~6500–4000 BCE skateholm ofnet گزارش" data-season="mesolithic">
+      <span class="card-media"><img src="../images/card-mesolithic-ep3.svg" alt="Cemeteries and Territory" loading="lazy"><span class="card-shade"></span><span class="card-num">3</span></span>
+      <span class="card-body"><span class="card-date">Mesolithic · ~6500–4000 BCE</span><h3>Full Report — Cemeteries and Territory</h3><span class="card-sub">Skateholm and Ofnet: the dead, dogs and boundaries</span><span class="pill ready">Report ready <i>‹</i></span></span>
+    </a>
+        <a class="card archive reveal" href="../mesolithic-ep4/" data-kw="Mesolithic Iran Zarzian Zagros and Caspian Mesolithic Mesolithic ~18000–7000 BCE, regional zarzian caspian گزارش" data-season="mesolithic">
+      <span class="card-media"><img src="../images/card-mesolithic-ep4.svg" alt="Mesolithic Iran" loading="lazy"><span class="card-shade"></span><span class="card-num">4</span></span>
+      <span class="card-body"><span class="card-date">Mesolithic · ~18000–7000 BCE, regional</span><h3>Full Report — Mesolithic Iran</h3><span class="card-sub">Zarzian Zagros and Caspian Mesolithic</span><span class="pill ready">Report ready <i>‹</i></span></span>
+    </a>
         <a class="card archive reveal" href="../neolithic-ep1/" data-kw="The Ice Retreats From the end of the Ice Age to the Natufians Neolithic ~14,000 years ago گزارش ice age natufian" data-season="neo">
       <span class="card-media"><img src="../images/card-neo-1.jpg" alt="The Ice Retreats" loading="lazy"><span class="card-shade"></span><span class="card-num">1</span></span>
       <span class="card-body"><span class="card-date">Neolithic · ~14,000 years ago</span><h3>Full Report — The Ice Retreats</h3><span class="card-sub">From the end of the Ice Age to the Natufians</span><span class="pill ready">Report ready <i>‹</i></span></span>
+    </a>
+        <a class="card archive reveal" href="../copper-ep1/" data-kw="Ghassulian Levant Underground villages, ossuaries and Faynan copper Copper Age c. 4500–3800 BCE ghassulian faynan گزارش" data-season="copper">
+      <span class="card-media"><img src="../images/card-copper-ep1.svg" alt="Ghassulian Levant" loading="lazy"><span class="card-shade"></span><span class="card-num">1</span></span>
+      <span class="card-body"><span class="card-date">Copper Age · c. 4500–3800 BCE</span><h3>Full Report — Ghassulian Levant</h3><span class="card-sub">Underground villages, ossuaries and Faynan copper</span><span class="pill ready">Report ready <i>‹</i></span></span>
+    </a>
+        <a class="card archive reveal" href="../copper-ep2/" data-kw="Ötzi the Iceman The copper axe and Copper Age Europe Copper Age c. 3350–3100 BCE otzi iceman گزارش" data-season="copper">
+      <span class="card-media"><img src="../images/card-copper-ep2.svg" alt="Ötzi the Iceman" loading="lazy"><span class="card-shade"></span><span class="card-num">2</span></span>
+      <span class="card-body"><span class="card-date">Copper Age · c. 3350–3100 BCE</span><h3>Full Report — Ötzi the Iceman</h3><span class="card-sub">The copper axe and Copper Age Europe</span><span class="pill ready">Report ready <i>‹</i></span></span>
+    </a>
+        <a class="card archive reveal" href="../copper-ep3/" data-kw="Arslantepe and Kura-Araxes Palace, seals and copper swords in Anatolia and the Caucasus Copper Age c. 3600–3000 BCE arslantepe kura araxes گزارش" data-season="copper">
+      <span class="card-media"><img src="../images/card-copper-ep3.svg" alt="Arslantepe and Kura-Araxes" loading="lazy"><span class="card-shade"></span><span class="card-num">3</span></span>
+      <span class="card-body"><span class="card-date">Copper Age · c. 3600–3000 BCE</span><h3>Full Report — Arslantepe and Kura-Araxes</h3><span class="card-sub">Palace, seals and copper swords in Anatolia and the Caucasus</span><span class="pill ready">Report ready <i>‹</i></span></span>
+    </a>
+        <a class="card archive reveal" href="../copper-ep4/" data-kw="The Iranian Plateau in Depth Cheshmeh Ali, Tal-i Iblis, Arisman and Proto-Elamite administration Copper Age c. 5200–2900 BCE cheshmeh ali sialk arisman گزارش" data-season="copper">
+      <span class="card-media"><img src="../images/card-copper-ep4.svg" alt="The Iranian Plateau in Depth" loading="lazy"><span class="card-shade"></span><span class="card-num">4</span></span>
+      <span class="card-body"><span class="card-date">Copper Age · c. 5200–2900 BCE</span><h3>Full Report — The Iranian Plateau in Depth</h3><span class="card-sub">Cheshmeh Ali, Tal-i Iblis, Arisman and Proto-Elamite administration</span><span class="pill ready">Report ready <i>‹</i></span></span>
     </a>
         <a class="card archive reveal" href="../three-kings/" data-kw="Three Kings Amenhotep I, Thutmose I and Thutmose II — Egypt becomes an empire Bronze ~1525–1479 BCE گزارش three kings thutmose amenhotep" data-season="bronze">
       <span class="card-media"><img src="../images/card-bronze-14-kings.jpg" alt="Three Kings" loading="lazy"><span class="card-shade"></span><span class="card-num">14</span></span>
