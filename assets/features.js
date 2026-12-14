@@ -1,14 +1,13 @@
 /* یه روز در گذشته — features.js
-   Search (full-text, Persian-normalized) · Share · Related · Follow (RSS+Instagram) · Comments (giscus, gated)
+   Search (full-text, Persian-normalized) · Share · Related · Follow (RSS+Instagram) · Comments (EchoThread, Persian UI layer)
    Mount points (all optional, dir=rtl pages):
      <div data-yk-search></div>            search button + modal (index lazy-loaded on first open)
      <div data-yk-share></div>             share row for current page
      <div data-yk-related></div>           related reports for current slug
      <div data-yk-follow></div>            RSS + Instagram follow (no email form — see REPORT.md)
-     <div data-yk-comments></div>          giscus ONLY if fully configured below; otherwise renders nothing
-     <div data-yk-comments="note"></div>   same, but shows an honest note + Instagram link until configured
+     <div data-yk-comments></div>          EchoThread guest comments (Persian UI, manual moderation)
    Optional config before this script:
-     window.YEKROOZ_FEATURES = { base:"../", giscus:{repo:"owner/repo",repoId:"R_…",category:"…",categoryId:"DIC_…"} };
+     window.YEKROOZ_FEATURES = { base:"../" };
    No fake buttons: every control either works or is not rendered. */
 (function () {
   "use strict";
@@ -204,39 +203,245 @@
     mount.appendChild(el("p", "yk-note", "نشانی RSS را در هر برنامه‌ی خبرخوانی (مثل Feedly) اضافه کنید تا گزارش تازه خودکار به دستتان برسد. این سایت فرم ایمیل ندارد؛ نشانی ایمیل شما هیچ‌جا جمع نمی‌شود."));
   });
 
-  /* ---------- Comments: giscus only when really configured ---------- */
-  document.querySelectorAll("[data-yk-comments]").forEach(function (mount) {
-    var g = CFG.giscus;
-    var ready = g && g.repo && g.repoId && g.category && g.categoryId;
-    if (!ready) {
-      if (mount.getAttribute("data-yk-comments") === "note") {
-        mount.classList.add("yk");
-        mount.appendChild(el("h2", "yk-title", "گفت‌وگو"));
-        var p = el("p", "yk-note", "بخش نظرهای سایت هنوز راه نیفتاده است؛ تا آن روز، زیر پست همان قسمت در ");
-        var a = el("a", null, "اینستاگرام «یه روز در گذشته»"); a.href = INSTAGRAM; a.target = "_blank"; a.rel = "noopener";
-        p.appendChild(a); p.appendChild(document.createTextNode(" گفت‌وگو کنید."));
-        mount.appendChild(p);
-      }
-      return; // no fake comment box, ever
+/* ---------- Comments: EchoThread guest comments + Persian UI layer ----------
+     Guest commenting is on; every comment is spam-filtered and manually
+     approved before it appears (site settings in EchoThread).
+     EchoThread has no Persian locale, so the widget chrome is translated
+     here. Only interface strings are touched: comment bodies, author names,
+     link previews and profile text are excluded by selector. */
+  var ET = { shortname: "yekrooz-dar-gozashteh-github-io", key: "QgQdjxZ6RsFkghgR5mkVI-vXAvtoWmVWlU4Vqsbftow" };
+  var FA_UI = {
+    "Post": "ارسال نظر", "Post comment": "ارسال نظر", "Send": "ارسال",
+    "Write a comment": "نوشتن نظر", "Write a comment…": "نظرتان را بنویسید…",
+    "Your name": "نام شما",
+    "Email (optional, never shown)": "ایمیل (اختیاری، نمایش داده نمی‌شود)",
+    "Email (optional, never shown publicly)": "ایمیل (اختیاری، هرگز عمومی نمایش داده نمی‌شود)",
+    "Guest": "مهمان", "Anonymous": "ناشناس", "Someone": "کسی",
+    "Reply": "پاسخ", "Share": "اشتراک‌گذاری", "Report": "گزارش تخلف",
+    "Like": "پسندیدن", "Love": "دوست دارم", "Haha": "خنده", "Angry": "عصبانی",
+    "Sad": "غمگین", "Fire": "آتشین",
+    "Cancel": "انصراف", "Save": "ذخیره", "Edit": "ویرایش", "Delete": "حذف",
+    "Delete this comment?": "این نظر حذف شود؟", "[deleted]": "[حذف شده]",
+    "(edited)": "(ویرایش شده)", "Pending": "در انتظار تأیید", "Spam": "هرزنامه",
+    "Owner": "صاحب سایت", "Verified owner": "صاحب تأییدشده سایت",
+    "Verified site owner": "صاحب تأییدشده سایت",
+    "Pinned by moderator": "سنجاق‌شده توسط مدیر", "Pin to top": "سنجاق در بالا",
+    "Unpin from top": "برداشتن سنجاق", "Pinned to top of thread.": "در بالای گفت‌وگو سنجاق شد.",
+    "Unpinned.": "سنجاق برداشته شد.", "More options": "گزینه‌های بیشتر",
+    "Hide replies": "پنهان‌کردن پاسخ‌ها", "View replies": "دیدن پاسخ‌ها",
+    "No comments yet": "هنوز نظری نیست",
+    "Be the first to comment": "نخستین نظر را شما بنویسید",
+    "Start the conversation — your thoughts will appear here.": "گفت‌وگو را شروع کنید — دیدگاه شما اینجا می‌آید.",
+    "Loading comments": "در حال بارگذاری نظرها", "Loading…": "در حال بارگذاری…",
+    "Just now": "همین حالا",
+    "Newest": "تازه‌ترین", "Oldest": "قدیمی‌ترین", "Best": "بهترین",
+    "Most liked": "پرپسندترین", "Most replied": "پرپاسخ‌ترین",
+    "Newest comments first.": "تازه‌ترین نظرها اول.",
+    "Oldest comments first.": "قدیمی‌ترین نظرها اول.",
+    "Top-rated comments first.": "نظرهای با امتیاز بالاتر اول.",
+    "Most liked first.": "پرپسندترین‌ها اول.",
+    "Most discussed first.": "پرگفت‌وگوترین‌ها اول.",
+    "Sign in to join the discussion": "برای پیوستن به گفت‌وگو وارد شوید",
+    "Comment, react, and follow replies in the conversation.": "نظر بدهید، واکنش نشان دهید و پاسخ‌ها را در گفت‌وگو دنبال کنید.",
+    "or sign in": "یا وارد شوید", "Sign in (optional)": "ورود (اختیاری)",
+    "Sign out": "خروج", "Signed in as": "وارد شده‌اید با نام",
+    "Optional. Sign in to react to comments, get notified of replies, and post under a name that's yours.": "اختیاری است. برای واکنش به نظرها، باخبرشدن از پاسخ‌ها و نوشتن با نام خودتان وارد شوید.",
+    "Secure OAuth sign-in — we'll never post on your behalf.": "ورود امن OAuth — هرگز از طرف شما چیزی منتشر نمی‌کنیم.",
+    "Sign-in is currently unavailable on this site.": "ورود در حال حاضر در این سایت در دسترس نیست.",
+    "We couldn't reach that server. Check the address and try again.": "به آن سرور نرسیدیم. نشانی را بررسی و دوباره تلاش کنید.",
+    "Connect your EchoThread account": "اتصال حساب EchoThread",
+    "EchoThread account": "حساب EchoThread", "EchoThread session": "نشست EchoThread",
+    "Approve the connection in the EchoThread window.": "اتصال را در پنجره EchoThread تأیید کنید.",
+    "Thanks! Your comment is in the queue — our spam filter and a moderator review guest comments before they appear.": "ممنون! نظر شما در صف بررسی است؛ پیش از نمایش، فیلتر هرزنامه و مدیر آن را بررسی می‌کنند.",
+    "Your comment has been submitted and is awaiting moderation.": "نظر شما ثبت شد و در انتظار تأیید است.",
+    "Comment cannot be empty.": "نظر نمی‌تواند خالی باشد.",
+    "Please add your name to comment as a guest.": "برای نظر دادن به‌عنوان مهمان، نامتان را بنویسید.",
+    "Please enter a valid email or leave it blank.": "ایمیل درست بنویسید یا آن را خالی بگذارید.",
+    "Please sign in to comment.": "برای نظر دادن وارد شوید.",
+    "Only image files can be attached.": "فقط فایل عکس می‌توان پیوست کرد.",
+    "Comments by EchoThread": "نظرها با EchoThread", "Privacy": "حریم خصوصی",
+    "Feedback": "بازخورد", "Tell EchoThread what you think": "نظرتان را به EchoThread بگویید",
+    "How does commenting feel?": "نظر دادن چطور است؟",
+    "Not great": "خوب نیست", "It's okay": "بد نیست", "Love it": "عالی است",
+    "Don't ask again": "دیگر نپرس", "Your note": "یادداشت شما",
+    "What's working, what isn't, what would you change?": "چه چیزی خوب است، چه چیزی نیست، چه چیزی را عوض می‌کنید؟",
+    "Enjoying the conversation? Tell EchoThread how commenting feels.": "از گفت‌وگو لذت می‌برید؟ به EchoThread بگویید نظر دادن چطور است.",
+    "Goes to the team behind this comment box, not to this site.": "به تیم سازنده این بخش نظر می‌رود، نه به این سایت.",
+    "Thanks — the EchoThread team reads every note.": "ممنون — تیم EchoThread همه یادداشت‌ها را می‌خواند.",
+    "See your feedback": "دیدن بازخورد شما",
+    "Attach screenshot": "پیوست‌کردن اسکرین‌شات", "Remove screenshot": "حذف اسکرین‌شات",
+    "Screenshots must be PNG, JPEG or WebP, up to 2 MB.": "اسکرین‌شات باید PNG، JPEG یا WebP و حداکثر ۲ مگابایت باشد.",
+    "We couldn't send that. Your message is still here — try again.": "ارسال ممکن نشد. پیام شما همین‌جا مانده است — دوباره تلاش کنید.",
+    "You've sent a lot of feedback in the last hour — please try again later.": "در یک ساعت گذشته بازخورد زیادی فرستاده‌اید — لطفاً بعداً تلاش کنید.",
+    "Dismiss": "بستن", "Dismiss notification": "بستن اعلان", "Close": "بستن",
+    "Add emoji": "افزودن ایموجی", "Insert emoji": "درج ایموجی", "Emoji picker": "انتخاب ایموجی",
+    "Add a GIF": "افزودن GIF", "Add photo": "افزودن عکس", "Attach an image": "پیوست‌کردن عکس",
+    "Format text": "قالب‌بندی متن", "Bold": "پررنگ", "Italic": "کج",
+    "Strikethrough": "خط‌خورده", "Spoiler": "اسپویلر",
+    "Bold — Ctrl+B  ·  **text**": "پررنگ — Ctrl+B  ·  **متن**",
+    "Italic — Ctrl+I  ·  _text_": "کج — Ctrl+I  ·  _متن_",
+    "Strikethrough — Ctrl+Shift+S  ·  ~~text~~": "خط‌خورده — Ctrl+Shift+S  ·  ~~متن~~",
+    "Spoiler — Ctrl+Shift+X  ·  ||text||": "اسپویلر — Ctrl+Shift+X  ·  ||متن||",
+    "Format: **bold** · _italic_ · ~~strike~~ · ||spoiler||": "قالب‌بندی: **پررنگ** · _کج_ · ~~خط‌خورده~~ · ||اسپویلر||",
+    "Spoiler — press Enter or Space to reveal": "اسپویلر — برای دیدن Enter یا Space را بزنید",
+    "Spoiler revealed — press Escape to hide": "اسپویلر آشکار شد — برای پنهان‌کردن Escape را بزنید",
+    "Remove GIF": "حذف GIF", "Remove attached image": "حذف عکس پیوست‌شده",
+    "Remove image": "حذف عکس", "Image preview": "پیش‌نمایش عکس",
+    "Close image preview": "بستن پیش‌نمایش عکس", "Attached image": "عکس پیوست‌شده",
+    "Attached GIF": "GIF پیوست‌شده", "GIF unavailable": "GIF در دسترس نیست",
+    "Couldn't load GIFs": "بارگذاری GIFها ممکن نشد", "via KLIPY": "از KLIPY",
+    "Search GIFs": "جست‌وجوی GIF", "Search": "جست‌وجو",
+    "Drop image to attach": "عکس را اینجا رها کنید تا پیوست شود",
+    "Full size image": "عکس با اندازه کامل",
+    "Image link": "پیوند عکس", "Paste image link": "چسباندن پیوند عکس",
+    "Upload from device": "بارگذاری از دستگاه", "Add": "افزودن",
+    "Couldn't upload the image. Please try again.": "بارگذاری عکس ممکن نشد. دوباره تلاش کنید.",
+    "Images can't be added when commenting as a guest.": "در حالت مهمان نمی‌توان عکس افزود.",
+    "Sign in to add images. Your comment stays right here.": "برای افزودن عکس وارد شوید. نظر شما همین‌جا می‌ماند.",
+    "Your sign-in has expired. Sign in again to add images.": "نشست ورود شما پایان یافته است. برای افزودن عکس دوباره وارد شوید.",
+    "That image is too large. Try a smaller one.": "آن عکس خیلی بزرگ است. عکس کوچک‌تری امتحان کنید.",
+    "Too many uploads in a row. Wait a minute and try again.": "بارگذاری‌های پیاپی زیاد شده است. یک دقیقه صبر کنید و دوباره تلاش کنید.",
+    "That file type isn't supported. Use a JPEG, PNG, GIF or WebP image.": "آن نوع فایل پشتیبانی نمی‌شود. عکس JPEG، PNG، GIF یا WebP بفرستید.",
+    "Couldn't reach the server. Check your connection and try again.": "به سرور نرسیدیم. اتصال را بررسی و دوباره تلاش کنید.",
+    "We couldn't load an image from that link.": "از آن پیوند عکسی بارگذاری نشد.",
+    "We couldn't find an image at that link. Try a direct image link.": "در آن پیوند عکسی پیدا نشد. پیوند مستقیم عکس را امتحان کنید.",
+    "That link can't be used.": "از آن پیوند نمی‌توان استفاده کرد.",
+    "Notifications": "اعلان‌ها", "Mark all read": "همه را خوانده‌شده کن",
+    "You're all caught up.": "اعلان تازه‌ای ندارید.",
+    "Couldn't load notifications.": "بارگذاری اعلان‌ها ممکن نشد.",
+    "new activity": "فعالیت تازه", "mentioned you": "شما را نام برد",
+    "comment awaiting your review": "نظری در انتظار بررسی شما",
+    "replied to your comment": "به نظر شما پاسخ داد",
+    "spam comment caught": "نظر هرزنامه گرفته شد",
+    "Comment hidden — you've muted this user.": "نظر پنهان است — این کاربر را بی‌صدا کرده‌اید.",
+    "Show anyway": "با این حال نشان بده",
+    "Link copied to clipboard": "پیوند کپی شد",
+    "View profile": "دیدن نمایه", "Close profile": "بستن نمایه", "Edit profile": "ویرایش نمایه",
+    "Sign in to rate": "برای امتیازدادن وارد شوید",
+    "Comments are paused on this site.": "نظرها در این سایت موقتاً بسته است.",
+    "This thread is closed. New comments are disabled.": "این گفت‌وگو بسته است. نظر تازه پذیرفته نمی‌شود.",
+    "Comments close automatically on older posts. This discussion is now read-only.": "نظرها در نوشته‌های قدیمی خودکار بسته می‌شوند. این گفت‌وگو اکنون فقط خواندنی است.",
+    "Comments couldn't load": "نظرها بارگذاری نشد",
+    "Something unexpected happened while loading the discussion.": "هنگام بارگذاری گفت‌وگو خطای پیش‌بینی‌نشده‌ای رخ داد.",
+    "Can't reach the comments server": "به سرور نظرها نمی‌رسیم",
+    "Your connection dropped or our service is briefly unreachable. Check your internet and try again.": "اتصال شما قطع شده یا سرویس ما موقتاً در دسترس نیست. اینترنت را بررسی و دوباره تلاش کنید.",
+    "Comments are temporarily unavailable": "نظرها موقتاً در دسترس نیست",
+    "We're having a brief issue on our end. This usually clears within a minute.": "مشکل کوتاهی از سمت ماست و معمولاً ظرف یک دقیقه برطرف می‌شود.",
+    "Slow down a moment": "کمی آهسته‌تر",
+    "Too many requests from this page. Try again in a few seconds.": "درخواست از این صفحه زیاد شده است. چند ثانیه دیگر دوباره تلاش کنید.",
+    "Try again": "تلاش دوباره", "Retrying…": "تلاش دوباره…",
+    "Service status": "وضعیت سرویس", "Fix instructions": "راهنمای اصلاح",
+    "Embed setup needed": "راه‌اندازی جاسازی لازم است",
+    "Network error": "خطای شبکه", "Invalid response": "پاسخ نامعتبر",
+    "Request not permitted": "درخواست مجاز نیست",
+    "Only you see this: your site is on the free plan.": "فقط شما می‌بینید: سایت شما در پلن رایگان است.",
+    "Preview without badge": "پیش‌نمایش بدون نشان"
+  };
+  var FA_PATTERNS = [
+    [/^(\d+) Comments?$/, function (m) { return m[1] + " نظر"; }],
+    [/^View (\d+) repl(?:y|ies)$/, function (m) { return "دیدن " + m[1] + " پاسخ"; }],
+    [/^Load more comments \((\d+) remaining\)$/, function (m) { return "نظرهای بیشتر (" + m[1] + " نظر دیگر)"; }],
+    [/^Replying to (.+), tap to cancel$/, function (m) { return "پاسخ به " + m[1] + "، برای لغو بزنید"; }],
+    [/^Replying to (.+)\. Tap to view parent\.$/, function (m) { return "پاسخ به " + m[1] + ". برای دیدن نظر اصلی بزنید."; }],
+    [/^Replying to (.+)$/, function (m) { return "پاسخ به " + m[1]; }],
+    [/^Mute (.+)$/, function (m) { return "بی‌صدا کردن " + m[1]; }],
+    [/^Unmute (.+)$/, function (m) { return "صدادار کردن " + m[1]; }],
+    [/^Muted (.+)\. You won't see their comments\.$/, function (m) { return m[1] + " بی‌صدا شد. نظرهای او را نمی‌بینید."; }],
+    [/^View (.+)'s profile$/, function (m) { return "دیدن نمایه " + m[1]; }],
+    [/^Verified site owner of (.+)$/, function (m) { return "صاحب تأییدشده سایت " + m[1]; }],
+    [/^Verified owner of (.+)$/, function (m) { return "صاحب تأییدشده " + m[1]; }],
+    [/^Rated (\d+) out of 5$/, function (m) { return "امتیاز " + m[1] + " از ۵"; }],
+    [/^Comments are paused on this site until (.+)\.$/, function (m) { return "نظرها در این سایت تا " + m[1] + " بسته است."; }],
+    [/^Couldn't sign you in with (.+)\. Please try again\.$/, function (m) { return "ورود با " + m[1] + " ممکن نشد. دوباره تلاش کنید."; }],
+    [/^Continue with (.+)$/, function (m) { return "ادامه با " + m[1]; }],
+    [/^Sign in with (.+)$/, function (m) { return "ورود با " + m[1]; }],
+    [/^View on (.+)$/, function (m) { return "دیدن در " + m[1]; }],
+    [/^View post on (.+) →$/, function (m) { return "دیدن نوشته در " + m[1] + " ←"; }],
+    [/^(\d+) seconds? ago$/, function (m) { return m[1] + " ثانیه پیش"; }],
+    [/^(\d+) minutes? ago$/, function (m) { return m[1] + " دقیقه پیش"; }],
+    [/^(\d+) hours? ago$/, function (m) { return m[1] + " ساعت پیش"; }],
+    [/^(\d+) days? ago$/, function (m) { return m[1] + " روز پیش"; }],
+    [/^(\d+) weeks? ago$/, function (m) { return m[1] + " هفته پیش"; }],
+    [/^(\d+) months? ago$/, function (m) { return m[1] + " ماه پیش"; }],
+    [/^(\d+) years? ago$/, function (m) { return m[1] + " سال پیش"; }],
+    [/^a minute ago$/, function () { return "یک دقیقه پیش"; }],
+    [/^an hour ago$/, function () { return "یک ساعت پیش"; }],
+    [/^yesterday$/, function () { return "دیروز"; }]
+  ];
+  function faUIText(raw) {
+    var t = raw.trim();
+    if (!t) return null;
+    if (Object.prototype.hasOwnProperty.call(FA_UI, t)) return FA_UI[t];
+    for (var i = 0; i < FA_PATTERNS.length; i++) {
+      var m = t.match(FA_PATTERNS[i][0]);
+      if (m) return FA_PATTERNS[i][1](m);
     }
-    mount.classList.add("yk");
+    return null;
+  }
+  var ET_SKIP = ".et-comment-text,.et-comment-author,.et-mention,.et-link-preview,.et-yt-card,.et-media-embed,.et-bell-item-preview,.et-profile-name,.et-profile-bio,.et-link-preview-title,.et-link-preview-desc";
+  function localizeWidget(root) {
+    if (!root) return;
+    root.querySelectorAll("[placeholder],[aria-label],[title],[data-placeholder]").forEach(function (node) {
+      if (node.closest && node.closest(ET_SKIP)) return;
+      ["placeholder", "aria-label", "title", "data-placeholder"].forEach(function (attr) {
+        var v = node.getAttribute(attr);
+        if (!v) return;
+        var fa = faUIText(v);
+        if (fa && fa !== v) node.setAttribute(attr, fa);
+      });
+    });
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    texts.forEach(function (node) {
+      var parent = node.parentElement;
+      if (!parent || (parent.closest && parent.closest(ET_SKIP))) return;
+      if (parent.closest && parent.closest("script,style,textarea,input")) return;
+      var fa = faUIText(node.nodeValue);
+      if (fa) {
+        var lead = node.nodeValue.match(/^\s*/)[0], trail = node.nodeValue.match(/\s*$/)[0];
+        var next = lead + fa + trail;
+        if (next !== node.nodeValue) node.nodeValue = next;
+      }
+    });
+  }
+  document.querySelectorAll("[data-yk-comments]").forEach(function (mount) {
+    var slug = location.pathname.replace(/\/+$/, "").split("/").pop() || "home";
+    mount.classList.add("yk", "yk-comments");
+    mount.setAttribute("dir", "rtl");
     mount.appendChild(el("h2", "yk-title", "نظر و گفت‌وگو"));
-    var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    mount.appendChild(el("p", "yk-note", "نظر بدون ساخت حساب و فقط با نامتان ثبت می‌شود و پس از تأیید نمایش داده می‌شود."));
+    var box = document.createElement("div");
+    box.id = "echothread";
+    box.setAttribute("data-shortname", ET.shortname);
+    box.setAttribute("data-api-key", ET.key);
+    box.setAttribute("data-identifier", "fa-" + slug);
+    box.setAttribute("data-page-url", SITE + slug + "/");
+    box.setAttribute("data-page-title", document.title);
+    box.setAttribute("data-theme-source", "--yk-bg");
+    box.setAttribute("dir", "rtl");
+    mount.appendChild(box);
+    var observer = new MutationObserver(function () {
+      observer.disconnect();
+      localizeWidget(box);
+      observer.observe(box, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "aria-label", "title", "data-placeholder"] });
+    });
+    observer.observe(box, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "aria-label", "title", "data-placeholder"] });
+    /* the success toast is appended to <body>, outside the mount */
+    var toastObserver = new MutationObserver(function (records) {
+      records.forEach(function (r) {
+        r.addedNodes.forEach(function (n) {
+          if (n.nodeType === 1 && n.classList && n.classList.contains("et-toast")) {
+            n.setAttribute("dir", "rtl");
+            localizeWidget(n);
+          }
+        });
+      });
+    });
+    toastObserver.observe(document.body, { childList: true });
     var script = document.createElement("script");
-    script.src = "https://giscus.app/client.js";
-    script.setAttribute("data-repo", g.repo);
-    script.setAttribute("data-repo-id", g.repoId);
-    script.setAttribute("data-category", g.category);
-    script.setAttribute("data-category-id", g.categoryId);
-    script.setAttribute("data-mapping", "pathname");
-    script.setAttribute("data-strict", "1");
-    script.setAttribute("data-reactions-enabled", "1");
-    script.setAttribute("data-emit-metadata", "0");
-    script.setAttribute("data-input-position", "top");
-    script.setAttribute("data-theme", theme);
-    script.setAttribute("data-lang", "fa");
-    script.setAttribute("data-loading", "lazy");
-    script.crossOrigin = "anonymous"; script.async = true;
+    script.src = "https://cdn.echothread.io/widget.js";
+    script.async = true;
     mount.appendChild(script);
   });
 })();
