@@ -2561,3 +2561,25 @@ html[data-theme="light"] body.report-reading.rr-topic-isinlarsa main footer,
 html[data-theme="light"] body.report-reading.rr-topic-isinlarsa main footer p{color:#22301c!important}
 body.report-reading.rr-topic-isinlarsa .rr-reel-end-card h2{color:#f7e3c8!important}
 html[data-theme="light"] body.report-reading.rr-topic-isinlarsa .site-footer{background:#101a16!important}
+
+/* bronze-ep11 topic: basalt black / lapis / gold / clay */
+body.report-reading.rr-topic-hammurabi{
+  --rr-copper:#2b4c9b; --rr-olive:#8a6d2f; --rr-burgundy:#7a3b2e;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(43,76,155,.36),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(184,135,39,.28),transparent 65%),
+    radial-gradient(800px 420px at 8% 900px,rgba(122,59,46,.24),transparent 65%),
+    linear-gradient(180deg,#0a0d16 0,var(--rr-char) 340px,#090b10 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-hammurabi{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(43,76,155,.24),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(184,135,39,.20),transparent 65%),
+    linear-gradient(180deg,#e6e4da 0,#d8d2bd 340px,#bfb69c 100%);
+}
+body.report-reading.rr-topic-hammurabi main footer,
+body.report-reading.rr-topic-hammurabi main footer p{color:#f7ecd4!important}
+html[data-theme="light"] body.report-reading.rr-topic-hammurabi main footer,
+html[data-theme="light"] body.report-reading.rr-topic-hammurabi main footer p{color:#1d2438!important}
+body.report-reading.rr-topic-hammurabi .rr-reel-end-card h2{color:#f7e3c8!important}
+html[data-theme="light"] body.report-reading.rr-topic-hammurabi .site-footer{background:#101426!important}
