@@ -2605,3 +2605,25 @@ html[data-theme="light"] body.report-reading.rr-topic-samsuiluna main footer,
 html[data-theme="light"] body.report-reading.rr-topic-samsuiluna main footer p{color:#1d2b20!important}
 body.report-reading.rr-topic-samsuiluna .rr-reel-end-card h2{color:#f7e3c8!important}
 html[data-theme="light"] body.report-reading.rr-topic-samsuiluna .site-footer{background:#101a13!important}
+
+/* bronze-ep13 topic: nile teal / lapis / gold / sand */
+body.report-reading.rr-topic-ahmose{
+  --rr-copper:#1f6f6b; --rr-olive:#8a6d2f; --rr-burgundy:#2f4d6e;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(31,111,107,.36),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(184,135,39,.28),transparent 65%),
+    radial-gradient(800px 420px at 8% 900px,rgba(47,77,110,.26),transparent 65%),
+    linear-gradient(180deg,#07100f 0,var(--rr-char) 340px,#070c0d 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-ahmose{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(31,111,107,.24),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(184,135,39,.20),transparent 65%),
+    linear-gradient(180deg,#e2e6da 0,#d3d2bd 340px,#b9b69c 100%);
+}
+body.report-reading.rr-topic-ahmose main footer,
+body.report-reading.rr-topic-ahmose main footer p{color:#f7ecd4!important}
+html[data-theme="light"] body.report-reading.rr-topic-ahmose main footer,
+html[data-theme="light"] body.report-reading.rr-topic-ahmose main footer p{color:#14302e!important}
+body.report-reading.rr-topic-ahmose .rr-reel-end-card h2{color:#f7e3c8!important}
+html[data-theme="light"] body.report-reading.rr-topic-ahmose .site-footer{background:#0a1a19!important}
