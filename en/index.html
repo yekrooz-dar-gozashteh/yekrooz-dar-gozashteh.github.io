@@ -84,7 +84,7 @@ a{color:inherit;text-decoration:none}
 .era-inner{max-width:1460px;margin:0 auto;display:flex;align-items:flex-start;gap:8px}
 .era-arrow{flex:0 0 auto;width:44px;height:44px;margin-top:34px;border-radius:50%;border:1.6px solid var(--line);display:grid;place-items:center;
  color:var(--gold2);background:rgba(10,7,3,.7);font-size:20px;box-shadow:0 0 18px rgba(212,175,55,.25)}
-.era-track{position:relative;flex:1;display:grid;grid-template-columns:repeat(8,1fr)}
+.era-track{position:relative;flex:1;display:grid;grid-template-columns:repeat(11,minmax(0,1fr))}
 .era-track::before{content:"";position:absolute;top:96px;right:3%;left:3%;height:2px;
  background:linear-gradient(90deg,transparent,var(--gold3),var(--gold) 22%,var(--gold2) 50%,var(--gold) 78%,var(--gold3),transparent);
  box-shadow:0 0 16px rgba(212,175,55,.85),0 0 42px rgba(212,175,55,.4)}
@@ -321,11 +321,12 @@ footer .copy{margin-top:10px;font-size:12.5px;color:#9a8c6e}
  .cta{padding:11px clamp(24px,8vw,46px);font-size:clamp(15px,4.4vw,19px)}
  .era-band{padding:16px 8px 30px}
  .era-inner{gap:4px}
- .era-track{display:grid!important;grid-template-columns:repeat(8,1fr);overflow:visible;padding-bottom:0}
- .era{flex:none;padding:0 1px}
+ .era-track{display:flex!important;overflow-x:auto;overflow-y:hidden;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .era-track::-webkit-scrollbar{display:none}
+ .era{flex:0 0 72px;padding:0 2px}
  .era-ic{height:clamp(34px,11vw,88px)}
  .era-ic img{max-height:clamp(34px,11vw,88px);max-width:100%}
- .era-track::before{top:calc(clamp(34px,11vw,88px) + 8px)}
+ .era-track::before{top:calc(clamp(34px,11vw,88px) + 8px);width:calc(11*72px);right:0;left:auto}
  .era-track::after{top:calc(clamp(34px,11vw,88px) + 4px)}
  .era-arrow{display:grid!important;width:clamp(26px,7vw,44px);height:clamp(26px,7vw,44px);margin-top:clamp(14px,4vw,34px);font-size:16px}
  .era-fa{font-size:clamp(8.5px,2.4vw,17px)}
@@ -446,33 +447,6 @@ html[data-theme="light"] .topnav.scrolled .lang-link{background:#fff8e6;color:#5
 .nav-in{padding:10px 8px!important;gap:6px!important}.menu a{padding:5px 3px!important;font-size:10.5px!important}.menu a small{display:none!important}
 .logo-wm{height:34px!important;width:auto!important}#navSearch,#burger{display:none!important}.icon-btn{width:30px!important;height:30px!important}}
 </style>
-<style>
-/* era band complete: 12 eras, started seasons raised+enlarged, mobile horizontal scroll */
-.era-track{grid-template-columns:repeat(12,1fr)}
-.era-photo{border-radius:14px;object-fit:cover!important;width:104px;height:82px;max-width:104px!important}
-.era.active{transform:translateY(-16px)}
-.era.active .era-ic{height:106px}
-.era.active .era-ic img{max-height:106px;transform:scale(1.14);filter:drop-shadow(0 16px 24px rgba(0,0,0,.9)) drop-shadow(0 0 28px var(--ec))}
-.era.active .era-fa{font-size:19px;color:var(--ec)}
-.era.active .era-dot{transform:scale(1.55)}
-.era.active .era-range{font-weight:800}
-@media (max-width:900px){
- .era-track{display:flex!important;overflow-x:auto!important;overflow-y:hidden;padding:18px 4px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
- .era-track::-webkit-scrollbar{display:none}
- .era{flex:0 0 132px!important;scroll-snap-align:start;padding:0 3px}
- .era-ic{height:78px!important}.era-ic img{max-height:78px!important;max-width:112px!important}
- .era-photo{width:96px;height:72px}
- .era.active{transform:translateY(-12px)}
- .era.active .era-ic{height:94px!important}.era.active .era-ic img{max-height:94px!important}
- .era-fa{font-size:15px!important}.era.active .era-fa{font-size:16.5px!important}
- .era-en{font-size:9.5px!important;letter-spacing:.8px}
- .era-range{font-size:11px!important;line-height:1.55}
- .era-soon{font-size:10.5px!important;padding:1px 9px}
- .era-track::before{top:96px;width:calc(12*132px);right:0;left:auto}
- .era-track::after{top:92px}
-}
-</style>
-<style>/* en mirror: same nav positions as fa, language button top-left beside theme */.nav-in{direction:rtl}.nav-in>*{direction:ltr}.menu{direction:ltr}</style>
 </head>
 <body>
 <div id="progress"></div>
@@ -530,7 +504,6 @@ html[data-theme="light"] .topnav.scrolled .lang-link{background:#fff8e6;color:#5
       <button type="button" class="era-arrow" id="eraPrev" aria-label="Previous periods">›</button>
       <div class="era-track">
           <button type="button" class="era active" style="--ec:#ffb347" data-era="Paleolithic" data-range="3.3 million to 11,700 years ago" data-desc="From the first stone tool to cave art and the Great Migration; humans survived in a frozen world and spread across the Earth." data-href="#paleo" aria-label="Paleolithic"><span class="era-ic"><img src="../images/era-paleo.png" alt="Paleolithic"></span><span class="era-dot"></span><span class="era-fa">Paleolithic</span><span class="era-en">Paleolithic</span><span class="era-range">3.3 million to 11,700 years ago</span></button>
-          <button type="button" class="era soon" style="--ec:#c9d66e" data-era="Mesolithic" data-range="c. 9,700 to 8,000 BCE" data-desc="The transition after the Ice Age; hunting, fishing and gathering in a warmer world, before farming and villages spread." data-href="" aria-label="Mesolithic"><span class="era-ic"><img class="era-photo" src="../images/card-paleo-9.jpg" alt="Mesolithic"></span><span class="era-dot"></span><span class="era-fa">Mesolithic</span><span class="era-en">Mesolithic</span><span class="era-range">c. 9,700 to 8,000 BCE</span><span class="era-soon">Coming soon</span></button>
           <button type="button" class="era active" style="--ec:#9ed66e" data-era="Neolithic" data-range="c. 8,000 to 5,000 BCE" data-desc="Farming, domesticated animals and the first villages and great buildings; humans settled down for the first time. Farming began earlier in the Fertile Crescent, and our Neolithic season tells that transition too." data-href="#neo" aria-label="Neolithic"><span class="era-ic"><img src="../images/era-neo.png" alt="Neolithic"></span><span class="era-dot"></span><span class="era-fa">Neolithic</span><span class="era-en">Neolithic</span><span class="era-range">c. 8,000 to 5,000 BCE</span></button>
           <button type="button" class="era soon" style="--ec:#e08a4c" data-era="Chalcolithic" data-range="c. 5,000 to 4,000 BCE" data-desc="The first copper metalworking alongside stone; larger villages and the road towards cities and bronze." data-href="" aria-label="Chalcolithic"><span class="era-ic"><img class="era-photo" src="../images/card-neo-7.jpg" alt="Chalcolithic"></span><span class="era-dot"></span><span class="era-fa">Chalcolithic</span><span class="era-en">Chalcolithic</span><span class="era-range">c. 5,000 to 4,000 BCE</span><span class="era-soon">Coming soon</span></button>
           <button type="button" class="era active" style="--ec:#f0a05a" data-era="Bronze Age" data-range="c. 4,000 to 1,200 BCE" data-desc="Cities, writing and the first empires; from Sumer and Uruk to New Kingdom Egypt." data-href="#bronze" aria-label="Bronze Age"><span class="era-ic"><img src="../images/era-bronze.png" alt="Bronze Age"></span><span class="era-dot"></span><span class="era-fa">Bronze Age</span><span class="era-en">Bronze Age</span><span class="era-range">c. 4,000 to 1,200 BCE</span></button>
