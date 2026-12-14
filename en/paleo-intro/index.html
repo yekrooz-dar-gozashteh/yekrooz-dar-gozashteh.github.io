@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('yekrooz-theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<title>Paleolithic — Introduction; Season Overview | A Day in the Past</title>
+<meta name="description" content="The complete introduction to the Paleolithic season, with real images and museum documentation: from the first stone tool to the end of the Ice Age — nine episodes, a timeline, a gallery and sources.">
+<link rel="icon" type="image/svg+xml" href="../../images/favicon.svg"><link rel="icon" type="image/png" sizes="192x192" href="../../images/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon.png">
+<meta property="og:title" content="Paleolithic — Introduction; Season Overview | A Day in the Past">
+<meta property="og:description" content="A research report from the “A Day in the Past” series — with sources, real images and museum documentation.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://yekrooz-dar-gozashteh.github.io/images/hero-museum.jpg">
+<meta property="og:url" content="https://yekrooz-dar-gozashteh.github.io/en/paleo-intro/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://yekrooz-dar-gozashteh.github.io/en/paleo-intro/">
+<link rel="alternate" hreflang="fa" href="https://yekrooz-dar-gozashteh.github.io/paleo-intro/">
+<link rel="alternate" hreflang="en" href="https://yekrooz-dar-gozashteh.github.io/en/paleo-intro/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* English mirror of the report reading system: cinematic dark hero,
+   gold-framed contents, parchment content cards, topic accent (stone/fire).
+   Self-contained so the file previews correctly before integration;
+   the coordinator may replace this block with the shared
+   ../../assets/museum.css + ../../assets/report-reading.css. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Vazirmatn",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17.5px;line-height:1.95;overflow-x:hidden;
+ --gold:#c9a35c;--gold-bright:#e6c887;--copper:#b87347;--accent:#ff8a3c;--accent2:#c94f2e;
+ --parch:#f6ecd4;--parch2:#efe0bd;--ink:#2f2416;--ink-soft:#4d3b22;--muted:#5f4a2a;--line:rgba(150,115,55,.5);
+ background:radial-gradient(1200px 520px at 50% -120px,rgba(184,115,71,.18),transparent 62%),linear-gradient(180deg,#191209,#14100c 340px,#100c09);
+ color:#f5ead2}
+html[data-theme="light"] body{background:radial-gradient(1200px 520px at 50% -120px,rgba(184,115,71,.22),transparent 62%),linear-gradient(180deg,#e8dcc2,#ddd0b2 340px,#d3c4a2);color:#2f2416}
+img{max-width:100%;height:auto;display:block}
+a{color:#8a3b12}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip-link{position:absolute;left:-9999px;top:0;background:#241806;color:#fff3d6;padding:10px 18px;z-index:100;border-radius:0 0 10px 0}
+.skip-link:focus{left:0}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:80;background:rgba(201,163,92,.18)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(to right,var(--accent2),var(--gold-bright))}
+/* header */
+.site-header{position:sticky;top:0;z-index:70;background:linear-gradient(180deg,rgba(12,8,5,.96),rgba(12,8,5,.9));border-bottom:1px solid rgba(201,163,92,.4);backdrop-filter:blur(10px)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#ffd98a;font-weight:900}
+.brand img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.brand small{display:block;color:#e8dcbe;font-weight:400;font-size:.68rem;letter-spacing:2px;text-transform:uppercase}
+.main-nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.main-nav a{color:#f5ead2;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:700;font-size:.98rem}
+.main-nav a:hover,.main-nav a.is-active{color:#ffd98a;background:rgba(255,138,60,.14)}
+.nav-actions{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
+.lang-toggle,.theme-btn,.menu-btn{color:#ffd98a;border:1.4px solid var(--gold);background:transparent;padding:7px 16px;border-radius:999px;font-weight:800;font-family:inherit;cursor:pointer;text-decoration:none;font-size:.95rem;min-height:2.4rem}
+.lang-toggle:hover,.theme-btn:hover,.menu-btn:hover{background:var(--gold);color:#241806}
+.menu-btn{display:none}
+.breadcrumb{padding-top:16px;font-size:.95rem}
+html[data-theme="dark"] .breadcrumb{color:#d9c9a8}
+.breadcrumb ol{display:flex;gap:8px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.breadcrumb li+li::before{content:"›";margin-inline-end:8px;color:var(--gold)}
+.breadcrumb a{color:inherit}
+/* hero */
+.hero{position:relative;overflow:hidden;background:#0d0906;color:#f7ecd2;margin-top:14px}
+.hero-cover{position:absolute;inset:0;margin:0}
+.hero-cover img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(760px 420px at 72% 88%,rgba(255,166,77,.20),transparent 64%),linear-gradient(to right,rgba(10,6,3,.82) 0%,rgba(10,6,3,.45) 52%,rgba(10,6,3,.12) 78%),linear-gradient(180deg,rgba(10,6,3,.5),transparent 28%,transparent 52%,rgba(10,6,3,.88))}
+.hero-grid{position:relative;z-index:2;max-width:1060px;margin:0 auto;padding:110px 20px 90px}
+.chip{display:inline-flex;gap:10px;font-size:.95rem;font-weight:700;color:#ffe2ae;border:1px solid rgba(255,170,90,.65);padding:5px 16px;border-radius:999px;background:rgba(16,10,2,.62)}
+.hero h1{font-size:clamp(3rem,11vw,6.4rem);font-weight:900;line-height:1.12;margin:18px 0 2px;text-shadow:0 6px 40px rgba(0,0,0,.7)}
+.hero-tag{font-size:clamp(1.3rem,4.5vw,2rem);font-weight:800;color:#ffb347;margin:0 0 14px;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.hero-sub{background:rgba(13,9,3,.62);border-radius:14px;padding:14px 18px;max-width:680px;font-size:1.08rem;line-height:1.95;color:#f3e7c8;margin:0 0 22px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.hero-meta span{background:rgba(16,10,2,.62);border:1px solid rgba(255,170,90,.45);border-radius:10px;padding:6px 14px;font-size:.95rem}
+.hero-meta b{color:#ffb347}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:inherit;font-weight:800;font-size:1.02rem;color:#241806;background:linear-gradient(to bottom,#f4cf7d,#d9a441 55%,#b88727);border:1px solid #8a6414;border-radius:14px;padding:12px 26px;cursor:pointer;min-height:2.75rem}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{color:#ffd98a;background:rgba(20,14,6,.72);border-color:rgba(255,170,90,.65)}
+.hero-cover figcaption{position:absolute;z-index:3;left:18px;bottom:14px;max-width:min(540px,88vw);font-size:.82rem;line-height:1.7;color:#f5ead2;background:rgba(14,9,5,.68);border:1px solid rgba(201,163,92,.45);border-radius:10px;padding:6px 12px}
+.hero-cover .credit{color:#e6c887}
+/* stat cards */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:36px 0 6px}
+.num{background:linear-gradient(165deg,var(--parch),var(--parch2));border:1.6px solid #c08a4e;border-radius:14px;text-align:center;padding:20px 10px 14px;color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.num .v{font-size:1.9rem;font-weight:900;color:#a83c14;line-height:1.3}
+.num .l{font-size:.92rem;color:var(--ink-soft);line-height:1.75}
+/* category filter (mirrors the Persian report categories) */
+.cats{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0}
+.cats button{font-family:inherit;font-weight:800;cursor:pointer;border-radius:999px;padding:9px 18px;min-height:2.6rem;border:1.6px solid #c08a4e;background:linear-gradient(165deg,var(--parch),var(--parch2));color:#4a3418}
+.cats button[aria-pressed="true"]{background:linear-gradient(100deg,var(--accent),var(--accent2));color:#fff8ea;border-color:#8a3b12}
+/* parchment cards */
+main.wrap>section,main.wrap>.toc{position:relative;color:var(--ink);margin:34px 0;padding:38px 44px;border:1px solid #c08a4e;border-radius:14px;
+ background:radial-gradient(ellipse 70% 42% at 18% 6%,rgba(255,252,238,.95),transparent 58%),radial-gradient(ellipse 65% 48% at 88% 96%,rgba(201,79,46,.16),transparent 60%),linear-gradient(158deg,#f8ecd4,#f1ddba 48%,#e8cf9f);
+ box-shadow:0 22px 48px rgba(0,0,0,.45)}
+main.wrap>section p,main.wrap>section li{color:#33240f;line-height:2.02;font-size:1.05rem}
+.lead{font-size:1.15rem!important}
+.reading{max-width:760px}
+.sec-num{display:inline-block;font-weight:800;color:#fff8ea;background:linear-gradient(100deg,var(--accent),var(--accent2));border-radius:8px;padding:3px 16px;letter-spacing:.5px}
+h2{font-size:clamp(1.7rem,5vw,2.35rem);font-weight:900;line-height:1.4;margin:12px 0 10px;color:#5a2408;border-bottom:3px double var(--accent);padding-bottom:10px}
+h3{font-size:1.28rem;font-weight:800;margin:26px 0 8px;color:#5a2408}
+strong,b{color:#8a2f0e}
+.toc h2{border-bottom:none}
+.toc>p{color:var(--ink-soft)}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 30px}
+.toc li a{display:flex;gap:11px;align-items:baseline;padding:9px 12px;color:#46320f;text-decoration:none;border-bottom:1px dotted rgba(150,110,50,.55);font-weight:700}
+.toc li a:hover{color:#a83c14}
+.toc .n{color:#a83c14;font-weight:900;min-width:1.8em}
+.note{background:rgba(255,250,235,.75);border:1px solid rgba(150,115,55,.6);border-radius:12px;padding:16px 20px;margin:22px 0;max-width:820px}
+.note p{margin:0}
+.pull{max-width:760px;margin:36px auto 6px;text-align:center}
+.pull .dm{display:block;color:#c94f2e;margin-bottom:10px}
+.pull p{font-size:clamp(1.25rem,4.4vw,1.65rem);font-weight:800;line-height:1.8;color:#5a2408;margin:0}
+.divider{text-align:center;color:#c94f2e;margin:8px 0;font-size:.9rem}
+figure{margin:0}
+figure img{border-radius:10px;border:1.6px solid #c08a4e;background:#fff8e8;padding:8px;width:100%}
+figcaption{font-size:.9rem;color:#57452c;margin-top:9px;line-height:1.8;font-style:italic}
+figcaption .credit{color:#6b5322}
+.tag{display:inline-block;font-size:.8rem;font-weight:800;padding:1px 12px;border-radius:999px;margin-inline-end:6px;line-height:1.9;vertical-align:middle}
+.tag.ok{background:rgba(70,130,60,.18);color:#245c24;border:1px solid rgba(70,130,60,.6)}
+.tag.warn{background:rgba(190,120,25,.2);color:#7a4700;border:1px solid rgba(190,120,25,.7)}
+/* timeline */
+.tl{position:relative;margin:16px 0 0;padding:0;list-style:none;max-width:800px}
+.tl::before{content:"";position:absolute;top:8px;bottom:8px;left:11px;width:2px;background:linear-gradient(var(--accent),rgba(150,115,55,.4))}
+.tl li{position:relative;padding:0 0 20px 46px}
+.tl li::before{content:"";position:absolute;top:10px;left:4px;width:16px;height:16px;border-radius:50%;background:var(--parch);border:3px solid #c94f2e}
+.tl .when{display:inline-block;background:linear-gradient(100deg,var(--accent),var(--accent2));color:#fff8ea;border-radius:999px;padding:1px 14px;font-weight:800;font-size:.95rem}
+.tl p{margin:4px 0 0}
+/* episode cards */
+.ep{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start;margin:30px 0;background:rgba(255,250,235,.55);border:1px solid rgba(150,115,55,.5);border-radius:16px;padding:22px}
+.ep.wide{grid-template-columns:1fr}
+.ep h3{margin-top:0;font-size:1.45rem}
+.ep .meta{font-size:.95rem;color:#7a5f30;font-weight:700;margin-bottom:10px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.mapfig{margin-top:14px}
+.mapfig img{background:#f1e7d2}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:rgba(255,250,235,.7);border:1px solid rgba(150,115,55,.55);border-radius:14px;padding:22px}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{padding:10px 0;border-bottom:1px dashed rgba(150,115,55,.5)}
+ul.clean li:last-child{border-bottom:none}
+/* quiz */
+.quiz{display:grid;gap:18px;max-width:840px}
+.q{background:rgba(255,250,235,.75);border:1px solid rgba(150,115,55,.55);border-radius:14px;padding:22px}
+.q .qt{font-size:1.1rem;font-weight:800;color:#46320f;margin-top:0}
+.choices{display:flex;gap:12px;flex-wrap:wrap}
+.choices .btn.ghost{color:#4a3418;background:rgba(255,250,235,.95);border:1.6px solid var(--accent)}
+.choices .btn.ghost:hover{background:linear-gradient(100deg,var(--accent),var(--accent2));color:#fff8ea}
+.q .ans{display:none;margin-top:16px;border-top:1px dashed rgba(150,115,55,.6);padding-top:12px}
+.q.open .ans{display:block}
+.verdict{font-weight:900}
+.verdict.good{color:#245c24}.verdict.bad{color:#a83c14}
+.score{font-weight:900;color:#5a2408}
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.gallery figure.widefig{grid-column:span 2}
+.gallery figcaption{font-size:.82rem}
+/* sources + books */
+.sources{max-width:860px;padding-inline-start:1.5em}
+.sources li{margin-bottom:13px;font-size:.98rem!important}
+.sources a{word-break:break-all}
+.rr-books{display:grid;gap:18px;margin:14px 0 26px}
+.rr-book{display:grid;grid-template-columns:130px 1fr;gap:22px;background:rgba(255,250,235,.7);border:1px solid rgba(150,115,55,.55);border-radius:14px;padding:20px;align-items:start}
+.rr-book-nocover{grid-template-columns:1fr}
+.rr-book img{border-radius:8px;border:1px solid #c08a4e;background:#fff8e8;padding:5px}
+.rr-book h3{margin-top:0}
+.rr-book-meta{font-weight:700;color:#57452c}
+.rr-book-note{font-size:.92rem!important;color:#57452c!important;word-break:break-word}
+/* reel + footer */
+.rr-reel-end-card{text-align:center}
+.rr-reel-end-btn{display:inline-block;font-weight:800;color:#6b5322;border:1.8px dashed #c08a4e;border-radius:14px;padding:12px 28px;background:rgba(255,250,235,.6)}
+.rr-reel-end-note{color:#57452c}
+main.wrap>footer{margin:34px 0;padding:26px 30px;border:1px solid #c08a4e;border-radius:14px;background:linear-gradient(158deg,#f8ecd4,#e8cf9f);color:#46320f;text-align:center}
+.report-endnav{display:flex;flex-wrap:wrap;gap:12px;margin:10px auto 40px;justify-content:center}
+.report-endnav .is-disabled{opacity:.75;cursor:default;color:#ffd98a;background:rgba(20,14,6,.72);border:1px solid rgba(255,170,90,.5)}
+html[data-theme="light"] .report-endnav .is-disabled{color:#4a3418;background:rgba(255,250,235,.8)}
+.site-footer{background:#120d07;color:#e8dcbe;border-top:1.6px solid rgba(255,170,90,.5);padding:44px 20px 0;margin-top:20px}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1.4fr 1fr;gap:34px}
+.site-footer h3{color:#ffd98a;margin-top:0}
+.site-footer a{color:#ffd98a}
+.footer-links{list-style:none;margin:0;padding:0}
+.footer-links li{margin-bottom:8px;line-height:1.7}
+.footer-links span{color:#c2b294;font-size:.9rem}
+.footer-bottom{border-top:1px solid rgba(201,163,92,.35);margin-top:34px;padding:16px 0 22px}
+.footer-bottom-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#topBtn{position:fixed;bottom:20px;right:20px;z-index:75;width:54px;height:54px;border-radius:50%;border:1px solid #8a6414;cursor:pointer;font-size:1.25rem;color:#241806;background:linear-gradient(to bottom,#f4cf7d,#d9a441 55%,#b88727);opacity:0;pointer-events:none;transition:opacity .25s}
+#topBtn.show{opacity:1;pointer-events:auto}
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(8,5,2,.94);display:none;align-items:center;justify-content:center;padding:24px}
+.lightbox.open{display:flex}
+.lightbox figure{max-width:min(1000px,94vw);max-height:92vh;overflow:auto}
+.lightbox img{max-height:76vh;object-fit:contain;margin:0 auto}
+.lightbox figcaption{color:#f5ead2;background:rgba(14,9,5,.7);border-radius:10px;padding:8px 14px}
+.lightbox-close{position:absolute;top:16px;right:16px;width:50px;height:50px;border-radius:50%;border:1.6px solid var(--gold);background:rgba(12,8,5,.85);color:#ffd98a;font-size:20px;cursor:pointer}
+@media(max-width:820px){.footer-grid{grid-template-columns:1fr 1fr}.ep{grid-template-columns:1fr}.trio{grid-template-columns:1fr}}
+@media(max-width:680px){
+ body{font-size:16.5px}
+ .wrap{padding:0 12px}
+ .menu-btn{display:inline-block}
+ .main-nav{display:none;width:100%}
+ .main-nav.open{display:block}
+ .main-nav ul{flex-direction:column}
+ .nums{grid-template-columns:repeat(2,1fr)}
+ .toc ol{grid-template-columns:1fr}
+ .grid2{grid-template-columns:1fr}
+ .gallery{grid-template-columns:repeat(2,1fr)}
+ main.wrap>section,main.wrap>.toc{padding:26px 18px;margin:22px 0}
+ .hero-grid{padding:64px 18px 110px}
+ .rr-book{grid-template-columns:96px 1fr;gap:14px;padding:16px}
+ .footer-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body class="report-reading rr-topic-stone">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="../" aria-label="A Day in the Past Museum — home">
+      <img src="https://yekrooz-dar-gozashteh.github.io/images/logo-watermark.png" alt="" width="48" height="48">
+      <span>A Day in the Past<small>Virtual Museum</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation"><ul>
+      <li><a href="../">Home</a></li>
+      <li><a class="is-active" aria-current="page" href="../eras/">Eras</a></li>
+      <li><a href="../../archive/">Archive (Persian)</a></li>
+      <li><a href="../../timeline/">Timeline (Persian)</a></li>
+      <li><a href="../../gallery/">Gallery (Persian)</a></li>
+      <li><a href="../../sources/">Sources (Persian)</a></li>
+      <li><a href="../../about/">About (Persian)</a></li>
+    </ul></nav>
+    <div class="nav-actions">
+      <a class="lang-toggle" href="../../paleo-intro/" lang="fa" hreflang="fa" aria-label="Persian version">FA</a>
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to light theme">☀</button>
+      <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    </div>
+  </div>
+</header>
+<nav class="breadcrumb wrap" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../eras/paleolithic/">Paleolithic</a></li><li aria-current="page">Season Introduction</li></ol></nav>
+<header class="hero">
+  <figure class="hero-cover">
+    <img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-01.svg" alt="The real landscape of Olduvai Gorge in Tanzania" loading="eager" fetchpriority="high" decoding="async">
+    <figcaption>Olduvai Gorge, Tanzania — the place that gave the “Oldowan” its name <span class="credit">Real photograph: Mike Krüger, 2011 — CC BY-SA 4.0, Wikimedia Commons</span></figcaption>
+  </figure>
+  <div class="hero-grid">
+    <span class="chip">A Day in the Past ◆ Season One ◆ Introduction</span>
+    <h1>Paleolithic</h1>
+    <p class="hero-tag">Introduction — Season Overview</p>
+    <p class="hero-sub">Three million three hundred thousand years ago, a hand broke a stone and the world changed. This report is the complete map of the first season: from the first stone tool and fire to the mammoth hunt, the meeting of two humans, painting on cave walls, the first graves, the great migration, language and fishing in open waters — to the end of the Ice Age. The images in this report are real photographs and museum documentation.</p>
+    <div class="hero-meta"><span>Introduction published: <b>24 October 2026</b></span></div>
+    <div class="hero-cta">
+      <a class="btn" href="#intro">Read the report</a>
+      <a class="btn ghost" href="#episodes">Go to the nine episodes</a>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <div class="nums" aria-label="Report indicators">
+    <div class="num"><div class="v" data-count="3.3" data-dec="1" data-suffix=" million years">3.3</div><div class="l">Span of the season — from the first Lomekwi tool to the end of the Ice Age</div></div>
+    <div class="num"><div class="v" data-count="9" data-suffix=" episodes">9</div><div class="l">Episodes of the Paleolithic season</div></div>
+    <div class="num"><div class="v" data-count="51200" data-suffix=" years">51,200</div><div class="l">Oldest known narrative art — Sulawesi</div></div>
+    <div class="num"><div class="v" data-count="42000" data-suffix=" years">42,000</div><div class="l">Fishing in open waters — Jerimalai</div></div>
+  </div>
+
+  <div class="cats" role="group" aria-label="Report categories">
+    <button type="button" data-cat="all" aria-pressed="true">All sections</button>
+    <button type="button" data-cat="story" aria-pressed="false">Story of the season</button>
+    <button type="button" data-cat="era" aria-pressed="false">About the era</button>
+    <button type="button" data-cat="images" aria-pressed="false">Images</button>
+    <button type="button" data-cat="sources" aria-pressed="false">Sites and sources</button>
+    <button type="button" data-cat="books" aria-pressed="false">Books of this season</button>
+    <button type="button" data-cat="quiz" aria-pressed="false">Quiz</button>
+  </div>
+
+  <nav class="toc" aria-label="Report contents">
+    <h2>In this report</h2>
+    <p>From the Lomekwi stone to the end of the Ice Age — the nine episodes of the season, real photographs of the evidence and the museums, documentation and sources, all in one place.</p>
+    <ol>
+      <li><a href="#intro"><span class="n">01</span> What was the introduction?</a></li>
+      <li><a href="#timeline"><span class="n">02</span> Timeline of the season</a></li>
+      <li><a href="#episodes"><span class="n">03</span> The nine episodes of the season</a></li>
+      <li><a href="#daily"><span class="n">04</span> Daily life in the Paleolithic</a></li>
+      <li><a href="#consensus"><span class="n">05</span> Consensus versus disputed</a></li>
+      <li><a href="#reference"><span class="n">06</span> Complete season reference — species, climate, Iran</a></li>
+      <li><a href="#quiz"><span class="n">07</span> The “Fact or Myth?” quiz</a></li>
+      <li><a href="#archive"><span class="n">08</span> Gallery of real images and museum documentation</a></li>
+      <li><a href="#sources"><span class="n">09</span> Sources</a></li>
+      <li><a href="#books"><span class="n">10</span> Books of this season</a></li>
+    </ol>
+  </nav>
+
+  <section id="intro" data-cats="story">
+    <div class="sec-num">Section 01</div>
+    <h2>What was the introduction?</h2>
+    <div class="reading">
+      <p class="lead">This season is the story before all stories: before the city, before farming, before writing. A human who does not yet have a permanent home, but who breaks stone and makes an edge from it; keeps fire; buries their dead; draws a narrative on a cave wall; and at last sets out from Africa and reaches every continent.</p>
+      <p>The promise of the whole season is this world: a world in which humans do not yet have cities and do not have farming — but they have tools, they have fire, they have art, and they dig graves for their dead. The Paleolithic season tells this world in <strong>nine episodes</strong>: stone tools, fire, the mammoth hunt, Neanderthals versus Homo sapiens, cave art, burial, the great migration, language and fishing.</p>
+      <p>The time span of the season runs from the oldest known stone tool, about <strong>3.3 million years ago</strong> at Lomekwi in Kenya, to the end of the Ice Age about <strong>11,700 years ago</strong> — that is, more than 99 percent of human history, before farming and cities and writing arrived. The Oldowan tools of Gona (~2.6 million years ago), once called “the first”, are today the second chapter of this story, not its beginning.</p>
+    </div>
+    <div class="note"><p><strong>About the images in this report:</strong> all the images are <strong>real photographs and museum documentation</strong> — of sites, museums, and the ancient objects and skulls themselves; there is no pictorial reconstruction in this report, and the lead image is a real photograph of Olduvai Gorge. The caption of each image says what it is, where it is, and under what licence it is published. Two honest exceptions are marked in the same place: the Karampuang panel is a <strong>published scientific tracing</strong>, not a direct photograph of the cave wall; and the migration routes are shown on a <strong>map</strong>, not in a photograph.</p></div>
+    <div class="pull"><span class="dm">◆</span><p>“Before the city, before farming, before writing — there was the human, and stone, and fire, and the sky.”</p></div>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <section id="timeline" data-cats="era">
+    <div class="sec-num">Section 02</div>
+    <h2>Timeline of the season</h2>
+    <p class="reading">Three million three hundred thousand years, at a glance. The dates are approximate, and wherever science is not yet certain, that is said in the same place.</p>
+    <ol class="tl">
+      <li><span class="when">~3,300,000 years ago</span><p>Oldest known stone tool (Lomekwi, Kenya) — before the genus Homo appeared</p></li>
+      <li><span class="when">~2,600,000 years ago</span><p>Oldowan tools (Gona, Ethiopia)</p></li>
+      <li><span class="when">~1,800,000 years ago</span><p>First departure from Africa; humans at Dmanisi in Georgia</p></li>
+      <li><span class="when">~1,760,000 years ago</span><p>Acheulean handaxes</p></li>
+      <li><span class="when">~1,000,000 years ago</span><p>Oldest secure evidence of burning in an archaeological context (Wonderwerk) <span class="tag warn">Habitual control disputed</span></p></li>
+      <li><span class="when">~400,000 to 300,000 years ago</span><p>Habitual use of fire</p></li>
+      <li><span class="when">~315,000 years ago</span><p>Oldest known Homo sapiens (Jebel Irhoud, Morocco)</p></li>
+      <li><span class="when">~430,000 to 40,000 years ago</span><p>The Neanderthal lineage in Europe and western Asia</p></li>
+      <li><span class="when">~194,000 to 177,000 years ago</span><p>First Homo sapiens outside Africa (Misliya, Israel)</p></li>
+      <li><span class="when">~120,000 to 90,000 years ago</span><p>The Qafzeh and Skhul burials; shell ornaments</p></li>
+      <li><span class="when">~100,000 to 73,000 years ago</span><p>Engraved ochre, beads and the oldest Blombos drawing</p></li>
+      <li><span class="when">~70,000 to 60,000 years ago</span><p>The main wave out of Africa</p></li>
+      <li><span class="when">~65,000 to 50,000 years ago</span><p>Arrival in Sahul (Australia) <span class="tag warn">Exact date disputed</span></p></li>
+      <li><span class="when">~60,000 years ago</span><p>Homo sapiens and Neanderthals meet and interbreed</p></li>
+      <li><span class="when">~51,200 years ago</span><p>Oldest known narrative art (Sulawesi)</p></li>
+      <li><span class="when">~45,000 years ago</span><p>Homo sapiens reaches Europe</p></li>
+      <li><span class="when">~42,000 years ago</span><p>Fishing in open waters (Jerimalai, East Timor)</p></li>
+      <li><span class="when">~40,000 years ago</span><p>The Neanderthals disappear; the Hohle Fels bone flute</p></li>
+      <li><span class="when">~17,000 years ago</span><p>The Lascaux paintings</p></li>
+      <li><span class="when">~14,000 years ago</span><p>First domestic dogs buried beside humans (Bonn-Oberkassel)</p></li>
+      <li><span class="when">~11,700 years ago</span><p>End of the Ice Age; beginning of the Holocene — and the end of this season</p></li>
+    </ol>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <section id="episodes" data-cats="story">
+    <div class="sec-num">Section 03</div>
+    <h2>The nine episodes of the season</h2>
+    <p class="reading">Each episode takes one piece of this world and looks at it up close. Here is a summary of each of the nine episodes together with its real evidence: an object, a skull, a cave or a site that can be seen today in a museum or in its own place.</p>
+
+    <article class="ep">
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-02.svg" alt="An Acheulean handaxe from Olduvai Gorge in the British Museum, London" loading="lazy"><figcaption>An Acheulean handaxe from Olduvai Gorge, ~1.2 million years ago — the British Museum, London. <span class="credit">Museum photograph — CC0, Wikimedia Commons.</span></figcaption></figure>
+      <div><h3>Episode 1 — Stone Tools</h3><p class="meta">From ~3.3 million years ago ◆ Lomekwi, Kenya</p>
+      <p>The story begins with a stone. The oldest known stone tool was made about 3.3 million years ago at Lomekwi in Kenya — before the genus Homo had appeared; its maker was probably an Australopithecus or a Kenyanthropus. Then came the Oldowan tool about 2.6 million years ago at Gona in Ethiopia, and after that it was the turn of the Acheulean handaxes (~1.76 million years ago) — like this very Olduvai handaxe, which is in the British Museum today — the <strong>Mousterian</strong> tools of the Neanderthals, and finally the fine blades of Homo sapiens in the Upper Paleolithic. The stone tool was the “technology” of the first humans: with it they cut, scraped, hunted and butchered.</p>
+      <p><span class="tag warn">Disputed</span> Which species made the Lomekwi tools is still not certain; and the cut marks on the Dikika bones (~3.4 million years ago) are disputed.</p>
+      <p>There is no freely licensed photograph of the Lomekwi tools themselves (they were published in Nature in 2015); this section is therefore documented with the British Museum’s Acheulean handaxe, and the absence of a Lomekwi photograph is stated explicitly here.</p></div>
+    </article>
+
+    <article class="ep">
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-03.svg" alt="The wooden Schöningen spear VI in the sediment, during excavation" loading="lazy"><figcaption>The Schöningen spear VI in the sediment, during excavation — the oldest known complete wooden weapon (~300,000 years ago; a younger age of ~200,000 years has been proposed in recent research and is under discussion); its tip was hardened in fire. <span class="credit">Real photograph — CC BY-SA 3.0 de (P. Pfarr / NLD), Wikimedia Commons.</span></figcaption></figure>
+      <div><h3>Episode 2 — Fire; Taming Fire</h3><p class="meta">Habitual use from ~400,000 to 300,000 years ago</p>
+      <p>Fire gave humans <strong>warmth, light, cooking, defence and gathering</strong> — the dark and dangerous night, around the fire, became the safest place in the world. Even weapons passed through fire: the tips of the wooden Schöningen spears — the oldest known complete wooden weapons, dated to about 300,000 years ago (research in 2025 proposed a younger age of about 200,000 years, and it is still under discussion) — had been hardened in fire so that they would cut better and break later. The <strong>habitual</strong> use of fire goes back to about 400,000 to 300,000 years ago.</p>
+      <p><span class="tag warn">Disputed</span> The burning at Wonderwerk (~1 million years ago) is the oldest secure evidence, but its habitual control is not certain; the difference between “occasional use” and “habitual use” matters.</p></div>
+    </article>
+
+    <article class="ep">
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-04.svg" alt="A mammoth skeleton in the American Museum of Natural History, New York" loading="lazy"><figcaption>A mammoth skeleton in the American Museum of Natural History, New York. <span class="credit">Museum photograph — CC BY-SA 4.0, Wikimedia Commons.</span></figcaption></figure>
+      <div><h3>Episode 3 — The Mammoth Hunt</h3><p class="meta">The Ice Age ◆ Extinction of the mainland mammoths ~10,000 years ago</p>
+      <p>Mammoths, the giant mammals of the Ice Age, were hunted with spears and <strong>in groups</strong>. One mammoth meant meat and fat for food, and bone and ivory for fuel, tools and shelter. The woolly mammoths of the mainland disappeared about 10,000 years ago, but the population of Wrangel Island survived until about 4,000 years ago — at the same time as the building of the Great Pyramid of Egypt. The skeleton of this giant stands today in the American Museum of Natural History in New York.</p>
+      <p><span class="tag warn">Disputed</span> The role of human hunting as against climate change in the extinction of the mammoths is still a subject of debate.</p></div>
+    </article>
+
+    <article class="ep">
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-05.svg" alt="The skull of the Le Moustier Neanderthal in the Neues Museum, Berlin" loading="lazy"><figcaption>The skull of the Le Moustier Neanderthal in the Neues Museum, Berlin. <span class="credit">Museum photograph — CC0, Wikimedia Commons.</span></figcaption></figure>
+      <div><h3>Episode 4 — Neanderthals versus Homo Sapiens</h3><p class="meta">The meeting and interbreeding of two humans ~60,000 years ago</p>
+      <p>About 60,000 years ago, two humans met. The Neanderthal lineage took shape from about 430,000 years ago in Europe and western Asia, and the classic Neanderthals lived until about 40,000 years ago; stocky, adapted to the cold, and makers of Mousterian tools — the Le Moustier skull in the Neues Museum in Berlin is one of their real documents. The two species did not only stand face to face — <strong>they also interbred</strong>: non-African humans today carry about 1 to 2 percent Neanderthal DNA.</p>
+      <p><span class="tag warn">Disputed</span> The cause of the Neanderthals’ disappearance (~40,000 years ago) — climate, competition, interbreeding or disease — no single cause has been proven.</p></div>
+    </article>
+
+    <article class="ep wide">
+      <div class="reading"><h3>Episode 5 — Cave Art</h3><p class="meta">Oldest narrative art: at least 51,200 years ◆ Sulawesi</p>
+      <p>The oldest known narrative art is the hunting scene at <strong>Leang Karampuang, Sulawesi</strong> — it is at least <strong>51,200 years</strong> old (Nature, 2024). Before that, the oldest example was the Sulawesi warty pig, at least 45,500 years old. Chauvet is about 36,000 years old, the Altamira paintings were made in several phases between about 36,000 and 13,000 years ago, and Lascaux is about 17,000 years old. The pigments were simple: ochre for red, charcoal for black and white clay; and art was not only painting — shell beads and engraved ochre had come tens of thousands of years before that.</p>
+      <p><span class="tag warn">Disputed</span> The meaning of the paintings — hunting magic? narrative? ritual? — no single interpretation has been proven.</p></div>
+      <div class="trio">
+        <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-06.svg" alt="The published scientific tracing of the Leang Karampuang hunting scene, Sulawesi" loading="lazy"><figcaption>The hunting scene at Leang Karampuang, Sulawesi — the oldest known narrative art, at least 51,200 years old; this image is the <strong>published scientific tracing of the panel</strong> (Nature 2024), not a direct photograph of the cave wall. <span class="credit">Oktaviana and colleagues, Nature 2024 — CC BY 4.0, Wikimedia Commons.</span></figcaption></figure>
+        <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-07.svg" alt="Leang Karampuang cave in the karst cliffs of Sulawesi" loading="lazy"><figcaption>Leang Karampuang cave in the karst cliffs of Sulawesi — the site of the world’s oldest narrative painting. <span class="credit">Real photograph — CC BY-SA 4.0, Wikimedia Commons.</span></figcaption></figure>
+        <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-08.svg" alt="A horse painted on the wall of Lascaux cave, France" loading="lazy"><figcaption>The Lascaux horse — a real painting on the wall of Lascaux cave, ~17,000 years ago, France. <span class="credit">Real photograph — public domain, Wikimedia Commons.</span></figcaption></figure>
+      </div>
+    </article>
+
+    <article class="ep">
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-09.svg" alt="The skull of Shanidar 1, a Neanderthal from Shanidar in Iraq" loading="lazy"><figcaption>The skull of Shanidar 1 — a Neanderthal from Shanidar, Iraq; the Shanidar burials reach back to ~60,000 to 70,000 years ago. <span class="credit">Real photograph — CC BY 2.0, Wikimedia Commons.</span></figcaption></figure>
+      <div><h3>Episode 6 — Burial</h3><p class="meta">Qafzeh and Skhul ~120,000 to 90,000 years ago ◆ Shanidar ~70,000 to 60,000 years ago</p>
+      <p>At Qafzeh (Israel), an adolescent had been buried with deer antlers on the chest and ochre — about 120,000 to 90,000 years ago, among the oldest accepted Homo sapiens burials; the oldest known burial in Africa is the Panga ya Saidi child in Kenya (~78,000 years ago). At Shanidar (Iraq) the Neanderthal burials reach back to about 70,000 to 60,000 years ago — the skull of Shanidar 1 is the real document of one of those dead — and at La Chapelle (France) the Neanderthal burial pit is about 60,000 years old; its re-excavation (2014) showed that humans dug the pit and covered the body soon after. Burial means caring for the dead and leaving something behind for them.</p>
+      <p><span class="tag warn">Disputed</span> Were the Qafzeh burials “ritual” or simply burial? Their ritual meaning is an inference, not a direct observation.</p></div>
+    </article>
+
+    <article class="ep wide">
+      <div class="reading"><h3>Episode 7 — The Great Migration</h3><p class="meta">The main wave out of Africa ~70,000 to 60,000 years ago</p>
+      <p>Homo sapiens set out from Africa more than once: the Misliya jaw in Israel (~194,000 to 177,000 years ago) and the Skhul and Qafzeh burials are early departures. But the main wave — the one from which most humans outside Africa today descend — was about 70,000 to 60,000 years ago: movement along coastal and inland routes, arrival in Sahul (Australia) between about 65,000 and 50,000 years ago (the exact date, including the 65,000-year claim for Madjedbebe, is under discussion) and arrival in Europe about 45,000 years ago. It was on this same journey that Homo sapiens met the Neanderthals.</p>
+      <p><span class="tag warn">Disputed</span> The fate of the early departures and the exact date of arrival in Sahul are still not certain; the Apidima skull in Greece (~210,000 years ago) is also disputed.</p></div>
+      <figure class="mapfig"><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-10.svg" alt="A map of the routes of Homo sapiens out of Africa and their spread across the world" loading="lazy"><figcaption>The <strong>map</strong> of the routes of Homo sapiens out of Africa and their spread across the world — this is a map, not a photograph. <span class="credit">Scientific map — CC BY-SA 4.0, Wikimedia Commons.</span></figcaption></figure>
+    </article>
+
+    <article class="ep">
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-11.svg" alt="The Hohle Fels bone flute in a display case at the Blaubeuren Prehistory Museum, Germany" loading="lazy"><figcaption>The Hohle Fels bone flute, ~40,000 years ago — the Blaubeuren Prehistory Museum, Germany. <span class="credit">Museum photograph — CC BY-SA 4.0, Wikimedia Commons.</span></figcaption></figure>
+      <div><h3>Episode 8 — Language</h3><p class="meta">Blombos ochre and beads ~100,000 to 73,000 years ago ◆ The Hohle Fels flute ~40,000 years ago</p>
+      <p>Language began with gesture and voice. At Blombos (South Africa), an ochre pigment workshop is about 100,000 years old, engraved ochre and shell beads about 75,000 years, and the oldest known drawing — cross-hatched lines with an ochre crayon on stone — about 73,000 years; and the shell beads of Bizmoune in Morocco reach back to about 142,000 years ago. These are signs of symbol and meaning, although they do not prove language itself. The <strong>Hohle Fels</strong> bone flute was made about 40,000 years ago and is today in a display case at the Blaubeuren Prehistory Museum in Germany; the <strong>FOXP2</strong> gene plays a role in speech and its version is also present in Neanderthals; so speech cannot be attributed to Homo sapiens alone.</p>
+      <p><span class="tag warn">Disputed</span> When did language begin? There is no direct evidence and estimates differ greatly. The Divje Babe flute is also disputed.</p></div>
+    </article>
+
+    <article class="ep">
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-12.svg" alt="A shell fishhook with cord in the Australian Museum" loading="lazy"><figcaption>A shell fishhook with cord — the Australian Museum; it is of the same kind as the Jerimalai shell hook (there is no freely licensed photograph of the Jerimalai hook itself). <span class="credit">Museum photograph — CC BY-SA 3.0, Wikimedia Commons.</span></figcaption></figure>
+      <div><h3>Episode 9 — Fishing</h3><p class="meta">Jerimalai, East Timor ◆ ~42,000 years ago</p>
+      <p>At <strong>Jerimalai</strong> (East Timor), the bones of <strong>tuna</strong> — an open-water fish — have been found from about 42,000 years ago, and there were more than 38,000 fish bones there (Science, 2011). Among the oldest known fishhooks, the Jerimalai shell hook is 23,000 to 16,000 years old (there is an example of the same age in Okinawa, Japan). Bone needles and barbed bone spear points were also tools of this world.</p>
+      <p><span class="tag warn">Disputed</span> Exactly how was the tuna caught — net? line? — the method is not known for certain.</p>
+      <p><strong>A note of honesty:</strong> there is no freely licensed (CC/public domain) photograph of the Jerimalai shell hook itself — it was published in the Science 2011 paper (O’Connor and colleagues) and is not under a free licence. This section is therefore documented with the real shell hook of the Australian Museum, of the same kind.</p></div>
+    </article>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <section id="daily" data-cats="era">
+    <div class="sec-num">Section 04</div>
+    <h2>Daily life in the Paleolithic</h2>
+    <div class="reading">
+      <p class="lead">If you woke up one day in that world, what would you see? There was no city, no farm, no market. The day began with light and ended with fire.</p>
+      <p><strong>Morning</strong> meant movement: the small family group came out of the shelter or the cave mouth; some for group hunting with spears, some for gathering food. The stone tool was always with them — for cutting, scraping and butchering the hunt.</p>
+      <p><strong>Evening</strong> meant fire: warmth against the cold of the Ice Age, light against the darkness, cooking and defence against animals. It was around the fire that the group gathered — and this same gathering became the ground for gesture and voice, and in the end for language and narrative.</p>
+      <p>On the coasts, life had another colour: fishing, shell hooks and bone needles. And when someone died, the group did not abandon them; they dug a grave and placed ochre and deer antlers beside them. There was art too: ochre and charcoal on the cave wall, the narrative of the hunt for the next generation.</p>
+      <p>Food came more from gathering than from hunting: fruit, roots, seeds, shellfish and honey — and this work rested more on the shoulders of women and children. Clothing was made of skins, and the eyed bone needle (~40,000 years ago) made sewing possible; shelter was the cave and the rock shelter, and later mammoth-bone houses on the cold plains. The owner of this life was a human like us: the skull of Jebel Irhoud 1 from Morocco, the oldest known Homo sapiens at about 315,000 years old, is the real document of that same human.</p>
+    </div>
+    <figure style="max-width:520px;margin-top:22px">
+      <img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-13.svg" alt="The skull of Jebel Irhoud 1, the oldest known Homo sapiens, Morocco" loading="lazy">
+      <figcaption>The skull of Jebel Irhoud 1 — the oldest known Homo sapiens, ~300,000 years ago, Morocco. <span class="credit">Real photograph — CC BY-SA 4.0 (NMNH), Wikimedia Commons.</span></figcaption>
+    </figure>
+    <div class="pull"><span class="dm">◆</span><p>“They did not only survive; they told stories, they painted, and they left keepsakes for their dead.”</p></div>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <section id="consensus" data-cats="era">
+    <div class="sec-num">Section 05</div>
+    <h2>Consensus versus disputed</h2>
+    <p class="reading">Paleolithic science stands firmly on some things and still debates others. We say both as they are.</p>
+    <div class="grid2">
+      <div class="card"><h3 style="margin-top:0"><span class="tag ok">Consensus</span> What we know</h3>
+        <ul class="clean">
+          <li>The oldest known stone tool was made ~3.3 million years ago at Lomekwi; the Oldowan came ~2.6 million years ago.</li>
+          <li>Homo sapiens appeared in Africa at least ~315,000 years ago (Jebel Irhoud).</li>
+          <li>Neanderthals and Homo sapiens interbred — Neanderthal DNA is present in humans today.</li>
+          <li>The oldest known narrative art is at least 51,200 years old (Sulawesi, 2024).</li>
+          <li>Humans were fishing in open waters ~42,000 years ago (Jerimalai).</li>
+          <li>The main wave out of Africa was ~70,000 to 60,000 years ago; there were earlier departures too.</li>
+          <li>The Ice Age ended ~11,700 years ago and the Holocene began.</li>
+        </ul></div>
+      <div class="card"><h3 style="margin-top:0"><span class="tag warn">Disputed</span> What we do not yet know</h3>
+        <ul class="clean">
+          <li>Which species made the Lomekwi tools, and whether the Dikika marks are the work of tools.</li>
+          <li>When and how fire was controlled — the first signs versus habitual use.</li>
+          <li>The cause of the Neanderthals’ disappearance.</li>
+          <li>When language began.</li>
+          <li>The meaning of the cave paintings.</li>
+          <li>The exact method of catching tuna at Jerimalai and the exact date of arrival in Sahul.</li>
+          <li>The human role in the mammoths’ extinction as against climate change.</li>
+        </ul></div>
+    </div>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <section id="reference" data-cats="era">
+    <div class="sec-num">Section 06</div>
+    <h2>Complete season reference — species, climate, technology and Iran</h2>
+    <p class="reading lead">Each of the nine episodes of the season was a door; this section is the map behind the doors: the other humans who were contemporary with us, the climate that changed the world, the technology that slowly became complete, and the place of Iran in this story.</p>
+    <div class="reading">
+      <h3>We were not the only human</h3>
+      <p>For most of this season, several humans were on Earth at the same time. <strong>Homo erectus</strong> remained in Asia from about 1.9 million years ago until perhaps about 100,000 years ago; the <strong>Neanderthals</strong> in Europe and western Asia and the <strong>Denisovans</strong> in Asia — who are known mostly from DNA and a few bones — were our close relatives, and we interbred with both: humans outside Africa carry about 1 to 2 percent Neanderthal DNA, and in some Oceanian populations the Denisovan share reaches several percent. <strong>Homo floresiensis</strong> on the island of Flores in Indonesia and <strong>Homo luzonensis</strong> in the Philippines show that human evolution was not a straight line. It is only from about 40,000 years ago onwards that we are the only human on Earth.</p>
+      <h3>Climate, the hidden engine of the season</h3>
+      <p>The Paleolithic passed through glacial cycles: the polar ice advanced and retreated, sea level fell and rose by more than a hundred metres, and Sahul and Beringia were joined to the land and separated from it. The peak of the last glaciation was about 26,000 to 19,000 years ago; then warming began, the mammoth and the woolly rhinoceros disappeared, and about 11,700 years ago the Holocene — the present warm period — began. The end of this season is the end of the Ice Age; the next season begins from this same warmth and from the seeds that humans sowed.</p>
+      <h3>Technology, slow and continuous</h3>
+      <p>Tools moved from the broken stone of Lomekwi to the Acheulean handaxe, then to the planned <strong>Levallois</strong> flakes and the Mousterian tools of the Neanderthals, and finally to the blades and bladelets of the Upper Paleolithic. Hafting stone onto wood with birch-bark tar glue (from about 200,000 years ago), the bow and arrow, the eyed needle, the shell hook and the bone flute were each one step. None of them was an “overnight invention”; every technology stood on the shoulders of the one before it.</p>
+      <h3>Iran and the Zagros in this season</h3>
+      <p>Iran lay in the middle of the road of human departure from Africa to Asia. The oldest signs of human presence in Iran — including in the Kashafrud basin of Khorasan, Ganj Par and Darband in Gilan, and Pol-e Barik in Ilam — are attributed to a span of about one million to 200,000 years ago, and their exact dates are still under research. In the Middle Paleolithic, Neanderthals lived in the caves of the Zagros: Bisitun (where a Neanderthal bone was found in 1949), Warwasi, Qobeh and Kanjī; and the Neanderthal child’s tooth in Kermanshah (2018) is fresh evidence of them. In the Upper Paleolithic, the <strong>Baradostian</strong> culture of the Zagros — blades and bladelets and shell ornaments, in caves such as Yafteh in Lorestan — is a sign of Homo sapiens; the caves of the Khorramabad valley were inscribed on UNESCO’s World Heritage List in 2025. Shanidar, which we saw in the burial episode, is across the border in the Iraqi Zagros; these same mountains were one single world.</p>
+      <h3>How do we know these dates?</h3>
+      <p>No date in this report has come from guesswork: <strong>radiocarbon</strong> for charcoal and bone up to about 50,000 years, <strong>thermoluminescence and optically stimulated luminescence</strong> for burnt stone and sediment (this same method gave the ages of Jebel Irhoud and Madjedbebe), <strong>uranium-thorium</strong> for the crust over the Sulawesi cave paintings, and volcanic ash layers and the reversal of Earth’s magnetism for the oldest sites such as Lomekwi and Gona. Wherever the methods do not agree with each other — such as Sahul or the Schöningen spears — it is marked in this same report with the “disputed” label.</p>
+    </div>
+  </section>
+
+  <section id="quiz" data-cats="quiz">
+    <div class="sec-num">Section 07</div>
+    <h2>The “Fact or Myth?” quiz</h2>
+    <p class="reading">Four statements about this season; for each one, choose: is it fact or myth?</p>
+    <div class="quiz">
+      <div class="q" data-answer="myth">
+        <p class="qt">1. “Homo sapiens made the first stone tool.”</p>
+        <div class="choices">
+          <button type="button" class="btn ghost" data-choice="fact">Fact</button>
+          <button type="button" class="btn ghost" data-choice="myth">Myth</button>
+        </div>
+        <div class="ans"><p class="verdict"></p><p><strong>Myth.</strong> The oldest known stone tool was made ~3.3 million years ago at Lomekwi and the Oldowan tool came ~2.6 million years ago; Homo sapiens appeared ~315,000 years ago — millions of years later.</p></div>
+      </div>
+      <div class="q" data-answer="myth">
+        <p class="qt">2. “The Neanderthals disappeared completely and there is no trace of them in us.”</p>
+        <div class="choices">
+          <button type="button" class="btn ghost" data-choice="fact">Fact</button>
+          <button type="button" class="btn ghost" data-choice="myth">Myth</button>
+        </div>
+        <div class="ans"><p class="verdict"></p><p><strong>Myth.</strong> Non-African humans today carry ~1 to 2 percent Neanderthal DNA; the two species had interbred.</p></div>
+      </div>
+      <div class="q" data-answer="fact">
+        <p class="qt">3. “The world’s oldest narrative painting is at least 51,200 years old and is in Sulawesi.”</p>
+        <div class="choices">
+          <button type="button" class="btn ghost" data-choice="fact">Fact</button>
+          <button type="button" class="btn ghost" data-choice="myth">Myth</button>
+        </div>
+        <div class="ans"><p class="verdict"></p><p><strong>Fact.</strong> The Leang Karampuang hunting scene, Sulawesi (Nature, 2024).</p></div>
+      </div>
+      <div class="q" data-answer="fact">
+        <p class="qt">4. “Humans were catching open-water tuna 42,000 years ago.”</p>
+        <div class="choices">
+          <button type="button" class="btn ghost" data-choice="fact">Fact</button>
+          <button type="button" class="btn ghost" data-choice="myth">Myth</button>
+        </div>
+        <div class="ans"><p class="verdict"></p><p><strong>Fact.</strong> Jerimalai, East Timor (Science, 2011) — more than 38,000 fish bones.</p></div>
+      </div>
+    </div>
+    <p class="score" id="score" aria-live="polite"></p>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <section id="archive" data-cats="images">
+    <div class="sec-num">Section 08</div>
+    <h2>Gallery of real images and museum documentation</h2>
+    <p class="reading">All 13 pictorial documents of this report are here in one place: real photographs of sites and museums, with the name of the place and the licence of each. The Karampuang panel is a published scientific tracing and the migration routes are a map — both with a clear label.</p>
+    <div class="gallery" id="gallery">
+      <figure class="widefig"><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-01.svg" alt="The real landscape of Olduvai Gorge in Tanzania" loading="lazy"><figcaption>Olduvai Gorge, Tanzania — the place from which the name Oldowan was taken; the real landscape of the gorge. <span class="credit">Photograph: Mike Krüger, 2011 — CC BY-SA 4.0, Wikimedia Commons.</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-02.svg" alt="An Acheulean handaxe from Olduvai Gorge in the British Museum, London" loading="lazy"><figcaption>An Acheulean handaxe from Olduvai Gorge, ~1.2 million years ago — the British Museum, London. <span class="credit">CC0, Wikimedia Commons.</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-03.svg" alt="The wooden Schöningen spear VI in the sediment, during excavation" loading="lazy"><figcaption>The Schöningen spear VI in the sediment, during excavation — the oldest known complete wooden weapon; its tip was hardened in fire. <span class="credit">CC BY-SA 3.0 de (P. Pfarr / NLD), Wikimedia Commons.</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-04.svg" alt="A mammoth skeleton in the American Museum of Natural History, New York" loading="lazy"><figcaption>A mammoth skeleton in the American Museum of Natural History, New York. <span class="credit">CC BY-SA 4.0, Wikimedia Commons.</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-05.svg" alt="The skull of the Le Moustier Neanderthal in the Neues Museum, Berlin" loading="lazy"><figcaption>The skull of the Le Moustier Neanderthal in the Neues Museum, Berlin. <span class="credit">CC0, Wikimedia Commons.</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-06.svg" alt="The published scientific tracing of the Leang Karampuang hunting scene, Sulawesi" loading="lazy"><figcaption>The Leang Karampuang hunting scene, Sulawesi — at least 51,200 years old; the <strong>published scientific tracing of the panel</strong> (Nature 2024), not a direct photograph of the cave wall. <span class="credit">CC BY 4.0, Wikimedia Commons.</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-07.svg" alt="Leang Karampuang cave in the karst cliffs of Sulawesi" loading="lazy"><figcaption>Leang Karampuang cave in the karst cliffs of Sulawesi — the site of the world’s oldest narrative painting. <span class="credit">Real photograph — CC BY-SA 4.0, Wikimedia Commons.</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-08.svg" alt="A horse painted on the wall of Lascaux cave, France" loading="lazy"><figcaption>The Lascaux horse — a real painting on the wall of Lascaux cave, ~17,000 years ago, France. <span class="credit">Real photograph — public domain, Wikimedia Commons.</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-09.svg" alt="The skull of Shanidar 1, a Neanderthal from Shanidar in Iraq" loading="lazy"><figcaption>The skull of Shanidar 1 — a Neanderthal from Shanidar, Iraq; the Shanidar burials ~60,000 to 70,000 years ago. <span class="credit">CC BY 2.0, Wikimedia Commons.</span></figcaption></figure>
+      <figure class="widefig"><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-10.svg" alt="A map of the routes of Homo sapiens out of Africa and their spread across the world" loading="lazy"><figcaption>The <strong>map</strong> of the routes of Homo sapiens out of Africa and their spread across the world — this is a map, not a photograph. <span class="credit">CC BY-SA 4.0, Wikimedia Commons.</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-11.svg" alt="The Hohle Fels bone flute in a display case at the Blaubeuren Prehistory Museum, Germany" loading="lazy"><figcaption>The Hohle Fels bone flute, ~40,000 years ago — the Blaubeuren Prehistory Museum, Germany. <span class="credit">CC BY-SA 4.0, Wikimedia Commons.</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-12.svg" alt="A shell fishhook with cord in the Australian Museum" loading="lazy"><figcaption>A shell fishhook with cord — the Australian Museum; of the same kind as the Jerimalai shell hook (there is no freely licensed photograph of the Jerimalai hook itself). <span class="credit">CC BY-SA 3.0, Wikimedia Commons.</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-intro/images/img-13.svg" alt="The skull of Jebel Irhoud 1, the oldest known Homo sapiens, Morocco" loading="lazy"><figcaption>The skull of Jebel Irhoud 1 — the oldest known Homo sapiens, ~300,000 years ago, Morocco. <span class="credit">CC BY-SA 4.0 (NMNH), Wikimedia Commons.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <section id="sources" data-cats="sources">
+    <div class="sec-num">Section 09</div>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li>Harmand, S. and colleagues (2015). “3.3-million-year-old stone tools from Lomekwi 3, West Turkana, Kenya”. <em>Nature</em> 521, 310–315. DOI: 10.1038/nature14464 — <a href="https://doi.org/10.1038/nature14464" target="_blank" rel="noopener">doi.org/10.1038/nature14464</a></li>
+      <li>Semaw, S. and colleagues (1997). “2.5-million-year-old stone tools from Gona, Ethiopia”. <em>Nature</em> 385, 333–336 — the Oldowan tools of Gona.</li>
+      <li>Lepre, C. J. and colleagues (2011). “An earlier origin for the Acheulian”. <em>Nature</em> 477, 82–85 — the Acheulean ~1.76 million years ago.</li>
+      <li>Berna, F. and colleagues (2012). “Microstratigraphic evidence of in situ fire in the Acheulean strata of Wonderwerk Cave”. <em>PNAS</em> 109, E1215–E1220 — <a href="https://www.pnas.org/doi/full/10.1073/pnas.1117620109" target="_blank" rel="noopener">pnas.org</a></li>
+      <li>Roebroeks, W. &amp; Villa, P. (2011). “On the earliest evidence for habitual use of fire in Europe”. <em>PNAS</em> 108, 5209–5214 — habitual fire ~400,000 to 300,000 years ago.</li>
+      <li>Hublin, J.-J. and colleagues (2017). “New fossils from Jebel Irhoud, Morocco and the pan-African origin of Homo sapiens”. <em>Nature</em> 546, 289–292 — Homo sapiens ~315,000 years ago.</li>
+      <li>Green, R. E. and colleagues (2010). “A draft sequence of the Neandertal genome”. <em>Science</em> 328, 710–722 — the interbreeding of Neanderthals and Homo sapiens.</li>
+      <li>Hershkovitz, I. and colleagues (2018). “The earliest modern humans outside Africa”. <em>Science</em> 359, 456–459 — Misliya, ~194,000 to 177,000 years ago.</li>
+      <li>Henshilwood, C. S. and colleagues (2002). “Emergence of modern human behavior: Middle Stone Age engravings from South Africa”. <em>Science</em> 295, 1278–1280 — the engraved Blombos ochre.</li>
+      <li>Henshilwood, C. S. and colleagues (2018). “An abstract drawing from the 73,000-year-old levels at Blombos Cave, South Africa”. <em>Nature</em> 562, 115–118 — the oldest known drawing.</li>
+      <li>Clarkson, C. and colleagues (2017). “Human occupation of northern Australia by 65,000 years ago”. <em>Nature</em> 547, 306–310 — Madjedbebe and Sahul; its date is under discussion.</li>
+      <li>Oktaviana, A. A. and colleagues (2024). “Narrative cave art in Indonesia by 51,200 years ago”. <em>Nature</em> 631, 814–818. DOI: 10.1038/s41586-024-07541-7 — <a href="https://www.nature.com/articles/s41586-024-07541-7" target="_blank" rel="noopener">nature.com</a></li>
+      <li>O’Connor, S., Ono, R. &amp; Clarkson, C. (2011). “Pelagic Fishing at 42,000 Years Before the Present and the Maritime Skills of Modern Humans”. <em>Science</em> 334, 1117–1121. DOI: 10.1126/science.1207703 — <a href="https://pubmed.ncbi.nlm.nih.gov/22116883/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov</a></li>
+      <li>Leder, D. and colleagues (2024). “The wooden artifacts from Schöningen’s Spear Horizon”. <em>PNAS</em> — <a href="https://www.pnas.org/doi/full/10.1073/pnas.2320484121" target="_blank" rel="noopener">pnas.org</a></li>
+      <li>Rendu, W. and colleagues (2014). “Evidence supporting an intentional Neandertal burial at La Chapelle-aux-Saints”. <em>PNAS</em> 111, 81–86 — the La Chapelle burial pit.</li>
+      <li>Pomeroy, E. and colleagues (2020). “New Neanderthal remains associated with the ‘flower burial’ at Shanidar Cave”. <em>Antiquity</em> 94 — the Shanidar burials.</li>
+      <li>Conard, N. J. and colleagues (2009). “New flutes document the earliest musical tradition in southwestern Germany”. <em>Nature</em> 460, 737–740 — the Hohle Fels flute.</li>
+      <li>British Museum — the Olduvai Acheulean handaxe in the museum’s collection — <a href="https://www.britishmuseum.org/collection" target="_blank" rel="noopener">britishmuseum.org</a></li>
+      <li>Natural History Museum, London — Homo sapiens and Jebel Irhoud — <a href="https://www.nhm.ac.uk/discover/human-evolution.html" target="_blank" rel="noopener">nhm.ac.uk</a></li>
+      <li>Smithsonian National Museum of Natural History — the Human Origins Program — <a href="https://humanorigins.si.edu/" target="_blank" rel="noopener">humanorigins.si.edu</a></li>
+      <li>UNESCO World Heritage Centre — the caves of the Khorramabad valley, inscribed 2025 — <a href="https://whc.unesco.org/en/list/" target="_blank" rel="noopener">whc.unesco.org</a></li>
+      <li>Smithsonian Magazine — “The Oldest Stone Tools Yet Discovered Are Unearthed in Kenya” (Lomekwi) — <a href="https://www.smithsonianmag.com/science-nature/oldest-known-stone-tools-unearthed-kenya-180955341/" target="_blank" rel="noopener">smithsonianmag.com</a></li>
+      <li>National Geographic — “Wrong Turn Leads to Discovery of Oldest Stone Tools” (Lomekwi) — <a href="https://www.nationalgeographic.com/adventure/article/150520-oldest-stone-tools-discovery-harmand-archaeology" target="_blank" rel="noopener">nationalgeographic.com</a></li>
+      <li>New Scientist — “Deep sea fishing for tuna began 42,000 years ago” (Jerimalai) — <a href="https://www.newscientist.com/article/1966020-deep-sea-fishing-for-tuna-began-42000-years-ago/" target="_blank" rel="noopener">newscientist.com</a></li>
+    </ol>
+    <p class="reading">All 13 documented images are from Wikimedia Commons, under a free licence or in the public domain; the caption and credit of each photograph also appear beside it:</p>
+    <ul class="clean" style="max-width:820px">
+      <li>Olduvai Gorge — photograph by Mike Krüger, 2011 — CC BY-SA 4.0</li>
+      <li>The Acheulean handaxe, the British Museum — CC0</li>
+      <li>The Schöningen spear VI — P. Pfarr / NLD — CC BY-SA 3.0 de</li>
+      <li>The mammoth skeleton, the American Museum of Natural History — CC BY-SA 4.0</li>
+      <li>The Le Moustier skull, the Neues Museum, Berlin — CC0</li>
+      <li>The tracing of the Karampuang panel — Oktaviana and colleagues, Nature 2024 — CC BY 4.0</li>
+      <li>Leang Karampuang cave — CC BY-SA 4.0</li>
+      <li>The Lascaux horse — public domain</li>
+      <li>The skull of Shanidar 1 — CC BY 2.0</li>
+      <li>The map of the routes out of Africa — CC BY-SA 4.0</li>
+      <li>The Hohle Fels flute, the Blaubeuren Prehistory Museum — CC BY-SA 4.0</li>
+      <li>The shell hook, the Australian Museum — CC BY-SA 3.0</li>
+      <li>The skull of Jebel Irhoud 1 — NMNH — CC BY-SA 4.0</li>
+    </ul>
+    <div class="pull"><span class="dm">◆</span><p>“Next season, the ice melts; humans sow seeds and the world changes forever.”</p></div>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <section id="books" data-cats="books">
+    <div class="sec-num">Section 10</div>
+    <h2>Books of this season</h2>
+    <p class="reading lead">Real books from the world and from Iran for further reading about the Paleolithic and human origins — with the real cover of each book wherever a cover was available under a clear licence. An existing Persian translation is marked separately from the original.</p>
+    <h3>Books of the world</h3>
+    <div class="rr-books">
+      <article class="rr-book">
+        <img src="https://covers.openlibrary.org/b/id/10454611-M.jpg" alt="Cover of the book Kindred by Rebecca Wragg Sykes" loading="lazy" onerror="this.style.display='none'">
+        <div><h3>Kindred: Neanderthal Life, Love, Death and Art</h3>
+        <p class="rr-book-meta">Rebecca Wragg Sykes — Bloomsbury Sigma, 2020 — English original; it has no known Persian translation.</p>
+        <p>The life of the Neanderthals up close: food, fire, art and death — without the “savage cave human” cliché.</p>
+        <p><a href="https://www.bloomsbury.com/uk/kindred-9781472937483/" target="_blank" rel="noopener">View at the publisher — bloomsbury.com</a></p></div>
+      </article>
+      <article class="rr-book">
+        <img src="https://covers.openlibrary.org/b/id/11255983-M.jpg" alt="Cover of the book The World Before Us by Tom Higham" loading="lazy" onerror="this.style.display='none'">
+        <div><h3>The World Before Us: The New Science Behind Our Human Origins</h3>
+        <p class="rr-book-meta">Tom Higham — Yale University Press (USA) and Viking (UK), 2021 — English original.</p>
+        <p>The new science of human origins from the director of Oxford’s radiocarbon laboratory: dating, ancient DNA and the Denisovans.</p>
+        <p><a href="https://searchworks.stanford.edu/view/13997689" target="_blank" rel="noopener">Book details — Stanford University Libraries</a></p></div>
+      </article>
+      <article class="rr-book">
+        <img src="https://yekrooz-dar-gozashteh.github.io/images/books/book-ensan-kheradmand-sapiens-fa.svg" alt="Cover of the book Homo Sapiens: A Brief History of Humankind (Persian edition)" loading="lazy">
+        <div><h3 lang="fa">انسان خردمند: تاریخ مختصر بشر</h3>
+        <p class="rr-book-meta">Yuval Noah Harari — translated by Nik Gorgin, Nashr-e No, 1396 (2017) — the Persian translation of Sapiens (Hebrew original 2011, English 2014).</p>
+        <p>A general and readable narrative of human history; good for starting out, but it is not a specialist Paleolithic reference and some of its claims are debated among specialists.</p>
+        <p class="rr-book-note">The real cover of the book; image source: https://www.fadakbook.ir/product/32468/ (FadakBook bookstore); cover rights belong to the publisher and it appears here only to introduce the book.</p>
+        <p><a href="https://fa.wikipedia.org/wiki/%D8%A7%D9%86%D8%B3%D8%A7%D9%86_%D8%AE%D8%B1%D8%AF%D9%85%D9%86%D8%AF:_%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE_%D9%85%D8%AE%D8%AA%D8%B5%D8%B1_%D8%A8%D8%B4%D8%B1" target="_blank" rel="noopener">Book details — fa.wikipedia.org</a></p></div>
+      </article>
+    </div>
+    <h3>Books of Iran</h3>
+    <div class="rr-books">
+      <article class="rr-book rr-book-nocover">
+        <div><h3 lang="fa">باستان‌شناسی پارینه‌سنگی ایران؛ از آغاز تا سپیده‌دم روستانشینی</h3>
+        <p class="rr-book-meta">Hamed Vahdati Nasab and Shahin Aryamanesh — the Research Institute of Cultural Heritage and Tourism — a Persian book from Iran, with a foreword by John D. Speth.</p>
+        <p>The story of humans in the Paleolithic of the world and especially of Iran, in seven chapters; it examines sites such as Pol-e Barik, Darband, Ganj Par and Kanjī.</p>
+        <p class="rr-book-note">No cover of this book was found under a clear licence for republication; no fabricated cover has been used.</p>
+        <p><a href="https://sites.google.com/site/societyforiranianarchaeology/elibrary/no-3" target="_blank" rel="noopener">Introducing the book — Society for Iranian Archaeology</a></p></div>
+      </article>
+      <article class="rr-book rr-book-nocover">
+        <div><h3 lang="fa">زاگرس در دوره‌ی پارینه‌سنگی جدید</h3>
+        <p class="rr-book-meta">Sonia Shidrang — the Iranology Foundation, 1398 (2019) — a Persian book from Iran.</p>
+        <p>The first modern humans of the Zagros and the Baradostian culture: Warwasi, Yafteh, Eshkaft-e Gavi and the sites of Kermanshah, Lorestan and Fars.</p>
+        <p class="rr-book-note">No cover of this book was found under a clear licence for republication; no fabricated cover has been used.</p>
+        <p><a href="https://www.ibna.ir/news/287382/نخستین-انسان-های-مدرن-زاگرس-به-روایت-یک-باستان-شناس" target="_blank" rel="noopener">Introducing the book — Iran Book News Agency (IBNA)</a></p></div>
+      </article>
+      <article class="rr-book">
+        <img src="https://yekrooz-dar-gozashteh.github.io/images/books/book-iran-palaeolithic-9781407305011.svg" alt="Cover of the book Iran Palaeolithic / Le Paléolithique d’Iran" loading="lazy">
+        <div><h3>Iran Palaeolithic / Le Paléolithique d’Iran</h3>
+        <p class="rr-book-meta">Edited by Marcel Otte, Fereidoun Biglari and Jacques Jaubert — Archaeopress (BAR 1968), 2009 — a specialist collection of papers.</p>
+        <p>The first collection of papers devoted to the Paleolithic archaeology of Iran; a specialist reference for the Zagros and the sites of Iran.</p>
+        <p class="rr-book-note">The real cover of the book; image source: https://cdn.waterstones.com/bookjackets/large/9781/4073/9781407305011.jpg (Waterstones bookstore); cover rights belong to the publisher and it appears here only to introduce the book.</p>
+        <p><a href="https://ci.nii.ac.jp/ncid/BB00999316.bix" target="_blank" rel="noopener">View in the library — ci.nii.ac.jp</a></p></div>
+      </article>
+    </div>
+    <p class="rr-book-note">The covers shown are the real covers of those same editions and were taken from the Open Library; cover rights belong to the publisher and designer and they appear here only to introduce the books.</p>
+  </section>
+
+  <section class="rr-reel-end" aria-label="Watch the season introduction Reel">
+    <div class="rr-reel-end-card">
+      <h2>Watch the season introduction Reel</h2>
+      <p>Watch the story of this season in the “Paleolithic — Introduction” Reel.</p>
+      <!-- REEL_LINK: the real link to the season introduction Reel goes here -->
+      <span class="rr-reel-end-btn" aria-disabled="true">Watch the season introduction Reel</span>
+      <p class="rr-reel-end-note">The viewing link will be added soon.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>“A Day in the Past” ◆ Season One: Paleolithic ◆ Introduction — Season Overview. The images in this report are real photographs and museum documentation under free licences; the dates are approximate and disputed points are marked with a label.</p>
+  </footer>
+</main>
+
+<nav class="report-endnav wrap" aria-label="End-of-report navigation">
+  <span class="btn is-disabled" aria-disabled="true">There is no previous report</span>
+  <a class="btn" href="../../archive/">Back to the archive (Persian)</a>
+  <a class="btn ghost" href="../eras/paleolithic/">Back to the Paleolithic era</a>
+  <a class="btn" href="../paleo-ep1/">Next report: Stone Tools →</a>
+</nav>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../">
+        <img src="https://yekrooz-dar-gozashteh.github.io/images/logo-watermark.png" alt="Emblem of the A Day in the Past Museum" width="56" height="56" loading="lazy">
+        <span>A Day in the Past Museum<small>A Day in the Past</small></span>
+      </a>
+      <p>The virtual museum of the Persian historical documentary series; the research report of every episode, with sources, documented images and “Meanwhile in the World”.</p>
+    </div>
+    <nav class="footer-col" aria-label="Quick access"><h3>Quick access</h3><ul class="footer-links">
+      <li><a href="../">Home</a></li>
+      <li><a href="../eras/">Eras</a></li>
+      <li><a href="../../archive/">Archive (Persian)</a></li>
+      <li><a href="../../timeline/">Timeline (Persian)</a></li>
+      <li><a href="../../gallery/">Gallery (Persian)</a></li>
+      <li><a href="../../sources/">Sources (Persian)</a></li>
+      <li><a href="../../about/">About (Persian)</a></li>
+    </ul></nav>
+    <div class="footer-col"><h3>Eras</h3><ul class="footer-links">
+      <li><a href="../eras/paleolithic/">Paleolithic</a> <span>(3.3 million to 11,700 years ago)</span></li>
+      <li><a href="../eras/mesolithic/">Mesolithic</a> <span>(about 9,700 to 4,000 BCE, regional)</span></li>
+      <li><a href="../eras/neolithic/">Neolithic</a> <span>(about 8,000 to 5,000 BCE)</span></li>
+      <li><a href="../eras/copper/">Copper Age</a> <span>(about 5,200 to 2,900 BCE, regional)</span></li>
+      <li><a href="../eras/bronze/">Bronze Age</a> <span>(about 4,000 to 1,200 BCE)</span></li>
+      <li><a href="../eras/iron/">Iron Age</a> <span>(about 1,200 to 550 BCE)</span> — not yet built</li>
+      <li><a href="../eras/ancient/">Ancient periods</a> <span>(about 550 to 330 BCE)</span> — not yet built</li>
+      <li><a href="../eras/classical/">Classical era</a> <span>(about 330 BCE to 476 CE)</span> — not yet built</li>
+      <li><a href="../eras/medieval/">Middle Ages</a> <span>(476 to 1492 CE)</span> — not yet built</li>
+      <li><a href="../eras/early-modern/">Early modern era</a> <span>(1492 to 1789 CE)</span> — not yet built</li>
+      <li><a href="../eras/modern/">Modern era</a> <span>(1789 to 1945 CE)</span> — not yet built</li>
+      <li><a href="../eras/contemporary/">Contemporary world</a> <span>(1945 to today)</span> — not yet built</li>
+    </ul></div>
+    <div class="footer-col"><h3>Museum</h3>
+      <p>Instagram: <a href="https://www.instagram.com/yekrooz.dar.gozashteh/" target="_blank" rel="noopener noreferrer">@yekrooz.dar.gozashteh</a></p>
+      <p><a href="../../paleo-intro/" lang="fa" hreflang="fa">نسخه فارسی</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="footer-bottom-inner">
+    <span>© <span data-year>2026</span> A Day in the Past — A Day in the Past Museum</span>
+    <span>A Day in the Past Museum</span>
+  </div></div>
+</footer>
+
+<button id="topBtn" type="button" aria-label="Back to top">↑</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Large image view">
+  <button class="lightbox-close" type="button" id="lightboxClose" aria-label="Close">✕</button>
+  <figure><img id="lightboxImg" alt=""><figcaption id="lightboxCap"></figcaption></figure>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* theme */
+  var themeBtn=document.getElementById('themeBtn');
+  function syncThemeBtn(){
+    var light=document.documentElement.getAttribute('data-theme')==='light';
+    themeBtn.textContent=light?'☾':'☀';
+    themeBtn.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');
+  }
+  themeBtn.addEventListener('click',function(){
+    var next=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('yekrooz-theme',next);}catch(e){}
+    syncThemeBtn();
+  });
+  syncThemeBtn();
+  /* mobile menu */
+  var menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('mainNav');
+  menuBtn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  /* category filter: all content is visible by default and without JS */
+  var catBtns=document.querySelectorAll('.cats button');
+  var sections=document.querySelectorAll('main.wrap>section[data-cats]');
+  catBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var cat=btn.getAttribute('data-cat');
+      catBtns.forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});
+      sections.forEach(function(s){
+        s.style.display=(cat==='all'||s.getAttribute('data-cats')===cat)?'':'none';
+      });
+    });
+  });
+  /* quiz */
+  var answered=0,correct=0,total=document.querySelectorAll('.q').length;
+  var score=document.getElementById('score');
+  document.querySelectorAll('.q').forEach(function(q){
+    q.querySelectorAll('button[data-choice]').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(q.classList.contains('open'))return;
+        var ok=b.getAttribute('data-choice')===q.getAttribute('data-answer');
+        q.classList.add('open');
+        var v=q.querySelector('.verdict');
+        v.textContent=ok?'Well done — you got it right.':'No, it is not so:';
+        v.className='verdict '+(ok?'good':'bad');
+        answered++;if(ok)correct++;
+        if(score)score.textContent='Answered: '+answered+' of '+total+' — correct: '+correct;
+      });
+    });
+  });
+  /* counters */
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target=parseFloat(el.getAttribute('data-count'));
+    var dec=parseInt(el.getAttribute('data-dec')||'0',10);
+    var suffix=el.getAttribute('data-suffix')||'';
+    function fmt(n){return n.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suffix;}
+    if(reduced){el.textContent=fmt(target);return;}
+    var start=null;
+    function step(ts){
+      if(!start)start=ts;
+      var p=Math.min((ts-start)/1600,1);
+      var eased=1-Math.pow(1-p,3);
+      el.textContent=fmt(target*eased);
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+  /* progress + back to top */
+  var bar=document.getElementById('bar'),topBtn=document.getElementById('topBtn');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    topBtn.classList.toggle('show',h.scrollTop>700);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  /* lightbox for report images */
+  var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lightboxImg'),lbCap=document.getElementById('lightboxCap');
+  document.querySelectorAll('main figure img').forEach(function(img){
+    img.style.cursor='zoom-in';
+    img.addEventListener('click',function(){
+      lbImg.src=img.src;lbImg.alt=img.alt;
+      var cap=img.closest('figure').querySelector('figcaption');
+      lbCap.textContent=cap?cap.textContent.trim():'';
+      lb.classList.add('open');
+      document.getElementById('lightboxClose').focus();
+    });
+  });
+  function closeLb(){lb.classList.remove('open');lbImg.removeAttribute('src');}
+  document.getElementById('lightboxClose').addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();});
+  /* year */
+  var y=document.querySelector('[data-year]');
+  if(y)y.textContent=new Date().getFullYear();
+})();
+</script>
+<!-- Translated RR_CONFIG for coordinator integration with report-reading.js
+     (not loaded here because the shared script injects Persian UI strings):
+  period: 'Paleolithic', crumbLast: 'Season introduction',
+  bandTitle: 'Timeline of the season',
+  stations: Lomekwi ~3,300,000 years ago — oldest known stone tool;
+    habitual fire ~400,000 to 300,000 years ago;
+    Qafzeh and Skhul burials ~120,000 to 90,000 years ago;
+    Sulawesi ~51,200 years ago — oldest known narrative art.
+  categories: all / story / era / images / sources / books / quiz
+  (implemented statically above with the same section mapping).
+-->
+</body>
+</html>

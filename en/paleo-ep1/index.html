@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('yekrooz-theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<title>Stone Tools — Episode 1 of the Paleolithic Season | A Day in the Past</title>
+<meta name="description" content="The research report for Episode 1 of the Paleolithic season, “Stone Tools”, with real images and museum documentation: from 3.3-million-year-old Lomekwi to fine blades — a timeline, real museum specimens, consensus and dispute, and sources.">
+<link rel="icon" type="image/svg+xml" href="../../images/favicon.svg"><link rel="icon" type="image/png" sizes="192x192" href="../../images/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon.png">
+<meta property="og:title" content="Stone Tools — Episode 1 of the Paleolithic Season | A Day in the Past">
+<meta property="og:description" content="The research report “Stone Tools — Episode 1 of the Paleolithic Season | A Day in the Past” from the A Day in the Past series — with sources, real images and museum documentation.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://yekrooz-dar-gozashteh.github.io/images/hero-museum.jpg">
+<meta property="og:url" content="https://yekrooz-dar-gozashteh.github.io/en/paleo-ep1/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://yekrooz-dar-gozashteh.github.io/en/paleo-ep1/">
+<link rel="alternate" hreflang="fa" href="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/">
+<link rel="alternate" hreflang="en" href="https://yekrooz-dar-gozashteh.github.io/en/paleo-ep1/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* English mirror of the report reading system: cinematic dark hero,
+   gold-framed contents, parchment content cards, topic accent (stone/fire).
+   Self-contained so the file previews correctly before integration;
+   the coordinator may replace this block with the shared
+   ../../assets/museum.css + ../../assets/report-reading.css. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Vazirmatn",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17.5px;line-height:1.95;overflow-x:hidden;
+ --gold:#c9a35c;--gold-bright:#e6c887;--copper:#b87347;--accent:#ff8a3c;--accent2:#c94f2e;
+ --parch:#f6ecd4;--parch2:#efe0bd;--ink:#2f2416;--ink-soft:#4d3b22;--muted:#5f4a2a;--line:rgba(150,115,55,.5);
+ background:radial-gradient(1200px 520px at 50% -120px,rgba(184,115,71,.18),transparent 62%),linear-gradient(180deg,#191209,#14100c 340px,#100c09);
+ color:#f5ead2}
+html[data-theme="light"] body{background:radial-gradient(1200px 520px at 50% -120px,rgba(184,115,71,.22),transparent 62%),linear-gradient(180deg,#e8dcc2,#ddd0b2 340px,#d3c4a2);color:#2f2416}
+img{max-width:100%;height:auto;display:block}
+a{color:#8a3b12}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip-link{position:absolute;left:-9999px;top:0;background:#241806;color:#fff3d6;padding:10px 18px;z-index:100;border-radius:0 0 10px 0}
+.skip-link:focus{left:0}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:80;background:rgba(201,163,92,.18)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(to right,var(--accent2),var(--gold-bright))}
+/* header */
+.site-header{position:sticky;top:0;z-index:70;background:linear-gradient(180deg,rgba(12,8,5,.96),rgba(12,8,5,.9));border-bottom:1px solid rgba(201,163,92,.4);backdrop-filter:blur(10px)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#ffd98a;font-weight:900}
+.brand img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.brand small{display:block;color:#e8dcbe;font-weight:400;font-size:.68rem;letter-spacing:2px;text-transform:uppercase}
+.main-nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.main-nav a{color:#f5ead2;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:700;font-size:.98rem}
+.main-nav a:hover,.main-nav a.is-active{color:#ffd98a;background:rgba(255,138,60,.14)}
+.nav-actions{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
+.lang-toggle,.theme-btn,.menu-btn{color:#ffd98a;border:1.4px solid var(--gold);background:transparent;padding:7px 16px;border-radius:999px;font-weight:800;font-family:inherit;cursor:pointer;text-decoration:none;font-size:.95rem;min-height:2.4rem}
+.lang-toggle:hover,.theme-btn:hover,.menu-btn:hover{background:var(--gold);color:#241806}
+.menu-btn{display:none}
+.breadcrumb{padding-top:16px;font-size:.95rem}
+html[data-theme="dark"] .breadcrumb{color:#d9c9a8}
+.breadcrumb ol{display:flex;gap:8px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.breadcrumb li+li::before{content:"›";margin-inline-end:8px;color:var(--gold)}
+.breadcrumb a{color:inherit}
+/* hero */
+.hero{position:relative;overflow:hidden;background:#0d0906;color:#f7ecd2;margin-top:14px}
+.hero-cover{position:absolute;inset:0;margin:0}
+.hero-cover img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(760px 420px at 72% 88%,rgba(255,166,77,.20),transparent 64%),linear-gradient(to right,rgba(10,6,3,.82) 0%,rgba(10,6,3,.45) 52%,rgba(10,6,3,.12) 78%),linear-gradient(180deg,rgba(10,6,3,.5),transparent 28%,transparent 52%,rgba(10,6,3,.88))}
+.hero-grid{position:relative;z-index:2;max-width:1060px;margin:0 auto;padding:110px 20px 90px}
+.chip{display:inline-flex;gap:10px;font-size:.95rem;font-weight:700;color:#ffe2ae;border:1px solid rgba(255,170,90,.65);padding:5px 16px;border-radius:999px;background:rgba(16,10,2,.62)}
+.hero h1{font-size:clamp(3rem,11vw,6.4rem);font-weight:900;line-height:1.12;margin:18px 0 2px;text-shadow:0 6px 40px rgba(0,0,0,.7)}
+.hero-tag{font-size:clamp(1.3rem,4.5vw,2rem);font-weight:800;color:#ffb347;margin:0 0 14px;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.hero-sub{background:rgba(13,9,3,.62);border-radius:14px;padding:14px 18px;max-width:680px;font-size:1.08rem;line-height:1.95;color:#f3e7c8;margin:0 0 22px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.hero-meta span{background:rgba(16,10,2,.62);border:1px solid rgba(255,170,90,.45);border-radius:10px;padding:6px 14px;font-size:.95rem}
+.hero-meta b{color:#ffb347}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:inherit;font-weight:800;font-size:1.02rem;color:#241806;background:linear-gradient(to bottom,#f4cf7d,#d9a441 55%,#b88727);border:1px solid #8a6414;border-radius:14px;padding:12px 26px;cursor:pointer;min-height:2.75rem}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{color:#ffd98a;background:rgba(20,14,6,.72);border-color:rgba(255,170,90,.65)}
+.hero-cover figcaption{position:absolute;z-index:3;left:18px;bottom:14px;max-width:min(540px,88vw);font-size:.82rem;line-height:1.7;color:#f5ead2;background:rgba(14,9,5,.68);border:1px solid rgba(201,163,92,.45);border-radius:10px;padding:6px 12px}
+.hero-cover .credit{color:#e6c887}
+/* stat cards */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:36px 0 6px}
+.num{background:linear-gradient(165deg,var(--parch),var(--parch2));border:1.6px solid #c08a4e;border-radius:14px;text-align:center;padding:20px 10px 14px;color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.num .v{font-size:1.9rem;font-weight:900;color:#a83c14;line-height:1.3}
+.num .l{font-size:.92rem;color:var(--ink-soft);line-height:1.75}
+/* category filter (mirrors the Persian report categories) */
+.cats{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0}
+.cats button{font-family:inherit;font-weight:800;cursor:pointer;border-radius:999px;padding:9px 18px;min-height:2.6rem;border:1.6px solid #c08a4e;background:linear-gradient(165deg,var(--parch),var(--parch2));color:#4a3418}
+.cats button[aria-pressed="true"]{background:linear-gradient(100deg,var(--accent),var(--accent2));color:#fff8ea;border-color:#8a3b12}
+/* parchment cards */
+main.wrap>section,main.wrap>.toc{position:relative;color:var(--ink);margin:34px 0;padding:38px 44px;border:1px solid #c08a4e;border-radius:14px;
+ background:radial-gradient(ellipse 70% 42% at 18% 6%,rgba(255,252,238,.95),transparent 58%),radial-gradient(ellipse 65% 48% at 88% 96%,rgba(201,79,46,.16),transparent 60%),linear-gradient(158deg,#f8ecd4,#f1ddba 48%,#e8cf9f);
+ box-shadow:0 22px 48px rgba(0,0,0,.45)}
+main.wrap>section p,main.wrap>section li{color:#33240f;line-height:2.02;font-size:1.05rem}
+.lead{font-size:1.15rem!important}
+.reading{max-width:760px}
+.sec-num{display:inline-block;font-weight:800;color:#fff8ea;background:linear-gradient(100deg,var(--accent),var(--accent2));border-radius:8px;padding:3px 16px;letter-spacing:.5px}
+h2{font-size:clamp(1.7rem,5vw,2.35rem);font-weight:900;line-height:1.4;margin:12px 0 10px;color:#5a2408;border-bottom:3px double var(--accent);padding-bottom:10px}
+h3{font-size:1.28rem;font-weight:800;margin:26px 0 8px;color:#5a2408}
+strong,b{color:#8a2f0e}
+.toc h2{border-bottom:none}
+.toc>p{color:var(--ink-soft)}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 30px}
+.toc li a{display:flex;gap:11px;align-items:baseline;padding:9px 12px;color:#46320f;text-decoration:none;border-bottom:1px dotted rgba(150,110,50,.55);font-weight:700}
+.toc li a:hover{color:#a83c14}
+.toc .n{color:#a83c14;font-weight:900;min-width:1.8em}
+.note{background:rgba(255,250,235,.75);border:1px solid rgba(150,115,55,.6);border-radius:12px;padding:16px 20px;margin:22px 0;max-width:820px}
+.note p{margin:0}
+.pull{max-width:760px;margin:36px auto 6px;text-align:center}
+.pull .dm{display:block;color:#c94f2e;margin-bottom:10px}
+.pull p{font-size:clamp(1.25rem,4.4vw,1.65rem);font-weight:800;line-height:1.8;color:#5a2408;margin:0}
+.divider{text-align:center;color:#c94f2e;margin:8px 0;font-size:.9rem}
+figure{margin:0}
+figure img{border-radius:10px;border:1.6px solid #c08a4e;background:#fff8e8;padding:8px;width:100%}
+figcaption{font-size:.9rem;color:#57452c;margin-top:9px;line-height:1.8;font-style:italic}
+figcaption .credit{color:#6b5322}
+.tag{display:inline-block;font-size:.8rem;font-weight:800;padding:1px 12px;border-radius:999px;margin-inline-end:6px;line-height:1.9;vertical-align:middle}
+.tag.ok{background:rgba(70,130,60,.18);color:#245c24;border:1px solid rgba(70,130,60,.6)}
+.tag.warn{background:rgba(190,120,25,.2);color:#7a4700;border:1px solid rgba(190,120,25,.7)}
+/* timeline */
+.tl{position:relative;margin:16px 0 0;padding:0;list-style:none;max-width:800px}
+.tl::before{content:"";position:absolute;top:8px;bottom:8px;left:11px;width:2px;background:linear-gradient(var(--accent),rgba(150,115,55,.4))}
+.tl li{position:relative;padding:0 0 20px 46px}
+.tl li::before{content:"";position:absolute;top:10px;left:4px;width:16px;height:16px;border-radius:50%;background:var(--parch);border:3px solid #c94f2e}
+.tl .when{display:inline-block;background:linear-gradient(100deg,var(--accent),var(--accent2));color:#fff8ea;border-radius:999px;padding:1px 14px;font-weight:800;font-size:.95rem}
+.tl p{margin:4px 0 0}
+/* episode cards */
+.ep{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start;margin:30px 0;background:rgba(255,250,235,.55);border:1px solid rgba(150,115,55,.5);border-radius:16px;padding:22px}
+.ep.wide{grid-template-columns:1fr}
+.ep h3{margin-top:0;font-size:1.45rem}
+.ep .meta{font-size:.95rem;color:#7a5f30;font-weight:700;margin-bottom:10px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.mapfig{margin-top:14px}
+.mapfig img{background:#f1e7d2}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:rgba(255,250,235,.7);border:1px solid rgba(150,115,55,.55);border-radius:14px;padding:22px}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{padding:10px 0;border-bottom:1px dashed rgba(150,115,55,.5)}
+ul.clean li:last-child{border-bottom:none}
+/* quiz */
+.quiz{display:grid;gap:18px;max-width:840px}
+.q{background:rgba(255,250,235,.75);border:1px solid rgba(150,115,55,.55);border-radius:14px;padding:22px}
+.q .qt{font-size:1.1rem;font-weight:800;color:#46320f;margin-top:0}
+.choices{display:flex;gap:12px;flex-wrap:wrap}
+.choices .btn.ghost{color:#4a3418;background:rgba(255,250,235,.95);border:1.6px solid var(--accent)}
+.choices .btn.ghost:hover{background:linear-gradient(100deg,var(--accent),var(--accent2));color:#fff8ea}
+.q .ans{display:none;margin-top:16px;border-top:1px dashed rgba(150,115,55,.6);padding-top:12px}
+.q.open .ans{display:block}
+.verdict{font-weight:900}
+.verdict.good{color:#245c24}.verdict.bad{color:#a83c14}
+.score{font-weight:900;color:#5a2408}
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.gallery figure.widefig{grid-column:span 2}
+.gallery figcaption{font-size:.82rem}
+/* sources + books */
+.sources{max-width:860px;padding-inline-start:1.5em}
+.sources li{margin-bottom:13px;font-size:.98rem!important}
+.sources a{word-break:break-all}
+.rr-books{display:grid;gap:18px;margin:14px 0 26px}
+.rr-book{display:grid;grid-template-columns:130px 1fr;gap:22px;background:rgba(255,250,235,.7);border:1px solid rgba(150,115,55,.55);border-radius:14px;padding:20px;align-items:start}
+.rr-book-nocover{grid-template-columns:1fr}
+.rr-book img{border-radius:8px;border:1px solid #c08a4e;background:#fff8e8;padding:5px}
+.rr-book h3{margin-top:0}
+.rr-book-meta{font-weight:700;color:#57452c}
+.rr-book-note{font-size:.92rem!important;color:#57452c!important;word-break:break-word}
+/* reel + footer */
+.rr-reel-end-card{text-align:center}
+.rr-reel-end-btn{display:inline-block;font-weight:800;color:#6b5322;border:1.8px dashed #c08a4e;border-radius:14px;padding:12px 28px;background:rgba(255,250,235,.6)}
+.rr-reel-end-note{color:#57452c}
+main.wrap>footer{margin:34px 0;padding:26px 30px;border:1px solid #c08a4e;border-radius:14px;background:linear-gradient(158deg,#f8ecd4,#e8cf9f);color:#46320f;text-align:center}
+.report-endnav{display:flex;flex-wrap:wrap;gap:12px;margin:10px auto 40px;justify-content:center}
+.report-endnav .is-disabled{opacity:.75;cursor:default;color:#ffd98a;background:rgba(20,14,6,.72);border:1px solid rgba(255,170,90,.5)}
+html[data-theme="light"] .report-endnav .is-disabled{color:#4a3418;background:rgba(255,250,235,.8)}
+.site-footer{background:#120d07;color:#e8dcbe;border-top:1.6px solid rgba(255,170,90,.5);padding:44px 20px 0;margin-top:20px}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1.4fr 1fr;gap:34px}
+.site-footer h3{color:#ffd98a;margin-top:0}
+.site-footer a{color:#ffd98a}
+.footer-links{list-style:none;margin:0;padding:0}
+.footer-links li{margin-bottom:8px;line-height:1.7}
+.footer-links span{color:#c2b294;font-size:.9rem}
+.footer-bottom{border-top:1px solid rgba(201,163,92,.35);margin-top:34px;padding:16px 0 22px}
+.footer-bottom-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#topBtn{position:fixed;bottom:20px;right:20px;z-index:75;width:54px;height:54px;border-radius:50%;border:1px solid #8a6414;cursor:pointer;font-size:1.25rem;color:#241806;background:linear-gradient(to bottom,#f4cf7d,#d9a441 55%,#b88727);opacity:0;pointer-events:none;transition:opacity .25s}
+#topBtn.show{opacity:1;pointer-events:auto}
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(8,5,2,.94);display:none;align-items:center;justify-content:center;padding:24px}
+.lightbox.open{display:flex}
+.lightbox figure{max-width:min(1000px,94vw);max-height:92vh;overflow:auto}
+.lightbox img{max-height:76vh;object-fit:contain;margin:0 auto}
+.lightbox figcaption{color:#f5ead2;background:rgba(14,9,5,.7);border-radius:10px;padding:8px 14px}
+.lightbox-close{position:absolute;top:16px;right:16px;width:50px;height:50px;border-radius:50%;border:1.6px solid var(--gold);background:rgba(12,8,5,.85);color:#ffd98a;font-size:20px;cursor:pointer}
+@media(max-width:820px){.footer-grid{grid-template-columns:1fr 1fr}.ep{grid-template-columns:1fr}.trio{grid-template-columns:1fr}}
+@media(max-width:680px){
+ body{font-size:16.5px}
+ .wrap{padding:0 12px}
+ .menu-btn{display:inline-block}
+ .main-nav{display:none;width:100%}
+ .main-nav.open{display:block}
+ .main-nav ul{flex-direction:column}
+ .nums{grid-template-columns:repeat(2,1fr)}
+ .toc ol{grid-template-columns:1fr}
+ .grid2{grid-template-columns:1fr}
+ .gallery{grid-template-columns:repeat(2,1fr)}
+ main.wrap>section,main.wrap>.toc{padding:26px 18px;margin:22px 0}
+ .hero-grid{padding:64px 18px 110px}
+ .rr-book{grid-template-columns:96px 1fr;gap:14px;padding:16px}
+ .footer-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* episode-report components (same system as the sample) */
+.scene,.station{background:rgba(255,250,235,.55);border:1px solid rgba(150,115,55,.5);border-radius:16px;padding:22px;margin:26px 0}
+.scene h3,.station h3{margin-top:0}
+.scene .meta,.station .meta{font-size:.95rem;color:#7a5f30;font-weight:700;margin-bottom:10px}
+.figrow,.realpair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+.realtrio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.realfig{margin:20px 0}
+.realfig.single{max-width:760px}
+figure.tall img{max-height:560px;object-fit:contain}
+.tblwrap{overflow-x:auto;margin:20px 0;border:1px solid rgba(150,115,55,.55);border-radius:12px;background:rgba(255,250,235,.6)}
+.tblwrap table{border-collapse:collapse;width:100%;min-width:560px}
+.tblwrap th,.tblwrap td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(150,115,55,.4);color:#33240f;line-height:1.8;font-size:.98rem}
+.tblwrap th{background:rgba(201,79,46,.14);color:#5a2408;font-weight:900}
+.docs li{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.dur{flex:none;font-weight:800;color:#7a4700;background:rgba(190,120,25,.18);border:1px solid rgba(190,120,25,.6);border-radius:999px;padding:1px 12px;font-size:.85rem}
+.credits{font-size:.92rem;color:#57452c}
+@media(max-width:680px){.figrow,.realpair,.realtrio{grid-template-columns:1fr}.scene,.station{padding:18px 16px}.tblwrap table{min-width:520px}}
+</style>
+</head>
+<body class="report-reading rr-topic-flint">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="../" aria-label="A Day in the Past Museum — home">
+      <img src="https://yekrooz-dar-gozashteh.github.io/images/logo-watermark.png" alt="" width="48" height="48">
+      <span>A Day in the Past<small>Virtual Museum</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation"><ul>
+      <li><a href="../">Home</a></li>
+      <li><a class="is-active" aria-current="page" href="../eras/">Eras</a></li>
+      <li><a href="../../archive/">Archive (Persian)</a></li>
+      <li><a href="../../timeline/">Timeline (Persian)</a></li>
+      <li><a href="../../gallery/">Gallery (Persian)</a></li>
+      <li><a href="../../sources/">Sources (Persian)</a></li>
+      <li><a href="../../about/">About (Persian)</a></li>
+    </ul></nav>
+    <div class="nav-actions">
+      <a class="lang-toggle" href="../../paleo-ep1/" lang="fa" hreflang="fa" aria-label="Persian version">FA</a>
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to light theme">☀</button>
+      <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    </div>
+  </div>
+</header>
+<nav class="breadcrumb wrap" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../eras/paleolithic/">Paleolithic</a></li><li aria-current="page">Stone Tools</li></ol></nav>
+<header class="hero">
+  <figure class="hero-cover">
+        <img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-01.svg" alt="The real landscape of Olduvai Gorge in Tanzania" loading="eager" fetchpriority="high" decoding="async">
+        <figcaption>Olduvai Gorge, Tanzania — the place that gave the Oldowan its name; the real landscape of the gorge.<span class="credit">Photograph: Mike Krüger, 2011 — CC BY-SA 4.0, Wikimedia Commons</span></figcaption>
+      </figure>
+    <div class="hero-grid">
+    <div>
+      <span class="chip">A Day in the Past ◆ Season One ◆ Episode 1</span>
+      <h1>Stone Tools</h1>
+      <p class="hero-tag">Episode 1 — Stone Tools</p>
+      <p class="hero-sub">Before there was the human, there was the human's tool. Three million three hundred thousand years ago, a hand picked up a stone and struck it against another stone — and from that blow, the history of technology began. This report is the story of that blow and every blow after it, with real photographs of the tools themselves, the sites, and the museums that keep them today.</p>
+      <div class="hero-meta">
+        <span>Episode published: <b>25 October 2026</b></span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn" href="#episode">Read the report</a>
+        <a class="btn ghost" href="#scenes">Go to the stations</a>
+      </div>
+    </div>
+    </div>
+</header>
+
+
+<main class="wrap" id="main">
+  <div class="nums" aria-label="Report indicators">
+    <div class="num"><div class="v" data-count="3.3" data-dec="1">3.3</div><div class="l">million years — the oldest known stone tool (Lomekwi)</div></div>
+    <div class="num"><div class="v" data-count="2.9" data-dec="1">2.9</div><div class="l">million years ago — the oldest known Oldowan, Nyayanga, Kenya</div></div>
+    <div class="num"><div class="v" data-count="1.76" data-dec="2">1.76</div><div class="l">million years ago — the beginning of the Acheulean (Kokiselei)</div></div>
+    <div class="num"><div class="v" data-count="11">11</div><div class="l">real images — museum photographs, field photographs and site landscapes</div></div>
+  </div>
+
+  <div class="cats" role="group" aria-label="Report categories"><button type="button" data-cat="all" aria-pressed="true">All sections</button><button type="button" data-cat="story" aria-pressed="false">Story</button><button type="button" data-cat="era" aria-pressed="false">About the era</button><button type="button" data-cat="images" aria-pressed="false">Images</button><button type="button" data-cat="sources" aria-pressed="false">Sites and sources</button><button type="button" data-cat="books" aria-pressed="false">Books of this episode</button><button type="button" data-cat="quiz" aria-pressed="false">Quiz</button></div><nav class="toc" aria-label="Report contents">
+    <h2>In this report</h2>
+    <p>From the Lomekwi stone to the Zagros bladelets — six stations, real photographs of the tools and museums, a complete reference and sources, all in one place.</p>
+    <ol>
+      <li><a href="#episode"><span class="n">01</span> The beginning of the story</a></li>
+      <li><a href="#scenes"><span class="n">02</span> The story of stone tools — station by station</a></li>
+      <li><a href="#timeline"><span class="n">03</span> Timeline of stone tools</a></li>
+      <li><a href="#knapping"><span class="n">04</span> How does stone knapping work?</a></li>
+      <li><a href="#makers"><span class="n">05</span> Who made them? For what?</a></li>
+      <li><a href="#world"><span class="n">06</span> Meanwhile, in the world</a></li>
+      <li><a href="#consensus"><span class="n">07</span> Consensus versus disputed</a></li>
+      <li><a href="#reference"><span class="n">08</span> Complete reference — Iran and the Zagros, methods of making, dating</a></li>
+      <li><a href="#quiz"><span class="n">09</span> The “Fact or Myth?” quiz</a></li>
+      <li><a href="#archive"><span class="n">10</span> Archive of museum documentation and gallery</a></li>
+      <li><a href="#sources"><span class="n">11</span> Sources</a></li>
+      <li><a href="#books"><span class="n">12</span> Books of this episode</a></li>
+    </ol>
+  </nav>
+
+  <section id="episode" class="" data-cats="story">
+    <div class="sec-num">Section 01</div>
+    <h2>The beginning of the story</h2>
+    <div class="reading">
+      <p class="lead">The story begins with a blow: one stone struck another and a sharp edge appeared that did not exist in nature. From that moment to the end of the Ice Age, the stone tool was the most important technology of the hominins — with it they cut, butchered, shaped wood and hide, and finally bound a stone point to a shaft and made the spear.</p>
+      <p>This report follows that 3.3-million-year path through six stations: Lomekwi, the Oldowan, the Acheulean, the Mousterian and Levallois, fine blades, and hafted tools — with a real specimen of each industry, its maker, its dating, and where science is still not certain. In the complete reference, Iran and the Zagros join the same story: from scattered handaxes to the Zagros Mousterian and the Baradostian blades of Yafteh.</p>
+    </div>
+    <div class="note">
+      <p><strong>About the images in this report:</strong> All the images are real photographs — museum specimens, field photographs of excavations, and real landscapes of the sites (Wikimedia Commons, under CC or public-domain licences). Beneath each image are the name of the museum or site and the photograph's licence. Two honest exceptions are marked where they occur: the Lomekwi location map is explicitly introduced as a “map”, and no freely licensed photograph of the Lomekwi tools themselves exists, so that part is documented with the map and the skull of a candidate maker.</p>
+    </div>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <section id="scenes" class="" data-cats="story">
+    <div class="sec-num">Section 02</div>
+    <h2>The story of stone tools — station by station</h2>
+    <div class="reading">
+      <p class="lead">The story moves through five stations, but its real beginning is one station earlier: <strong>Lomekwi</strong>, before the genus <em>Homo</em> had even appeared. At each station, you see a real specimen of that industry.</p>
+      <h3>Prelude — Lomekwi, 3.3 million years ago</h3>
+      <p>The oldest known stone tools were found at <strong>Lomekwi 3</strong>, on the western shore of Lake Turkana in Kenya: <strong>3.3 million years</strong> old, 149 pieces connected with toolmaking — from cores and flakes to hammerstones and anvils; the largest piece weighs 15 kilograms and was probably an anvil. These tools are <strong>700,000 years</strong> older than the Gona Oldowan and were made before the genus <em>Homo</em> appeared.</p>
+      <p><span class="tag warn">Disputed</span> The maker of Lomekwi is unknown. The closest clue is the skull of <em>Kenyanthropus platyops</em> dated to about 3.5 to 3.2 million years ago, found about one kilometre from the site; <em>Australopithecus afarensis</em> is also a candidate. Neither is certain. Another point: Lomekwi was made in an environment <strong>covered with trees</strong> — and that challenges the idea that toolmaking took shape only on open plains.</p>
+    </div>
+    <div class="figrow">
+      <figure>
+        <img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-02.svg" alt="Location map of Lomekwi 3 west of Lake Turkana, Kenya" loading="lazy">
+        <figcaption>Location map of Lomekwi 3 west of Lake Turkana, Kenya — the place of the oldest known knapped tools (~3.3 million years ago). This is a map, not a photograph of the site.<span class="credit">Scientific document (location map) — Wikimedia Commons</span></figcaption>
+      </figure>
+      <figure>
+        <img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-03.svg" alt="Skull of Kenyanthropus platyops from Lomekwi in the National Museum of Nairobi" loading="lazy">
+        <figcaption>The skull of Kenyanthropus platyops from Lomekwi (about 3.5 to 3.2 million years ago) — one of the possible candidates for maker of the Lomekwi tools, not the certain maker; National Museum of Nairobi, Kenya.<span class="credit">Museum photograph — CC BY-SA 4.0, Wikimedia Commons</span></figcaption>
+      </figure>
+    </div>
+    <div class="note">
+      <p>No freely licensed photograph (CC or public domain) of the Lomekwi tools themselves exists — they were published in the <em>Nature</em> 2015 paper (Harmand et al.) and are not under a free licence. For that reason this part is documented with the site location map and the skull of the possible maker, not with a photograph of the tools themselves.</p>
+    </div>
+
+    <article class="scene station">
+      <h3>Station 1 — The Oldowan</h3>
+      <p class="meta">~2.9 to 1.7 million years ago ◆ Nyayanga, Kenya, and Gona, Ethiopia</p>
+      <p>The oldest Oldowan known today is from <strong>Nyayanga</strong> on Kenya's Homa Peninsula: about <strong>2.9 million years ago</strong> (conservative range 2.6 to 3 million years), where the tools were found beside butchered hippopotamus bones and two <em>Paranthropus</em> teeth (Plummer et al., <em>Science</em> 2023). The classic specimens of <strong>Gona</strong>in Ethiopia are about 2.6 million years old; the name Oldowan comes from Olduvai Gorge in Tanzania, where Louis and Mary Leakey found the tools and fossils in the 1930s. The method was the simplest knapping possible: they struck a core with a hammerstone so that sharp flakes detached — and both the knapped core (a chopping tool) and the flakes themselves were used.</p>
+      <p>Their use is clear: cutting meat, butchering carcasses, breaking bones for marrow, scraping hide and wood. Cut marks on animal bones at Bouri in Ethiopia (2.5 million years ago) show that Oldowan tools really were used for butchery. With new modelling, the Oldowan is <strong>the longest cultural tradition of humankind</strong> : from about 3.25 million to 1.6 or 1.2 million years ago.</p>
+      <div class="figrow">
+        <figure>
+          <img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-04.svg" alt="Real Oldowan tools from Bokol Dora 1 in the Afar, Ethiopia, field photograph of the excavation with a scale card" loading="lazy">
+          <figcaption>Oldowan tools from Bokol Dora 1, Afar region, Ethiopia — field photograph from the excavation (2015) with a scale card; flakes and cores.<span class="credit">Field photograph, PNAS 2019 — CC BY-SA 2.0, Wikimedia Commons</span></figcaption>
+        </figure>
+        <figure>
+          <img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-05.svg" alt="Real advanced Oldowan tools from Cooper's Cave, South Africa, on red cloth" loading="lazy">
+          <figcaption>Advanced Oldowan tools from Cooper's Cave, South Africa — hammerstone, flakes and tools on red cloth.<span class="credit">Real photograph — CC BY-SA 3.0, Wikimedia Commons</span></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="scene station">
+      <h3>Station 2 — The Acheulean; the teardrop handaxe</h3>
+      <p class="meta">1.76 million to about 300 to 130 thousand years ago ◆ Kokiselei, Kenya</p>
+      <p>The oldest known Acheulean was made at <strong>Kokiselei</strong>in Kenya about <strong>1.76 million years ago</strong> . The Acheulean handaxe is <strong>teardrop-shaped and bifacial</strong> — knapped on both faces, symmetrical, with a sharp edge all around — and all-purpose: cutting, butchering, scraping, digging, hunting.</p>
+      <p>Its main maker was most likely <strong><em>Homo erectus</em></strong> (and in later periods archaic humans such as <em>Homo heidelbergensis</em> and early Neanderthals); no handaxe has been found in its maker's hand, and this attribution comes from the coincidence of fossil and tool. The Acheulean spread from Africa to western and southern Asia and Europe — but in East Asia handaxes are rare, and this uneven distribution is still debated. With a life of more than <strong>one million years</strong>, with gradual changes in thinness and symmetry, this design is the most enduring tool design in human history.</p>
+      <div class="figrow">
+        <figure>
+          <img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-06.svg" alt="Real Acheulean handaxe from Olduvai Gorge in the British Museum, London" loading="lazy">
+          <figcaption>Acheulean handaxe from Olduvai Gorge, ~1.2 million years ago — British Museum, London.<span class="credit">Museum photograph — CC0, Wikimedia Commons</span></figcaption>
+        </figure>
+        <figure>
+          <img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-07.svg" alt="Real Acheulean biface from Saint-Acheul, France, in the Natural History Museum of Toulouse" loading="lazy">
+          <figcaption>Biface from Saint-Acheul, France — the place that gave the Acheulean its name; Natural History Museum of Toulouse (MHNT).<span class="credit">Museum photograph — CC BY-SA 4.0, Wikimedia Commons</span></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="scene station">
+      <h3>Station 3 — The Mousterian and Levallois; the predetermined flake</h3>
+      <p class="meta">300 to about 40 thousand years ago ◆ Neanderthals and early Homo sapiens</p>
+      <p><strong>The Mousterian</strong>, the Middle Paleolithic industry, is traditionally the tool of <strong>the Neanderthals</strong> in Europe and western Asia; early Homo sapiens in the Levant and North Africa also made Mousterian tools. Its signature technique is <strong>Levallois (prepared core)</strong> : first they knapped the core so that the shape of the final flake was predetermined, then with one calculated blow they detached that very flake. The prepared core is known as the “tortoise core”.</p>
+      <p>The oldest clear, well-dated Levallois is from <strong>Kapthurin, Kenya, about 400 thousand years ago</strong> ; at Nor Geghi in Armenia (~335 to 325 thousand years ago) Levallois was made alongside bifacial handaxes, and at Jebel Irhoud in Morocco Levallois tools about 315,000 years old were found beside the oldest known Homo sapiens. This distribution shows that Levallois may have arisen several times and in several places, out of bifacial technology. Its products were thin, standardised flakes, scrapers and triangular points, some of which became spearheads.</p>
+      <div class="figrow">
+        <figure>
+          <img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-08.svg" alt="Real Mousterian points and spearheads from Tabun Cave made with the Levallois technique, in the Israel Museum" loading="lazy">
+          <figcaption>Production of points and spearheads from a flint core by the Levallois technique, Mousterian culture, Tabun Cave, 250,000–50,000 years ago — Israel Museum, Jerusalem.<span class="credit">Museum photograph — CC0, Wikimedia Commons</span></figcaption>
+        </figure>
+        <figure>
+          <img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-09.svg" alt="Real Mousterian tool made with the Levallois technique in the Anthropological Museum of the University of Zurich" loading="lazy">
+          <figcaption>Mousterian tool ~150,000 years old made by the Levallois technique — Anthropological Museum of the University of Zurich.<span class="credit">Museum photograph — CC BY-SA 3.0, Wikimedia Commons</span></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="scene station">
+      <h3>Station 4 — Fine blades</h3>
+      <p class="meta">50 to 10 thousand years ago ◆ Homo sapiens</p>
+      <p>In the Upper Paleolithic, the production of <strong>prismatic blades</strong> became systematic: elongated flakes with two parallel edges whose length is at least twice their width, detached from prepared cylindrical cores by indirect percussion (a punch) or a soft hammer. Their maker was <strong>Homo sapiens</strong> — the Aurignacian cultures (about 43 to 33 thousand years ago), the Gravettian (about 33 to 24 thousand years ago), the Solutrean and the Magdalenian.</p>
+      <p><strong>Pressure flaking</strong> — continuous pressure with an antler tip instead of a blow, for precise thinning — was not new to Europe either: it had been used on the leaf-shaped Still Bay points of southern Africa (about 75 to 71 thousand years ago), and the stone was heated in fire before knapping so that it would break better. Blades became specialised tools: drills, bone chisels (burins), backed points. And <strong>bladelets</strong> were made in southern Africa much earlier than in Europe: the heat-treated bladelets of Pinnacle Point are about 71 thousand years old and the geometric backed pieces of Howiesons Poort about 65 to 59 thousand years old, and they were probably the insets of composite tools and projectiles; at the end of the Ice Age, several small blades were set in a wooden or bone haft — like a sickle or an arrow.</p>
+      <div class="figrow single">
+        <figure>
+          <img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-10.svg" alt="Real Upper Paleolithic flint blades beside a scale ruler" loading="lazy">
+          <figcaption>Flint blades (Upper Paleolithic) with a scale ruler — recorded in Britain's Portable Antiquities Scheme.<span class="credit">Real photograph — CC BY 2.0, Wikimedia Commons</span></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="scene station">
+      <h3>Station 5 — The tool at work; a stone point on a shaft</h3>
+      <p class="meta">Clearly widespread from about 300 thousand years ago ◆ the older claim is disputed</p>
+      <p>The greatest leap was binding a stone point to a wooden shaft — <strong>hafting</strong>: a multi-part tool of stone, wood, resin and sinew that required planning and materials from several places. Hafting becomes clear and common from about 300 thousand years ago at Middle Paleolithic sites; the oldest claim goes back to the points of Kathu Pan 1 in South Africa, about 500 thousand years ago, and is disputed (Section 05). The real Mousterian points and spearheads of the previous station are specimens of these very stone points that were bound to shafts.</p>
+    </article>
+
+    <div class="pull"><span class="dm">◆</span><p>From the blow of stone on stone to a blade sharper than a razor;<br>every tool was a thought frozen in stone.</p></div>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <section id="timeline" class="" data-cats="era">
+    <div class="sec-num">Section 03</div>
+    <h2>Timeline of stone tools</h2>
+    <p class="reading lead">Three million three hundred thousand years in twelve stations — from the first blow in Kenya to the bladelets of the end of the Ice Age.</p>
+    <ol class="tl">
+      <li><span class="when">~3,300,000 years ago</span><p>Lomekwi 3, Kenya — the oldest known stone tools</p></li>
+      <li><span class="when">~3,200,000 years ago</span><p>“Lucy” (<em>Australopithecus afarensis</em>), Hadar, Ethiopia</p></li>
+      <li><span class="when">~2,900,000 years ago</span><p>Nyayanga, Kenya — the oldest known Oldowan; <em>Paranthropus</em> teeth beside the tools</p></li>
+      <li><span class="when">~2,600,000 years ago</span><p>Classic Oldowan — Gona, Ethiopia</p></li>
+      <li><span class="when">~1,800,000 years ago</span><p>Dmanisi, Georgia — the first hominins outside Africa</p></li>
+      <li><span class="when">~1,760,000 years ago</span><p>Acheulean — Kokiselei, Kenya; the handaxe</p></li>
+      <li><span class="when">~500,000 years ago</span><p>Kathu Pan 1 — the claim of the oldest stone spearhead <span class="tag warn">Disputed</span></p></li>
+      <li><span class="when">~315,000 years ago</span><p>Jebel Irhoud, Morocco — the oldest known Homo sapiens + Levallois tools</p></li>
+      <li><span class="when">~300,000 or ~200,000 years ago</span><p>The wooden spears of Schöningen, Germany — traditional age ~300 thousand years; 2025 research has proposed ~200 thousand years <span class="tag warn">Disputed</span></p></li>
+      <li><span class="when">~300,000 to 40,000 years ago</span><p>Mousterian / Levallois — Neanderthals and early Homo sapiens</p></li>
+      <li><span class="when">~71,000 to 59,000 years ago</span><p>Pinnacle Point and Howiesons Poort — bladelets and backed pieces in southern Africa</p></li>
+      <li><span class="when">~50,000 to 10,000 years ago</span><p>Upper Paleolithic blades — Homo sapiens</p></li>
+      <li><span class="when">~11,700 years ago</span><p>End of the Ice Age; bladelets in Mesolithic composite tools</p></li>
+    </ol>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <section id="knapping" class="" data-cats="era">
+    <div class="sec-num">Section 04</div>
+    <h2>How does stone knapping work?</h2>
+    <div class="reading">
+      <p class="lead">Suitable stones — <strong>chert, flint, obsidian, fine-grained quartzite and basalt</strong> — break like glass: a blow at the right point spreads the wave of force in the form of a <strong>conchoidal fracture</strong> and a flake with an edge sharper than a razor detaches. This one law of physics is the foundation of 3.3 million years of toolmaking.</p>
+      <p>The more advanced the technique became, the greater the knapper's control over the final shape — and the greater the planning required:</p>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Technique</th><th>Striking tool</th><th>First clear use</th><th>Signature product</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Technique">Hard hammer (stone hammer)</td><td data-l="Striking tool">Hammerstone (cobble)</td><td data-l="First use">~3.3 million years ago (Lomekwi); Oldowan</td><td data-l="Product">Sharp flakes, chopper</td></tr>
+          <tr><td data-l="Technique">Bipolar percussion (on an anvil)</td><td data-l="Striking tool">Core on an anvil stone + blow from above</td><td data-l="First use">Lomekwi; quartz Oldowan</td><td data-l="Product">Flakes from small/hard stones</td></tr>
+          <tr><td data-l="Technique">Soft hammer (billet)</td><td data-l="Striking tool">Antler, bone or wood</td><td data-l="First use">Later Acheulean (clearly ~500 thousand years ago)</td><td data-l="Product">Thin, symmetrical handaxe</td></tr>
+          <tr><td data-l="Technique">Prepared core (Levallois)</td><td data-l="Striking tool">Stone hammer on a pre-knapped core</td><td data-l="First use">~400 thousand years ago (Kapthurin, Kenya)</td><td data-l="Product">Predetermined flake, spear point</td></tr>
+          <tr><td data-l="Technique">Indirect percussion (punch)</td><td data-l="Striking tool">Antler/bone punch + hammer</td><td data-l="First use">Upper Paleolithic, clearly widespread (~45 to 30 thousand years ago)</td><td data-l="Product">Long, uniform blades</td></tr>
+          <tr><td data-l="Technique">Pressure flaking</td><td data-l="Striking tool">Continuous pressure with an antler tip</td><td data-l="First use">~75 to 71 thousand years ago (Still Bay, southern Africa); later everywhere</td><td data-l="Product">Fine points, laurel-leaf blade</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="reading">The raw material mattered: the knapper sometimes brought good stone from tens of kilometres away and heated the stone in fire before knapping so that it would break in a more controlled way; the geological trace of tool stone today shows the map of movement and exchange of prehistoric groups. Modern experiment is also part of the method: the archaeologist makes a tool with the same stone and the same blow and compares the wear traces on the edge of the experimental specimen with the ancient tool to understand its use.</p>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <section id="makers" class="" data-cats="era">
+    <div class="sec-num">Section 05</div>
+    <h2>Who made these tools? For what?</h2>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Tradition</th><th>Range</th><th>Main maker (consensus)</th><th>Other candidates / note</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Tradition">Lomekwi</td><td data-l="Range">~3.3 million years ago</td><td data-l="Maker">Unknown</td><td data-l="Note"><em>Kenyanthropus platyops</em> or <em>A. afarensis</em>; before the genus Homo</td></tr>
+          <tr><td data-l="Tradition">Oldowan</td><td data-l="Range">~2.9 to 1.7 million years ago</td><td data-l="Maker">Early Homo (<em>H. habilis</em> and relatives)</td><td data-l="Note"><em>Paranthropus</em> is also a serious candidate (the Nyayanga teeth); up to 15 hominin taxa overlapped in time with the Oldowan</td></tr>
+          <tr><td data-l="Tradition">Acheulean</td><td data-l="Range">~1.76 million to about 300 to 130 thousand years ago</td><td data-l="Maker"><em>Homo erectus</em> (probable)</td><td data-l="Note">Later archaic humans and early Neanderthals</td></tr>
+          <tr><td data-l="Tradition">Mousterian/Levallois</td><td data-l="Range">~300 to 40 thousand years ago</td><td data-l="Maker">Neanderthals (Europe and western Asia)</td><td data-l="Note">Early Homo sapiens too, in the Levant and North Africa</td></tr>
+          <tr><td data-l="Tradition">Blades</td><td data-l="Range">~50 to 10 thousand years ago</td><td data-l="Maker">Homo sapiens</td><td data-l="Note">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="reading">
+      <h3>What did the tool change?</h3>
+      <p><strong>Butchery and eating:</strong> The sharp flake separated meat from bone and broke bone for marrow; access to meat and marrow supplied the energy for the growing brain.</p>
+      <p><strong>Scraping and preparing:</strong> Scrapers cleaned hide and shaped wood; burins engraved bone and antler.</p>
+      <p><strong>Hunting — the greatest leap, a stone point on a shaft:</strong> Binding a stone point to a wooden shaft means a multi-part tool: stone + wood + resin + sinew. It required planning and materials from several places.</p>
+      <p><span class="tag warn">Disputed</span> The oldest claim of a stone spearhead: <strong>Kathu Pan 1, South Africa, ~500,000 years ago</strong> — points with impact fractures and hafting traces at the base. The open question is this: why, in the interval from 500 to 250 thousand years ago, at the many sites of that period, has no similar stone spearhead been found?</p>
+      <p>Against it, <strong>the wooden spears of Schöningen</strong> in Germany are certain, but their age is not: 9 spears and one completely preserved wooden thrusting spear — the oldest complete hunting weapons known in the world — with a traditional age of about 300 thousand years; research in 2025, using amino-acid dating of fossils from the same layer, has proposed an age of about 200 thousand years and a Neanderthal maker, and this new date is still debated. These spears had no stone point; their tips were sharpened by carving the wood itself. The stone spearhead becomes common at Stone Age sites after ~300 thousand years ago.</p>
+    </div>
+    <div class="note">
+      <p><strong>Historical precision:</strong> The interval from 300 to 40 thousand years ago is the period of the <strong>clear spread</strong> of hafting, not of its first claim; the ~500-thousand-year Kathu Pan claim remains separate and disputed and must not be conflated with the certain spread.</p>
+    </div>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <section id="world" class="" data-cats="era">
+    <div class="sec-num">Section 06</div>
+    <h2>Meanwhile, in the world</h2>
+    <p class="reading lead">Stone tools were not made in a vacuum. At every station of this story, another world was unfolding at the same time:</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>~3.3 million years ago — at the same time as Lomekwi</h3>
+        <p>At Hadar in Ethiopia, <em>Australopithecus afarensis</em> — the species of “Lucy” (~3.2 million years ago) — walked on two legs; its brain was roughly the size of a chimpanzee's brain and its body still bore signs of climbing trees. The Lomekwi toolmaker was probably from this forested world, not from the open plain.</p>
+      </div>
+      <div class="card">
+        <h3>~1.8 million years ago — leaving Africa, without a handaxe</h3>
+        <p>Early humans reached Dmanisi in Georgia — but not with a handaxe: the Dmanisi tools are simple Oldowan core-and-flake, and there is no biface among them. That is, the exit from Africa happened before the spread of the Acheulean and with the simplest tool possible; the handaxe appeared later in Africa and spread separately.</p>
+      </div>
+      <div class="card">
+        <h3>~315 to 200 thousand years ago — Mousterian, Levallois and the wooden spear</h3>
+        <p>At Jebel Irhoud in Morocco, the oldest known Homo sapiens (~315 thousand years ago) made Levallois tools; in Europe early Neanderthals made the Mousterian, and at Schöningen in Germany they hunted horses with complete wooden spears — spears whose age, between about 300 and 200 thousand years ago, is a matter of debate.</p>
+      </div>
+      <div class="card">
+        <h3>One world, several humans</h3>
+        <p>Through most of this story, the earth was home to several hominin species — up to 15 hominin taxa overlapped in time with the Oldowan. The stone tool is not the heritage of one species; it is the common language of them all.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <section id="consensus" class="" data-cats="era">
+    <div class="sec-num">Section 07</div>
+    <h2>Consensus versus disputed</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3><span class="tag ok">Consensus</span></h3>
+        <ul class="clean">
+          <li>The oldest known stone tools are 3.3 million years old (Lomekwi 3).</li>
+          <li>The oldest known Oldowan is from Nyayanga in Kenya (~2.9 million years ago) and the classic Gona specimens are ~2.6 million years old.</li>
+          <li>The Acheulean began ~1.76 million years ago and its main maker was <em>Homo erectus</em> .</li>
+          <li>Levallois is the prepared-core technique and is linked with the Mousterian and the Neanderthals.</li>
+          <li>Upper Paleolithic blades are the work of Homo sapiens (~50 to 10 thousand years ago).</li>
+          <li>Stone knapping rests on the conchoidal fracture of siliceous stones (chert, flint, obsidian).</li>
+          <li>The wooden spears of Schöningen are the oldest complete hunting weapons known and have no stone point.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag warn">Disputed</span></h3>
+        <ul class="clean">
+          <li>Who made the Lomekwi tools (<em>Kenyanthropus</em>? <em>A. afarensis</em>?)</li>
+          <li>Who (or which ones) made the Oldowan — early Homo or <em>Paranthropus boisei</em> (or both).</li>
+          <li>Are the Dikika cut marks (~3.4 million years ago) really from a stone tool? (No tool has been found at Dikika.)</li>
+          <li>Were the Kathu Pan 1 points (~500 thousand years ago) really spearheads? (The 500-to-250-thousand-year gap with no similar specimen.)</li>
+          <li>Exactly when and where did Levallois arise (Kapthurin ~400 thousand years ago is the oldest clear specimen; one invention or several independent inventions?).</li>
+          <li>How old are the Schöningen spears (~300 thousand years traditional, or ~200 thousand years in the 2025 research?) and which human made them?</li>
+          <li>Exactly how old are Iran's Lower Paleolithic sites (Kashafrud, Ganj Par, Darband)? Most of them are surface sites without direct dating.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+
+  <div class="divider"><span>◆</span></div>
+
+  <section id="reference" class="" data-cats="era">
+    <div class="sec-num">Section 08</div>
+    <h2>Complete reference of stone tools — Iran and the Zagros, methods of making, dating</h2>
+    <p class="reading lead">The three reference questions of this episode: what was happening in Iran and the Zagros? Exactly how was the tool made? And where do we know these million-year dates from?</p>
+    <div class="reading">
+      <h3>Iran and the Zagros in this story</h3>
+      <p><strong>Iran's Lower Paleolithic</strong> is still the least-known link. Core-and-flake tools and a few scattered handaxes have been reported from Kashafrud in Khorasan, Ladiz in Sistan, Ganj Par and Darband Cave in Gilan, and Gakia and Pol-e Barik in the Zagros; but most of these sites are surface sites and have no direct dating or precise stratigraphy, so any definite number for “Iran's oldest tool” today is an undocumented claim. What is clear: Iran lay on the route of human dispersal from Africa to Asia, and its Lower Paleolithic evidence is read with caution, not with certainty.</p>
+      <p><strong>The Middle Paleolithic of the Zagros</strong> is clearer: the “Zagros Mousterian” in Shanidar and Hazar Merd caves in Iraqi Kurdistan and Bisitun, Kunji, Warwasi and Kaldar in Iran is the tool of the Neanderthals — flakes and narrow blades, elongated points and scrapers, often with a faceted striking platform and sometimes without classic Levallois. The Bisitun Neanderthal radius bone (1949) and the Kermanshah Neanderthal child tooth (2018) connect the maker of these tools to the Neanderthals themselves.</p>
+      <p><strong>The Upper Paleolithic of the Zagros</strong> is the <strong>Baradostian</strong> culture: prismatic blades and bladelets, Arjeneh points, and shell and tooth ornaments in Yafteh Cave in Lorestan (main occupation about 35 to 28 thousand years ago by radiocarbon dates) and Warwasi in Kermanshah; the same blade leap of the fourth station, here with its own Zagros name and face. After that, the geometric Mesolithic bladelets of the Zagros open the way to the sickle and the composite tools of farming.</p>
+      <h3>The method of making, step by step</h3>
+      <p>The knapper first chose the <strong>suitable stone</strong> : fine-grained chert and flint that give a clean conchoidal fracture, not just any stone. Then they prepared the <strong>striking platform</strong> — a surface at the right angle through which the wave of force would enter the stone. A blow with a hammerstone, a soft antler or bone hammer, a punch or pressure each gave a flake of different thickness and shape. The final edge was sharpened and shaped by <strong>retouch</strong> , and if it was to become a spearhead, its base was prepared for binding to the shaft and hafted with resin and sinew. Wear traces and material residues on the edge, and modern experimental making by the same method, show the tool's use.</p>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Mode</th><th>Signature industry</th><th>Marker</th><th>Approximate range</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Mode">Mode 1</td><td data-l="Industry">Lomekwi and Oldowan</td><td data-l="Marker">Core and flake, chopper</td><td data-l="Range">3.3 to 1.7 million years ago</td></tr>
+          <tr><td data-l="Mode">Mode 2</td><td data-l="Industry">Acheulean</td><td data-l="Marker">Symmetrical bifacial handaxe</td><td data-l="Range">1.76 million to about 130 thousand years ago</td></tr>
+          <tr><td data-l="Mode">Mode 3</td><td data-l="Industry">Mousterian and Levallois</td><td data-l="Marker">Prepared core, predetermined flake</td><td data-l="Range">About 400 to 40 thousand years ago</td></tr>
+          <tr><td data-l="Mode">Mode 4</td><td data-l="Industry">Upper Paleolithic and Baradostian</td><td data-l="Marker">Prismatic blade, specialised tool</td><td data-l="Range">About 50 to 12 thousand years ago</td></tr>
+          <tr><td data-l="Mode">Mode 5</td><td data-l="Industry">Mesolithic bladelet</td><td data-l="Marker">Geometric bladelet in a composite tool</td><td data-l="Range">From about 71 thousand years ago in southern Africa; widespread at the end of the Ice Age</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="reading">
+      <h3>Where do we know these dates from?</h3>
+      <p>The stone itself has no date; <strong>the layer in which the tool lay</strong> has a date, and the link between tool and layer must be proved. For millions of years ago, the volcanic layers above and below the site are read with <strong>argon–argon</strong> and the reversal of the earth's magnetic pole with <strong>palaeomagnetism</strong> — the dates of Lomekwi, Gona and Kokiselei came this way. For hundreds of thousands of years, <strong>luminescence (OSL and TL)</strong> measures the last light or heat of sediment and burnt flint, <strong>ESR</strong> and <strong>uranium series</strong> measures teeth and cave sediment; the dates of Kathu Pan and Jebel Irhoud are of this family. <strong>Radiocarbon</strong> reaches only to about 50 thousand years and is used for Yafteh and Warwasi, not for Lomekwi. The 2025 Schöningen research, with <strong>amino-acid dating</strong> of fossils from the same layer as the spears, is a fresh example of the same principle: a date is a claim about a layer and can shift with a new method.</p>
+    </div>
+  </section>
+
+  <section id="quiz" class="" data-cats="quiz">
+    <div class="sec-num">Section 09</div>
+    <h2>The “Fact or Myth?” quiz</h2>
+    <p class="reading lead">Four statements; for each one choose: is it fact or myth?</p>
+    <div class="quiz">
+      <div class="q" data-answer="myth">
+        <p class="qt">1. “The first stone tool was made by Homo sapiens.”</p>
+        <div class="choices">
+          <button type="button" class="btn ghost" data-choice="fact">Fact</button>
+          <button type="button" class="btn ghost" data-choice="myth">Myth</button>
+        </div>
+        <div class="ans"><p class="verdict"></p><p><strong>Myth.</strong> The Lomekwi tools were made 3.3 million years ago; Homo sapiens appeared ~300,000 years ago — three million years later.</p></div>
+      </div>
+      <div class="q" data-answer="fact">
+        <p class="qt">2. “The Acheulean handaxe was made for more than a million years, almost unchanged.”</p>
+        <div class="choices">
+          <button type="button" class="btn ghost" data-choice="fact">Fact</button>
+          <button type="button" class="btn ghost" data-choice="myth">Myth</button>
+        </div>
+        <div class="ans"><p class="verdict"></p><p><strong>Fact.</strong> From ~1.76 million to about 300 to 130 thousand years ago, the teardrop bifacial design was repeated in Africa and Eurasia — with gradual changes, but the most enduring tool design in human history.</p></div>
+      </div>
+      <div class="q" data-answer="myth">
+        <p class="qt">3. “The Neanderthals made only crude tools and had no planning.”</p>
+        <div class="choices">
+          <button type="button" class="btn ghost" data-choice="fact">Fact</button>
+          <button type="button" class="btn ghost" data-choice="myth">Myth</button>
+        </div>
+        <div class="ans"><p class="verdict"></p><p><strong>Myth.</strong> The Levallois technique means they determined the shape of the flake before the blow; and they bound the stone point to the shaft with resin and sinew — work that is impossible without multi-stage planning.</p></div>
+      </div>
+      <div class="q" data-answer="fact">
+        <p class="qt">4. “Suitable stone for tools breaks like glass and gives an edge sharper than a razor.”</p>
+        <div class="choices">
+          <button type="button" class="btn ghost" data-choice="fact">Fact</button>
+          <button type="button" class="btn ghost" data-choice="myth">Myth</button>
+        </div>
+        <div class="ans"><p class="verdict"></p><p><strong>Fact.</strong> Chert, flint and obsidian have conchoidal fracture; a fresh obsidian edge is sharper than a surgical scalpel.</p></div>
+      </div>
+    </div>
+    <p class="score" id="score" aria-live="polite"></p>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <section id="archive" class="" data-cats="images">
+    <div class="sec-num">Section 10</div>
+    <h2>Archive of museum documentation and gallery</h2>
+    <p class="reading lead">All 11 images in this report are real photographs or real scientific documents — museum specimens, field photographs of excavations and site landscapes; all from Wikimedia Commons under CC or public-domain licences. The complete list, with the place of keeping and licence of each:</p>
+
+    <ul class="clean docs">
+      <li><span>Olduvai Gorge, Tanzania — the real landscape of the gorge (photograph: Mike Krüger, 2011)</span><span class="dur">CC BY-SA 4.0</span></li>
+      <li><span>Location map of Lomekwi 3, west of Lake Turkana, Kenya — scientific document (a map, not a photograph)</span><span class="dur">Wikimedia Commons</span></li>
+      <li><span>Skull of Kenyanthropus platyops from Lomekwi — National Museum of Nairobi, Kenya</span><span class="dur">CC BY-SA 4.0</span></li>
+      <li><span>Oldowan tools from Bokol Dora 1, Afar, Ethiopia — field photograph of the 2015 excavation (PNAS 2019)</span><span class="dur">CC BY-SA 2.0</span></li>
+      <li><span>Advanced Oldowan tools from Cooper's Cave, South Africa</span><span class="dur">CC BY-SA 3.0</span></li>
+      <li><span>Acheulean handaxe from Olduvai Gorge (~1.2 million years ago) — British Museum, London</span><span class="dur">CC0</span></li>
+      <li><span>Acheulean biface from Saint-Acheul, France — Natural History Museum of Toulouse (MHNT)</span><span class="dur">CC BY-SA 4.0</span></li>
+      <li><span>Mousterian points and spearheads by the Levallois technique, Tabun Cave — Israel Museum, Jerusalem</span><span class="dur">CC0</span></li>
+      <li><span>Mousterian tool ~150,000 years old by the Levallois technique — Anthropological Museum of the University of Zurich</span><span class="dur">CC BY-SA 3.0</span></li>
+      <li><span>Upper Paleolithic flint blades — Britain's Portable Antiquities Scheme (PAS)</span><span class="dur">CC BY 2.0</span></li>
+      <li><span>Olduvai Gorge Museum, Tanzania — view of the museum building beside the site</span><span class="dur">CC BY-SA 4.0</span></li>
+    </ul>
+
+    <div class="figrow single">
+      <figure>
+        <img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-11.svg" alt="The real building of the Olduvai Gorge Museum in Tanzania beside the site" loading="lazy">
+        <figcaption>Olduvai Gorge Museum, Tanzania — view of the museum building beside the site.<span class="credit">Real photograph — CC BY-SA 4.0, Wikimedia Commons</span></figcaption>
+      </figure>
+    </div>
+
+    <h3>Gallery — all 11 real images</h3>
+    <div class="gallery">
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-01.svg" alt="The real landscape of Olduvai Gorge in Tanzania" loading="lazy"><figcaption>Olduvai Gorge, Tanzania — the place that gave the Oldowan its name; the real landscape of the gorge.<span class="credit">Photograph: Mike Krüger, 2011 — CC BY-SA 4.0, Wikimedia Commons</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-02.svg" alt="Location map of Lomekwi 3 west of Lake Turkana, Kenya" loading="lazy"><figcaption>Location map of Lomekwi 3 west of Lake Turkana, Kenya — the place of the oldest known knapped tools (~3.3 million years ago). This is a map, not a photograph of the site.<span class="credit">Scientific document (location map) — Wikimedia Commons</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-03.svg" alt="Skull of Kenyanthropus platyops from Lomekwi in the National Museum of Nairobi" loading="lazy"><figcaption>The skull of Kenyanthropus platyops from Lomekwi (about 3.5 to 3.2 million years ago) — one of the possible candidates for maker of the Lomekwi tools, not the certain maker; National Museum of Nairobi, Kenya.<span class="credit">Museum photograph — CC BY-SA 4.0, Wikimedia Commons</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-04.svg" alt="Real Oldowan tools from Bokol Dora 1 in the Afar, Ethiopia, field photograph of the excavation with a scale card" loading="lazy"><figcaption>Oldowan tools from Bokol Dora 1, Afar region, Ethiopia — field photograph from the excavation (2015) with a scale card; flakes and cores.<span class="credit">Field photograph, PNAS 2019 — CC BY-SA 2.0, Wikimedia Commons</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-05.svg" alt="Real advanced Oldowan tools from Cooper's Cave, South Africa, on red cloth" loading="lazy"><figcaption>Advanced Oldowan tools from Cooper's Cave, South Africa — hammerstone, flakes and tools on red cloth.<span class="credit">Real photograph — CC BY-SA 3.0, Wikimedia Commons</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-06.svg" alt="Real Acheulean handaxe from Olduvai Gorge in the British Museum, London" loading="lazy"><figcaption>Acheulean handaxe from Olduvai Gorge, ~1.2 million years ago — British Museum, London.<span class="credit">Museum photograph — CC0, Wikimedia Commons</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-07.svg" alt="Real Acheulean biface from Saint-Acheul, France, in the Natural History Museum of Toulouse" loading="lazy"><figcaption>Biface from Saint-Acheul, France — the place that gave the Acheulean its name; Natural History Museum of Toulouse (MHNT).<span class="credit">Museum photograph — CC BY-SA 4.0, Wikimedia Commons</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-08.svg" alt="Real Mousterian points and spearheads from Tabun Cave made with the Levallois technique, in the Israel Museum" loading="lazy"><figcaption>Production of points and spearheads from a flint core by the Levallois technique, Mousterian culture, Tabun Cave, 250,000–50,000 years ago — Israel Museum, Jerusalem.<span class="credit">Museum photograph — CC0, Wikimedia Commons</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-09.svg" alt="Real Mousterian tool made with the Levallois technique in the Anthropological Museum of the University of Zurich" loading="lazy"><figcaption>Mousterian tool ~150,000 years old made by the Levallois technique — Anthropological Museum of the University of Zurich.<span class="credit">Museum photograph — CC BY-SA 3.0, Wikimedia Commons</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-10.svg" alt="Real Upper Paleolithic flint blades beside a scale ruler" loading="lazy"><figcaption>Flint blades (Upper Paleolithic) with a scale ruler — recorded in Britain's Portable Antiquities Scheme.<span class="credit">Real photograph — CC BY 2.0, Wikimedia Commons</span></figcaption></figure>
+      <figure><img src="https://yekrooz-dar-gozashteh.github.io/paleo-ep1/images/img-11.svg" alt="The real building of the Olduvai Gorge Museum in Tanzania beside the site" loading="lazy"><figcaption>Olduvai Gorge Museum, Tanzania — view of the museum building beside the site.<span class="credit">Real photograph — CC BY-SA 4.0, Wikimedia Commons</span></figcaption></figure>
+    </div>
+  </section>
+
+  <div class="divider"><span>◆</span></div>
+
+  <section id="sources" class="" data-cats="sources">
+    <div class="sec-num">Section 11</div>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li>Harmand, S. et al. (2015). “3.3-million-year-old stone tools from Lomekwi 3, West Turkana, Kenya”. <em>Nature</em> 521, 310–315. DOI: 10.1038/nature14464 — <a href="https://pubmed.ncbi.nlm.nih.gov/25993961" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/25993961</a></li>
+      <li>Plummer, T. W. et al. (2023). “Expanded geographic distribution and dietary strategies of the earliest Oldowan hominins and Paranthropus”. <em>Science</em> 379, 561–566. DOI: 10.1126/science.abo7452 — Nyayanga, the oldest known Oldowan.</li>
+      <li>Semaw, S. et al. (1997). “2.5-million-year-old stone tools from Gona, Ethiopia”. <em>Nature</em> 385, 333–336 — the classic Gona Oldowan.</li>
+      <li>Lepre, C. J. et al. (2011). “An earlier origin for the Acheulian”. <em>Nature</em> 477, 82–85 — the Kokiselei Acheulean ~1.76 million years.</li>
+      <li>Wilkins, J. et al. (2012). “Evidence for early hafted hunting technology”. <em>Science</em> 338 (6109), 942–946. DOI: 10.1126/science.1227608 — Kathu Pan 1, the disputed claim of ~500-thousand-year hafting.</li>
+      <li>Thieme, H. (1997). “Lower Palaeolithic hunting spears from Germany”. <em>Nature</em> 385, 807–810 — the wooden spears of Schöningen.</li>
+      <li>Hutson, J. M. et al. (2025). “Revised age for Schöningen hunting spears”. <em>Science Advances</em> 11, eadv0752 — the proposed age of ~200 thousand years for Schöningen.</li>
+      <li>Hublin, J.-J. et al. (2017). “New fossils from Jebel Irhoud, Morocco”. <em>Nature</em> 546, 289–292 — early Homo sapiens and Levallois tools ~315,000 years ago.</li>
+      <li>Adler, D. S. et al. (2014). “Early Levallois technology and the Lower to Middle Paleolithic transition in the Southern Caucasus”. <em>Science</em> 345, 1609–1613 — Nor Geghi, Armenia.</li>
+      <li>Brown, K. S. et al. (2012). “An early and enduring advanced technology originating 71,000 years ago in South Africa”. <em>Nature</em> 491, 590–593 — the Pinnacle Point bladelets.</li>
+      <li>“Who made the Oldowan? Reviewing African hominin fossils and archaeological sites from 3.5 million years ago” (2025). <em>Journal of Anthropological Archaeology</em> — <a href="https://www.sciencedirect.com/science/article/pii/S0278416525000492" target="_blank" rel="noopener">sciencedirect.com</a></li>
+      <li>Golovanova, L. V. et al. (2025). “The Zagros Mousterian in the Zagros, Caucasus, and Armenian Highlands”. <em>European Journal of Archaeology</em> 28 (3), 304–325 — the Zagros Mousterian and its Neanderthal maker.</li>
+      <li>Otte, M. et al. (2011). “New radiocarbon dates for the Zagros Aurignacian from Yafteh cave, Iran”. <em>Journal of Human Evolution</em> 61, 340–346 — radiocarbon dates of Yafteh Cave.</li>
+      <li>Conard, N. J., Ghasidian, E. and Heydari-Guran, S. (2013). “The Paleolithic of Iran”. In <em>The Oxford Handbook of Ancient Iran</em>, Oxford University — a review of Iran's Paleolithic from the Acheulean to the Baradostian.</li>
+      <li>British Museum, London — the stone-tool collection and the Olduvai handaxe: <a href="https://www.britishmuseum.org/collection" target="_blank" rel="noopener">britishmuseum.org/collection</a></li>
+      <li>Natural History Museum, London — human evolution and stone tools: <a href="https://www.nhm.ac.uk/discover/human-evolution.html" target="_blank" rel="noopener">nhm.ac.uk</a></li>
+      <li>Smithsonian Museum — Human Origins Program — stone tools and hominin species: <a href="https://humanorigins.si.edu/" target="_blank" rel="noopener">humanorigins.si.edu</a></li>
+      <li>UNESCO — World Heritage sites and the Schöningen tentative list: <a href="https://whc.unesco.org/en/tentativelists/6727/" target="_blank" rel="noopener">whc.unesco.org</a></li>
+      <li>Smithsonian Magazine — report of the discovery of Kenya's oldest stone tools (Lomekwi): <a href="https://www.smithsonianmag.com/science-nature/oldest-known-stone-tools-unearthed-kenya-180955341/" target="_blank" rel="noopener">smithsonianmag.com</a></li>
+      <li>National Geographic — report of the discovery of the Lomekwi tools: <a href="https://www.nationalgeographic.com/adventure/article/150520-oldest-stone-tools-discovery-harmand-archaeology" target="_blank" rel="noopener">nationalgeographic.com</a></li>
+    </ol>
+    <h3>Image sources</h3>
+    <p class="reading">All 11 images are from Wikimedia Commons, under CC or public-domain licences; the place of keeping and licence of each are given beneath the image itself and in the Section 10 list: Olduvai Gorge (Mike Krüger, CC BY-SA 4.0); Lomekwi 3 location map (scientific document); Kenyanthropus platyops skull, National Museum of Nairobi (CC BY-SA 4.0); Bokol Dora 1 Oldowan tools, PNAS 2019 field photograph (CC BY-SA 2.0); Cooper's Cave Oldowan tools (CC BY-SA 3.0); Olduvai Acheulean handaxe, British Museum (CC0); Saint-Acheul biface, Natural History Museum of Toulouse (CC BY-SA 4.0); Tabun Cave Mousterian points and spearheads, Israel Museum (CC0); Mousterian tool, Anthropological Museum of the University of Zurich (CC BY-SA 3.0); flint blades, Britain's Portable Antiquities Scheme (CC BY 2.0); Olduvai Gorge Museum (CC BY-SA 4.0).</p>
+  </section>
+
+
+  <div class="divider"><span>◆</span></div>
+
+  <section id="books" class="" data-cats="books">
+    <div class="sec-num">Section 12</div>
+    <h2>Books of this episode</h2>
+    <p class="reading lead">Real books of the world and Iran for further reading about stone tools and Iran's Paleolithic — with the real cover of each book wherever a cover was available. An existing Persian translation is marked separately from the original.</p>
+    <h3>Books of the world</h3>
+    <div class="rr-books">
+      <article class="rr-book">
+        <img src="https://covers.openlibrary.org/b/isbn/9780671693718-M.jpg" alt="Cover of the book Making Silent Stones Speak by Kathy D. Schick and Nicholas Toth" loading="lazy" onerror="this.style.display='none'">
+        <div><h3>Making Silent Stones Speak: Human Evolution and the Dawn of Technology</h3>
+        <p class="rr-book-meta">Kathy D. Schick and Nicholas Toth — Simon &amp; Schuster, 1993 — English original; no known Persian translation.</p>
+        <p>Two archaeologists make Oldowan tools themselves and butcher with them; the classic book for understanding stone knapping through experiment.</p>
+        <p><a href="https://www.publishersweekly.com/9780671693718" target="_blank" rel="noopener">Book details — publishersweekly.com</a></p></div>
+      </article>
+      <article class="rr-book">
+        <img src="https://yekrooz-dar-gozashteh.github.io/images/books/book-stone-tools-in-human-evolution-9781107123090.svg" alt="Cover of the book Stone Tools in Human Evolution: Behavioral Differences among Technological Primates" loading="lazy">
+        <div><h3>Stone Tools in Human Evolution: Behavioral Differences among Technological Primates</h3>
+        <p class="rr-book-meta">John J. Shea — Cambridge University Press, 2016 — English original; ISBN 9781107123090.</p>
+        <p>The academic reference on three million years of stone technology: from the occasional tools of primates to the human's complete dependence on tools.</p>
+        <p class="rr-book-note">Real book cover; image source: https://cdn.waterstones.com/bookjackets/large/9781/1071/9781107123090.jpg (Waterstones bookstore); cover rights belong to the publisher and it appears here only for introduction.</p></div>
+      </article>
+      <article class="rr-book">
+        <img src="https://yekrooz-dar-gozashteh.github.io/images/books/book-stone-tools-paleolithic-neolithic-near-east-9781107006980.svg" alt="Cover of the book Stone Tools in the Paleolithic and Neolithic Near East: A Guide" loading="lazy">
+        <div><h3>Stone Tools in the Paleolithic and Neolithic Near East: A Guide</h3>
+        <p class="rr-book-meta">John J. Shea — Cambridge University Press, 2013 — English original; ISBN 9781107006980.</p>
+        <p>A guide to recognising the stone industries of the Near East, from the Oldowan to the Neolithic; for reading the tools of the Levant and the neighbourhood of the Zagros.</p>
+        <p class="rr-book-note">Real book cover; image source: https://cdn.waterstones.com/bookjackets/large/9781/1070/9781107006980.jpg (Waterstones bookstore); cover rights belong to the publisher and it appears here only for introduction.</p>
+        <p><a href="https://iucat.iu.edu/catalog/12146724" target="_blank" rel="noopener">Book details — Indiana University Library</a></p></div>
+      </article>
+    </div>
+    <h3>Books of Iran</h3>
+    <div class="rr-books">
+      <article class="rr-book rr-book-nocover">
+        <div><h3 lang="fa" dir="rtl">باستان‌شناسی پارینه‌سنگی ایران؛ از آغاز تا سپیده‌دم روستانشینی</h3>
+        <p class="rr-book-meta">Hamed Vahdati Nasab and Shahin Aryamanesh — Research Institute of Cultural Heritage and Tourism — an Iranian Persian book, with a foreword by John D. Speth.</p>
+        <p>The story of the human in the Paleolithic of the world and especially Iran; it examines sites such as Pol-e Barik, Darband, Ganj Par and Kunji.</p>
+        <p class="rr-book-note">No cover of this book with a clear licence for republication was found; no fabricated cover has been placed.</p>
+        <p><a href="https://sites.google.com/site/societyforiranianarchaeology/elibrary/no-3" target="_blank" rel="noopener">Book introduction — Iranian Archaeological Society</a></p></div>
+      </article>
+      <article class="rr-book rr-book-nocover">
+        <div><h3 lang="fa" dir="rtl">زاگرس در دوره‌ی پارینه‌سنگی جدید</h3>
+        <p class="rr-book-meta">Sonia Shidrang — Iranology Foundation, 1398 — an Iranian Persian book.</p>
+        <p>The first modern humans of the Zagros and the Baradostian culture: Warwasi, Yafteh, Eshkaft-e Gavi and the sites of Kermanshah, Lorestan and Fars.</p>
+        <p class="rr-book-note">No cover of this book with a clear licence for republication was found; no fabricated cover has been placed.</p>
+        <p><a href="https://www.ibna.ir/news/287382/%D9%86%D8%AE%D8%B3%D8%AA%DB%8C%D9%86-%D8%A7%D9%86%D8%B3%D8%A7%D9%86-%D9%87%D8%A7%DB%8C-%D9%85%D8%AF%D8%B1%D9%86-%D8%B2%D8%A7%DA%AF%D8%B1%D8%B3-%D8%A8%D9%87-%D8%B1%D9%88%D8%A7%DB%8C%D8%AA-%DB%8C%DA%A9-%D8%A8%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%B4%D9%86%D8%A7%D8%B3" target="_blank" rel="noopener">Book introduction — Iran Book News Agency (IBNA)</a></p></div>
+      </article>
+      <article class="rr-book">
+        <img src="https://yekrooz-dar-gozashteh.github.io/images/books/book-iran-palaeolithic-9781407305011.svg" alt="Cover of the book Iran Palaeolithic / Le Paléolithique d’Iran" loading="lazy">
+        <div><h3>Iran Palaeolithic / Le Paléolithique d’Iran</h3>
+        <p class="rr-book-meta">Edited by Marcel Otte, Fereidoun Biglari and Jacques Jaubert — Archaeopress (BAR 1968), 2009 — a specialist collection of articles.</p>
+        <p>The first collection of articles devoted to the Paleolithic archaeology of Iran; a specialist reference on the Zagros and the sites of Iran.</p>
+        <p class="rr-book-note">Real book cover; image source: https://cdn.waterstones.com/bookjackets/large/9781/4073/9781407305011.jpg (Waterstones bookstore); cover rights belong to the publisher and it appears here only for introduction.</p>
+        <p><a href="https://ci.nii.ac.jp/ncid/BB00999316.bix" target="_blank" rel="noopener">View in the library — ci.nii.ac.jp</a></p></div>
+      </article>
+    </div>
+    <p class="rr-book-note">The cover shown is the real cover of that edition and was taken from the Open Library; the cover rights belong to its publisher and designer and it appears here only to introduce the book.</p>
+  </section>
+
+  <section class="rr-reel-end" aria-label="Watch this episode's Reel">
+    <div class="rr-reel-end-card">
+      <h2>Watch this episode's Reel</h2>
+      <!-- REEL_LINK: لینک واقعی ریلز قسمت ۱ ابزار سنگی این‌جا قرار می‌گیرد -->
+      <span class="rr-reel-end-btn" aria-disabled="true">Watch this episode's Reel</span>
+      <p class="rr-reel-end-note">The viewing link will be added soon.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>“A Day in the Past” ◆ Paleolithic season — Episode 1: Stone Tools. The episode's research report: timeline, real museum specimens, consensus and dispute, and sources. All images are real photographs or scientific documents (Wikimedia Commons, CC/public domain); the Lomekwi map is explicitly introduced as a map in its caption.</p>
+  </footer>
+</main>
+
+
+<nav class="report-endnav wrap" aria-label="End-of-report navigation">
+  <a class="btn btn-ghost" href="../paleo-intro/">← Previous report: Season Introduction</a>
+  <a class="btn btn-primary" href="../../archive/">Back to the archive (Persian)</a>
+  <a class="btn btn-ghost" href="../eras/paleolithic/">Back to the Paleolithic era</a>
+  <a class="btn btn-ghost" href="../paleo-ep2/">Next report: Fire →</a>
+</nav>
+
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand nav-brand" href="../">
+        <img class="brand-logo" src="https://yekrooz-dar-gozashteh.github.io/images/logo-watermark.png" alt="Emblem of the A Day in the Past Museum" width="56" height="56" loading="lazy">
+        <span class="brand-text"><span class="brand-fa">A Day in the Past Museum</span><small class="brand-en">A Day in the Past</small></span>
+      </a>
+      <p>The virtual museum of the Persian historical documentary series; each episode's research report with sources, documented images and “Meanwhile in the World”.</p>
+    </div>
+    <nav class="footer-col" aria-label="Quick access"><h3>Quick access</h3><ul class="footer-links"><li><a href="../">Home</a></li><li><a href="../eras/">Eras</a></li><li><a href="../../archive/">Archive (Persian)</a></li><li><a href="../../timeline/">Timeline (Persian)</a></li><li><a href="../../gallery/">Gallery (Persian)</a></li><li><a href="../../sources/">Sources (Persian)</a></li><li><a href="../../about/">About (Persian)</a></li></ul></nav>
+    <div class="footer-col"><h3>Eras</h3><ul class="footer-links"><li><a href="../eras/paleolithic/">Paleolithic</a> <span>(3.3 million to 11,700 years ago)</span></li><li><a href="../eras/mesolithic/">Mesolithic</a> <span>(about 9,700 to 4,000 BCE, regional)</span></li><li><a href="../eras/neolithic/">Neolithic</a> <span>(about 8,000 to 5,000 BCE)</span></li><li><a href="../eras/copper/">Copper Age</a> <span>(about 5,200 to 2,900 BCE, regional)</span></li><li><a href="../eras/bronze/">Bronze Age</a> <span>(about 4,000 to 1,200 BCE)</span></li><li><a href="../eras/iron/">Iron Age</a> <span>(about 1,200 to 550 BCE)</span> — not yet built</li><li><a href="../eras/ancient/">Ancient periods</a> <span>(about 550 to 330 BCE)</span> — not yet built</li><li><a href="../eras/classical/">Classical era</a> <span>(about 330 BCE to 476 CE)</span> — not yet built</li><li><a href="../eras/medieval/">Middle era</a> <span>(476 to 1492 CE)</span> — not yet built</li><li><a href="../eras/early-modern/">Early modern era</a> <span>(1492 to 1789 CE)</span> — not yet built</li><li><a href="../eras/modern/">Modern era</a> <span>(1789 to 1945 CE)</span> — not yet built</li><li><a href="../eras/contemporary/">Contemporary world</a> <span>(1945 to today)</span> — not yet built</li></ul></div>
+    <div class="footer-col"><h3>Museum</h3>
+      <p>Instagram: <a href="https://www.instagram.com/yekrooz.dar.gozashteh/" target="_blank" rel="noopener noreferrer" dir="ltr">@yekrooz.dar.gozashteh</a></p>
+      <p><a href="../../paleo-ep1/" lang="fa" hreflang="fa">نسخه فارسی</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="footer-bottom-inner">
+    <span>© <span data-year>2026</span> A Day in the Past — A Day in the Past Museum</span>
+    <span>A Day in the Past Museum</span>
+  </div></div>
+</footer>
+
+<button id="topBtn" type="button" aria-label="Back to top">↑</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Large image view">
+  <button class="lightbox-close" type="button" id="lightboxClose" aria-label="Close">✕</button>
+  <figure><img id="lightboxImg" alt=""><figcaption id="lightboxCap"></figcaption></figure>
+</div>
+<script>
+(function(){
+  "use strict";
+  /* theme */
+  var themeBtn=document.getElementById('themeBtn');
+  function syncThemeBtn(){
+    var light=document.documentElement.getAttribute('data-theme')==='light';
+    themeBtn.textContent=light?'☾':'☀';
+    themeBtn.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');
+  }
+  themeBtn.addEventListener('click',function(){
+    var next=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('yekrooz-theme',next);}catch(e){}
+    syncThemeBtn();
+  });
+  syncThemeBtn();
+  /* mobile menu */
+  var menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('mainNav');
+  menuBtn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  /* category filter: all content is visible by default and without JS */
+  var catBtns=document.querySelectorAll('.cats button');
+  var sections=document.querySelectorAll('main.wrap>section[data-cats]');
+  catBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var cat=btn.getAttribute('data-cat');
+      catBtns.forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});
+      sections.forEach(function(s){
+        s.style.display=(cat==='all'||s.getAttribute('data-cats')===cat)?'':'none';
+      });
+    });
+  });
+  /* quiz */
+  var answered=0,correct=0,total=document.querySelectorAll('.q').length;
+  var score=document.getElementById('score');
+  document.querySelectorAll('.q').forEach(function(q){
+    q.querySelectorAll('button[data-choice]').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(q.classList.contains('open'))return;
+        var ok=b.getAttribute('data-choice')===q.getAttribute('data-answer');
+        q.classList.add('open');
+        var v=q.querySelector('.verdict');
+        v.textContent=ok?'Well done — you got it right.':'No, it is not so:';
+        v.className='verdict '+(ok?'good':'bad');
+        answered++;if(ok)correct++;
+        if(score)score.textContent='Answered: '+answered+' of '+total+' — correct: '+correct;
+      });
+    });
+  });
+  /* counters */
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target=parseFloat(el.getAttribute('data-count'));
+    var dec=parseInt(el.getAttribute('data-dec')||'0',10);
+    var suffix=el.getAttribute('data-suffix')||'';
+    function fmt(n){return n.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suffix;}
+    if(reduced){el.textContent=fmt(target);return;}
+    var start=null;
+    function step(ts){
+      if(!start)start=ts;
+      var p=Math.min((ts-start)/1600,1);
+      var eased=1-Math.pow(1-p,3);
+      el.textContent=fmt(target*eased);
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+  /* progress + back to top */
+  var bar=document.getElementById('bar'),topBtn=document.getElementById('topBtn');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    topBtn.classList.toggle('show',h.scrollTop>700);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  /* lightbox for report images */
+  var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lightboxImg'),lbCap=document.getElementById('lightboxCap');
+  document.querySelectorAll('main figure img').forEach(function(img){
+    img.style.cursor='zoom-in';
+    img.addEventListener('click',function(){
+      lbImg.src=img.src;lbImg.alt=img.alt;
+      var cap=img.closest('figure').querySelector('figcaption');
+      lbCap.textContent=cap?cap.textContent.trim():'';
+      lb.classList.add('open');
+      document.getElementById('lightboxClose').focus();
+    });
+  });
+  function closeLb(){lb.classList.remove('open');lbImg.removeAttribute('src');}
+  document.getElementById('lightboxClose').addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();});
+  /* year */
+  var y=document.querySelector('[data-year]');
+  if(y)y.textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

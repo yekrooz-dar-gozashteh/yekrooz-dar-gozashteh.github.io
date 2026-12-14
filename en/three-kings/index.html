@@ -1,0 +1,1773 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+  <head>
+    <meta charset="utf-8" /><link rel="icon" type="image/svg+xml" href="https://yekrooz-dar-gozashteh.github.io/images/favicon.svg"><link rel="icon" type="image/png" sizes="192x192" href="https://yekrooz-dar-gozashteh.github.io/images/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="https://yekrooz-dar-gozashteh.github.io/images/favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+<script>(function(){try{var t=localStorage.getItem('yekrooz-theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+    <title>The Three Kings — From the Nile to the Euphrates</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --bg:#14100b;
+        --bg-2:#1a140a;
+        --surface:#1e170d;
+        --surface-2:#261c0f;
+        --ink:#f1e7d2;
+        --ink-soft:#dccdaa;
+        --muted:#ab9264;
+        --gold:#d9a441;
+        --gold-bright:#eebd63;
+        --gold-deep:#b88727;
+        --line:#3a2c15;
+        --line-soft:#2b2010;
+        --hero-ink:#f7ecd2;
+        --chip-bg:rgba(16,10,2,.55);
+        --shadow:0 18px 44px rgba(0,0,0,.5);
+        --fact:#8fd694;
+        --myth:#f2a79b;
+        --unknown:#e8cd76;
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0;
+        font-family:"Vazirmatn", system-ui, sans-serif;
+        background:var(--bg);
+        color:var(--ink);
+        line-height:1.95;
+        font-size:17.5px;
+        overflow-x:hidden;
+      }
+      ::selection{ background:rgba(217,164,65,.38); color:#fff6dd; }
+      :focus-visible{ outline:2px solid var(--gold-bright); outline-offset:3px; border-radius:4px; }
+      img{ max-width:100%; display:block; }
+      a{ color:var(--gold-bright); }
+      .wrap{ max-width:1060px; margin:0 auto; padding:0 20px; }
+
+      /* reading progress */
+      .progress{ position:fixed; top:0; inset-inline:0; height:3px; z-index:60; }
+      .progress i{ display:block; height:100%; width:0; background:linear-gradient(to left, var(--gold-deep), var(--gold-bright)); }
+
+      /* ---------- HERO ---------- */
+      .hero{
+        position:relative;
+        min-height:92svh;
+        display:flex;
+        align-items:flex-end;
+        overflow:hidden;
+        background:#0d0903;
+      }
+      .hero-img{
+        position:absolute; inset:-12% 0;
+        width:100%; height:124%;
+        object-fit:cover;
+        will-change:transform;
+      }
+      .hero-shade{
+        position:absolute; inset:0;
+        background:linear-gradient(to top, #14100b 0%, rgba(13,9,3,.88) 20%, rgba(13,9,3,.42) 50%, rgba(13,9,3,.10) 74%, rgba(13,9,3,.30) 100%);
+      }
+      .hero-inner{
+        position:relative; z-index:2;
+        width:100%;
+        padding:120px 20px 54px;
+        max-width:1060px; margin:0 auto;
+        color:var(--hero-ink);
+      }
+      .hero-series{
+        display:inline-flex; align-items:center; gap:10px;
+        font-size:.95rem; font-weight:500; color:#e9cf96;
+        border:1px solid rgba(233,207,150,.45);
+        padding:4px 16px; border-radius:999px;
+        background:var(--chip-bg);
+        backdrop-filter:blur(4px);
+      }
+      .hero h1{
+        font-size:clamp(3.4rem, 13vw, 7.5rem);
+        font-weight:900;
+        line-height:1.15;
+        margin:18px 0 4px;
+        text-shadow:0 6px 40px rgba(0,0,0,.6);
+      }
+      .hero-tagline{
+        font-size:clamp(1.35rem, 4.5vw, 2.1rem);
+        font-weight:800;
+        color:var(--gold-bright);
+        margin:0 0 14px;
+      }
+      .hero-sub{
+        max-width:640px;
+        font-size:1.08rem;
+        line-height:2;
+        color:#efe3c2;
+        margin:0 0 26px;
+      }
+      .hero-meta{ display:flex; flex-wrap:wrap; gap:10px; }
+      .hero-meta span{
+        background:var(--chip-bg);
+        border:1px solid rgba(233,207,150,.35);
+        border-radius:10px;
+        padding:6px 14px;
+        font-size:.95rem;
+        backdrop-filter:blur(4px);
+      }
+      .hero-meta b{ color:var(--gold-bright); font-weight:800; }
+      .scroll-hint{
+        margin-top:36px;
+        font-size:.95rem; font-weight:700; color:#e9cf96;
+        display:inline-flex; align-items:center; gap:12px;
+        text-decoration:none;
+      }
+      .scroll-hint::after{
+        content:""; width:1px; height:44px;
+        background:linear-gradient(var(--gold-bright), transparent);
+        animation:drip 2.2s ease-in-out infinite;
+      }
+      .scroll-hint:hover{ color:var(--gold-bright); }
+      @keyframes drip{ 0%,100%{ transform:scaleY(.4); transform-origin:top; opacity:.4;} 50%{ transform:scaleY(1); opacity:1;} }
+
+      /* ---------- TABLE OF CONTENTS ---------- */
+      .toc{
+        margin-top:46px;
+        background:var(--surface);
+        border:1px solid var(--line);
+        border-radius:18px;
+        padding:26px 28px 18px;
+        box-shadow:var(--shadow);
+      }
+      .toc h2{ font-size:1.35rem; margin:0 0 4px; }
+      .toc > p{ margin:0 0 10px; font-size:.95rem; }
+      .toc ol{
+        list-style:none; margin:0; padding:0;
+        display:grid; grid-template-columns:1fr 1fr; gap:0 30px;
+      }
+      @media (max-width:680px){ .toc ol{ grid-template-columns:1fr; } .toc{ padding:22px 20px 12px; } }
+      .toc li a{
+        display:flex; align-items:baseline; gap:11px;
+        padding:9px 14px;
+        margin:5px 0;
+        color:var(--ink-soft); text-decoration:none;
+        font-size:1rem; line-height:1.7;
+        background:linear-gradient(to bottom, var(--surface-2), var(--surface) 55%, #191207);
+        border:1px solid var(--line);
+        border-radius:12px;
+        box-shadow:
+          inset 0 1px 0 rgba(241,231,210,.14),
+          inset 0 -2px 4px rgba(0,0,0,.35),
+          0 2px 4px rgba(0,0,0,.35),
+          0 7px 16px rgba(0,0,0,.45);
+        transition:transform .08s ease, box-shadow .08s ease, color .15s ease;
+      }
+      .toc li a:hover{
+        color:var(--gold-bright);
+        transform:translateY(-1px);
+        box-shadow:
+          inset 0 1px 0 rgba(241,231,210,.2),
+          inset 0 -2px 4px rgba(0,0,0,.3),
+          0 3px 6px rgba(0,0,0,.4),
+          0 10px 20px rgba(0,0,0,.5);
+      }
+      .toc li a:active{
+        transform:translateY(2px);
+        box-shadow:
+          inset 0 1px 0 rgba(241,231,210,.08),
+          inset 0 3px 8px rgba(0,0,0,.5),
+          0 1px 2px rgba(0,0,0,.4);
+      }
+      .toc .n{
+        color:var(--gold); font-weight:800; font-size:.85rem;
+        min-width:1.5em; text-align:center; flex:0 0 auto;
+      }
+
+      /* ---------- SECTIONS ---------- */
+      section{ padding:58px 0 8px; }
+      section[id]{ scroll-margin-top:18px; }
+      .sec-head{ margin-bottom:22px; max-width:700px; }
+      .sec-num{
+        font-size:.95rem; font-weight:800; color:var(--gold);
+        display:flex; align-items:center; gap:12px;
+      }
+      .sec-num::after{ content:""; flex:0 0 64px; height:2px; background:linear-gradient(to left, var(--gold), transparent); }
+      h2{
+        font-size:clamp(1.7rem, 5vw, 2.4rem);
+        font-weight:900; line-height:1.5;
+        margin:6px 0 8px;
+      }
+      h3{ font-size:1.25rem; font-weight:800; margin:26px 0 8px; }
+      p{ margin:0 0 14px; color:var(--ink-soft); line-height:2.05; }
+      p strong, li strong{ color:var(--ink); }
+      .lead{ font-size:1.15rem; color:var(--ink-soft); }
+      .lead strong{ color:var(--ink); }
+      /* comfortable reading measure for flowing text */
+      section > p, section > h3, section > ul.clean, section > .tl,
+      section > .note-box, section > .table-scroll{ max-width:700px; }
+
+      /* gold diamond divider */
+      .divider{
+        display:flex; align-items:center; gap:16px;
+        max-width:480px; margin:66px auto 0;
+      }
+      .divider::before, .divider::after{ content:""; flex:1; height:1px; }
+      .divider::before{ background:linear-gradient(to right, transparent, var(--gold)); }
+      .divider::after{ background:linear-gradient(to left, transparent, var(--gold)); }
+      .divider span{ color:var(--gold); font-size:.8rem; line-height:1; }
+
+      /* pull quote */
+      .pull{ max-width:700px; margin:46px auto 12px; text-align:center; padding:6px 10px; }
+      .pull .dm{ display:block; color:var(--gold); font-size:.85rem; margin-bottom:16px; line-height:1; }
+      .pull p{
+        font-size:clamp(1.3rem, 4.6vw, 1.75rem);
+        font-weight:800; line-height:1.95;
+        color:var(--ink); margin:0;
+      }
+
+      .card{
+        background:var(--surface);
+        border:1px solid var(--line);
+        border-radius:18px;
+        padding:26px;
+        box-shadow:var(--shadow);
+      }
+      .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+      .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+      @media (max-width:760px){ .grid2,.grid3{ grid-template-columns:1fr; } }
+
+      figure{ margin:0; }
+      figure img{ border-radius:16px; box-shadow:var(--shadow); width:100%; height:100%; object-fit:cover; }
+      figcaption{ font-size:.88rem; color:var(--muted); margin-top:10px; line-height:1.8; }
+
+      .tag{
+        display:inline-block; font-size:.8rem; font-weight:700;
+        padding:1px 12px; border-radius:999px; margin-inline-end:6px;
+        border:1px solid currentColor; line-height:1.9;
+      }
+      .tag.ok{ color:var(--fact); }
+      .tag.warn{ color:var(--unknown); }
+      .tag.no{ color:var(--myth); }
+
+      ul.clean{ list-style:none; padding:0; margin:0; }
+      ul.clean li{
+        padding:11px 0;
+        border-bottom:1px dashed var(--line);
+        color:var(--ink-soft);
+        line-height:2;
+      }
+      ul.clean li:last-child{ border-bottom:none; }
+
+      /* numbers strip */
+      .nums{
+        display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
+        margin:36px 0 8px;
+      }
+      @media (max-width:760px){ .nums{ grid-template-columns:repeat(2,1fr); } }
+      .num{
+        background:var(--surface-2);
+        border:1px solid var(--line);
+        border-radius:16px;
+        text-align:center;
+        padding:22px 10px 16px;
+      }
+      .num .v{
+        font-size:2.4rem; font-weight:900; color:var(--gold-bright);
+        line-height:1.2; font-variant-numeric:tabular-nums;
+      }
+      .num .l{ font-size:.92rem; color:var(--ink-soft); line-height:1.8; }
+
+      /* timeline */
+      .tl{ position:relative; margin:10px 0 0; padding:0; list-style:none; }
+      .tl::before{
+        content:""; position:absolute; top:6px; bottom:6px;
+        inset-inline-start:11px; width:2px;
+        background:linear-gradient(var(--gold-bright), var(--line));
+      }
+      .tl li{
+        position:relative;
+        padding:0 44px 28px 0;
+      }
+      .tl li::before{
+        content:""; position:absolute; top:10px;
+        inset-inline-start:4px; width:16px; height:16px;
+        border-radius:50%;
+        background:var(--bg);
+        border:3px solid var(--gold);
+      }
+      .tl .when{ font-weight:900; color:var(--gold-bright); font-size:1.05rem; }
+      .tl p{ margin:2px 0 0; }
+
+      /* titulary table */
+      .table-scroll{ overflow-x:auto; border:1px solid var(--line); border-radius:14px; }
+      table{ border-collapse:collapse; width:100%; min-width:520px; background:var(--surface); }
+      th,td{ padding:12px 16px; text-align:right; border-bottom:1px solid var(--line); font-size:.98rem; }
+      th{ background:var(--surface-2); font-weight:800; color:var(--ink); }
+      td{ color:var(--ink-soft); }
+      tr:last-child td{ border-bottom:none; }
+      td.ltr{ direction:ltr; text-align:left; font-style:italic; }
+      @media (max-width:640px){
+        /* stack the titulary rows — no sideways scrolling */
+        .table-scroll{ overflow:visible; border:none; border-radius:0; }
+        table{ min-width:0; background:transparent; }
+        table, tbody, tr, td{ display:block; width:100%; }
+        thead{ display:none; }
+        tr{
+          background:var(--surface);
+          border:1px solid var(--line);
+          border-radius:14px;
+          margin-bottom:12px;
+          padding:6px 16px;
+        }
+        td{ border-bottom:1px dashed var(--line-soft); padding:9px 0; font-size:.95rem; }
+        tr td:last-child{ border-bottom:none; }
+        td:first-child{ font-weight:800; color:var(--gold-bright); }
+        td.ltr{ text-align:right; overflow-wrap:anywhere; }
+      }
+
+      /* myth quiz */
+      .quiz{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+      @media (max-width:760px){ .quiz{ grid-template-columns:1fr; } }
+      .qcard{
+        background:var(--surface);
+        border:1px solid var(--line);
+        border-radius:16px;
+        padding:22px;
+        display:flex; flex-direction:column; gap:12px;
+      }
+      .qcard .q{ font-weight:800; font-size:1.08rem; color:var(--ink); line-height:1.9; }
+      .qcard button{
+        align-self:flex-start;
+        font-family:inherit; font-size:.95rem; font-weight:800;
+        background:linear-gradient(to bottom, var(--gold-bright), var(--gold) 55%, var(--gold-deep));
+        color:#241703;
+        border:1px solid #8a641c; border-radius:10px;
+        padding:8px 20px; cursor:pointer;
+        min-height:2.5rem;
+        box-shadow:
+          inset 0 1px 0 rgba(255,244,214,.8),
+          inset 0 -2px 4px rgba(90,60,10,.35),
+          0 2px 4px rgba(0,0,0,.35),
+          0 7px 16px rgba(0,0,0,.5);
+        transition:transform .08s ease, box-shadow .08s ease, background .15s ease;
+      }
+      .qcard button:hover{
+        background:linear-gradient(to bottom, #f6d488, var(--gold-bright) 55%, var(--gold));
+        transform:translateY(-1px);
+        box-shadow:
+          inset 0 1px 0 rgba(255,248,224,.9),
+          inset 0 -2px 4px rgba(90,60,10,.3),
+          0 3px 6px rgba(0,0,0,.4),
+          0 10px 20px rgba(0,0,0,.55);
+      }
+      .qcard button:active{
+        transform:translateY(2px);
+        box-shadow:
+          inset 0 1px 0 rgba(255,244,214,.35),
+          inset 0 3px 8px rgba(90,60,10,.45),
+          0 1px 2px rgba(0,0,0,.4);
+      }
+      .qcard .a{
+        display:none;
+        border-top:1px dashed var(--line);
+        padding-top:12px;
+        color:var(--ink-soft);
+        font-size:.97rem;
+        line-height:2;
+      }
+      .qcard.open .a{ display:block; animation:fadein .45s ease both; }
+      .verdict{ font-weight:900; }
+      .verdict.ok{ color:var(--fact); }
+      .verdict.no{ color:var(--myth); }
+      .verdict.warn{ color:var(--unknown); }
+      @keyframes fadein{ from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:none;} }
+
+      /* world cards */
+      .world-card{
+        background:var(--surface);
+        border:1px solid var(--line);
+        border-radius:16px;
+        padding:22px;
+      }
+      .world-card h3{ margin-top:0; color:var(--gold-bright); }
+      .world-card p{ margin-bottom:0; }
+
+      /* sections are always visible; motion lives in the hero, counters and quiz */
+      .rv{ opacity:1; transform:none; }
+
+      /* documentation figures */
+      .figblock{ margin:26px 0 6px; }
+      .figblock img{ height:auto; }
+      .figpair{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:26px; }
+      @media (max-width:760px){ .figpair{ grid-template-columns:1fr; } }
+      .figpair figure img{ height:auto; }
+      .cardfig{ margin:0 0 16px; }
+      .cardfig img{ height:auto; border-radius:12px; box-shadow:none; }
+      .note-box figure{ margin:14px 0 0; }
+      .note-box figure img{ height:auto; border-radius:10px; box-shadow:none; }
+
+      /* visual documentation archive */
+      .gallery{
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+        gap:16px;
+      }
+      @media (max-width:900px){ .gallery{ grid-template-columns:repeat(3,1fr); } }
+      @media (max-width:640px){ .gallery{ grid-template-columns:repeat(2,1fr); } }
+      .gallery figure{ margin:0; }
+      .gallery img{
+        width:100%; height:170px; object-fit:cover;
+        border-radius:12px; box-shadow:var(--shadow);
+      }
+      .gallery figcaption{ font-size:.8rem; margin-top:7px; }
+
+      footer{
+        margin-top:76px;
+        border-top:1px solid var(--line);
+        padding:36px 0 12px;
+        color:var(--muted);
+        font-size:.92rem;
+      }
+      footer p{ color:var(--muted); }
+      footer strong{ color:var(--ink-soft); }
+      footer ul{ padding-inline-start:20px; }
+      footer li{ margin-bottom:5px; word-break:break-word; line-height:1.9; }
+      .note-box{
+        background:var(--surface-2);
+        border:1px solid var(--line);
+        border-radius:14px;
+        padding:18px 22px;
+        font-size:.97rem;
+        color:var(--ink-soft);
+        line-height:2;
+      }
+      .note-box strong{ color:var(--ink); }
+
+      /* back to top */
+      .totop{
+        position:fixed; z-index:50;
+        inset-inline-end:18px;
+        bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width:48px; height:48px; border-radius:50%;
+        border:1px solid var(--gold-deep);
+        background:linear-gradient(to bottom, #332613, #1e170d 55%, #120d05);
+        color:var(--gold-bright);
+        display:flex; align-items:center; justify-content:center;
+        cursor:pointer;
+        box-shadow:
+          inset 0 1px 0 rgba(241,231,210,.22),
+          inset 0 -3px 6px rgba(0,0,0,.5),
+          0 3px 6px rgba(0,0,0,.45),
+          0 10px 22px rgba(0,0,0,.55);
+        transition:transform .08s ease, box-shadow .08s ease;
+        opacity:1; pointer-events:auto;
+      }
+      .totop:hover{
+        transform:translateY(-1px);
+        box-shadow:
+          inset 0 1px 0 rgba(241,231,210,.3),
+          inset 0 -3px 6px rgba(0,0,0,.45),
+          0 4px 8px rgba(0,0,0,.5),
+          0 13px 26px rgba(0,0,0,.6);
+      }
+      .totop:active{
+        transform:translateY(2px);
+        box-shadow:
+          inset 0 1px 0 rgba(241,231,210,.1),
+          inset 0 4px 10px rgba(0,0,0,.6),
+          0 1px 3px rgba(0,0,0,.45);
+      }
+      .totop svg{ width:20px; height:20px; }
+
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        .rv{ opacity:1; transform:none; transition:none; }
+        .scroll-hint::after{ animation:none; }
+        .qcard.open .a{ animation:none; }
+        .totop{ transition:none; }
+        .qcard button, .toc li a{ transition:none; }
+        .qcard button:hover, .toc li a:hover, .totop:hover{ transform:none; }
+        .qcard button:active, .toc li a:active, .totop:active{ transform:none; }
+      }
+    </style>
+  
+<meta name="description" content="Research report “The Three Kings — From the Nile to the Euphrates” from the A Day in the Past series — with sources, real images and museum documentation.">
+<meta property="og:title" content="The Three Kings — From the Nile to the Euphrates — A Day in the Past">
+<meta property="og:description" content="Research report “The Three Kings — From the Nile to the Euphrates” from the A Day in the Past series — with sources, real images and museum documentation.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://yekrooz-dar-gozashteh.github.io/images/hero-museum.jpg">
+<style>
+:root{--gold:#3ec6b8;--bright:#3ec6b8;--deep:#f0a05a}
+.hero{background:radial-gradient(1100px 620px at 78% -10%,rgba(62,198,184,.22),transparent 60%),radial-gradient(800px 500px at 8% 110%,rgba(62,198,184,.14),transparent 60%),linear-gradient(to bottom,#0a0d14,var(--bg))}
+.progress i{background:linear-gradient(to left,#f0a05a,#3ec6b8)}
+::selection{background:rgba(62,198,184,.45)}
+.yekrooz-home-bar{position:sticky;top:0;z-index:55;display:flex;align-items:center;justify-content:space-between;gap:14px;
+ padding:10px 20px;background:rgba(8,10,16,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ border-bottom:1px solid rgba(62,198,184,.4);font-family:"Vazirmatn",system-ui,sans-serif}
+.yekrooz-home-bar a{text-decoration:none}
+.yekrooz-home-bar .brand{display:flex;align-items:center;gap:10px;color:#ffd98a;font-weight:900;font-size:1.05rem}
+.yekrooz-home-bar .brand i{width:34px;height:34px;border-radius:50%;border:1.6px solid #3ec6b8;display:grid;place-items:center;
+ font-style:normal;color:#3ec6b8;box-shadow:0 0 14px rgba(62,198,184,.55)}
+.yekrooz-home-bar .brand small{display:block;color:#cfe0ea;font-weight:400;font-size:.68rem;letter-spacing:2px}
+.yekrooz-home-bar .home-link{color:#3ec6b8;border:1.4px solid #3ec6b8;padding:6px 18px;border-radius:999px;font-weight:700;font-size:.92rem;transition:.3s}
+.yekrooz-home-bar .home-link:hover{background:#3ec6b8;color:#160f04;box-shadow:0 0 20px rgba(62,198,184,.7)}
+</style>
+<style id="old-book">
+@import url('https://fonts.googleapis.com/css2?family=Estedad:wght@700;800;900&display=swap');
+/* ===== old book / museum manuscript theme v2 (full color) ===== */
+body{background:
+ radial-gradient(ellipse 90% 55% at 50% -8%,rgba(47,179,166,.30),transparent 62%),
+ radial-gradient(ellipse 70% 50% at 88% 108%,rgba(62,111,217,.26),transparent 60%),
+ radial-gradient(ellipse 60% 45% at 6% 96%,rgba(120,60,140,.13),transparent 60%),
+ linear-gradient(180deg,#14100c,#0e0b08 45%,#0a0806)}
+.hero{background:
+ radial-gradient(1000px 560px at 78% -10%,rgba(47,179,166,.30),transparent 60%),
+ radial-gradient(760px 500px at 8% 112%,rgba(62,111,217,.26),transparent 62%),
+ linear-gradient(155deg,#07303b,#04141d 72%)}
+.hero::after{content:"";position:absolute;inset:14px;border:1.6px solid rgba(87,216,201,.6);border-radius:10px;pointer-events:none;
+ box-shadow:inset 0 0 0 5px rgba(10,8,6,.5),inset 0 0 0 6.5px rgba(240,212,136,.35)}
+.hero h1{font-family:Estedad,Vazirmatn,sans-serif;background:linear-gradient(100deg,#2fb3a6,#ffd98a 34%,#fff3d0 52%,#3e6fd9 82%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#f0d488}
+.chip{border-color:rgba(87,216,201,.6);background:rgba(10,10,12,.66);color:#f7ecd2}
+.hero figcaption,.hero .credit{color:#f0e6cc!important;background:rgba(8,8,10,.68);border:1px solid rgba(87,216,201,.6);border-radius:8px;padding:8px 16px}
+.hero .credit a{color:#ffd98a!important}
+.wrap{max-width:1000px}
+.wrap>section,.wrap>.toc{
+ --surface:rgba(255,250,235,.62);--surface2:rgba(244,230,196,.75);--cream:#3a2a14;--ink:#33240f;
+ --soft:#5a4630;--muted:#6f5a33;--line:rgba(150,115,55,.5);--shadow:0 14px 34px rgba(90,60,15,.28);
+ position:relative;color:#33240f;margin:36px 0;padding:40px 46px;scroll-margin-top:96px;
+ border:1px solid #7fa393;border-radius:8px 16px 16px 8px;
+ background:
+  radial-gradient(circle at 26px 26px,#2fb3a6 0 3px,transparent 4.5px),
+  radial-gradient(circle at calc(100% - 26px) 26px,#3e6fd9 0 3px,transparent 4.5px),
+  radial-gradient(circle at 26px calc(100% - 26px),#3e6fd9 0 3px,transparent 4.5px),
+  radial-gradient(circle at calc(100% - 26px) calc(100% - 26px),#2fb3a6 0 3px,transparent 4.5px),
+  linear-gradient(270deg,rgba(90,60,20,.34),transparent 46px),
+  radial-gradient(ellipse 70% 42% at 18% 6%,rgba(255,252,238,.95),transparent 58%),
+  radial-gradient(ellipse 65% 48% at 88% 96%,rgba(62,111,217,.26),transparent 60%),
+  repeating-linear-gradient(0deg,rgba(120,90,40,.028) 0 2px,transparent 2px 6px),
+  linear-gradient(158deg,#f2eed8,#e6e4c4 46%,#d8dcb2);
+ box-shadow:inset -30px 0 42px rgba(100,68,26,.34),inset 0 0 70px rgba(150,110,50,.28),
+  inset 0 0 0 7px rgba(255,252,240,.30),0 26px 54px rgba(0,0,0,.62)}
+.wrap>section *,.wrap>.toc *{color:#3a2a14}
+.wrap>section p,.wrap>section li,.wrap>.toc li{color:#3a2a14!important;line-height:2.12;font-size:1.06rem}
+.wrap>section .lead,.wrap>section p.lead{font-size:1.16rem;color:#46320f!important}
+.wrap>section strong,.wrap>section b{color:#0d6e64!important}
+.wrap>section em{color:#6b4a1f!important}
+.wrap>section code{background:rgba(160,110,50,.18);color:#7a2e1d!important;border-radius:5px;padding:1px 7px}
+.wrap>section mark{background:#f3d894;color:#33240f!important;border-radius:4px;padding:0 5px}
+.wrap>section h2,.wrap>.toc h2{font-family:Estedad,Vazirmatn,sans-serif;font-weight:900;color:#083f4a!important;
+ border-bottom:3px double #2fb3a6;padding-bottom:12px}
+.wrap>section h3{font-family:Estedad,Vazirmatn,sans-serif;color:#083f4a!important}
+.wrap>section a,.wrap>.toc a{color:#0d6e64!important;text-decoration:underline dotted #2fb3a6;text-underline-offset:4px}
+.wrap>section a:hover,.wrap>.toc a:hover{color:#3e6fd9!important}
+.sec-num{display:inline-block;font-family:Estedad,Vazirmatn,sans-serif;font-weight:800;color:#fff8ea!important;
+ background:linear-gradient(100deg,#2fb3a6,#3e6fd9);border:1px solid rgba(0,0,0,.25);border-radius:8px;
+ padding:4px 18px;box-shadow:0 5px 16px rgba(47,179,166,.30),inset 0 1px 0 rgba(255,255,255,.45);letter-spacing:.5px}
+.divider{height:14px;border:none;background:
+ radial-gradient(circle at 50% 50%,#2fb3a6 0 4px,transparent 5.5px),
+ linear-gradient(90deg,transparent,#2fb3a6 24%,#3e6fd9 50%,#2fb3a6 76%,transparent) center/100% 1.8px no-repeat;opacity:.95}
+.wrap figure img,.wrap .figrow img,.hero-fig img{background:#fff8e8;padding:10px;border:1.6px solid #7fa393;border-radius:5px;
+ box-shadow:0 16px 36px rgba(60,40,10,.45),0 0 0 4px rgba(255,252,240,.5),0 0 26px rgba(47,179,166,.30)}
+.credit{color:#6b5322!important;font-style:italic;text-align:center;font-size:.9rem;line-height:1.9;
+ background:rgba(255,250,235,.7);border:1px solid #7fa393;border-radius:6px;padding:8px 16px;margin-top:10px}
+figcaption{color:#6b5322!important;font-style:italic;text-align:center}
+.wrap .card,.wrap .scene,.wrap .note,.wrap .note-box,.wrap .quiz .q{
+ background:linear-gradient(160deg,rgba(255,250,235,.78),rgba(244,230,196,.6))!important;
+ border:1px solid rgba(150,115,55,.55)!important;border-radius:10px;color:#3a2a14;
+ box-shadow:inset 0 0 34px rgba(150,110,50,.18),0 10px 26px rgba(90,60,15,.20)}
+.onscreen{background:linear-gradient(100deg,rgba(47,179,166,.30),rgba(62,111,217,.26)),rgba(255,250,235,.85)!important;border:1.4px dashed #2fb3a6!important;
+ border-radius:10px;color:#46320f!important;padding:14px 18px;line-height:2}
+.onscreen span{color:#0d6e64!important;font-weight:800}
+.voice{color:#5a4630!important;font-style:italic;border-inline-start:4px solid #3e6fd9;padding-inline-start:16px}
+.meta,.dur{color:#7a5f30!important}
+.when{background:linear-gradient(100deg,#2fb3a6,#3e6fd9);color:#fff8ea!important;border-radius:999px;padding:2px 14px;font-weight:800}
+.tl{border-inline-start:2px dashed #2fb3a6}
+.tblwrap{border:1px solid rgba(150,115,55,.6);border-radius:10px;overflow:auto;background:rgba(255,250,235,.55)}
+.tblwrap table,table{background:transparent!important;border:none;box-shadow:none}
+.tblwrap th,table th{background:linear-gradient(100deg,#0b4a56,#3e6fd9)!important;color:#fff8ea!important;padding:12px 16px;font-family:Estedad,Vazirmatn,sans-serif}
+.tblwrap td,table td{color:#3a2a14!important;background:transparent!important;border-top:1px solid rgba(150,115,55,.4);padding:11px 16px;line-height:2}
+.tblwrap tr:nth-child(even) td,table tr:nth-child(even) td{background:rgba(170,130,65,.14)!important}
+.nums>div{background:linear-gradient(165deg,rgba(255,250,235,.9),rgba(240,224,186,.75));border:1.6px solid #7fa393;border-radius:12px;
+ box-shadow:inset 0 0 24px rgba(47,179,166,.30),0 10px 24px rgba(90,60,15,.25)}
+.nums .v{font-family:Estedad,Vazirmatn,sans-serif;color:#0d6e64!important}
+.nums .l{color:#6b5322!important}
+.pull{font-family:Estedad,Vazirmatn,sans-serif;color:#083f4a!important;border-inline-start:5px double #2fb3a6;
+ background:linear-gradient(100deg,rgba(47,179,166,.30),transparent),rgba(255,248,225,.55);border-radius:0 12px 12px 0;padding:20px 26px;line-height:2}
+.quiz .qt{color:#46320f!important;font-weight:800}
+.btn.ghost{background:rgba(255,250,235,.9);border:1.6px solid #2fb3a6;color:#4a3418!important;font-weight:700;border-radius:999px;transition:.3s}
+.btn.ghost:hover{background:linear-gradient(100deg,#2fb3a6,#3e6fd9);color:#fff8ea!important;box-shadow:0 8px 22px rgba(47,179,166,.30)}
+.ans,.verdict{color:#46320f!important}
+.tag.ok{background:rgba(70,130,60,.18);color:#2f6b2f!important;border:1px solid rgba(70,130,60,.55)}
+.tag.warn{background:rgba(190,120,25,.20);color:#8a5200!important;border:1px solid rgba(190,120,25,.65)}
+.score{color:#083f4a!important;font-family:Estedad,Vazirmatn,sans-serif}
+.toc ol li{border-bottom:1px dotted rgba(150,110,50,.55);padding:7px 2px;background:transparent!important}
+.toc ol a{background:transparent!important;color:#46320f!important;text-decoration:none}
+.toc ol a:hover{color:#0d6e64!important}
+.toc>p{color:#6b5322!important}
+.sources{font-size:.93rem}
+.sources li{color:#5a4630!important;font-size:.93rem;line-height:2}
+.sources a{word-break:break-all;color:#0d6e64!important}
+.yekrooz-home-bar{background:linear-gradient(100deg,#07303b,#04141d)!important;border-bottom:1.6px solid #2fb3a6!important}
+.yekrooz-home-bar .brand img{height:48px;width:auto;display:block;filter:drop-shadow(0 3px 10px rgba(0,0,0,.7))}
+::selection{background:rgba(190,140,65,.45);color:#2e1f08}
+@media (max-width:680px){
+ html{font-size:clamp(12.5px,3.5vw,16px)}
+ .wrap{padding:0 10px}
+ .wrap>section,.wrap>.toc{padding:26px 18px;margin:22px 0;border-radius:6px 12px 12px 6px}
+ .toc ol{grid-template-columns:1fr 1fr!important;gap:0 16px}
+ .grid2{grid-template-columns:1fr 1fr!important;gap:14px}
+ .hero-inner{padding:38px 22px 34px}
+ .wrap>section,.wrap>.toc{border-width:1px;box-shadow:inset -14px 0 24px rgba(100,68,26,.26),0 18px 38px rgba(0,0,0,.55)}
+ .toc ol{padding-inline-start:20px}
+ .sources ol,.sources ul{padding-inline-start:22px}
+ .quiz .choices{display:flex;gap:10px;flex-wrap:wrap}
+ .quiz .choices .btn{flex:1}
+ img{background:#e8dcc0}
+ .yekrooz-home-bar{padding:8px 12px}
+ .yekrooz-home-bar .brand img{height:40px}
+ .yekrooz-home-bar .home-link{padding:5px 13px;font-size:.85rem}
+ table{font-size:.92rem}
+}
+/* ===== book mode v3: page-by-page to the right, engraved text (user law 2026-12-12) ===== */
+html,body{height:100%}
+body{overflow:hidden}
+.yekrooz-home-bar{position:fixed;top:0;right:0;left:0;z-index:60;height:64px;box-sizing:border-box}
+.progress{position:fixed;top:64px;right:0;left:0;z-index:59}
+.book-viewport{position:fixed;inset:64px 0 0 0;display:flex;direction:rtl;overflow-x:auto;overflow-y:hidden;
+ scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.book-viewport::-webkit-scrollbar{display:none}
+.book-page{flex:0 0 100%;height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;
+ box-sizing:border-box;padding:24px 20px 92px;scrollbar-width:thin}
+.book-page .wrap{max-width:1020px;margin:0 auto;padding:0}
+.book-page .wrap>section,.book-page .wrap>.toc{margin:0;min-height:calc(100dvh - 190px)}
+.book-page{padding-bottom:124px}
+.book-page .wrap>.nums{margin:0;min-height:calc(100dvh - 190px);box-sizing:border-box;padding:44px 40px;border:1px solid #7fa393;border-radius:8px 16px 16px 8px;
+ background:linear-gradient(270deg,rgba(90,60,20,.34),transparent 46px),radial-gradient(ellipse 70% 42% at 18% 6%,rgba(255,252,238,.95),transparent 58%),linear-gradient(158deg,#f2eed8,#e6e4c4 46%,#d8dcb2);
+ box-shadow:inset -30px 0 42px rgba(100,68,26,.34),inset 0 0 70px rgba(150,110,50,.28),0 26px 54px rgba(0,0,0,.62);
+ display:flex;flex-wrap:wrap;align-content:center;gap:20px}
+.book-page .wrap>.nums>div{flex:1 1 180px}
+.book-page .hero{border-radius:14px;min-height:calc(100dvh - 190px);max-width:1020px;margin:0 auto;overflow:hidden;position:relative}
+.book-page .hero-inner{padding-top:54px}
+.book-page footer{max-width:1020px;margin:0 auto;text-align:center;min-height:calc(100dvh - 190px);box-sizing:border-box;
+ display:flex;align-items:center;justify-content:center;padding:44px 40px;border:1px solid #7fa393;border-radius:8px 16px 16px 8px;
+ background:linear-gradient(270deg,rgba(90,60,20,.34),transparent 46px),linear-gradient(158deg,#f2eed8,#e6e4c4 46%,#d8dcb2);
+ box-shadow:inset -30px 0 42px rgba(100,68,26,.34),inset 0 0 70px rgba(150,110,50,.28),0 26px 54px rgba(0,0,0,.62);
+ color:#46320f;font-size:1.05rem;line-height:2.15;text-shadow:0 1px 0 rgba(255,251,238,.7),0 -1px 1px rgba(74,48,16,.3)}
+.book-page footer *{color:#46320f!important}
+#topBtn{display:none!important}
+/* engraved / letterpress text carved into the page */
+.wrap>section p,.wrap>section li,.wrap>section td,.wrap>.toc li,.wrap>section figcaption,.wrap>section .credit{
+ text-shadow:0 1px 0 rgba(255,251,238,.70),0 -1px 1px rgba(74,48,16,.30)}
+.wrap>section h2,.wrap>.toc h2,.wrap>section h3,.wrap>section .lead,.pull,.score,.nums .v{
+ text-shadow:0 1.5px 0 rgba(255,251,238,.85),0 -1.5px 2px rgba(74,48,16,.42)}
+.wrap>section strong,.wrap>section b{text-shadow:0 1px 0 rgba(255,251,238,.75),0 -1px 1px rgba(74,48,16,.38)}
+.hero h1{filter:drop-shadow(0 2px 2px rgba(0,0,0,.75))}
+/* leather cover page */
+.book-cover{max-width:760px;margin:0 auto;min-height:calc(100dvh - 190px);border-radius:10px 18px 18px 10px;position:relative;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:52px 34px;box-sizing:border-box;
+ background:radial-gradient(820px 480px at 80% -8%,rgba(47,179,166,.30),transparent 60%),radial-gradient(640px 440px at 8% 112%,rgba(62,111,217,.26),transparent 62%),
+ repeating-linear-gradient(45deg,rgba(255,255,255,.016) 0 3px,transparent 3px 7px),
+ repeating-linear-gradient(-45deg,rgba(0,0,0,.05) 0 3px,transparent 3px 7px),
+ linear-gradient(155deg,#07303b,#04141d 74%);
+ box-shadow:inset -34px 0 48px rgba(0,0,0,.62),inset 0 0 90px rgba(0,0,0,.5),0 30px 64px rgba(0,0,0,.7)}
+.book-cover::before{content:"";position:absolute;inset:16px;border:2px solid rgba(87,216,201,.6);border-radius:8px;pointer-events:none;
+ box-shadow:inset 0 0 0 6px rgba(0,0,0,.42),inset 0 0 0 7.5px rgba(240,212,136,.4)}
+.book-cover::after{content:"";position:absolute;top:0;bottom:0;right:26px;width:3px;
+ background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(255,230,170,.28),rgba(0,0,0,.75))}
+.book-cover .cov-season{font-family:Estedad,Vazirmatn,sans-serif;font-weight:800;color:#2fb3a6;font-size:1.05rem;letter-spacing:.5px;
+ text-shadow:0 2px 3px rgba(0,0,0,.85),0 -1px 0 rgba(255,240,200,.30)}
+.book-cover img.cov-icon{height:150px;width:auto;margin:26px 0 8px;filter:drop-shadow(0 14px 26px rgba(0,0,0,.75))}
+.book-cover h1{font-family:Estedad,Vazirmatn,sans-serif;font-weight:900;font-size:clamp(2.2rem,6.4vw,3.7rem);line-height:1.35;margin:10px 0 6px;
+ color:#eccf85;text-shadow:0 2px 2px rgba(0,0,0,.9),0 -1.5px 0 rgba(255,242,205,.38),0 0 26px rgba(47,179,166,.30)}
+.book-cover .cov-sub{color:#f3e5c2;font-size:1.08rem;line-height:2;max-width:560px;text-shadow:0 2px 3px rgba(0,0,0,.85)}
+.book-cover .cov-rule{width:190px;height:14px;margin:22px 0 4px;background:
+ radial-gradient(circle at 50% 50%,#2fb3a6 0 4px,transparent 5.5px),
+ linear-gradient(90deg,transparent,#2fb3a6,#3e6fd9,transparent) center/100% 1.8px no-repeat}
+.book-cover .cov-hint{margin-top:26px;color:#fff3d6;font-weight:800;font-size:1rem;border:1.6px solid rgba(87,216,201,.6);border-radius:999px;
+ padding:9px 26px;background:rgba(0,0,0,.4);text-shadow:0 2px 3px rgba(0,0,0,.8);animation:covHint 2.2s ease-in-out infinite}
+@keyframes covHint{0%,100%{transform:translateX(0)}50%{transform:translateX(9px)}}
+.book-nav{position:fixed;bottom:20px;z-index:61;display:flex;align-items:center;gap:12px;direction:rtl}
+.book-nav .bn-btn{width:52px;height:52px;border-radius:50%;border:1.6px solid rgba(87,216,201,.6);cursor:pointer;font-size:22px;line-height:1;
+ background:linear-gradient(150deg,#07303b,#04141d);color:#f5e3b5;box-shadow:0 12px 28px rgba(0,0,0,.6);transition:.25s}
+.book-nav .bn-btn:hover{transform:scale(1.07);color:#fff3d6}
+.book-nav .bn-btn:disabled{opacity:.32;cursor:default;transform:none}
+.book-nav .bn-count{font-family:Estedad,Vazirmatn,sans-serif;font-weight:800;color:#f5e3b5;background:rgba(8,6,4,.72);
+ border:1px solid rgba(87,216,201,.6);border-radius:999px;padding:7px 20px;text-shadow:0 2px 3px rgba(0,0,0,.8)}
+@media (max-width:680px){
+ .yekrooz-home-bar{height:56px}.progress{top:56px}.book-viewport{inset:56px 0 0 0}
+ .book-page{padding:14px 10px 88px}
+ .book-page .wrap>section,.book-page .wrap>.toc,.book-page .hero,.book-cover{min-height:calc(100dvh - 158px)}
+ .book-cover img.cov-icon{height:112px}
+ .book-nav{bottom:14px}.book-nav .bn-btn{width:46px;height:46px}
+}
+
+/* ===== real open book v4: leather cover, two pages, spine, page edges ===== */
+.book-viewport{display:none!important}
+.book-stage{position:fixed;inset:64px 0 0 0;display:flex;align-items:center;justify-content:center;overflow:hidden;
+ background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(47,179,166,.30),transparent 62%),radial-gradient(ellipse 70% 55% at 85% 110%,rgba(62,111,217,.26),transparent 60%),
+ linear-gradient(180deg,#171208,#0d0a06 55%,#080604);padding:18px 14px 86px;box-sizing:border-box}
+.book-object{position:relative;width:min(1260px,97vw);height:min(830px,calc(100dvh - 176px));
+ filter:drop-shadow(0 42px 54px rgba(0,0,0,.78))}
+.book-object.closed{width:min(640px,94vw)}
+.book-board{position:absolute;inset:0;border-radius:12px 20px 20px 12px;padding:15px;box-sizing:border-box;
+ background:repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 3px,transparent 3px 7px),
+ repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 3px,transparent 3px 7px),
+ linear-gradient(150deg,#07303b,#04141d 74%);
+ box-shadow:inset 0 0 0 2px rgba(87,216,201,.6),inset 0 0 70px rgba(0,0,0,.62)}
+.book-spread{position:relative;display:flex;direction:rtl;width:100%;height:100%;perspective:2400px}
+.book-leaf{position:relative;flex:1 1 50%;min-width:0;height:100%;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;
+ padding:34px 38px 54px;scrollbar-width:thin;scrollbar-color:#7fa393 transparent;
+ background:radial-gradient(ellipse 75% 45% at 50% 0%,rgba(255,252,238,.95),transparent 60%),
+ repeating-linear-gradient(0deg,rgba(120,90,40,.028) 0 2px,transparent 2px 6px),
+ linear-gradient(158deg,#f2eed8,#e6e4c4 48%,#d8dcb2)}
+.book-leaf.right{border-radius:4px 12px 12px 4px;padding-left:56px;
+ box-shadow:inset 34px 0 44px rgba(100,68,26,.42),inset -3px 0 0 rgba(255,252,240,.55)}
+.book-leaf.left{border-radius:12px 4px 4px 12px;padding-right:56px;
+ box-shadow:inset -34px 0 44px rgba(100,68,26,.42),inset 3px 0 0 rgba(255,252,240,.55)}
+.book-leaf::before{content:"";position:absolute;top:0;bottom:0;width:9px;pointer-events:none;z-index:3;
+ background:repeating-linear-gradient(90deg,#e9d9ae 0 1.6px,#c9ab72 1.6px 3px)}
+.book-leaf.right::before{right:0;border-radius:0 10px 10px 0}
+.book-leaf.left::before{left:0;border-radius:10px 0 0 10px}
+.book-spine{position:absolute;top:8px;bottom:8px;left:50%;width:56px;transform:translateX(-50%);z-index:4;pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(74,48,16,.38) 38%,rgba(40,24,6,.62) 50%,rgba(74,48,16,.38) 62%,transparent)}
+.book-spine::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);
+ background:linear-gradient(180deg,transparent,rgba(30,18,4,.85),transparent)}
+.book-leaf .wrap{max-width:none;margin:0;padding:0}
+.book-leaf .wrap>section,.book-leaf .wrap>.toc,.book-leaf .wrap>.nums,.book-leaf footer{
+ margin:0;min-height:0;padding:6px 4px;border:none;border-radius:0;background:transparent;box-shadow:none}
+.book-leaf .hero{min-height:0;border-radius:8px;overflow:hidden;position:relative}
+.book-leaf .hero-inner{padding:30px 22px}
+.book-leaf footer{display:block;text-align:center;color:#46320f!important}
+.book-leaf footer *{color:#46320f!important}
+.book-pageno{position:sticky;bottom:8px;float:left;margin-top:18px;z-index:5;font-family:Estedad,Vazirmatn,sans-serif;font-weight:800;
+ color:#7a5a28;font-size:.92rem;text-shadow:0 1px 0 rgba(255,251,238,.8)}
+.book-leaf.right .book-pageno{float:right}
+.book-leaf.left .book-pageno{float:left}
+.book-flip{position:absolute;top:15px;bottom:15px;left:50%;width:calc(50% - 15px);z-index:8;pointer-events:none;
+ transform-origin:right center;background:linear-gradient(270deg,#d8dcb2,#f2eed8 55%,#e6e4c4);
+ box-shadow:-24px 0 38px rgba(60,40,10,.45);display:none;backface-visibility:visible;border-left:1px solid #7fa393}
+.book-flip.go{display:block;animation:leafTurn .92s cubic-bezier(.3,.6,.3,1) forwards}
+@keyframes leafTurn{0%{transform:rotateY(0deg)}100%{transform:rotateY(180deg)}}
+.book-object .book-cover{max-width:none;min-height:0;height:100%;margin:0}
+@media (max-width:680px){
+ .book-stage{inset:56px 0 0 0;padding:10px 6px 80px}
+ .book-object{width:98vw;height:calc(100dvh - 152px)}
+ .book-object.closed{width:94vw}
+ .book-board{padding:9px}
+ .book-leaf{padding:20px 16px 46px}
+ .book-leaf .wrap>section p,.book-leaf .wrap>section li{font-size:.98rem;line-height:1.95}
+ .book-spine{width:34px}
+}
+
+/* ===== aged single-page book v5: worn old book, page by page, engraved text ===== */
+.book-object{width:min(780px,96vw)!important}
+.book-object.closed{width:min(640px,94vw)!important}
+.book-board{border-radius:8px 16px 16px 8px;padding:13px 13px 13px 22px;
+ background:radial-gradient(ellipse 60% 40% at 18% 8%,rgba(0,0,0,.55),transparent 60%),
+ radial-gradient(ellipse 50% 36% at 88% 92%,rgba(0,0,0,.6),transparent 62%),
+ radial-gradient(circle at 78% 22%,rgba(255,230,180,.10),transparent 26%),
+ repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 3px,transparent 3px 7px),
+ repeating-linear-gradient(-45deg,rgba(0,0,0,.09) 0 3px,transparent 3px 7px),
+ linear-gradient(150deg,#07303b,#04141d 74%);
+ box-shadow:inset 0 0 0 2px rgba(87,216,201,.6),inset 0 0 90px rgba(0,0,0,.78),inset -18px 0 30px rgba(0,0,0,.65)}
+.book-spread{display:block}
+.book-spine{display:none}
+.book-leaf{flex:none;width:100%;padding:38px 44px 58px;border-radius:3px 10px 10px 3px;
+ background:
+ radial-gradient(ellipse 34% 22% at 12% 6%,rgba(122,78,28,.38),transparent 70%),
+ radial-gradient(ellipse 28% 20% at 92% 14%,rgba(110,66,22,.34),transparent 70%),
+ radial-gradient(ellipse 40% 26% at 84% 96%,rgba(100,58,18,.42),transparent 72%),
+ radial-gradient(ellipse 26% 18% at 8% 88%,rgba(90,52,16,.36),transparent 70%),
+ radial-gradient(circle at 68% 38%,rgba(130,84,30,.20) 0 26px,transparent 44px),
+ radial-gradient(circle at 24% 64%,rgba(120,74,26,.18) 0 18px,transparent 34px),
+ radial-gradient(circle at 88% 58%,rgba(105,62,20,.22) 0 12px,transparent 24px),
+ radial-gradient(circle at 40% 20%,rgba(115,70,24,.16) 0 9px,transparent 18px),
+ repeating-linear-gradient(0deg,rgba(120,90,40,.04) 0 2px,transparent 2px 6px),
+ linear-gradient(158deg,#f2eed8,#e6e4c4 48%,#d8dcb2);
+ box-shadow:inset 26px 0 38px rgba(90,58,20,.5),inset -14px 0 26px rgba(90,58,20,.34),
+ inset 0 18px 30px rgba(90,58,20,.32),inset 0 -22px 34px rgba(80,48,14,.42)}
+.book-leaf.right,.book-leaf.left{border-radius:3px 10px 10px 3px;padding-left:44px;padding-right:44px;
+ box-shadow:inset 26px 0 38px rgba(90,58,20,.5),inset -14px 0 26px rgba(90,58,20,.34),
+ inset 0 18px 30px rgba(90,58,20,.32),inset 0 -22px 34px rgba(80,48,14,.42)}
+.book-leaf::before{right:auto;left:0;width:11px;border-radius:8px 0 0 8px;
+ background:repeating-linear-gradient(90deg,#dcc493 0 1.6px,#a9824c 1.6px 3px)}
+.book-leaf::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.5;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0 0.08 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.book-cover{background:
+ radial-gradient(ellipse 55% 38% at 16% 6%,rgba(0,0,0,.62),transparent 62%),
+ radial-gradient(ellipse 48% 34% at 90% 94%,rgba(0,0,0,.66),transparent 64%),
+ radial-gradient(circle at 76% 20%,rgba(255,230,180,.09),transparent 24%),
+ repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 3px,transparent 3px 7px),
+ repeating-linear-gradient(-45deg,rgba(0,0,0,.10) 0 3px,transparent 3px 7px),
+ linear-gradient(155deg,#07303b,#04141d 74%)}
+.book-cover::before{opacity:.75}
+/* deeply engraved text carved into the old page */
+.wrap>section p,.wrap>section li,.wrap>section td,.wrap>.toc li,.wrap>section figcaption,.wrap>section .credit,
+.book-leaf footer,.book-leaf footer *{
+ color:#2c1c0a!important;
+ text-shadow:0 1px 0 rgba(255,250,230,.95),0 -1px 2px rgba(46,28,4,.62),0 0 1px rgba(46,28,4,.35)}
+.wrap>section h2,.wrap>.toc h2,.wrap>section h3,.wrap>section .lead,.pull,.score,.nums .v,.toc ol a{
+ text-shadow:0 2px 0 rgba(255,250,230,.95),0 -2px 3px rgba(46,28,4,.68),0 0 1px rgba(46,28,4,.4)}
+.wrap>section strong,.wrap>section b{
+ text-shadow:0 1px 0 rgba(255,250,230,.95),0 -1px 2px rgba(46,28,4,.66)}
+.book-flip{left:13px;right:13px;width:auto;top:13px;bottom:13px;transform-origin:right center}
+@media (max-width:680px){
+ .book-object{width:97vw!important}
+ .book-leaf{padding:26px 24px 52px}
+ .book-leaf.right,.book-leaf.left{padding-left:24px;padding-right:24px}
+}
+
+/* ===== v6 museum front: stone hall, torch, pedestal, hide parchment, nastaliq titles ===== */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+body,.wrap p,.wrap li,.wrap td{font-family:'Noto Naskh Arabic',serif!important}
+.book-stage{position:relative;background:
+ radial-gradient(ellipse 46% 60% at 6% 46%,rgba(255,150,40,.34),transparent 62%),
+ radial-gradient(ellipse 70% 46% at 50% 0%,rgba(120,100,70,.20),transparent 64%),
+ repeating-linear-gradient(0deg,rgba(0,0,0,.42) 0 3px,transparent 3px 92px),
+ repeating-linear-gradient(90deg,rgba(0,0,0,.36) 0 3px,transparent 3px 148px),
+ linear-gradient(180deg,#241c14,#171008 58%,#0d0805)}
+.book-stage::before{content:"";position:absolute;left:3.2%;top:34%;width:26px;height:120px;z-index:3;pointer-events:none;
+ background:radial-gradient(ellipse 50% 34% at 50% 16%,#fff3c4 0 18%,#ffb03a 34%,#e85d04 58%,transparent 74%);
+ border-radius:50% 50% 46% 46%;filter:blur(1px);transform-origin:50% 88%;
+ animation:torchFlicker 1.6s ease-in-out infinite;
+ box-shadow:0 0 90px 46px rgba(255,140,30,.34)}
+.book-stage::after{content:"";position:absolute;left:50%;bottom:44px;transform:translateX(-50%);
+ width:min(860px,98vw);height:54px;z-index:0;pointer-events:none;border-radius:6px;
+ background:repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 3px,transparent 3px 120px),
+ linear-gradient(180deg,#5a4c3a,#33291d 55%,#1d150d);
+ box-shadow:0 18px 34px rgba(0,0,0,.75),inset 0 2px 0 rgba(255,230,190,.22)}
+@keyframes torchFlicker{0%,100%{transform:scaleY(1) rotate(-1.4deg)}32%{transform:scaleY(1.14) rotate(1.8deg)}58%{transform:scaleY(.92) rotate(-2.4deg)}80%{transform:scaleY(1.08) rotate(1deg)}}
+.book-object{position:relative;z-index:2}
+.book-board{background:transparent;box-shadow:none;padding:0}
+.book-leaf{border-radius:4px;
+ clip-path:polygon(.6% 1.2%,4% .3%,22% .8%,48% .2%,74% .7%,96% .3%,99.4% 2%,99.8% 18%,99.2% 42%,99.9% 66%,99.3% 88%,98.6% 98.8%,82% 99.6%,55% 99.1%,28% 99.7%,6% 99.2%,.8% 97.8%,.2% 80%,.7% 55%,.1% 32%,.5% 12%);
+ background:
+ radial-gradient(ellipse 36% 24% at 10% 4%,rgba(110,66,22,.5),transparent 70%),
+ radial-gradient(ellipse 30% 22% at 94% 10%,rgba(96,54,16,.48),transparent 70%),
+ radial-gradient(ellipse 42% 28% at 88% 98%,rgba(88,48,12,.55),transparent 72%),
+ radial-gradient(ellipse 28% 20% at 6% 92%,rgba(80,44,12,.5),transparent 70%),
+ radial-gradient(circle at 66% 36%,rgba(120,74,26,.26) 0 30px,transparent 50px),
+ radial-gradient(circle at 22% 62%,rgba(110,64,20,.22) 0 20px,transparent 38px),
+ radial-gradient(circle at 86% 56%,rgba(96,54,16,.28) 0 13px,transparent 26px),
+ repeating-linear-gradient(0deg,rgba(110,80,36,.05) 0 2px,transparent 2px 6px),
+ linear-gradient(158deg,#e9d9b4,#dcc493 48%,#c3a468)}
+.book-cover{clip-path:polygon(1% 1.4%,30% .4%,70% .9%,98.8% 1.8%,99.6% 30%,99.1% 70%,98.4% 98.6%,60% 99.5%,20% 99%,1.2% 97.6%,.3% 60%,.7% 25%)}
+.book-cover-title,.wrap>section h2,.wrap>.toc h2,.wrap>section h3{
+ font-family:'Noto Nastaliq Urdu',serif!important;line-height:2.1!important}
+.book-cover-title{font-size:clamp(44px,8vw,74px)}
+.wrap>section h2,.wrap>.toc h2{font-size:clamp(30px,4.6vw,44px)}
+@media (max-width:680px){.book-stage::before{left:1.5%;top:30%;width:18px;height:84px}}
+
+</style><style id="img-full">img{object-fit:contain!important;height:auto!important;max-height:none!important}</style>
+<link rel="stylesheet" href="https://yekrooz-dar-gozashteh.github.io/assets/museum.css">
+<link rel="stylesheet" href="https://yekrooz-dar-gozashteh.github.io/assets/report-reading.css">
+<style id="yekrooz-shell-style">
+/* Report images are never cropped (user law 2026-12-13). */
+img{max-width:100%;height:auto}
+figure img,.report-img{object-fit:contain!important;height:auto!important;max-height:none!important}
+</style>
+<link rel="canonical" href="https://yekrooz-dar-gozashteh.github.io/en/three-kings/">
+<link rel="alternate" hreflang="fa" href="https://yekrooz-dar-gozashteh.github.io/three-kings/">
+<link rel="alternate" hreflang="en" href="https://yekrooz-dar-gozashteh.github.io/en/three-kings/"><meta property="og:url" content="https://yekrooz-dar-gozashteh.github.io/en/three-kings/"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
+
+<style>
+/* English LTR mirror overrides (same visual system as the Persian report) */
+html{direction:ltr}
+body{text-align:left;overflow-x:hidden}
+th,td{text-align:left}
+td.ltr{text-align:left}
+.hero,.hero-grid,.toc,.card,.reading,.note-box,.footer-col,.breadcrumb{text-align:left}
+.breadcrumb li+li::before{content:"›"}
+img{max-width:100%;height:auto}
+a,figcaption,.credit,.rr-book-note{overflow-wrap:break-word}
+.sources a,.clean a{word-break:break-word}
+.cats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.cats button{font-family:inherit;font-weight:800;cursor:pointer;border:1.4px solid var(--gold,#c9a35c);background:rgba(20,14,6,.55);color:#ffd98a;border-radius:999px;padding:9px 18px;min-height:2.6rem}
+html[data-theme="light"] .cats button{background:#fff8e8;color:#5a3d10;border-color:#8a6414}
+.cats button[aria-pressed="true"]{background:linear-gradient(to bottom,#f4cf7d,#d9a441 55%,#b88727);color:#241806}
+.theme-btn{color:#ffd98a;border:1.4px solid var(--gold,#c9a35c);background:transparent;padding:7px 14px;border-radius:999px;font-weight:800;font-family:inherit;cursor:pointer;min-height:2.4rem}
+@media (max-width:680px){
+ .wrap{padding-left:16px;padding-right:16px}
+ .hero-grid{padding-left:16px;padding-right:16px}
+ .nums,.stats{grid-template-columns:1fr 1fr!important}
+ .gallery{grid-template-columns:1fr 1fr!important}
+ .grid2,.grid3,.footer-grid,.toc ol{grid-template-columns:1fr!important}
+ table{display:block;overflow-x:auto;max-width:100%}
+ .rr-book{grid-template-columns:96px 1fr!important}
+ h1{overflow-wrap:break-word}
+}
+</style>
+</head>
+  <body class="report-reading rr-topic-lapis"><!-- yekrooz-museum-shell v1 -->
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+<header class="site-nav site-header">
+  <div class="nav-inner">
+    <a class="brand nav-brand" href="../" aria-label="The Museum of A Day in the Past — home">
+      <img class="brand-logo" src="https://yekrooz-dar-gozashteh.github.io/images/logo-watermark.png" alt="" width="52" height="52">
+      <span class="brand-text"><span class="brand-fa">A Day in the Past</span><small class="brand-en" lang="en">A Day in the Past</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation"><ul class="nav-links"><li><a class="nav-link" href="../" data-nav-home>Home</a></li><li><a class="nav-link is-active" aria-current="page" href="../eras/">Eras</a></li><li><a class="nav-link" href="../../archive/">Archive (Persian)</a></li><li><a class="nav-link" href="../../timeline/">Timeline (Persian)</a></li><li><a class="nav-link" href="../../gallery/">Gallery (Persian)</a></li><li><a class="nav-link" href="../../sources/">Sources (Persian)</a></li><li><a class="nav-link" href="../../about/">About (Persian)</a></li></ul></nav>
+    <div class="nav-actions">
+      
+      <a class="lang-toggle nav-lang" href="../../three-kings/" lang="fa" hreflang="fa" aria-label="Persian version">FA</a><button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to light theme">☀</button>
+      <button class="nav-toggle menu-btn" type="button" data-menu-btn data-nav-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+    </div>
+  </div>
+</header>
+<div class="drawer-backdrop" data-drawer-backdrop aria-hidden="true"></div>
+<aside class="nav-drawer mobile-drawer" id="mobile-drawer" data-mobile-drawer aria-hidden="true" aria-label="Mobile menu">
+  <div class="drawer-head">
+    <a class="brand nav-brand" href="../">
+      <img class="brand-logo" src="https://yekrooz-dar-gozashteh.github.io/images/logo-watermark.png" alt="" width="44" height="44">
+      <span class="brand-text"><span class="brand-fa">A Day in the Past</span><small class="brand-en" lang="en">A Day in the Past</small></span>
+    </a>
+    <button class="icon-btn" type="button" data-drawer-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="drawer-nav" aria-label="Mobile menu"><a class="nav-link" href="../" data-nav-home>Home</a><a class="nav-link" href="../eras/" aria-current="page">Eras</a><a class="nav-link" href="../../archive/">Archive (Persian)</a><a class="nav-link" href="../../timeline/">Timeline (Persian)</a><a class="nav-link" href="../../gallery/">Gallery (Persian)</a><a class="nav-link" href="../../sources/">Sources (Persian)</a><a class="nav-link" href="../../about/">About (Persian)</a></nav>
+  <div class="drawer-foot">
+    
+    <a class="lang-toggle nav-lang" href="../../three-kings/" lang="fa" hreflang="fa">FA</a>
+    <p>The Museum of A Day in the Past</p>
+  </div>
+</aside>
+<nav class="breadcrumb wrap" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../eras/bronze/">Bronze Age</a></li><li aria-current="page">The Three Kings</li></ol></nav>
+<div class="yekrooz-home-bar"><a class="brand" href="../"><img src="https://yekrooz-dar-gozashteh.github.io/images/logo-watermark.png" alt="A Day in the Past — A Day in the Past"></a><a class="home-link" href="../">Home page ›</a></div>
+    <div class="progress" aria-hidden="true"><i id="readProgress"></i></div>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+  <div class="dust" id="dust" aria-hidden="true"></div>
+  <div class="hero-grid">
+    <div>
+      <span class="chip">A Day in the Past ◆ Bronze Season ◆ Episode 14</span>
+      <h1>The Three Kings</h1>
+      <p class="hero-tag">Episode 14 — From the Nile to the Euphrates</p>
+      <p class="hero-sub">Egypt had only just been freed from the Hyksos. Forty-six years later, its army had reached the Euphrates and set a stone on its bank — a stone that was never found. This is the report of three kings: Amenhotep the consolidator, Thutmose the conqueror, and the teenager who died young and left the crown to a child and to Hatshepsut; with a clear line between evidence, the soldiers' own words, and scholarly dispute.</p>
+      <div class="hero-meta">
+        <span>Period: <b>Bronze Age — c. 1525 to 1479 BCE</b></span>
+        <span>Episode published: <b>Not specified</b></span>
+        <span>Reading time: <b>About 38 minutes</b></span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn" href="#glance">Read the report</a>
+        <a class="btn ghost" href="#amenhotep">Go to the story of the three kings</a>
+      </div>
+    </div>
+    <div class="hero-cover">
+      <figure>
+        <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-01.svg" alt="Entrance of the Karnak temple at Luxor; columned walls and an obelisk beside the Avenue of Sphinxes" loading="eager" fetchpriority="high" decoding="async">
+        <figcaption>Entrance of the Karnak temple at Luxor; columned walls and an obelisk beside the Avenue of Sphinxes <span class="credit">Real photograph: Diego Delso, Wikimedia</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+    <main class="wrap">
+
+      <!-- ================= CONTENTS ================= -->
+      <div class="cats" role="group" aria-label="Report categories">
+<button type="button" data-cat="all" aria-pressed="true" title="The whole report, in order">All sections</button>
+<button type="button" data-cat="story" aria-pressed="false" title="Eight sections, from consolidation to the death of Thutmose II" data-sections="glance,amenhotep,demedina,thutmose1,euphrates,karnak,family,thutmose2">Story of the three kings</button>
+<button type="button" data-cat="era" aria-pressed="false" title="Four sections: timeline, contemporary world, consensus and complete reference" data-sections="timeline,world,consensus,reference">About the era</button>
+<button type="button" data-cat="images" aria-pressed="false" title="Complete gallery of all 16 real images with captions and credits" data-sections="archive">Images</button>
+<button type="button" data-cat="sources" aria-pressed="false" title="22 scholarly, institutional and media sources with direct links" data-sections="sources">Sites and sources</button>
+<button type="button" data-cat="books" aria-pressed="false" title="Six books of the world, Iran and Elam" data-sections="books">Books of this episode</button>
+<button type="button" data-cat="quiz" aria-pressed="false" title="Four Fact or Myth? questions" data-sections="quiz">Quiz</button>
+</div>
+<nav class="toc" aria-label="Report contents">
+        <h2>In this report</h2>
+        <p>Tap any section to go straight there; the report reads in one breath, from the beginning to the sources.</p>
+        <ol>
+          <li><a href="#glance"><span class="n">01</span> The story at a glance</a></li>
+          <li><a href="#timeline"><span class="n">02</span> Timeline of forty-six years</a></li>
+          <li><a href="#amenhotep"><span class="n">03</span> Amenhotep I — the consolidator</a></li>
+          <li><a href="#demedina"><span class="n">04</span> The village of the tomb workers</a></li>
+          <li><a href="#thutmose1"><span class="n">05</span> Thutmose I — the soldier who built an empire</a></li>
+          <li><a href="#euphrates"><span class="n">06</span> To the Euphrates: the stone that was never found</a></li>
+          <li><a href="#karnak"><span class="n">07</span> Karnak grows</a></li>
+          <li><a href="#family"><span class="n">08</span> One family, three crowns</a></li>
+          <li><a href="#thutmose2"><span class="n">09</span> Thutmose II — the teenage boy on the throne</a></li>
+          <li><a href="#world"><span class="n">10</span> Meanwhile in the world</a></li>
+          <li><a href="#consensus"><span class="n">11</span> What do we know, and what do we still not know?</a></li>
+          <li><a href="#reference"><span class="n">12</span> Complete reference — the three kings, campaigns, temples and tombs, Iran and Elam</a></li>
+          <li><a href="#quiz"><span class="n">13</span> The “Fact or Myth?” quiz</a></li>
+          <li><a href="#archive"><span class="n">14</span> Documentation archive and gallery</a></li>
+          <li><a href="#sources"><span class="n">15</span> Sources (Persian)</a></li>
+          <li><a href="#books"><span class="n">16</span> Books of this episode</a></li>
+        </ol>
+      </nav>
+
+      <!-- ================= SUMMARY ================= -->
+      <section class="rv" id="glance">
+        <div class="sec-num">The story at a glance</div>
+          <h2>Three kings, one empire — from the Nile to the Euphrates</h2>
+        <p class="lead">
+          <strong>Amenhotep I</strong> (c. 1525 to 1504 BCE) consolidated the country his father Ahmose had only just liberated: he held Nubia, built temples, separated the king's tomb from his temple — and founded the village of the tomb workers. <strong>Thutmose I</strong> (c. 1504 to 1492) made the leap: he went beyond the Fourth Cataract of the Nile in the south and to the Euphrates in the north — and set a stone on both borders. <strong>Thutmose II</strong> (c. 1492 to 1479) was a teenager who died young; his generals fought in his place, and his death left the crown to a small child — Thutmose III — and to the woman who stood beside him, <strong>Hatshepsut</strong>. </p>
+        <p class="lead"> The empire Thutmose I claimed was not yet a real empire: in the north it was a raid and a stone, not a province; and Egypt's influence in Syria ebbed under his successors until, a generation later, Thutmose III turned it into real administration. Even so, in these same forty-six years Egypt changed from a newly liberated country into a power that wrote its name on stone from Nubia to the Euphrates — and its most enduring monument was not a battlefield but a temple, <strong>Karnak</strong>, and a village, <strong>Deir el-Medina</strong>.
+        </p>
+
+        <div class="nums">
+          <div class="num"><div class="v" data-count="46">46</div><div class="l">Years, three reigns<br />(c. 1525 to 1479)</div></div>
+          <div class="num"><div class="v" data-count="21">21</div><div class="l">Years of reign<br />Amenhotep I</div></div>
+          <div class="num"><div class="v" data-count="12">12</div><div class="l">Years of the reign of Thutmose I<br />(12 to 13 years)</div></div>
+          <div class="num"><div class="v" data-count="16">16</div><div class="l">Real images — Karnak, Turin, Kerma, the Euphrates and Crete</div></div>
+        </div>
+        <p style="font-size:.88rem;color:var(--muted)"> All BCE dates are approximate, and this report uses the low chronology (Amenhotep I c. 1525–1504, Thutmose I 1504–1492, Thutmose II 1492–1479); in other sources the same reigns shift by a few years (for example 1526–1506 and 1506–1493), and the high chronology sits about twenty years earlier. The main anchor is the heliacal rising of Sothis/Sirius in Year 9 of Amenhotep I: 1517 BCE if it was observed at Thebes, 1537 if at Memphis or Heliopolis. </p>
+        <div class="note-box" style="margin-top:20px">This report is the complete reference for this period — sources, documentation and disputed points, with the certainty of each claim labelled.</div>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
+      <!-- ================= TIMELINE ================= -->
+      <section class="rv" id="timeline">
+        <div class="sec-num">Timeline (Persian)</div>
+          <h2>From liberation to the Euphrates — forty-six years</h2>
+        <ol class="tl">
+          <li>
+            <div class="when">c. 1550 BCE — background: liberation</div>
+            <p>Ahmose I drives the Hyksos out of Egypt and unifies the country; but the northern border is open and the southern border disputed.</p>
+          </li>
+          <li>
+            <div class="when">c. 1525 — the unexpected heir takes the crown</div>
+            <p>Amenhotep I, son of Ahmose and Ahmose-Nefertari, becomes crown prince after the early death of his elder brother and takes the crown; his mother stands beside him for a time.</p>
+          </li>
+          <li>
+            <div class="when">c. 1525 to 1504 — consolidation</div>
+            <p>Nubia is held as far as the Third Cataract (the temple at Sai); temples are rebuilt; Amun at Karnak grows rich; the king's tomb is separated from his temple and the village of the tomb workers takes shape.</p>
+          </li>
+          <li>
+            <div class="when">c. 1504 — the general takes the crown</div>
+            <p>Amenhotep dies at about thirty-five, with no living heir. Thutmose I — in all likelihood a senior general — reaches the throne by marrying Queen Ahmose.</p>
+          </li>
+          <li>
+            <div class="when">Year 2 of the reign (c. 1502) — Tombos and Nubia</div>
+            <p>Thutmose I suppresses the Nubian revolt at his accession, builds a fortress at Tombos and sets his stela there; the army goes as far as Kurgus, beyond the Fourth Cataract.</p>
+          </li>
+          <li>
+            <div class="when">Year 3 — the canal of the First Cataract</div>
+            <p>The canal of the First Cataract — dug three hundred years earlier — is dredged so warships can pass; its inscription is dated to the day: Year 3, first month of the third season, day 22.</p>
+          </li>
+          <li>
+            <div class="when">Early in the reign — to the Euphrates</div>
+            <p>The army crosses Syria and, by his soldiers' account, Thutmose I sets a stone on the bank of the Euphrates; the stone has never been found.</p>
+          </li>
+          <li>
+            <div class="when">c. 1492 — a teenager on the throne</div>
+            <p>Thutmose II, in all likelihood still a teenager, becomes king; in Year 1 his generals suppress the Nubian revolt and fight the Shasu of Sinai.</p>
+          </li>
+          <li>
+            <div class="when">c. 1479 — an early death, a child on the throne</div>
+            <p>Thutmose II dies before the age of thirty; his small son, Thutmose III, is heir, and Hatshepsut, his wife, is regent.</p>
+          </li>
+          <li>
+            <div class="when">February 2025 — the tomb is found</div>
+            <p>The tomb of Thutmose II (C4) in Wadi Gabbanat el-Qurud, 2.4 kilometres west of the Valley of the Kings, is confirmed — the first pharaoh's tomb found since Tutankhamun's in 1922.</p>
+          </li>
+        </ol>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
+      <!-- ================= 1. AMENHOTEP I ================= -->
+      <section class="rv" id="amenhotep">
+        <div class="sec-num">Section One</div>
+          <h2>Amenhotep I — the consolidator</h2>
+        <div class="grid2">
+          <div>
+            <p> Amenhotep I was not the expected heir. His elder brother, Crown Prince Ahmose-Ankh — and perhaps another brother, Ahmose-Sapair — died before their father, and he became crown prince late. In all likelihood he took the throne young, and his mother, <strong>Ahmose-Nefertari</strong>, stood beside him for a time — later, both were regarded as founders of the village of the tomb workers. </p>
+            <p> His policy was holding, not new conquest: he held Nubia and the Delta, rebuilt the temples in Upper Egypt and poured wealth into the cult of Amun at Thebes — the god who was ever more closely bound to Egypt's revival. <span class="tag ok">Consensus</span> He did not campaign in Syro-Palestine; there is no recorded campaign of his there. </p>
+            <p>
+              <span class="tag warn">Caution</span> One text speaks of his “Libyan campaign”, but the place called “Kehk” cannot be located and its old identification with the Libyan Qeheq tribe is now rejected; at most one can say “an obscure text may report a battle in the west, but scholars do not know where it was.” </p>
+          </div>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-02.svg" alt="Cult statue of Amenhotep I in painted limestone in the Museo Egizio, Turin; the seated king with nemes headdress and his cartouches" loading="lazy" />
+            <figcaption>Cult statue of Amenhotep I (painted limestone, Museo Egizio, Turin, C 1372) — most of his statues were made in the Ramesside period for his posthumous cult; this is one of the few figures that bear his name.</figcaption>
+          </figure>
+        </div>
+
+        <h3>A revolution in the tomb: the tomb is separated from the temple</h3>
+        <p> Amenhotep I's greatest innovation was not in building but in <strong>death</strong> : he separated the tomb from the mortuary temple, and this separation became the model for the whole New Kingdom — the precondition of the Valley of the Kings. His own original tomb is disputed: perhaps KV39 in the Valley of the Kings, perhaps tomb ANB in the Dra Abu el-Naga valley. At Karnak his calcite (white marble) shrine was built, and there are buildings of his at Abydos and Elkab as well. </p>
+        <div class="grid2">
+          <div class="card">
+            <h3 style="margin-top:0">Death at thirty-five — and a mummy unopened for 3,000 years</h3>
+            <p> The cause of his death is <strong>unknown</strong> . His mummy was found in 1881 in the royal cache at Deir el-Bahari, reburied by the priests of the Twenty-first Dynasty. CT scanning in 2019 to 2021 (Saleem and Hawass) showed: he was about 35 years old, about 169 centimetres tall, with healthy teeth, 30 amulets and a unique gold belt — and no disease or cause of death was found. The extensive damage, including the severed head, was post-mortem: the work of tomb robbers, carefully repaired by the priests. He and his mother were worshipped for centuries at Thebes and Deir el-Medina as local gods. </p>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">Why are the dates “circa”?</h3>
+            <p> The chronological anchor is the rising of the star Sothis (Sirius) in his Year 9: 1517 BCE if observed at Thebes; 1537 if at Memphis/Heliopolis. Most scholars accept Thebes — the capital — and from this all Eighteenth Dynasty dates shift by up to 20 years. Manetho gives him a reign of 20 years and 7 months (or 21 years); the highest year recorded on a monument is only Year 10, but the biography of the magician Amenemhat says he served 21 years under him. </p>
+          </div>
+        </div>
+        <figure class="figblock">
+          <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-03.svg" alt="View of the Valley of the Kings in western Thebes; rock-tomb entrances on the mountainside" loading="lazy" />
+          <figcaption>The Valley of the Kings, western Thebes — the separation of tomb from temple that began in Amenhotep I's generation made this valley the royal cemetery of the New Kingdom; the first king certainly buried here was Thutmose I.</figcaption>
+        </figure>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
+      <!-- ================= 2. DEIR EL-MEDINA ================= -->
+      <section class="rv" id="demedina">
+        <div class="sec-num">Section Two</div>
+          <h2>The village of the tomb workers — the life of ordinary people</h2>
+        <div class="grid2">
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-04.svg" alt="Ruins of the village of Deir el-Medina; stone house walls in a dry valley beneath the hills" loading="lazy" />
+            <figcaption>The ruins of Deir el-Medina — the village of the “Servants in the Place of Truth”; the stone walls of the houses still stand on the ancient plan.</figcaption>
+          </figure>
+          <div>
+            <p> Behind every royal tomb there was a village. <strong>Deir el-Medina</strong> — the “Servants in the Place of Truth” — was a walled village in a dry valley: about 70 mudbrick houses on stone foundations, narrow lanes, two work gangs, “right” and “left”. Its men were stonecutters, draughtsmen, sculptors, painters and scribes; for ancient Egypt, unusually literate. </p>
+            <p> Water had to be brought from the Nile, two kilometres away; a 52-metre well was beyond their means. The architect <strong>Ineni</strong> wrote about digging the first tomb in the Valley of the Kings: “I alone supervised the digging of His Majesty's rock tomb; no one saw, no one heard.” Secrecy was itself a feature of the building — the king's afterlife depended on no one knowing where the tomb was. </p>
+            <p>
+              <span class="tag warn">Narrative caution</span> In the later cult, Amenhotep I and his mother were regarded as the village's founders, but the first stamped bricks bearing a king's name are Thutmose I's; and the village's richest documents — absence from work, disputes over property, letters home, complaints about late wages — are mostly Ramesside (Nineteenth and Twentieth Dynasties). They therefore show the texture of this institution, not direct evidence of life in 1525 BCE. </p>
+          </div>
+        </div>
+        <blockquote class="pull">
+          <span class="dm" aria-hidden="true">◆</span>
+          <p>“I alone supervised the digging of His Majesty's rock tomb; no one saw, no one heard.” — Ineni, architect of Thutmose I</p>
+        </blockquote>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
+      <!-- ================= 3. THUTMOSE I ================= -->
+      <section class="rv" id="thutmose1">
+        <div class="sec-num">Section Three</div>
+          <h2>Thutmose I — the soldier who built an empire</h2>
+        <div class="grid2">
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-05.svg" alt="Colossal stone head, in all likelihood Thutmose I, in the British Museum; damaged face with headdress and uraeus serpent" loading="lazy" />
+            <figcaption>Colossal stone head, in all likelihood Thutmose I (British Museum) — from the row of Osiride figures in the Karnak hall whose faces were later smashed; its intact counterpart head is in the Cairo Museum.</figcaption>
+          </figure>
+          <div>
+            <p> Thutmose I was not a king's son. His mother, <strong>Senseneb</strong>, held no royal title and his father is unknown. In all likelihood he was a senior, tested general who took the crown when Amenhotep died without an heir — and secured the crown by marrying <strong>Queen Ahmose</strong>, the Great Royal Wife. That Ahmose was a daughter of Ahmose I and that his legitimacy came from this marriage is <span class="tag warn">doubted</span> : she was never called “King's Daughter”. </p>
+            <p> At his accession, Nubia revolted, as custom dictated. <strong>Ahmose son of Ebana</strong> — a sailor from Elkab who served under three kings and carved his story on his tomb wall — says the king, “furious like a panther”, killed the Nubian king with his first spear and hung his body upside down from the prow of the royal ship and brought it to Thebes: victory as public theatre, and a warning to the next rebel. </p>
+            <p> In Year 3 he dredged the canal of the First Cataract so ships could pass; he built a fortress at <strong>Tombos</strong>, near the Third Cataract; and set an inscription at <strong>Kurgus</strong>, beyond the Fourth Cataract — further south than any army before him. Kerma, the capital of Kush, was plundered. And so that Nubia would no longer need the king's constant presence, he created the <strong>“King's Son of Kush” (Viceroy of Kush)</strong> — the first documented viceroy, Turo. Nubia was no longer a raiding ground; it was a province — and its place was gold. </p>
+          </div>
+        </div>
+
+        <div class="figpair">
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-06.svg" alt="Western Deffufa of Kerma in Sudan; a huge mudbrick building amid the plain" loading="lazy" />
+            <figcaption>The Western Deffufa of Kerma, Sudan — the mudbrick temple of the Kushite capital that Thutmose I plundered; it still stands nearly 20 metres high.</figcaption>
+          </figure>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-07.svg" alt="Documented drawing of Thutmose I's Tombos stela by the Lepsius expedition; rows of hieroglyphs beneath the winged sun" loading="lazy" />
+            <figcaption>Lepsius's documentation (1840s) of the Tombos stela, Year 2 of Thutmose I — the document in which the “inverted water” is read; the stone is still on the rocks of Tombos.</figcaption>
+          </figure>
+        </div>
+
+        <div class="note-box" style="margin-top:22px">
+          <strong>The soldier who saw three kings:</strong> Ahmose son of Ebana was with Thutmose I in Syria too: he captured a chariot with its horses and driver, brought it to the king and “again” was rewarded with gold. His comrade, <strong>Ahmose Pen-Nekhbet</strong>, counted his kills: 21 men in Naharin, one horse and one chariot. The Egyptians counted enemy dead by severed hands. These two tomb biographies are the most human voice of this episode — but remember: they were written a generation later, in the shadow of Thutmose III's Syrian victories. </div>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
+      <!-- ================= 4. EUPHRATES ================= -->
+      <section class="rv" id="euphrates">
+        <div class="sec-num">Section Four</div>
+          <h2>To the Euphrates: the stone that was never found</h2>
+        <div class="grid2">
+          <div>
+            <p> The army passed Gaza, Megiddo and Qadesh and reached <strong>Naharin</strong> — the land of Mitanni — where, by Ahmose son of Ebana's account, the enemy was gathering its army and Thutmose made a “great slaughter” among them. Then, on the eastern bank of the Euphrates, he erected a stone and declared the Euphrates Egypt's northern border: the first pharaoh to reach this river. On the way back, at Niya (in today's Syria), they hunted elephants — war, diplomacy and the royal hunt in a single journey. </p>
+            <p>
+              <span class="tag warn">Narrative caution</span> We tell this account with that same caution: <strong>“by his soldiers' account”</strong>. The Euphrates stone has never been found; no contemporary text names Naharin or Mitanni; and the phrase “inverted water” in the Tombos stela may be the Nile of the Fourth Cataract, not the Euphrates — where the Nile flows south, against its usual direction (Louise Bradbury's reading). But three things favour the crossing: that same phrase, Thutmose III's statement that he set his own stone beside his grandfather's on the Euphrates, and the soldiers' biographies. The safe sentence is: “By the account of his soldiers and his grandson, Thutmose I reached the Euphrates and set a stone there; the stone itself has never been found and several scholars doubt the crossing.” </p>
+            <p> And even if the crossing is true, it was not conquest: <span class="tag ok">Consensus</span> This was a raid and a show of power, not an occupation — he left no garrison and no administration; Egypt's influence in Syria ebbed under his successors and only Thutmose III, a generation later, turned it into real administration. “An empire to the Euphrates” at this date is a border claim, not a territory. </p>
+          </div>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-08.svg" alt="The Euphrates River near Raqqa in Syria; broad water between dry banks" loading="lazy" />
+            <figcaption>The Euphrates near Raqqa, Syria — the same river on whose bank, by his soldiers' account, Thutmose I set a stone; a photograph of today's river, not of the stone — because there is no stone to photograph.</figcaption>
+          </figure>
+        </div>
+
+        <blockquote class="pull">
+          <span class="dm" aria-hidden="true">◆</span>
+          <p>“He set his stone on the bank of the Euphrates — but the stone itself was never found.”</p>
+        </blockquote>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
+      <!-- ================= 5. KARNAK ================= -->
+      <section class="rv" id="karnak">
+        <div class="sec-num">Section Five</div>
+          <h2>Karnak grows</h2>
+        <div class="grid2">
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-09.svg" alt="Obelisk of Thutmose I in the court of Karnak's Fourth Pylon; a tall granite stone among the temple walls" loading="lazy" />
+            <figcaption>The obelisk of Thutmose I in the court of the Fourth Pylon at Karnak — still standing in place; its pair fell and was later inscribed by Thutmose III.</figcaption>
+          </figure>
+          <div>
+            <p> Before Thutmose I, Karnak was probably only a road to a central platform with shrines for the solar boat. Under the architect <strong>Ineni</strong>, he was the first king to enlarge it fundamentally: the Fifth Pylon along the main axis with a wall around the inner sanctuary and two flagstaffs; then the Fourth Pylon with another wall; between them a hall with cedarwood columns — evoking a papyrus thicket, the symbol of creation — and beside it colossal figures wearing alternately the crowns of Upper and Lower Egypt. </p>
+            <p> Outside the Fourth Pylon he erected four more flagstaffs and <strong>two obelisks</strong> ; one still stands and the other was inscribed by Thutmose III about fifty years later. Hatshepsut later set her own two obelisks in his hall — and built her mortuary temple in the landscape he had made royal. He also built at Abydos (statues of the Ennead), Armant, Ombos, El-Hiba, Memphis, Edfu and in Nubia — Semna, Buhen, Aniba, Kuban. </p>
+            <p> His tomb is also the first <strong>certainly confirmed</strong> tomb in the Valley of the Kings: Ineni dug it — and later Hatshepsut enlarged it (KV20) so that both, father and daughter, would be buried side by side; Thutmose III later moved him to KV38. </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
+      <!-- ================= 6. FAMILY ================= -->
+      <section class="rv" id="family">
+        <div class="sec-num">Section Six</div>
+          <h2>One family, three crowns</h2>
+        <p> Three reigns, one family — and a family whose legitimacy was never entirely clear. From his marriage to Queen Ahmose, Thutmose I had <strong>Hatshepsut</strong> — the only fully royal child of his Great Wife; and from his second wife, Mutnofret, <strong>Thutmose II</strong> . These two facts make the whole later story: Hatshepsut married her half-brother so that he could be king, and when he died, his small son by another wife — Thutmose III — was heir. </p>
+        <div class="grid2">
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-10.svg" alt="Sennefer stela in the Museo Egizio, Turin; two seated kings with their cartouches — Thutmose I and Thutmose II" loading="lazy" />
+            <figcaption>The Sennefer stela (Museo Egizio, Turin, C 1455) — Thutmose I and Thutmose II side by side, next to Amenhotep I and Ahmose-Nefertari; a royal family on one stone.</figcaption>
+          </figure>
+          <div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>King</th><th>Reign (approx.)</th><th>What he added</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Amenhotep I</td>
+                    <td class="ltr">c. 1525–1504</td>
+                    <td>Consolidation: Nubia, temples, Amun, separation of tomb from temple, the workers' village</td>
+                  </tr>
+                  <tr>
+                    <td>Thutmose I</td>
+                    <td class="ltr">c. 1504–1492</td>
+                    <td>Two-front expansion: Nubia to Kurgus, the Euphrates, the Viceroy of Kush, Karnak</td>
+                  </tr>
+                  <tr>
+                    <td>Thutmose II</td>
+                    <td class="ltr">c. 1492–1479</td>
+                    <td>Holding — and a warning: suppression of revolt, no new conquest; a succession crisis</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:14px">
+              <span class="tag warn">Disputed</span> Thutmose I's father is unknown; that Queen Ahmose was a daughter of Ahmose I is unproven; and Hatshepsut's claim that her father proclaimed her heir before the court appears only in her own propaganda at Deir el-Bahari — most scholars regard it as a later rewriting. </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
+      <!-- ================= 7. THUTMOSE II ================= -->
+      <section class="rv" id="thutmose2">
+        <div class="sec-num">Section Seven</div>
+          <h2>Thutmose II — the teenage boy on the throne</h2>
+        <div class="grid2">
+          <div>
+            <p> Thutmose II, son of Thutmose I by his second wife Mutnofret, was in all likelihood still a teenager when he took the crown — and to become king he married his fully royal half-sister, <strong>Hatshepsut</strong>. Their daughter was <strong>Neferure</strong> ; his son and successor, Thutmose III, was born to another wife, <strong>Iset</strong>. </p>
+            <p> The campaigns of his reign were made by his generals, not himself — scholars take this as a sign of his youth. In Year 1, Kushite rebels rose from Khenthennefer and “the land was divided into five parts”; the Aswan stela (Year 1, second month, day 8) says Kush conspired and plundered behind the fortresses Thutmose I had built; Egyptian forces first took refuge in a fortress and then the generals quickly suppressed the revolt. Ahmose Pen-Nekhbet also reports a campaign against the <strong>Shasu</strong> of Sinai — nomads who raided the caravan and courier routes. There is no sign of a Syrian campaign by him. </p>
+            <p>
+              <span class="tag warn">Disputed</span> The length of his reign is the most disputed point of this episode: only Year 1 is certainly recorded and few monuments and scarabs of his survive; 3 years against 13–14 years (Manetho says 13 years). There is no certain figure — only “short”. He died before thirty; his age at death and its cause are unknown, and the mummy attributed to him in the royal cache is also doubted. </p>
+          </div>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-11.svg" alt="Relief of Thutmose II kneeling in offering at Karnak; the king with nemes headdress offers two cups" loading="lazy" />
+            <figcaption>Thutmose II kneeling in offering (Karnak stone block, now in the Grand Egyptian Museum) — one of the few surviving images of him; most of his monuments were rewritten by Hatshepsut and Thutmose III.</figcaption>
+          </figure>
+        </div>
+
+        <div class="grid2" style="margin-top:26px">
+          <div class="card">
+            <figure class="cardfig">
+              <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-12.svg" alt="Plan of Thutmose II's tomb C4; corridors and four halls with a 10-metre scale" loading="lazy" />
+              <figcaption>Plan of tomb C4 — corridor 1, hall D (the burial hall, about 5×5 metres), halls A to C; scale 10 metres.</figcaption>
+            </figure>
+            <h3 style="margin-top:0">The tomb found in 2025 — beneath two waterfalls</h3>
+            <p> The tomb entrance was found in October 2022 in Wadi Gabbanat el-Qurud and confirmed in February 2025 by fragments of alabaster vessels naming him “the deceased king” — and also bearing Hatshepsut's name. The tomb is simple, mostly empty and badly flood-damaged: it sits beneath two waterfalls and flooded shortly after the burial; the body and furnishings had been moved in antiquity. The burial hall still had a blue ceiling with yellow stars. <span class="tag warn">One scholar's doubt</span> Thomas Schneider has questioned the identification: the tomb's location, among queens' tombs, is surprising for a king. </p>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:18px">
+              <h3 style="margin-top:0">Hatshepsut beside the throne — did her power begin here?</h3>
+              <p> In the reliefs of a Karnak gateway belonging to her husband's reign, she is seen both with him and <strong>alone</strong> — and the domestic and foreign policies of her later reign resemble his. Some scholars say she was already the real power behind the throne from this point; that is an interpretation, not an established fact. What is established: his death put a small child on the throne and made her first regent and, a few years later, king herself. </p>
+            </div>
+            <blockquote class="pull" style="margin:20px auto 0">
+              <span class="dm" aria-hidden="true">◆</span>
+              <p>“He died before thirty — a small boy was heir.”</p>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
+      <!-- ================= SCRIPT ================= -->
+
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
+      <!-- ================= QUIZ ================= -->
+      <section class="rv" id="reference">
+        <div class="sec-num">Complete reference</div>
+          <h2>The three kings, campaigns, temples and tombs — and contemporary Iran</h2>
+        <p>This section is the complete reference for the period: every claim with its evidence and the limit of its certainty. The dates are low chronology and “circa” always accompanies them; the high chronology sits about twenty years earlier and modern sources oscillate between 1525–1504 and 1526–1506 for Amenhotep I and 1504–1492 and 1506–1493 for Thutmose I, without the order or the relationships changing.</p>
+        <h3>Amenhotep I, Thutmose I and II: dates and disputes</h3>
+        <p>Amenhotep I, son of Ahmose I and Ahmose-Nefertari, became crown prince after his elder brother's death and ruled for about twenty-one years; Manetho writes twenty years and seven months or twenty-one years, the highest year recorded on a monument is Year 10, and Amenemhat's biography speaks of twenty-one years' service under him. The chronological anchor is the rising of Sothis in his Year 9: 1517 BCE at Thebes, 1537 at Memphis or Heliopolis; because Thebes was the capital, most scholars accept the Thebes reading. CT scanning of the mummy (Saleem and Hawass, 2021) showed an age of about thirty-five, a height of about 169 centimetres, thirty amulets and a gold belt, and found no cause of death; the damage was post-mortem and the work of tomb robbers. Thutmose I was not a king's son; his mother Senseneb held no royal title and his father is unknown, and his marriage to Queen Ahmose secured his legitimacy, although Ahmose's being a daughter of Ahmose I is unproven and she was never called “King's Daughter”. His reign was twelve to thirteen years (Manetho: twelve years and nine months or thirteen years). Thutmose II, his son by Mutnofret and husband of Hatshepsut, has the most disputed reign length: only Year 1 is certainly recorded and there is disagreement between three years and thirteen to fourteen years (Manetho: thirteen years); so his age at accession and death and his “being a teenager” are inference, not direct evidence, and his dying before thirty also rests on that inference.</p>
+        <h3>Campaigns: Nubia, the Euphrates and the limit of the claim</h3>
+        <p>In the south the evidence is firm: suppression of the Nubian revolt at Thutmose I's accession and the killing of the Nubian king by Ahmose son of Ebana's account, the fortress and stela of Tombos in Year 2 near the Third Cataract, dredging of the First Cataract canal in Year 3 (first month of the third season, day 22), the Kurgus inscription beyond the Fourth Cataract, the plundering of Kerma and the creation of the “King's Son of Kush” — the first documented viceroy, Turo — which turned Nubia from a raiding ground into a gold-bearing province. In the north the evidence is thinner: the army crossed Syria, fought in Naharin and, by the account of his soldiers and his grandson Thutmose III, set a stone on the eastern bank of the Euphrates; the stone itself has never been found, no contemporary text names Naharin or Mitanni, and Bradbury read Tombos's “inverted water” as the Nile of the Fourth Cataract, against the usual Euphrates reading. The consensus is that if the crossing is true, it was a raid and a show of power, not an occupation: no garrison, no administration; Egypt's influence in Syria ebbed under his successors and Thutmose III a generation later made it real administration. Amenhotep I's Libyan campaign is unproven: the location of “Kehk” is unknown and the Libyan Qeheq identification has been rejected. Thutmose II in Year 1 suppressed the Kushite revolt from Khenthennefer through his generals (Aswan stela, Year 1, second month, day 8) and fought the Shasu of Sinai; there is no sign of a Syrian campaign by him.</p>
+        <h3>Temples, tombs and the memorial stone</h3>
+        <p>Karnak was fundamentally enlarged under Thutmose I and his architect Ineni: the Fifth and Fourth Pylons, the hall of cedarwood columns, colossal Osiride figures and two obelisks outside the Fourth Pylon, one of which still stands and the other of which Thutmose III inscribed. Amenhotep I had a calcite shrine at Karnak and buildings at Abydos and Elkab and separated the tomb from the mortuary temple — the New Kingdom's model and the precondition of the Valley of the Kings; his own tomb is disputed between KV39 and tomb ANB, and Deir el-Medina was attributed to him and his mother in the later cult, although the first stamped bricks are Thutmose I's and the village's rich documents are mostly Ramesside. Thutmose I is the first king certainly buried in the Valley of the Kings (KV20, later enlarged by Hatshepsut; Thutmose III moved him to KV38 and his mummy's identity is doubted). The tomb of Thutmose II (C4) in Wadi Gabbanat el-Qurud, 2.4 kilometres west of the Valley of the Kings, had its entrance found in October 2022 and was confirmed in February 2025 by named alabaster vessel fragments of his and Hatshepsut's; the tomb is flood-damaged and mostly empty, sits beneath two waterfalls and retains its blue starry ceiling, and one scholar, Thomas Schneider, has questioned the identification. Against these existing stones, the Euphrates memorial stone is only a report: the Karnak obelisk is in place, the Euphrates stone is not.</p>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>Evidence</th><th>What it proves</th><th>Limit of certainty</th></tr></thead>
+            <tbody>
+              <tr><td data-l="Evidence">Rising of Sothis, Year 9 of Amenhotep I</td><td data-l="Proves">Chronological anchor of the Eighteenth Dynasty</td><td data-l="Limit">1517 Thebes against 1537 Memphis; a shift of about twenty years</td></tr>
+              <tr><td data-l="Evidence">Tombos stela, Year 2</td><td data-l="Proves">The Tombos fortress and the southern border to the Third Cataract</td><td data-l="Limit">“Inverted water” is disputed between the Euphrates and the Nile of the Fourth Cataract</td></tr>
+              <tr><td data-l="Evidence">Kurgus inscription</td><td data-l="Proves">Presence beyond the Fourth Cataract, the southernmost border</td><td data-l="Limit">Presence and claim, not uniform administration of all Nubia</td></tr>
+              <tr><td data-l="Evidence">Biographies of Ahmose son of Ebana and Pen-Nekhbet</td><td data-l="Proves">War in Nubia and Naharin and the elephant hunt at Niya</td><td data-l="Limit">Written a generation later and in Thutmose III's shadow</td></tr>
+              <tr><td data-l="Evidence">The Euphrates stone</td><td data-l="Proves">Egypt's border claim as far as the Euphrates</td><td data-l="Limit">Not found; it was a raid, not an occupation and province</td></tr>
+              <tr><td data-l="Evidence">Aswan stela of Thutmose II, Year 1</td><td data-l="Proves">The Kushite revolt and its suppression by the generals</td><td data-l="Limit">The only certain year; reign length three against thirteen to fourteen years</td></tr>
+              <tr><td data-l="Evidence">Tomb C4 (2025)</td><td data-l="Proves">Named alabaster vessels of Thutmose II and Hatshepsut</td><td data-l="Limit">Flood-damaged and empty; one scholar has questioned the identification</td></tr>
+              <tr><td data-l="Evidence">CT scan of Amenhotep I (2021)</td><td data-l="Proves">Age about thirty-five, thirty amulets, gold belt</td><td data-l="Limit">Cause of death unknown; damage post-mortem</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Meanwhile in the world, and Iran and Elam, with the limit of the evidence</h3>
+        <p>In the same window, Hurrian-speaking Mitanni was rising in northern Mesopotamia and Syria (founded c. 1550, its capital Washukanni still unfound, Assyria came under its influence c. 1472) and it was the same power Egypt faced on the Euphrates and which remained its rival in Syria for a century. Kassite Babylon, after the Hittite sack c. 1595, was in the hands of Kassite kings of Zagros origin (c. 1595 to 1155) and its stone boundary kudurrus — this report's pictured example from Meli-Shipak, about three centuries later — are their artistic tradition, not contemporary evidence for these forty-six years. The Old Kingdom Hittites weakened after the sack of Babylon and Telipinu rebuilt them c. 1525 with his succession edict. Neopalatial Minoan Crete was at its height (Knossos, Phaistos, Malia and Zakros, Linear A undeciphered) and the date of the Thera eruption is disputed between the traditional c. 1500 and the radiocarbon 1606 to 1589 (Manning, 2022); Mycenae had golden shaft graves and its influence reached Knossos c. 1450. Contemporary Iran has evidence but also a limit: early Middle Elam with the Kidinuids (c. 1500 to 1400), kings of Anshan and Susa and Akkadian inscriptions; Haft Tappeh of Tepti-Ahar c. 1400 and Chogha Zanbil and the great wars with Kassite Babylon are all later, and no contemporary evidence shows direct contact between the Egypt of the three kings and Elam or Iran. Assyria was a small state in Mitanni's shadow and in China the Shang dynasty ruled; simultaneity is not contact.</p>
+      </section>
+      <section class="rv" id="quiz">
+        <div class="sec-num">Assessment</div>
+          <h2>Fact or myth?</h2>
+        <p>Four sentences you often hear about these three kings. Guess, then see the scholars' answer.</p>
+        <div class="quiz">
+          <div class="qcard">
+            <div class="q">“Thutmose I conquered the Euphrates and annexed it to Egypt.”</div>
+            <button type="button" data-reveal>See the answer</button>
+            <div class="a"><span class="verdict no">False.</span> The Euphrates campaign was a raid and a show of power, not an occupation: he left no garrison and no administration; Egypt's influence in Syria ebbed under his successors and only Thutmose III a generation later turned it into real administration.</div>
+          </div>
+          <div class="qcard">
+            <div class="q">“Amenhotep I campaigned into Libya.”</div>
+            <button type="button" data-reveal>See the answer</button>
+            <div class="a"><span class="verdict no">Unproven.</span> One text speaks of a battle at “Kehk”, but Kehk's location cannot be found and its old identification with the Libyan Qeheq tribe has been rejected. Amenhotep I's Libyan war cannot be stated as fact.</div>
+          </div>
+          <div class="qcard">
+            <div class="q">“Thutmose I's Euphrates stone has been found and is in a museum.”</div>
+            <button type="button" data-reveal>See the answer</button>
+            <div class="a"><span class="verdict no">False.</span> The stone has never been found. What we have is the account of his soldiers (Ahmose son of Ebana) and of his grandson Thutmose III, who set his own stone beside his grandfather's — and several scholars doubt even the crossing itself.</div>
+          </div>
+          <div class="qcard">
+            <div class="q">“Thutmose II ruled for thirteen years.”</div>
+            <button type="button" data-reveal>See the answer</button>
+            <div class="a"><span class="verdict warn">Disputed.</span> Only Year 1 of his reign is certainly recorded. Manetho says 13 years, but some scholars, from the small number of monuments and scarabs, propose 2 to 3 years. There is no certain figure — only “short” can be said.</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
+      <!-- ================= WORLD ================= -->
+      <section class="rv" id="world">
+        <div class="sec-num">Meanwhile in the world</div>
+          <h2>When these three kings ruled, what was the rest of the world doing?</h2>
+        <p>Our series moves with time, not geography. These are their contemporaries in the window of c. 1525 to 1479 BCE — with the warning that Near Eastern dates of this period can shift by decades depending on chronology.</p>
+        <div class="grid3">
+          <div class="world-card">
+            <figure class="cardfig">
+              <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-13.svg" alt="Map of Mitanni; orange extent between Hatti and Assyria with the cities of Washukanni, Carchemish and Nuzi" loading="lazy" />
+              <figcaption>Map of Mitanni — Washukanni, Carchemish, Nuzi; between Hatti in the north and Assyria in the east.</figcaption>
+            </figure>
+            <h3>Mitanni — northern Syria</h3>
+            <p>A Hurrian-speaking kingdom in northern Mesopotamia and Syria, founded c. 1550 and rising c. 1500; the same new power Thutmose I faced on the Euphrates and which remained Egypt's rival in Syria for the next century. C. 1472, shortly after this window, it brought Assyria under its influence. Its capital Washukanni has still not been found and the Egyptians called it “Naharin”.</p>
+          </div>
+          <div class="world-card">
+            <figure class="cardfig">
+              <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-14.svg" alt="Kassite kudurru of Meli-Shipak in the Louvre; a boundary stone with symbols of the gods and cuneiform inscription" loading="lazy" />
+              <figcaption>Kassite kudurru (Meli-Shipak, c. 1186–1172; Louvre Sb 23) — a later example of the same boundary-stone tradition of Kassite Babylon.</figcaption>
+            </figure>
+            <h3>Kassite Babylon</h3>
+            <p>After the Hittites sacked Babylon c. 1595, Kassite kings from the Zagros ruled southern Mesopotamia (c. 1595 to 1155); they adopted Babylonian culture and script and lasted about four hundred years. Kudurrus — land-grant boundary stones with symbols of the gods — are the most important surviving art of theirs.</p>
+          </div>
+          <div class="world-card">
+            <h3>The Hittites — Anatolia</h3>
+            <p>The Old Kingdom (c. 1700 to 1500) with its capital Hattusa; weakened after the sack of Babylon, King Telipinu rebuilt it c. 1525 with the “Edict of Telipinu” — a law that fixed the order of succession. The Middle Hittite Kingdom (c. 1500 to 1400) came after him; the empire that faced Ramesses II at Qadesh had not yet come.</p>
+          </div>
+          <div class="world-card">
+            <figure class="cardfig">
+              <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-15.svg" alt="Palace of Knossos in Crete; reconstructed red columns and stone walls beneath a blue sky" loading="lazy" />
+              <figcaption>The palace of Knossos, Crete — the parts you see are Arthur Evans's concrete reconstruction of the 1920s; the Minoan original is beneath it.</figcaption>
+            </figure>
+            <h3>Minoan Crete</h3>
+            <p>A neopalatial civilisation at its height: the palaces of Knossos, Phaistos, Malia and Zakros, and Linear A, still undeciphered. The Thera (Santorini) eruption that buried Akrotiri is dated by the traditional method to c. 1500 and by recent radiocarbon (Manning 2022) to c. 1606 to 1589 — disputed, and perhaps just before this episode.</p>
+          </div>
+          <div class="world-card">
+            <figure class="cardfig">
+              <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-16.svg" alt="Gold mask known as the Mask of Agamemnon in the National Archaeological Museum, Athens; a bearded man's face in gold leaf" loading="lazy" />
+              <figcaption>Gold mask from Grave V, Mycenae (National Archaeological Museum, Athens) — “Mask of Agamemnon” is Schliemann's name, not its owner's identity.</figcaption>
+            </figure>
+            <h3>Mycenae — Greece</h3>
+            <p>A warrior aristocracy was rising on the Greek mainland: the shaft graves of Mycenae (c. 1600 to 1500) full of gold, including gold burial masks; the first palaces and tholos tombs were built c. 1500 and Mycenaean influence reached Knossos c. 1450, with Linear B (early Greek) replacing Linear A.</p>
+          </div>
+          <div class="world-card">
+            <h3>Elam — south-western Iran</h3>
+            <p>Elam was at the beginning of the Middle Elamite period (c. 1500 to 1100): the Kidinuid dynasty (c. 1500 to 1400) with the title King of Anshan and Susa, mostly Akkadian inscriptions and the centre of Haft Tappeh of Tepti-Ahar at c. 1400 — that is, shortly after this window. The limit of the evidence is explicit: no contemporary evidence shows direct contact between the Egypt of the three kings and Elam, and Elam's war and trade with Kassite Babylon belong mostly to later centuries, not these forty-six years. In the same window, Assyria was still a small state in Mitanni's shadow (annexed c. 1472, independent again c. 1400) and in China the Shang dynasty ruled.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
+      <!-- ================= CONSENSUS VS DISPUTED ================= -->
+      <section class="rv" id="consensus">
+        <div class="sec-num">Research summary</div>
+          <h2>What do we know, and what do we still not know?</h2>
+        <div class="grid2">
+          <div class="card">
+            <h3 style="margin-top:0;color:var(--fact)">Consensus — can be said with confidence</h3>
+            <ul class="clean">
+              <li>Order and relationships: Ahmose I → Amenhotep I → Thutmose I → Thutmose II → Thutmose III; Hatshepsut daughter of Thutmose I, wife of Thutmose II, stepmother and regent of Thutmose III.</li>
+              <li>Amenhotep I ruled about 21 years and Thutmose I about 12–13 years; Thutmose II's reign was short and poorly documented.</li>
+              <li>Thutmose I went to Tombos and Kurgus in Nubia, created the Viceroy of Kush and built the Fourth and Fifth Pylons of Karnak.</li>
+              <li>Thutmose II married Hatshepsut; Thutmose III was his son by Iset.</li>
+              <li>The Valley of the Kings and the separation of tomb from temple began in this generation.</li>
+              <li>The Euphrates campaign was a raid, not an occupation; “an empire to the Euphrates” at this date is a border claim.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;color:var(--myth)">Disputed — must be said with caution</h3>
+            <ul class="clean">
+              <li>The exact dates of all the reigns (up to a 20-year shift between chronologies; the Sothis anchor: 1517 Thebes against 1537 Memphis).</li>
+              <li>Did Thutmose I really reach the Euphrates? (Majority: yes; opponents: “inverted water” is the Nile of the Fourth Cataract; the stone has not been found.)</li>
+              <li>Thutmose I's father and Queen Ahmose's relationship to Ahmose I; was his legitimacy from marriage or from his military ability?</li>
+              <li>The length of Thutmose II's reign: 3 years against 13–14 years; and consequently his age at accession and death.</li>
+              <li>Hatshepsut's claim that Thutmose I proclaimed her heir — it is only in her own propaganda.</li>
+              <li>Amenhotep I's “Libyan campaign” — Kehk's location is unknown; the Libyan identification has been rejected.</li>
+              <li>Tombs and mummies: Amenhotep I's original tomb (KV39 or ANB); Thutmose I's first burial (KV20 or KV38) and his mummy's identity; the mummy attributed to Thutmose II; the identification of tomb C4 (2025), which one scholar has doubted.</li>
+              <li>The founder of Deir el-Medina: Amenhotep I in the later cult, but the first stamped bricks are Thutmose I's.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note-box" style="margin-top:20px">
+          <strong>An honest gap:</strong> No inscription says what ordinary Egyptians thought about these three kings. What is established is their work: the stonecutters and painters of Deir el-Medina, the soldiers who carved their names on their tomb walls, the miners of Sinai and the sailors of the Nile — and a village that carried its water two kilometres. The population's reaction, if reconstructed, is not evidence. </div>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
+      <!-- ================= PRIMARY SOURCES ================= -->
+      <section class="rv" id="sources">
+        <div class="sec-num">Primary sources</div>
+          <h2>What do the stones say — and what have we added to them?</h2>
+        <figure class="figblock">
+          <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-09.svg" alt="Obelisk of Thutmose I at Karnak up close; hieroglyphic inscriptions on the granite body" loading="lazy" />
+          <figcaption>The obelisk of Thutmose I at Karnak — a stone he erected himself and which is still in place; unlike the Euphrates stone, which survives only in reports.</figcaption>
+        </figure>
+        <ol class="sources">
+          <li>Saleem, S. N. &amp; Hawass, Z. (2021). “Digital Unwrapping of the Mummy of King Amenhotep I”. <em>Frontiers in Medicine</em> 8, 778498. DOI: 10.3389/fmed.2021.778498 — CT scan of Amenhotep I's mummy.</li>
+          <li>Bradbury, L. (1985). “The Tombos Inscription: A New Interpretation”. <em>Serapis</em> 8 — reading “inverted water” as the Nile of the Fourth Cataract.</li>
+          <li>Breasted, J. H. (1906). <em>Ancient Records of Egypt</em>, vol. II, §§78 to 82 — the biography of Ahmose son of Ebana under Thutmose I.</li>
+          <li>Roehrig, C. H. (ed.) (2005). <em>Hatshepsut: From Queen to Pharaoh</em>. Metropolitan Museum of Art / Yale University Press. ISBN 9781588391728 — family and succession.</li>
+          <li>Wilkinson, T. (2010). <em>The Rise and Fall of Ancient Egypt</em>. Bloomsbury / Random House. ISBN 9780553805536 — the New Kingdom frame.</li>
+          <li>Shaw, I. (ed.) (2000). <em>The Oxford History of Ancient Egypt</em>. Oxford University Press. ISBN 9780192804587 — chronology and the Eighteenth Dynasty.</li>
+          <li>Potts, D. T. (1999; 2nd edition 2016). <em>The Archaeology of Elam</em>. Cambridge University Press. ISBN 9780521563581 — Middle Elam and the Kidinuids.</li>
+          <li>Álvarez-Mon, J., Basello, G. P. &amp; Wicks, Y. (eds.) (2018). <em>The Elamite World</em>. Routledge. ISBN 9781138999893 — Elam and its contemporaries.</li>
+          <li>Manning, S. W. and colleagues (2022). The date of the Thera eruption. <em>PLOS ONE</em>. DOI: 10.1371/journal.pone.0274835 — the Santorini date dispute.</li>
+          <li>Minarova, Z. and colleagues (2015). “The Early Eighteenth Dynasty in Northern Levant”. Prague — Thutmose I's Syrian campaign.</li>
+          <li>Hayes, W. C. (1959). <em>The Scepter of Egypt</em>, vol. II. Metropolitan Museum of Art — Eighteenth Dynasty objects.</li>
+          <li>UCL Digital Egypt (University College London) — Amenhotep I and chronology: <a href="https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/amenhotepI.html" target="_blank" rel="noopener">ucl.ac.uk</a></li>
+          <li>British Museum — colossal head attributed to Thutmose I: <a href="https://www.britishmuseum.org/" target="_blank" rel="noopener">britishmuseum.org</a></li>
+          <li>Museo Egizio, Turin — statue of Amenhotep I and the Sennefer stela: <a href="https://www.museoegizio.it/" target="_blank" rel="noopener">museoegizio.it</a></li>
+          <li>Musée du Louvre — Meli-Shipak kudurru Sb 23: <a href="https://www.louvre.fr/" target="_blank" rel="noopener">louvre.fr</a></li>
+          <li>University of Cambridge — New Kingdom research base and tomb C4: <a href="https://www.cam.ac.uk/" target="_blank" rel="noopener">cam.ac.uk</a></li>
+          <li>National Museum of Iran — Elam and Susa: <a href="https://irannationalmuseum.ir/" target="_blank" rel="noopener">irannationalmuseum.ir</a></li>
+          <li>Smithsonian Magazine (2025) — the tomb of Thutmose II: <a href="https://www.smithsonianmag.com/smart-news/archaeologists-say-theyve-discovered-the-first-ancient-egyptian-pharaohs-tomb-since-tutankhamuns-in-1922-180986097/" target="_blank" rel="noopener">smithsonianmag.com</a></li>
+          <li>National Geographic — Karnak and New Kingdom Egypt: <a href="https://www.nationalgeographic.com/science/" target="_blank" rel="noopener">nationalgeographic.com</a></li>
+          <li>Scientific American — ancient Egyptian chronology and the rising of Sothis: <a href="https://www.scientificamerican.com/" target="_blank" rel="noopener">scientificamerican.com</a></li>
+          <li>New Scientist — discovery of a pharaoh's tomb after Tutankhamun: <a href="https://www.newscientist.com/" target="_blank" rel="noopener">newscientist.com</a></li>
+          <li>History.com — Hatshepsut and the Thutmoses: <a href="https://www.history.com/" target="_blank" rel="noopener">history.com</a></li>
+        </ol>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>◆</span></div>
+
+      <!-- ================= VISUAL ARCHIVE ================= -->
+      <section class="rv" id="archive">
+        <div class="sec-num">Documentation archive</div>
+          <h2>All the images and visual documents of this episode, in one place</h2>
+        <p>All 16 real images of this period — from statues and reliefs to maps and documentations — are here together; the description and credit of each appears beneath that same image and in its own section. The maps and Lepsius's documentation are explicitly labelled, and today's photograph of the Euphrates is a photograph of the river, not of the lost stone.</p>
+        <div class="gallery">
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-01.svg" alt="Entrance of Karnak with an obelisk" loading="lazy" />
+            <figcaption>Entrance of Karnak, Luxor <span class="credit">Real photograph: Diego Delso, Wikimedia</span></figcaption>
+          </figure>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-02.svg" alt="Statue of Amenhotep I in Turin" loading="lazy" />
+            <figcaption>Cult statue of Amenhotep I (Turin) <span class="credit">Real photograph: Museo Egizio, Turin, Wikimedia</span></figcaption>
+          </figure>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-03.svg" alt="Valley of the Kings" loading="lazy" />
+            <figcaption>Valley of the Kings <span class="credit">Real photograph: view of the valley, Wikimedia</span></figcaption>
+          </figure>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-04.svg" alt="Ruins of Deir el-Medina" loading="lazy" />
+            <figcaption>The village of Deir el-Medina <span class="credit">Real photograph: Andrew®, CC BY 2.0, Wikimedia</span></figcaption>
+          </figure>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-05.svg" alt="Colossal head of Thutmose I in the British Museum" loading="lazy" />
+            <figcaption>Head of Thutmose I (British Museum) <span class="credit">Real photograph: Captmondo, Wikimedia</span></figcaption>
+          </figure>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-06.svg" alt="Western Deffufa of Kerma" loading="lazy" />
+            <figcaption>Western Deffufa of Kerma <span class="credit">Real photograph: Lassi, Wikimedia</span></figcaption>
+          </figure>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-07.svg" alt="Documentation of the Tombos stela" loading="lazy" />
+            <figcaption>Tombos stela (Lepsius) <span class="credit">Published documentation: Lepsius expedition, 1849, public domain</span></figcaption>
+          </figure>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-08.svg" alt="The Euphrates near Raqqa" loading="lazy" />
+            <figcaption>The Euphrates near Raqqa <span class="credit">Real photograph of today's river: Zeledi, CC BY-SA 3.0, Wikimedia</span></figcaption>
+          </figure>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-09.svg" alt="Obelisk of Thutmose I at Karnak" loading="lazy" />
+            <figcaption>Obelisk of Thutmose I, Karnak <span class="credit">Real photograph: Kurohito, Wikimedia</span></figcaption>
+          </figure>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-10.svg" alt="Sennefer stela with two kings" loading="lazy" />
+            <figcaption>Sennefer stela (Turin) <span class="credit">Real photograph: Museo Egizio, Turin, Wikimedia</span></figcaption>
+          </figure>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-11.svg" alt="Relief of Thutmose II at Karnak" loading="lazy" />
+            <figcaption>Thutmose II at Karnak <span class="credit">Real photograph: Wmpearl, CC0, Wikimedia</span></figcaption>
+          </figure>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-12.svg" alt="Plan of tomb C4" loading="lazy" />
+            <figcaption>Plan of tomb C4 (2025) <span class="credit">Published excavation plan, Wikipedia</span></figcaption>
+          </figure>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-13.svg" alt="Map of Mitanni" loading="lazy" />
+            <figcaption>Map of Mitanni <span class="credit">Schematic map, Wikimedia</span></figcaption>
+          </figure>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-14.svg" alt="Kassite kudurru in the Louvre" loading="lazy" />
+            <figcaption>Kassite kudurru (Louvre) <span class="credit">Real photograph: Jastrow, Louvre Sb 23, Wikimedia</span></figcaption>
+          </figure>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-15.svg" alt="Palace of Knossos" loading="lazy" />
+            <figcaption>Palace of Knossos, Crete <span class="credit">Real photograph: Thesupermat2, Wikimedia</span></figcaption>
+          </figure>
+          <figure>
+            <img src="https://yekrooz-dar-gozashteh.github.io/three-kings/images/img-16.svg" alt="Gold mask of Mycenae" loading="lazy" />
+            <figcaption>Gold mask of Mycenae (Athens) <span class="credit">Real photograph: George Koronaios, CC BY-SA 4.0, Wikimedia</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="rv" id="books">
+        <div class="sec-num">Books</div><h2>Books of this episode</h2>
+        <p>Six books to continue with this same period — three books of the world and three books of Iran and Elam; the covers are real and the details of all six have been verified.</p>
+        <h3>Books of the world</h3>
+        <div class="rr-books"><article class="rr-book"><img src="https://covers.openlibrary.org/b/isbn/9781588391728-M.jpg" alt="Cover of Hatshepsut: From Queen to Pharaoh — edited by Catharine Roehrig" loading="lazy" decoding="async" onerror="this.style.display='none'"><div><h3>Hatshepsut: From Queen to Pharaoh — edited by Catharine Roehrig</h3><p class="rr-book-meta">Catharine H. Roehrig (ed.) · Metropolitan Museum of Art / Yale University Press (2005) · ISBN 9781588391728</p><p>The Metropolitan exhibition catalogue on Hatshepsut and her family: Thutmose I and II, succession, and Karnak and Deir el-Bahari with museum objects; the book closest to the end of this report.</p><p class="rr-book-note">Real cover of the Metropolitan edition from Open Library, verified by eye.</p></div></article>
+<article class="rr-book"><img src="https://covers.openlibrary.org/b/isbn/9780553805536-M.jpg" alt="Cover of The Rise and Fall of Ancient Egypt — Toby Wilkinson" loading="lazy" decoding="async" onerror="this.style.display='none'"><div><h3>The Rise and Fall of Ancient Egypt — Toby Wilkinson</h3><p class="rr-book-meta">Toby Wilkinson · Random House (2011; originally Bloomsbury 2010) · ISBN 9780553805536</p><p>A narrative history of Egypt from 3000 BCE to Cleopatra; the New Kingdom chapter sets the liberation from the Hyksos and the rise of empire in the long frame of the civilisation.</p><p class="rr-book-note">Real Random House cover from Open Library, verified by eye.</p></div></article>
+<article class="rr-book"><img src="https://covers.openlibrary.org/b/isbn/9780192804587-M.jpg" alt="Cover of The Oxford History of Ancient Egypt — edited by Ian Shaw" loading="lazy" decoding="async" onerror="this.style.display='none'"><div><h3>The Oxford History of Ancient Egypt — edited by Ian Shaw</h3><p class="rr-book-meta">Ian Shaw (ed.) · Oxford University Press (2000) · ISBN 9780192804587</p><p>Oxford's academic history with chapters on chronology and the New Kingdom; the reference for this report's dates and disputes.</p><p class="rr-book-note">Real Oxford University Press cover from Open Library, verified by eye.</p></div></article></div>
+        <h3>Books of Iran and Elam</h3>
+        <div class="rr-books"><article class="rr-book"><img src="https://covers.openlibrary.org/b/isbn/9780521563581-M.jpg" alt="Cover of The Archaeology of Elam — Daniel Potts" loading="lazy" decoding="async" onerror="this.style.display='none'"><div><h3>The Archaeology of Elam — Daniel Potts</h3><p class="rr-book-meta">D. T. Potts · Cambridge University Press (1999; 2nd edition 2016) · ISBN 9780521563581</p><p>The reference archaeology of Elam from its formation to its transformation; the chapter on Middle Elam and the Kidinuids is the evidence for this report's contemporary-Iran section.</p><p class="rr-book-note">Real cover of the first Cambridge printing from Open Library, verified by eye; a 2016 second edition also exists.</p></div></article>
+<article class="rr-book">
+        <img src="https://yekrooz-dar-gozashteh.github.io/images/books/book-the-elamite-world-9781138999893.svg" alt="Cover of The Elamite World — edited by Álvarez-Mon, Basello and Wicks" loading="lazy"><div><h3>The Elamite World — edited by Álvarez-Mon, Basello and Wicks</h3><p class="rr-book-meta">Javier Álvarez-Mon, Gian Pietro Basello &amp; Yasmina Wicks (eds.) · Routledge (2018) · ISBN 9781138999893</p><p>An encyclopaedia by forty scholars on the civilisation of Elam: geography, history, language, art and religion; for Middle Elam and its relationship with Kassite Babylon.</p><p class="rr-book-note">Real cover of the book; image source: https://covers.openlibrary.org/b/isbn/9781138999893-L.jpg (Open Library); cover rights belong to the publisher and it appears here only to introduce the book.</p></div></article>
+<article class="rr-book">
+        <img src="https://yekrooz-dar-gozashteh.github.io/images/books/book-tarikh-va-tamadon-e-elam-majidzadeh.svg" alt="Cover of تاریخ و تمدن ایلام (History and Civilisation of Elam) — Yousef Majidzadeh" loading="lazy"><div><h3 lang="fa">تاریخ و تمدن ایلام — یوسف مجیدزاده</h3><p class="rr-book-meta">Yousef Majidzadeh · Markaz-e Nashr-e Daneshgahi (University Publishing Centre) (1370 / 1991)</p><p>The classic Persian book on the history and civilisation of Elam from Susa to Elam's end; the Persian-speaking reader's bridge to this report's Elam section.</p><p class="rr-book-note">Real cover of the book; image source: https://iup.ac.ir/product/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae-%d9%88-%d8%aa%d9%85%d8%af%d9%86-%d8%a7%db%8c%d9%84%d8%a7%d9%85/ (publisher); cover rights belong to the publisher and it appears here only to introduce the book.</p></div></article></div>
+        <p class="rr-book-note">No known Persian translation is claimed for the three world books in this list; this episode's Persian book is Majidzadeh's “History and Civilisation of Elam” (تاریخ و تمدن ایلام).</p>
+      </section>
+      <section class="rr-reel-end" aria-label="Watch this episode's Reel">
+        <div class="rr-reel-end-card">
+          <h2>Watch this episode's Reel</h2>
+          <!-- REEL_LINK: the real link to this episode's Reel goes here -->
+          <span class="rr-reel-end-btn" aria-disabled="true">Watch this episode's Reel</span>
+          <p class="rr-reel-end-note">The viewing link will be added soon.</p>
+        </div>
+      </section>
+      <footer>
+        <p>Complete report of Episode 14: the story of the three kings, timeline, complete reference, real images with the credit of each image, sources and books. Wherever scholars disagree, it is marked with a label in the text.</p>
+      </footer>
+    </main>
+
+    <button type="button" class="totop" id="toTop" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+
+    <script>
+// Parallax hero (disabled for reduced motion)
+      (function(){
+        var img = document.getElementById('heroImg');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!img || reduce) return;
+        var ticking = false;
+        function update(){
+          var y = window.scrollY || 0;
+          if (y < window.innerHeight * 1.2) {
+            img.style.transform = 'translateY(' + (y * 0.28) + 'px)';
+          }
+          ticking = false;
+        }
+        window.addEventListener('scroll', function(){
+          if (!ticking){ ticking = true; requestAnimationFrame(update); }
+        }, { passive:true });
+        update();
+      })();
+
+      // Animated counters with Persian digits
+      (function(){
+        function toFa(s){ return String(s); }
+        function animate(el){
+          var target = parseFloat(el.getAttribute('data-count'));
+          var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduce){ el.textContent = toFa(target.toFixed(dec)); return; }
+          var start = null, dur = 1400;
+          function step(ts){
+            if (!start) start = ts;
+            var p = Math.min((ts - start) / dur, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = toFa((target * eased).toFixed(dec));
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+        var nums = document.querySelectorAll('[data-count]');
+        if (!('IntersectionObserver' in window)) { nums.forEach(animate); return; }
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            if (en.isIntersecting){ animate(en.target); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.4 });
+        nums.forEach(function(n){ io.observe(n); });
+      })();
+
+      // Quiz reveal buttons
+      (function(){
+        document.querySelectorAll('[data-reveal]').forEach(function(btn){
+          btn.addEventListener('click', function(){
+            var card = btn.closest('.qcard');
+            var open = card.classList.toggle('open');
+            btn.textContent = open ? 'Close the answer' : 'See the answer';
+          });
+        });
+      })();
+
+      // Reading progress bar + back-to-top
+      (function(){
+        var bar = document.getElementById('readProgress');
+        var top = document.getElementById('toTop');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var ticking = false;
+        function update(){
+          var doc = document.documentElement;
+          var max = doc.scrollHeight - doc.clientHeight;
+          var y = window.scrollY || 0;
+          if (bar) bar.style.width = (max > 0 ? Math.min(y / max, 1) * 100 : 0) + '%';
+          if (top) top.classList.toggle('show', y > 600);
+          ticking = false;
+        }
+        window.addEventListener('scroll', function(){
+          if (!ticking){ ticking = true; requestAnimationFrame(update); }
+        }, { passive:true });
+        window.addEventListener('resize', update, { passive:true });
+        if (top){
+          top.addEventListener('click', function(){
+            window.scrollTo({ top:0, behavior: reduce ? 'auto' : 'smooth' });
+          });
+        }
+        update();
+      })();
+    </script>
+  
+
+
+
+
+
+
+
+<nav class="report-endnav wrap" aria-label="End-of-report navigation">
+  <a class="btn btn-ghost" href="../bronze-ep13/">← Previous report: The Pharaoh Who Took Egypt Back</a>
+  <a class="btn btn-primary" href="../../archive/">Back to the archive (Persian)</a>
+  <a class="btn btn-ghost" href="../eras/bronze/">Back to the Bronze Age era</a>
+  <a class="btn btn-ghost" href="../hatshepsut/">Next report: Hatshepsut →</a>
+</nav>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand nav-brand" href="../">
+        <img class="brand-logo" src="https://yekrooz-dar-gozashteh.github.io/images/logo-watermark.png" alt="Emblem of the Museum of A Day in the Past" width="56" height="56" loading="lazy">
+        <span class="brand-text"><span class="brand-fa">The Museum of A Day in the Past</span><small class="brand-en">A Day in the Past</small></span>
+      </a>
+      <p>The virtual museum of the Persian historical documentary series; each episode's research report with sources, documented images and “Meanwhile in the world”.</p>
+    </div>
+    <nav class="footer-col" aria-label="Quick access"><h3>Quick access</h3><ul class="footer-links"><li><a href="../">Home</a></li><li><a href="../eras/">Eras</a></li><li><a href="../../archive/">Archive (Persian)</a></li><li><a href="../../timeline/">Timeline (Persian)</a></li><li><a href="../../gallery/">Gallery (Persian)</a></li><li><a href="../../sources/">Sources (Persian)</a></li><li><a href="../../about/">About (Persian)</a></li></ul></nav>
+    <div class="footer-col"><h3>Eras</h3><ul class="footer-links"><li><a href="../eras/paleolithic/">Paleolithic</a> <span>(3.3 million to 11,700 years ago)</span></li><li><a href="../eras/mesolithic/">Mesolithic</a> <span>(c. 9,700 to 4,000 BCE, regional)</span></li><li><a href="../eras/neolithic/">Neolithic</a> <span>(c. 8,000 to 5,000 BCE)</span></li><li><a href="../eras/copper/">Copper Age</a> <span>(c. 5,200 to 2,900 BCE, regional)</span></li><li><a href="../eras/bronze/">Bronze Age</a> <span>(c. 4,000 to 1,200 BCE)</span></li><li><a href="../eras/iron/">Iron Age</a> <span>(c. 1,200 to 550 BCE)</span> — not yet built</li><li><a href="../eras/ancient/">Ancient periods</a> <span>(c. 550 to 330 BCE)</span> — not yet built</li><li><a href="../eras/classical/">Classical era</a> <span>(c. 330 BCE to 476 CE)</span> — not yet built</li><li><a href="../eras/medieval/">Medieval era</a> <span>(476 to 1492 CE)</span> — not yet built</li><li><a href="../eras/early-modern/">Early modern era</a> <span>(1492 to 1789 CE)</span> — not yet built</li><li><a href="../eras/modern/">Modern era</a> <span>(1789 to 1945 CE)</span> — not yet built</li><li><a href="../eras/contemporary/">Contemporary world</a> <span>(1945 to today)</span> — not yet built</li></ul></div>
+    <div class="footer-col"><h3>Museum</h3>
+      <p>Instagram: <a href="https://www.instagram.com/yekrooz.dar.gozashteh/" target="_blank" rel="noopener noreferrer" dir="ltr">@yekrooz.dar.gozashteh</a></p>
+      <p><a href="../../three-kings/" lang="fa" hreflang="fa">نسخه فارسی</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="footer-bottom-inner">
+    <span>© <span data-year>2026</span> A Day in the Past — The Museum of A Day in the Past</span>
+    <span>The Museum of A Day in the Past</span>
+  </div></div>
+</footer>
+<button class="back-to-top" type="button" data-back-to-top aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+<div class="lightbox" data-lightbox-overlay aria-hidden="true" role="dialog" aria-modal="true" aria-label="Large image view">
+  <button class="lightbox-btn lightbox-close" type="button" data-lightbox-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lightbox-btn lightbox-prev" type="button" data-lightbox-prev aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  <figure class="lightbox-figure">
+    <img class="lightbox-img" data-lightbox-img alt="">
+    <figcaption class="lightbox-caption" data-lightbox-caption></figcaption>
+    <span class="lightbox-counter" data-lightbox-counter aria-hidden="true"></span>
+  </figure>
+  <button class="lightbox-btn lightbox-next" type="button" data-lightbox-next aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+</div>
+
+
+
+
+
+
+
+<script>
+(function(){
+"use strict";
+var themeBtn=document.getElementById('themeBtn');
+function syncTheme(){if(!themeBtn)return;var light=document.documentElement.getAttribute('data-theme')==='light';themeBtn.textContent=light?'\u263E':'\u2600';themeBtn.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');}
+if(themeBtn){themeBtn.addEventListener('click',function(){var next=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('yekrooz-theme',next);}catch(e){}syncTheme();});syncTheme();}
+/* mobile drawer */
+var drawer=document.getElementById('mobile-drawer'),backdrop=document.querySelector('[data-drawer-backdrop]');
+function setDrawer(open){if(drawer){drawer.classList.toggle('open',open);drawer.setAttribute('aria-hidden',open?'false':'true');}if(backdrop)backdrop.classList.toggle('open',open);document.querySelectorAll('[data-menu-btn]').forEach(function(b){b.setAttribute('aria-expanded',open?'true':'false');});}
+document.querySelectorAll('[data-menu-btn]').forEach(function(b){b.addEventListener('click',function(){setDrawer(!(drawer&&drawer.classList.contains('open')));});});
+document.querySelectorAll('[data-drawer-close]').forEach(function(b){b.addEventListener('click',function(){setDrawer(false);});});
+if(backdrop)backdrop.addEventListener('click',function(){setDrawer(false);});
+if(drawer)drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setDrawer(false);});});
+/* category filter: all content visible by default and without JS */
+var catBtns=document.querySelectorAll('.cats button[data-cat]');
+catBtns.forEach(function(btn){btn.addEventListener('click',function(){
+ var ids=btn.getAttribute('data-sections');
+ catBtns.forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});
+ document.querySelectorAll('main section[id]').forEach(function(s){
+   if(s.classList.contains('rr-reel-end'))return;
+   s.style.display=(!ids||ids.split(',').indexOf(s.id)>-1)?'':'none';
+ });
+});});
+/* lightbox */
+var lb=document.querySelector('[data-lightbox-overlay]');
+if(lb){
+ var imgs=Array.prototype.slice.call(document.querySelectorAll('main figure img'));
+ var lbImg=lb.querySelector('.lightbox-img'),lbCap=lb.querySelector('.lightbox-caption'),lbCount=lb.querySelector('.lightbox-counter'),cur=0;
+ function show(i){if(!imgs.length)return;cur=(i+imgs.length)%imgs.length;var img=imgs[cur];lbImg.src=img.src;lbImg.alt=img.alt;var cap=img.closest('figure')?img.closest('figure').querySelector('figcaption'):null;if(lbCap)lbCap.textContent=cap?cap.textContent.trim():img.alt;if(lbCount)lbCount.textContent=(cur+1)+' / '+imgs.length;lb.classList.add('open');lb.setAttribute('aria-hidden','false');}
+ function close(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');if(lbImg)lbImg.removeAttribute('src');}
+ imgs.forEach(function(img,i){img.style.cursor='zoom-in';img.addEventListener('click',function(){show(i);});});
+ var c=lb.querySelector('[data-lightbox-close]');if(c)c.addEventListener('click',close);
+ var p=lb.querySelector('[data-lightbox-prev]');if(p)p.addEventListener('click',function(){show(cur-1);});
+ var n=lb.querySelector('[data-lightbox-next]');if(n)n.addEventListener('click',function(){show(cur+1);});
+ lb.addEventListener('click',function(e){if(e.target===lb)close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();setDrawer(false);}});
+}
+})();
+</script>
+<!-- Translated RR_CONFIG for coordinator integration with report-reading.js
+     (not loaded here because the shared script injects Persian UI strings):
+  period: 'Bronze Age', crumbLast: 'The Three Kings', bandTitle: 'Timeline of the three kings', stations: c. 1525–1504 BCE Amenhotep I — consolidation; Year 2 of Thutmose I Tombos and Nubia to Kurgus; early in Thutmose I's reign to the Euphrates — the lost stone; c. 1479 BCE death of Thutmose II, a child on the throne. keyPoints: order and relationships; the Euphrates campaign was a raid; Valley of the Kings and separation of tomb from temple. evidenceLink: '#euphrates'
+  categories: all / story / era / images / sources / books / quiz
+  (implemented statically above with the same section mapping).
+-->
+</body>
+</html>
