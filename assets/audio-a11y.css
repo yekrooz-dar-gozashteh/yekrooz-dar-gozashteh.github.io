@@ -1,0 +1,99 @@
+/* یه روز در گذشته — audio + accessibility layer (drop-in, no design takeover)
+   Works in both themes: colours key off html[data-theme]. */
+:root{--aa-gold:#d9a441;--aa-focus:#eebd63}
+html[data-theme="light"]{--aa-focus:#7a4d00}
+
+/* --- skip link (injected statically by apply script, or by JS as fallback) --- */
+.aa-skip{position:absolute;inset-inline-start:12px;top:-64px;z-index:200;background:#14100b;color:#f1e7d2;
+  padding:12px 18px;border:2px solid var(--aa-gold);border-radius:0 0 10px 10px;font-weight:700;
+  text-decoration:none;transition:top .15s ease}
+.aa-skip:focus{top:0;color:#f1e7d2}
+html[data-theme="light"] .aa-skip{background:#fff8ea;color:#241806}
+
+/* --- strong, always-visible keyboard focus (both themes) --- */
+:focus-visible{outline:3px solid var(--aa-focus)!important;outline-offset:3px!important;border-radius:4px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+html[data-aa-motion="reduce"]{scroll-behavior:auto!important}
+html[data-aa-motion="reduce"] *,html[data-aa-motion="reduce"] *::before,html[data-aa-motion="reduce"] *::after{
+  animation-duration:.001s!important;transition-duration:.001s!important}
+
+/* --- toolbar --- */
+.aa-bar{box-sizing:border-box;max-width:100%;margin:14px auto;padding:12px 14px;border:1px solid #3a2c15;
+  border-radius:14px;background:#171208;color:#f1e7d2;display:flex;flex-wrap:wrap;gap:10px 14px;
+  align-items:center;font-size:15px;line-height:1.7}
+html[data-theme="light"] .aa-bar{background:#fff8ea;color:#241806;border-color:#b88727}
+.aa-bar *{box-sizing:border-box}
+.aa-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+.aa-group[role="group"]{border-inline-start:1px solid rgba(217,164,65,.35);padding-inline-start:14px}
+.aa-group:first-child{border-inline-start:0;padding-inline-start:0}
+.aa-bar button,.aa-bar select{min-height:44px;min-width:44px;padding:8px 14px;border-radius:10px;
+  border:1px solid #b88727;background:#241a0f;color:#f1e7d2;font:inherit;font-weight:700;cursor:pointer}
+html[data-theme="light"] .aa-bar button,html[data-theme="light"] .aa-bar select{background:#f3e5c3;color:#241806}
+.aa-bar button[aria-pressed="true"]{background:var(--aa-gold);color:#241806}
+.aa-bar button:disabled{opacity:.45;cursor:not-allowed}
+.aa-bar select{max-width:min(220px,72vw);font-weight:400}
+.aa-bar label{font-weight:700}
+.aa-status{flex:1 1 100%;margin:0;font-size:14px;color:#d8cdb4}
+html[data-theme="light"] .aa-status{color:#4a3512}
+.aa-progress{font-variant-numeric:tabular-nums;font-weight:700}
+.aa-help{flex:1 1 100%;font-size:14px}
+.aa-help summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.aa-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* paragraph currently being read aloud */
+.aa-reading{outline:3px solid var(--aa-gold);outline-offset:6px;border-radius:6px;
+  background:rgba(217,164,65,.14)}
+html[data-theme="light"] .aa-reading{background:rgba(184,135,39,.18)}
+
+/* --- user text-size preference (only when chosen; default design untouched) --- */
+html[data-aa-font="112"] main p,html[data-aa-font="112"] main li,html[data-aa-font="112"] main figcaption,
+html[data-aa-font="112"] main td,html[data-aa-font="112"] main blockquote{font-size:112.5%}
+html[data-aa-font="125"] main p,html[data-aa-font="125"] main li,html[data-aa-font="125"] main figcaption,
+html[data-aa-font="125"] main td,html[data-aa-font="125"] main blockquote{font-size:125%}
+html[data-aa-font="150"] main p,html[data-aa-font="150"] main li,html[data-aa-font="150"] main figcaption,
+html[data-aa-font="150"] main td,html[data-aa-font="150"] main blockquote{font-size:150%}
+html[data-aa-spacing="loose"] main p,html[data-aa-spacing="loose"] main li{line-height:2.3!important}
+
+/* --- high-contrast preference: measured pairs, both themes ---
+   dark: #ffffff on #000000 = 21:1 ; link #ffd970 on #000 = 15.4:1
+   light:#000000 on #ffffff = 21:1 ; link #003fa3 on #fff = 9.4:1   */
+html[data-aa-contrast="high"][data-theme="dark"] body,
+html[data-aa-contrast="high"]:not([data-theme="light"]) body{background:#000!important;color:#fff!important}
+html[data-aa-contrast="high"][data-theme="light"] body{background:#fff!important;color:#000!important}
+html[data-aa-contrast="high"] main p,html[data-aa-contrast="high"] main li,
+html[data-aa-contrast="high"] main h1,html[data-aa-contrast="high"] main h2,
+html[data-aa-contrast="high"] main h3,html[data-aa-contrast="high"] main figcaption,
+html[data-aa-contrast="high"] main td,html[data-aa-contrast="high"] main th{text-shadow:none!important}
+html[data-aa-contrast="high"]:not([data-theme="light"]) main p,
+html[data-aa-contrast="high"]:not([data-theme="light"]) main li,
+html[data-aa-contrast="high"]:not([data-theme="light"]) main h1,
+html[data-aa-contrast="high"]:not([data-theme="light"]) main h2,
+html[data-aa-contrast="high"]:not([data-theme="light"]) main h3,
+html[data-aa-contrast="high"]:not([data-theme="light"]) main figcaption{color:#fff!important}
+html[data-aa-contrast="high"][data-theme="light"] main p,
+html[data-aa-contrast="high"][data-theme="light"] main li,
+html[data-aa-contrast="high"][data-theme="light"] main h1,
+html[data-aa-contrast="high"][data-theme="light"] main h2,
+html[data-aa-contrast="high"][data-theme="light"] main h3,
+html[data-aa-contrast="high"][data-theme="light"] main figcaption{color:#000!important}
+html[data-aa-contrast="high"]:not([data-theme="light"]) a{color:#ffd970!important;text-decoration:underline}
+html[data-aa-contrast="high"][data-theme="light"] a{color:#003fa3!important;text-decoration:underline}
+html[data-aa-contrast="high"] .aa-bar{background:#000;color:#fff;border-color:#fff}
+html[data-aa-contrast="high"][data-theme="light"] .aa-bar{background:#fff;color:#000;border-color:#000}
+html[data-aa-contrast="high"] .aa-bar button,html[data-aa-contrast="high"] .aa-bar select{
+  background:#000;color:#fff;border-color:#fff}
+html[data-aa-contrast="high"][data-theme="light"] .aa-bar button,
+html[data-aa-contrast="high"][data-theme="light"] .aa-bar select{background:#fff;color:#000;border-color:#000}
+html[data-aa-contrast="high"] .aa-status{color:inherit}
+html[data-aa-contrast="high"] :focus-visible{outline:4px solid currentColor!important;outline-offset:3px!important}
+
+@media (max-width:480px){
+  .aa-bar{padding:10px;gap:8px;font-size:14px}
+  .aa-group[role="group"]{border-inline-start:0;padding-inline-start:0}
+  .aa-bar button{padding:8px 10px}
+}
+@media print{.aa-bar,.aa-skip{display:none!important}}
