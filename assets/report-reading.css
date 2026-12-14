@@ -2407,3 +2407,25 @@ body.report-reading.rr-topic-bronze main footer p{color:#f5ead8!important}
 html[data-theme="light"] body.report-reading.rr-topic-bronze main footer,
 html[data-theme="light"] body.report-reading.rr-topic-bronze main footer p{color:#2c2013!important}
 body.report-reading.rr-topic-bronze .rr-reel-end-card h2{color:#f7e3c8!important}
+
+/* bronze-ep5 topic: gilgamesh / lapis / cedar */
+body.report-reading.rr-topic-gilgamesh{
+  --rr-copper:#2a4d9b; --rr-olive:#3f6b4f; --rr-burgundy:#c9a227;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(42,77,155,.36),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(63,107,79,.26),transparent 65%),
+    radial-gradient(800px 420px at 8% 900px,rgba(201,162,39,.18),transparent 65%),
+    linear-gradient(180deg,#0a1020 0,var(--rr-char) 340px,#0b0f16 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-gilgamesh{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(42,77,155,.24),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(63,107,79,.20),transparent 65%),
+    linear-gradient(180deg,#e8e2d2 0,#d8cfb4 340px,#b9ac8c 100%);
+}
+body.report-reading.rr-topic-gilgamesh main footer,
+body.report-reading.rr-topic-gilgamesh main footer p{color:#f5ead8!important}
+html[data-theme="light"] body.report-reading.rr-topic-gilgamesh main footer,
+html[data-theme="light"] body.report-reading.rr-topic-gilgamesh main footer p{color:#1c2438!important}
+body.report-reading.rr-topic-gilgamesh .rr-reel-end-card h2{color:#e8ecf7!important}
+html[data-theme="light"] body.report-reading.rr-topic-gilgamesh .site-footer{background:#141a2a!important}
