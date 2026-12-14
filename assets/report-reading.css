@@ -2473,3 +2473,25 @@ html[data-theme="light"] body.report-reading.rr-topic-sistan main footer,
 html[data-theme="light"] body.report-reading.rr-topic-sistan main footer p{color:#2c2013!important}
 body.report-reading.rr-topic-sistan .rr-reel-end-card h2{color:#f7e3c8!important}
 html[data-theme="light"] body.report-reading.rr-topic-sistan .site-footer{background:#1a1408!important}
+
+/* bronze-ep7 topic: akkad / bronze / lapis / crimson */
+body.report-reading.rr-topic-akkad{
+  --rr-copper:#c07a2e; --rr-olive:#2a4d9b; --rr-burgundy:#8e2f38;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(192,122,46,.34),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(42,77,155,.28),transparent 65%),
+    radial-gradient(800px 420px at 8% 900px,rgba(142,47,56,.20),transparent 65%),
+    linear-gradient(180deg,#170f08 0,var(--rr-char) 340px,#100b07 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-akkad{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(192,122,46,.24),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(42,77,155,.18),transparent 65%),
+    linear-gradient(180deg,#f0e2cc 0,#e0cda6 340px,#c9ae84 100%);
+}
+body.report-reading.rr-topic-akkad main footer,
+body.report-reading.rr-topic-akkad main footer p{color:#f7ecd4!important}
+html[data-theme="light"] body.report-reading.rr-topic-akkad main footer,
+html[data-theme="light"] body.report-reading.rr-topic-akkad main footer p{color:#2c2013!important}
+body.report-reading.rr-topic-akkad .rr-reel-end-card h2{color:#f7e3c8!important}
+html[data-theme="light"] body.report-reading.rr-topic-akkad .site-footer{background:#1a1408!important}
