@@ -448,3 +448,21 @@
     mount.appendChild(script);
   });
 })();
+/* Old Kingdom special card — antiquity order, after Bronze ep5 */
+(function(){try{
+ var en=document.documentElement.lang==='en';
+ var base=en?'../':'';
+ var grid=document.querySelector('a.card[href$="bronze-ep5/"]:not(.archive)');
+ var lib=document.querySelector('a.card.archive[href$="bronze-ep5/"]');
+ function card(archive){
+  var a=document.createElement('a');
+  a.className='card reveal'+(archive?' archive':'');
+  a.href='old-kingdom/';
+  a.setAttribute('data-kw',en?'old kingdom egypt pyramids giza khufu bronze':'پادشاهی کهن مصر اهرام جیزه خوفو برنز old kingdom egypt pyramids');
+  if(archive)a.setAttribute('data-season','bronze');
+  a.innerHTML='<span class="card-media"><img src="'+base+'images/card-old-kingdom.svg" alt="'+(en?'Old Kingdom of Egypt':'پادشاهی کهن مصر')+'" loading="lazy"><span class="card-shade"></span><span class="card-num">'+(en?'Special':'ویژه')+'</span></span><span class="card-body"><span class="card-date">'+(archive?(en?'Bronze · ':'برنز · '):'')+(en?'c. 2686–2181 BCE':'~۲۶۸۶–۲۱۸۱ پیش از میلاد')+'</span><h3>'+(archive?(en?'Full report — Old Kingdom of Egypt':'گزارش کامل — پادشاهی کهن مصر'):(en?'Old Kingdom of Egypt':'پادشاهی کهن مصر'))+'</h3><span class="card-sub">'+(en?'Special episode — pyramids, sky and the real builders':'قسمت ویژه — اهرام، آسمان و سازندگان واقعی')+'</span><span class="pill ready">'+(en?'Report ready':'گزارش آماده‌ست')+'</span></span>';
+  return a;
+ }
+ if(grid&&!document.querySelector('a.card[href$="old-kingdom/"]'))grid.after(card(false));
+ if(lib)lib.after(card(true));
+}catch(e){}})();
