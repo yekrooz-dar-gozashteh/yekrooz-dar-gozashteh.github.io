@@ -427,6 +427,17 @@ window.MUSEUM_DATA = {
       "status": "soon"
     },
     {
+      "date_fa": "~۲۶۸۶–۲۱۸۱ پیش از میلاد",
+      "episode": "ویژه",
+      "era": "bronze",
+      "img": "images/card-old-kingdom.svg",
+      "season": 5,
+      "subtitle_fa": "اهرام، آسمان و سازندگان واقعی",
+      "title_fa": "پادشاهی کهن مصر",
+      "url": "old-kingdom/",
+      "status": "published"
+    },
+    {
       "date_fa": "~۲٬۶۰۰ پیش از میلاد",
       "episode": 6,
       "era": "bronze",
