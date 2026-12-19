@@ -1,7 +1,15 @@
-// تست خودکار درگاه — اجرای واقعی با mock fetch، بدون هیچ کلید/هزینه/شبکه.
-// هر تست ثابت می‌کند در حالت نامعتبر «تولید هزینه‌بر» آغاز نمی‌شود:
-// productionStarted فقط وقتی true است که isProductionAllowed اجازه دهد.
+// تست خودکار درگاه — اجرای واقعی با mock fetch، بدون هیچ کلید/هزینه/شبکه خارجی.
+// هر تست ثابت می‌کند در حالت نامعتبر «تولید هزینه‌بر» در مسیر دروازه آغاز نمی‌شود.
+// محدودیت صادقانه: این تست‌ها قفل فنی سطح‌ابزار Muse را اثبات نمی‌کنند، چون چنین
+// قفلی در Muse وجود ندارد؛ تست gate مسیر واقعی اجرای فرایند (spawn فرمان تولید)
+// را بررسی می‌کند، نه فراخوانی مستقیم ابزار بومی توسط مدل را.
 import worker, { isProductionAllowed, _resetState } from "../worker.js";
+import { createServer } from "node:http";
+import { execFile } from "node:child_process";
+import { mkdtemp, writeFile, access } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const ENV = { GATEWAY_TOKEN: "t".repeat(40), OPENAI_API_KEY: "test-only", GITHUB_TOKEN: "test-only",
   GITHUB_REPO: "yekrooz-dar-gozashteh/yekrooz-dar-gozashteh.github.io",
@@ -79,6 +87,69 @@ await test("درخواست تکراری → 409، تولید دوم آغاز ن�
 await test("درخواست بیش‌ازحد بزرگ → 413، تولید آغاز نمی‌شود", async () => {
   mockFetch(); const r = await run(body({ user_request: "x".repeat(70000) }));
   assert(r.status === 413 && !r.productionStarted, JSON.stringify(r)); });
+
+await test("سقف 64KB هنگام خواندن (streaming): خواندن پیش از مصرف کامل جریان متوقف می‌شود", async () => {
+  mockFetch();
+  let pulls = 0; const totalChunks = 20;
+  const stream = new ReadableStream({
+    pull(controller) {
+      pulls++;
+      if (pulls > totalChunks) { controller.close(); return; }
+      controller.enqueue(new Uint8Array(16384).fill(120)); // هر chunk شانزده کیلوبایت
+    },
+  });
+  const req = new Request("https://gateway.example/review", { method: "POST",
+    headers: { authorization: `Bearer ${ENV.GATEWAY_TOKEN}`, "content-type": "application/json" },
+    body: stream, duplex: "half" });
+  const res = await worker.fetch(req, ENV);
+  // سقف 65536 یعنی حداکثر ۵ chunk لازم است تا عبور ثابت شود؛ جریان ۲۰ chunkای نباید کامل خوانده شود.
+  assert(res.status === 413 && pulls <= 6, `status=${res.status} pulls=${pulls}/${totalChunks}`); });
+
+// --- مسیر واقعی اتصال Muse به اجرای تولید (لایه فرایند، gate.mjs) ---
+// فرمان تولید واقعی spawn می‌شود و فایل نشانگر می‌سازد؛ بدون approved نشانگر نباید ساخته شود.
+const GATE = join(dirname(fileURLToPath(import.meta.url)), "..", "gate.mjs");
+async function runGate(gatewayUrl, requestObj, marker) {
+  const dir = await mkdtemp(join(tmpdir(), "gate-test-"));
+  const reqFile = join(dir, "request.json");
+  await writeFile(reqFile, JSON.stringify(requestObj));
+  const code = await new Promise((resolve) => {
+    execFile(process.execPath,
+      [GATE, "--gateway-url", gatewayUrl, "--request-file", reqFile, "--",
+       process.execPath, "-e", `require("fs").writeFileSync(${JSON.stringify(marker)},"produced")`],
+      { env: { ...process.env, GATEWAY_TOKEN: ENV.GATEWAY_TOKEN } },
+      (err) => resolve(err ? err.code : 0));
+  });
+  let markerExists = true;
+  try { await access(marker); } catch { markerExists = false; }
+  return { code, markerExists };
+}
+async function withMockGateway(reviewObj, fn) {
+  const server = createServer((req, res) => {
+    res.writeHead(200, { "content-type": "application/json" });
+    res.end(JSON.stringify(reviewObj));
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  try { return await fn(`http://127.0.0.1:${server.address().port}/review`); }
+  finally { server.close(); }
+}
+await test("gate واقعی: needs_changes → فرمان تولید اجرا نمی‌شود (نشانگر ساخته نمی‌شود)", async () => {
+  const b = body(); const marker = join(tmpdir(), `gate-marker-${Date.now()}-a`);
+  const r = await withMockGateway(
+    review(b, { status: "needs_changes", issues: ["ایراد"], required_changes: ["اصلاح"] }),
+    (url) => runGate(url, b, marker));
+  assert(r.code === 3 && !r.markerExists, JSON.stringify(r)); });
+await test("gate واقعی: approved همراه ایراد → فرمان تولید اجرا نمی‌شود", async () => {
+  const b = body(); const marker = join(tmpdir(), `gate-marker-${Date.now()}-b`);
+  const r = await withMockGateway(review(b, { issues: ["ایراد"] }), (url) => runGate(url, b, marker));
+  assert(r.code === 3 && !r.markerExists, JSON.stringify(r)); });
+await test("gate واقعی: قطع ارتباط درگاه → فرمان تولید اجرا نمی‌شود", async () => {
+  const b = body(); const marker = join(tmpdir(), `gate-marker-${Date.now()}-c`);
+  const r = await runGate("http://127.0.0.1:1/review", b, marker);
+  assert(r.code === 3 && !r.markerExists, JSON.stringify(r)); });
+await test("gate واقعی: approved معتبر → فرمان تولید واقعاً اجرا می‌شود", async () => {
+  const b = body(); const marker = join(tmpdir(), `gate-marker-${Date.now()}-d`);
+  const r = await withMockGateway(review(b), (url) => runGate(url, b, marker));
+  assert(r.code === 0 && r.markerExists, JSON.stringify(r)); });
 
 for (const [n, s] of results) console.log(`${s.startsWith("PASS") ? "✓" : "✗"} ${n} — ${s}`);
 const failed = results.filter(([, s]) => !s.startsWith("PASS"));

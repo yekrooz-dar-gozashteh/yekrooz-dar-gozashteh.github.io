@@ -2,7 +2,9 @@
 // وضعیت: فقط کد؛ مستقر نشده، هیچ کلیدی در آن نیست.
 // Secretها: GATEWAY_TOKEN (>=32 نویسه)، OPENAI_API_KEY، GITHUB_TOKEN (فقط‌خواندنی)
 // متغیرها: GITHUB_REPO، GITHUB_BRANCH، GITHUB_COMMIT_SHA (40-hex، نسخه تثبیت‌شده)، OPENAI_MODEL
-// Fail-Closed: هر خطا/پاسخ نامعتبر/رد = توقف؛ هیچ مسیر دورزدنی نیست.
+// Fail-Closed در لایه فرایند: هر خطا/پاسخ نامعتبر/رد = توقف در مسیر دروازه.
+// محدودیت صریح: Muse قفل فنی سطح‌ابزار ندارد؛ این کد ابزارهای بومی تولید Muse
+// (تصویر/ویدئو/صدا) را از نظر فنی نمی‌بندد و ادعای جلوگیری قطعی نمی‌شود. رجوع به ARCHITECTURE-fa.md.
 
 export const LIMITS = { maxBodyBytes: 65536, timeoutMs: 15000, rateMax: 30, rateWindowMs: 60000, dedupTtlMs: 600000, maxReferenceFiles: 20 };
 
@@ -81,7 +83,7 @@ export function validateReview(obj, requestId) {
   if (obj.status !== "approved" && !obj.issues.length && !obj.required_changes.length) return false;
   return true;
 }
-// کنترل فنی سمت Muse: فقط این تابع اجازه تولید می‌دهد.
+// بررسی اجازه در لایه فرایند سمت Muse (نه قفل فنی سطح‌ابزار؛ رجوع به gate.mjs و اسناد).
 export function isProductionAllowed(httpStatus, review, requestId) {
   return httpStatus === 200 && validateReview(review, requestId) && review.status === "approved";
 }
@@ -97,6 +99,22 @@ export function tokenOk(given, expected) {
 function fail(status, error) {
   return new Response(JSON.stringify({ status: "error", error }), {
     status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+}
+// خواندن سقف‌دار بدنه: chunkبه‌chunk؛ عبور از سقف = لغو جریان و توقف فوری خواندن.
+export async function readBodyCapped(request, maxBytes) {
+  if (!request.body) return { raw: "" };
+  const reader = request.body.getReader();
+  const chunks = []; let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) { try { await reader.cancel(); } catch {} return { tooLarge: true }; }
+    chunks.push(value);
+  }
+  const merged = new Uint8Array(total); let off = 0;
+  for (const c of chunks) { merged.set(c, off); off += c.byteLength; }
+  return { raw: new TextDecoder().decode(merged) };
 }
 async function fetchTimeout(url, opts) {
   const c = new AbortController(); const t = setTimeout(() => c.abort(), LIMITS.timeoutMs);
@@ -120,11 +138,13 @@ export default {
       if (!env.GITHUB_REPO || !env.GITHUB_BRANCH || !/^[0-9a-f]{40}$/.test(env.GITHUB_COMMIT_SHA || "") || !env.OPENAI_MODEL)
         return fail(500, "gateway_not_configured");
       if (rateLimited("gateway", Date.now())) return fail(429, "rate_limited");
-      // ۵) سقف اندازه پیش از parse
+      // ۵) سقف اندازه هنگام خواندن بدنه (streaming cap): به محض عبور از سقف،
+      // خواندن متوقف و جریان لغو می‌شود؛ بدنه هرگز کامل در حافظه خوانده نمی‌شود.
       const declared = Number(request.headers.get("content-length") || 0);
       if (declared > LIMITS.maxBodyBytes) return fail(413, "request_too_large");
-      const raw = await request.text();
-      if (new TextEncoder().encode(raw).length > LIMITS.maxBodyBytes) return fail(413, "request_too_large");
+      const capped = await readBodyCapped(request, LIMITS.maxBodyBytes);
+      if (capped.tooLarge) return fail(413, "request_too_large");
+      const raw = capped.raw;
       let body; try { body = JSON.parse(raw); } catch { return fail(400, "invalid_json"); }
       if (validateSchema(REQUEST_SCHEMA, body).length) return fail(400, "request_schema_violation");
       // ۵) جلوگیری از درخواست تکراری (هزینه دوباره)
