@@ -1,0 +1,1 @@
+{"name":"cinematic-studio-phase-c","private":true,"version":"0.0.0","dependencies":{"hyperframes":"0.10.57","@motion-canvas/core":"3.17.2","@motion-canvas/2d":"3.17.2","@motion-canvas/ffmpeg":"3.17.2","@motion-canvas/vite-plugin":"3.17.2","vite":"5.4.21","typescript":"5.9.3"}}
