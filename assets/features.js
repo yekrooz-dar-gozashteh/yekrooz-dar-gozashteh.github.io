@@ -52,10 +52,13 @@
   function loadIndex() {
     if (!indexPromise) indexPromise = Promise.all([
       fetch(url("assets/search-index.json")).then(function (r) { if (!r.ok) throw new Error("index " + r.status); return r.json(); }),
-      fetch(url("assets/search-elam.json")).then(function (r) { return r.ok ? r.json() : {docs:[]}; }).catch(function () { return {docs:[]}; })
+      fetch(url("assets/search-elam.json")).then(function (r) { return r.ok ? r.json() : {docs:[]}; }).catch(function () { return {docs:[]}; }),
+      fetch(url("assets/search-iran.json")).then(function (r) { return r.ok ? r.json() : {docs:[]}; }).catch(function () { return {docs:[]}; })
     ]).then(function (parts) {
-      var data = parts[0]; var extra = parts[1] || {docs:[]};
-      (extra.docs || []).forEach(function (d) { if (!data.docs.some(function (x) { return x.slug === d.slug; })) data.docs.push(d); });
+      var data = parts[0];
+      [parts[1], parts[2]].forEach(function (extra) {
+        ((extra && extra.docs) || []).forEach(function (d) { if (!data.docs.some(function (x) { return x.slug === d.slug; })) data.docs.push(d); });
+      });
       data.count = data.docs.length;
       data.docs.forEach(function (d) {
         d._title = normalize(d.heading + " " + d.title);
