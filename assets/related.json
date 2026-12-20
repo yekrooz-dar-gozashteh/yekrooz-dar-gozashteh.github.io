@@ -161,11 +161,11 @@
    "same_season": true
   },
   {
-   "slug": "paleo-ep8",
-   "url": "paleo-ep8/",
-   "title": "زبان — قسمت ۸ فصل پارینه‌سنگی",
+   "slug": "paleolithic-iran",
+   "url": "paleolithic-iran/",
+   "title": "پارینه‌سنگی ایران — قسمت ویژه فصل پارینه‌سنگی",
    "season": "پارینه‌سنگی",
-   "score": 0.387,
+   "score": 0.52,
    "same_season": true
   }
  ],
@@ -603,11 +603,11 @@
    "same_season": true
   },
   {
-   "slug": "neolithic-ep1",
-   "url": "neolithic-ep1/",
-   "title": "یخ‌ها عقب می‌نشینند — قسمت ۱ فصل نوسنگی",
+   "slug": "neolithic-iran",
+   "url": "neolithic-iran/",
+   "title": "ایران نوسنگی — قسمت ویژه فصل نوسنگی",
    "season": "نوسنگی",
-   "score": 0.3327,
+   "score": 0.52,
    "same_season": true
   }
  ],
@@ -1629,6 +1629,110 @@
    "season": "برنز",
    "score": 0.5,
    "same_season": true
+  }
+ ],
+ "paleolithic-iran": [
+  {
+   "slug": "paleo-ep4",
+   "url": "paleo-ep4/",
+   "title": "نئاندرتال‌ها در برابر انسان خردمند — قسمت ۴ فصل پارینه‌سنگی",
+   "season": "پارینه‌سنگی",
+   "score": 0.62,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-intro",
+   "url": "paleo-intro/",
+   "title": "پارینه‌سنگی — مقدمه؛ معرفی فصل",
+   "season": "پارینه‌سنگی",
+   "score": 0.58,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep5",
+   "url": "paleo-ep5/",
+   "title": "هنر غار — قسمت ۵ فصل پارینه‌سنگی",
+   "season": "پارینه‌سنگی",
+   "score": 0.54,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-iran",
+   "url": "neolithic-iran/",
+   "title": "ایران نوسنگی — قسمت ویژه فصل نوسنگی",
+   "season": "نوسنگی",
+   "score": 0.5,
+   "same_season": false
+  }
+ ],
+ "neolithic-iran": [
+  {
+   "slug": "neolithic-ep4",
+   "url": "neolithic-ep4/",
+   "title": "نخستین گله‌ها — قسمت ۴ فصل نوسنگی",
+   "season": "نوسنگی",
+   "score": 0.62,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep3",
+   "url": "neolithic-ep3/",
+   "title": "دانه‌هایی که ماندند — قسمت ۳ فصل نوسنگی",
+   "season": "نوسنگی",
+   "score": 0.58,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep5",
+   "url": "neolithic-ep5/",
+   "title": "نخستین روستاها — قسمت ۵ فصل نوسنگی",
+   "season": "نوسنگی",
+   "score": 0.54,
+   "same_season": true
+  },
+  {
+   "slug": "paleolithic-iran",
+   "url": "paleolithic-iran/",
+   "title": "پارینه‌سنگی ایران — قسمت ویژه فصل پارینه‌سنگی",
+   "season": "پارینه‌سنگی",
+   "score": 0.5,
+   "same_season": false
+  }
+ ],
+ "en/paleolithic-iran": [
+  {
+   "slug": "paleolithic-iran",
+   "url": "en/paleolithic-iran/",
+   "title": "Paleolithic Iran — Special episode of the Paleolithic season",
+   "season": "Paleolithic",
+   "score": 0.62,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-iran",
+   "url": "en/neolithic-iran/",
+   "title": "Neolithic Iran — Special episode of the Neolithic season",
+   "season": "Neolithic",
+   "score": 0.5,
+   "same_season": false
+  }
+ ],
+ "en/neolithic-iran": [
+  {
+   "slug": "neolithic-iran",
+   "url": "en/neolithic-iran/",
+   "title": "Neolithic Iran — Special episode of the Neolithic season",
+   "season": "Neolithic",
+   "score": 0.62,
+   "same_season": true
+  },
+  {
+   "slug": "paleolithic-iran",
+   "url": "en/paleolithic-iran/",
+   "title": "Paleolithic Iran — Special episode of the Paleolithic season",
+   "season": "Paleolithic",
+   "score": 0.5,
+   "same_season": false
   }
  ]
 }
