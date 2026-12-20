@@ -50,9 +50,13 @@
   /* ---------- Search ---------- */
   var indexPromise = null;
   function loadIndex() {
-    if (!indexPromise) indexPromise = fetch(url("assets/search-index.json")).then(function (r) {
-      if (!r.ok) throw new Error("index " + r.status); return r.json();
-    }).then(function (data) {
+    if (!indexPromise) indexPromise = Promise.all([
+      fetch(url("assets/search-index.json")).then(function (r) { if (!r.ok) throw new Error("index " + r.status); return r.json(); }),
+      fetch(url("assets/search-elam.json")).then(function (r) { return r.ok ? r.json() : {docs:[]}; }).catch(function () { return {docs:[]}; })
+    ]).then(function (parts) {
+      var data = parts[0]; var extra = parts[1] || {docs:[]};
+      (extra.docs || []).forEach(function (d) { if (!data.docs.some(function (x) { return x.slug === d.slug; })) data.docs.push(d); });
+      data.count = data.docs.length;
       data.docs.forEach(function (d) {
         d._title = normalize(d.heading + " " + d.title);
         d._head = normalize((d.headings || []).join(" "));
@@ -102,7 +106,7 @@
     var overlay = el("div", "yk yk-overlay"); overlay.setAttribute("role", "dialog"); overlay.setAttribute("aria-modal", "true"); overlay.setAttribute("aria-label", "جست‌وجو در گزارش‌ها");
     var dialog = el("div", "yk-dialog");
     var head = el("div", "yk-dialog-head");
-    var input = el("input", "yk-input"); input.type = "search"; input.placeholder = "جست‌وجو در متن هر ۴۵ گزارش…"; input.setAttribute("aria-label", "عبارت جست‌وجو");
+    var input = el("input", "yk-input"); input.type = "search"; input.placeholder = "جست‌وجو در متن گزارش‌ها…"; input.setAttribute("aria-label", "عبارت جست‌وجو");
     var close = el("button", "yk-close", "×"); close.type = "button"; close.setAttribute("aria-label", "بستن جست‌وجو");
     var status = el("div", "yk-status", "در حال بارگذاری نمایه‌ی جست‌وجو…");
     var results = el("div", "yk-results");

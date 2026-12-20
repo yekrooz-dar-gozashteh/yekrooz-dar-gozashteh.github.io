@@ -1528,5 +1528,39 @@
    "score": 0.227,
    "same_season": true
   }
+ ],
+ "bronze-ep17": [
+  {
+   "slug": "bronze-special",
+   "url": "bronze-special/",
+   "title": "شهر سوخته — قسمت ویژه فصل برنز",
+   "season": "برنز",
+   "score": 0.62,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep9",
+   "url": "bronze-ep9/",
+   "title": "سقوط اور — قسمت ۹ فصل برنز",
+   "season": "برنز",
+   "score": 0.58,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep11",
+   "url": "bronze-ep11/",
+   "title": "حمورابی — قسمت ۱۱ فصل برنز",
+   "season": "برنز",
+   "score": 0.55,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep4",
+   "url": "bronze-ep4/",
+   "title": "برنز — قسمت ۴ فصل برنز",
+   "season": "برنز",
+   "score": 0.42,
+   "same_season": true
+  }
  ]
 }
