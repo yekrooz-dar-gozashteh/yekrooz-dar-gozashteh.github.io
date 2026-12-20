@@ -416,17 +416,6 @@ window.MUSEUM_DATA = {
       "status": "soon"
     },
     {
-      "date_fa": "~۳٬۲۰۰–۵۳۹ پیش از میلاد",
-      "episode": 17,
-      "era": "bronze",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Chogha_Zanbil2022-04-03_13.jpg/960px-Chogha_Zanbil2022-04-03_13.jpg",
-      "season": 3,
-      "subtitle_fa": "فصل برنز - قسمت ۱۷",
-      "title_fa": "سرزمین ایلام",
-      "url": "bronze-ep17/",
-      "status": "published"
-    },
-    {
       "date_fa": "~۲٬۷۰۰ پیش از میلاد",
       "episode": 5,
       "era": "bronze",
@@ -557,6 +546,17 @@ window.MUSEUM_DATA = {
       "title_fa": "تحوتموس سوم",
       "url": "eras/bronze/",
       "status": "soon"
+    },
+    {
+      "date_fa": "~۳٬۲۰۰–۵۳۹ پیش از میلاد",
+      "episode": 17,
+      "era": "bronze",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Chogha_Zanbil2022-04-03_13.jpg/960px-Chogha_Zanbil2022-04-03_13.jpg",
+      "season": 3,
+      "subtitle_fa": "فصل برنز - قسمت ۱۷",
+      "title_fa": "سرزمین ایلام",
+      "url": "bronze-ep17/",
+      "status": "published"
     }
   ]
 };
