@@ -482,6 +482,17 @@ window.MUSEUM_DATA = {
       "status": "soon"
     },
     {
+      "date_fa": "~۲۰۳۰–۱۵۵۰ پیش از میلاد",
+      "episode": "ویژه",
+      "era": "bronze",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/%C3%84gyptisches_Museum_Kairo_2019-11-09_Mentuhotep_II_01.jpg/960px-%C3%84gyptisches_Museum_Kairo_2019-11-09_Mentuhotep_II_01.jpg",
+      "season": 3,
+      "subtitle_fa": "قسمت ویژه",
+      "title_fa": "پادشاهی میانه و هیکسوس‌ها",
+      "url": "middle-kingdom/",
+      "status": "published"
+    },
+    {
       "date_fa": "~۲٬۰۰۴ پیش از میلاد",
       "episode": 9,
       "era": "bronze",

@@ -1562,5 +1562,73 @@
    "score": 0.42,
    "same_season": true
   }
+ ],
+ "middle-kingdom": [
+  {
+   "slug": "old-kingdom",
+   "url": "old-kingdom/",
+   "title": "پادشاهی کهن مصر — قسمت ویژه فصل برنز",
+   "season": "برنز",
+   "score": 0.62,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep13",
+   "url": "bronze-ep13/",
+   "title": "احموس — قسمت ۱۳ فصل برنز",
+   "season": "برنز",
+   "score": 0.58,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep9",
+   "url": "bronze-ep9/",
+   "title": "سقوط اور — قسمت ۹ فصل برنز",
+   "season": "برنز",
+   "score": 0.54,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep11",
+   "url": "bronze-ep11/",
+   "title": "حمورابی — قسمت ۱۱ فصل برنز",
+   "season": "برنز",
+   "score": 0.5,
+   "same_season": true
+  }
+ ],
+ "old-kingdom": [
+  {
+   "slug": "middle-kingdom",
+   "url": "middle-kingdom/",
+   "title": "پادشاهی میانه و هیکسوس‌ها — قسمت ویژه فصل برنز",
+   "season": "برنز",
+   "score": 0.62,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep5",
+   "url": "bronze-ep5/",
+   "title": "گیلگمش — قسمت ۵ فصل برنز",
+   "season": "برنز",
+   "score": 0.58,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep6",
+   "url": "bronze-ep6/",
+   "title": "مقبره‌های سلطنتی اور — قسمت ۶ فصل برنز",
+   "season": "برنز",
+   "score": 0.54,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep13",
+   "url": "bronze-ep13/",
+   "title": "احموس — قسمت ۱۳ فصل برنز",
+   "season": "برنز",
+   "score": 0.5,
+   "same_season": true
+  }
  ]
 }
