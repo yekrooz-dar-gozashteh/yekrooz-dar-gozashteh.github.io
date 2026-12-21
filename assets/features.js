@@ -178,14 +178,16 @@
   /* ---------- Related ---------- */
   document.querySelectorAll("[data-yk-related]").forEach(function (mount) {
     var slug = (location.pathname.replace(/\/+$/, "").split("/").pop() || "");
+    var isEn = document.documentElement.lang === "en" || /\/en\//.test(location.pathname);
     fetch(url("assets/related.json")).then(function (r) { return r.json(); }).then(function (related) {
-      var items = related[slug]; if (!items || !items.length) return;
+      var items = (isEn && related["en/" + slug]) || related[slug];
+      if (!items || !items.length) return;
       mount.classList.add("yk");
-      mount.appendChild(el("h2", "yk-title", "گزارش‌های مرتبط"));
+      mount.appendChild(el("h2", "yk-title", isEn ? "Related reports" : "گزارش‌های مرتبط"));
       var grid = el("div", "yk-grid");
       items.forEach(function (it) {
         var a = el("a", "yk-card"); a.href = url(it.url);
-        a.appendChild(el("span", "yk-season", "فصل " + it.season));
+        a.appendChild(el("span", "yk-season", (isEn ? it.season + " Season" : "فصل " + it.season)));
         a.appendChild(el("h3", null, it.title));
         grid.appendChild(a);
       });

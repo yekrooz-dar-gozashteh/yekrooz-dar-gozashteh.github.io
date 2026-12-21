@@ -1701,17 +1701,33 @@
  ],
  "en/paleolithic-iran": [
   {
-   "slug": "paleolithic-iran",
-   "url": "en/paleolithic-iran/",
-   "title": "Paleolithic Iran — Special episode of the Paleolithic season",
+   "slug": "paleo-ep4",
+   "url": "en/paleo-ep4/",
+   "title": "Neanderthals versus Homo sapiens — Episode 4 of the Paleolithic Season",
    "season": "Paleolithic",
    "score": 0.62,
    "same_season": true
   },
   {
+   "slug": "paleo-intro",
+   "url": "en/paleo-intro/",
+   "title": "Paleolithic — Introduction and Season Overview",
+   "season": "Paleolithic",
+   "score": 0.58,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep5",
+   "url": "en/paleo-ep5/",
+   "title": "Cave Art — Episode 5 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.54,
+   "same_season": true
+  },
+  {
    "slug": "neolithic-iran",
    "url": "en/neolithic-iran/",
-   "title": "Neolithic Iran — Special episode of the Neolithic season",
+   "title": "Neolithic Iran — Special Episode of the Neolithic Season",
    "season": "Neolithic",
    "score": 0.5,
    "same_season": false
@@ -1719,20 +1735,1668 @@
  ],
  "en/neolithic-iran": [
   {
-   "slug": "neolithic-iran",
-   "url": "en/neolithic-iran/",
-   "title": "Neolithic Iran — Special episode of the Neolithic season",
+   "slug": "neolithic-ep4",
+   "url": "en/neolithic-ep4/",
+   "title": "The First Herds — Episode 4 of the Neolithic Season",
    "season": "Neolithic",
    "score": 0.62,
    "same_season": true
   },
   {
+   "slug": "neolithic-ep3",
+   "url": "en/neolithic-ep3/",
+   "title": "The Seeds That Stayed — Episode 3 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.58,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep5",
+   "url": "en/neolithic-ep5/",
+   "title": "The First Villages — Episode 5 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.54,
+   "same_season": true
+  },
+  {
    "slug": "paleolithic-iran",
    "url": "en/paleolithic-iran/",
-   "title": "Paleolithic Iran — Special episode of the Paleolithic season",
+   "title": "Paleolithic Iran — Special Episode of the Paleolithic Season",
    "season": "Paleolithic",
    "score": 0.5,
    "same_season": false
+  }
+ ],
+ "en/paleo-intro": [
+  {
+   "slug": "paleo-ep1",
+   "url": "en/paleo-ep1/",
+   "title": "Stone Tools — Episode 1 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.5631,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep2",
+   "url": "en/paleo-ep2/",
+   "title": "Taming Fire — Episode 2 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.4286,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep4",
+   "url": "en/paleo-ep4/",
+   "title": "Neanderthals versus Homo sapiens — Episode 4 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.3912,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep5",
+   "url": "en/paleo-ep5/",
+   "title": "Cave Art — Episode 5 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.3789,
+   "same_season": true
+  }
+ ],
+ "en/paleo-ep1": [
+  {
+   "slug": "paleo-intro",
+   "url": "en/paleo-intro/",
+   "title": "Paleolithic — Introduction and Season Overview",
+   "season": "Paleolithic",
+   "score": 0.5631,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep2",
+   "url": "en/paleo-ep2/",
+   "title": "Taming Fire — Episode 2 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.3428,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep4",
+   "url": "en/paleo-ep4/",
+   "title": "Neanderthals versus Homo sapiens — Episode 4 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.3033,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep3",
+   "url": "en/paleo-ep3/",
+   "title": "Mammoth Hunting — Episode 3 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.2678,
+   "same_season": true
+  }
+ ],
+ "en/paleo-ep2": [
+  {
+   "slug": "paleo-intro",
+   "url": "en/paleo-intro/",
+   "title": "Paleolithic — Introduction and Season Overview",
+   "season": "Paleolithic",
+   "score": 0.4286,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep1",
+   "url": "en/paleo-ep1/",
+   "title": "Stone Tools — Episode 1 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.3428,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep9",
+   "url": "en/paleo-ep9/",
+   "title": "Fishing — Episode 9 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.2697,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep3",
+   "url": "en/paleo-ep3/",
+   "title": "Mammoth Hunting — Episode 3 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.2186,
+   "same_season": true
+  }
+ ],
+ "en/paleo-ep3": [
+  {
+   "slug": "paleo-ep9",
+   "url": "en/paleo-ep9/",
+   "title": "Fishing — Episode 9 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.3084,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-intro",
+   "url": "en/paleo-intro/",
+   "title": "Paleolithic — Introduction and Season Overview",
+   "season": "Paleolithic",
+   "score": 0.3049,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep5",
+   "url": "en/paleo-ep5/",
+   "title": "Cave Art — Episode 5 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.2971,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep4",
+   "url": "en/paleo-ep4/",
+   "title": "Neanderthals versus Homo sapiens — Episode 4 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.2743,
+   "same_season": true
+  }
+ ],
+ "en/paleo-ep4": [
+  {
+   "slug": "paleo-ep6",
+   "url": "en/paleo-ep6/",
+   "title": "Burial — Episode 6 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.4681,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep7",
+   "url": "en/paleo-ep7/",
+   "title": "The Great Migration — Episode 7 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.4468,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-intro",
+   "url": "en/paleo-intro/",
+   "title": "Paleolithic — Introduction and Season Overview",
+   "season": "Paleolithic",
+   "score": 0.3912,
+   "same_season": true
+  },
+  {
+   "slug": "paleolithic-iran",
+   "url": "en/paleolithic-iran/",
+   "title": "Paleolithic Iran — Special Episode of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.52,
+   "same_season": true
+  }
+ ],
+ "en/paleo-ep5": [
+  {
+   "slug": "paleo-intro",
+   "url": "en/paleo-intro/",
+   "title": "Paleolithic — Introduction and Season Overview",
+   "season": "Paleolithic",
+   "score": 0.3789,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep8",
+   "url": "en/paleo-ep8/",
+   "title": "Language — Episode 8 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.3481,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep6",
+   "url": "en/paleo-ep6/",
+   "title": "Burial — Episode 6 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.2999,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep3",
+   "url": "en/paleo-ep3/",
+   "title": "Mammoth Hunting — Episode 3 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.2971,
+   "same_season": true
+  }
+ ],
+ "en/paleo-ep6": [
+  {
+   "slug": "paleo-ep4",
+   "url": "en/paleo-ep4/",
+   "title": "Neanderthals versus Homo sapiens — Episode 4 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.4681,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep8",
+   "url": "en/paleo-ep8/",
+   "title": "Language — Episode 8 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.3356,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep5",
+   "url": "en/paleo-ep5/",
+   "title": "Cave Art — Episode 5 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.2999,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-intro",
+   "url": "en/paleo-intro/",
+   "title": "Paleolithic — Introduction and Season Overview",
+   "season": "Paleolithic",
+   "score": 0.2976,
+   "same_season": true
+  }
+ ],
+ "en/paleo-ep7": [
+  {
+   "slug": "paleo-ep4",
+   "url": "en/paleo-ep4/",
+   "title": "Neanderthals versus Homo sapiens — Episode 4 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.4468,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-intro",
+   "url": "en/paleo-intro/",
+   "title": "Paleolithic — Introduction and Season Overview",
+   "season": "Paleolithic",
+   "score": 0.375,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep9",
+   "url": "en/paleo-ep9/",
+   "title": "Fishing — Episode 9 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.3052,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep6",
+   "url": "en/paleo-ep6/",
+   "title": "Burial — Episode 6 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.2836,
+   "same_season": true
+  }
+ ],
+ "en/paleo-ep8": [
+  {
+   "slug": "paleo-ep4",
+   "url": "en/paleo-ep4/",
+   "title": "Neanderthals versus Homo sapiens — Episode 4 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.387,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep5",
+   "url": "en/paleo-ep5/",
+   "title": "Cave Art — Episode 5 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.3481,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-intro",
+   "url": "en/paleo-intro/",
+   "title": "Paleolithic — Introduction and Season Overview",
+   "season": "Paleolithic",
+   "score": 0.3432,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep6",
+   "url": "en/paleo-ep6/",
+   "title": "Burial — Episode 6 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.3356,
+   "same_season": true
+  }
+ ],
+ "en/paleo-ep9": [
+  {
+   "slug": "paleo-intro",
+   "url": "en/paleo-intro/",
+   "title": "Paleolithic — Introduction and Season Overview",
+   "season": "Paleolithic",
+   "score": 0.3783,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep3",
+   "url": "en/paleo-ep3/",
+   "title": "Mammoth Hunting — Episode 3 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.3084,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep7",
+   "url": "en/paleo-ep7/",
+   "title": "The Great Migration — Episode 7 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.3052,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep2",
+   "url": "en/paleo-ep2/",
+   "title": "Taming Fire — Episode 2 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.2697,
+   "same_season": true
+  }
+ ],
+ "en/mesolithic-ep1": [
+  {
+   "slug": "mesolithic-ep4",
+   "url": "en/mesolithic-ep4/",
+   "title": "Mesolithic Iran — Episode 4 of the Mesolithic Season",
+   "season": "Mesolithic",
+   "score": 0.6052,
+   "same_season": true
+  },
+  {
+   "slug": "mesolithic-ep2",
+   "url": "en/mesolithic-ep2/",
+   "title": "The Land the Sea Ate — Episode 2 of the Mesolithic Season",
+   "season": "Mesolithic",
+   "score": 0.5954,
+   "same_season": true
+  },
+  {
+   "slug": "mesolithic-ep3",
+   "url": "en/mesolithic-ep3/",
+   "title": "Cemetery and Territory — Episode 3 of the Mesolithic Season",
+   "season": "Mesolithic",
+   "score": 0.5452,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep9",
+   "url": "en/paleo-ep9/",
+   "title": "Fishing — Episode 9 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.1538,
+   "same_season": false
+  }
+ ],
+ "en/mesolithic-ep2": [
+  {
+   "slug": "mesolithic-ep1",
+   "url": "en/mesolithic-ep1/",
+   "title": "The Forest Took the Place of the Ice — Episode 1 of the Mesolithic Season",
+   "season": "Mesolithic",
+   "score": 0.5954,
+   "same_season": true
+  },
+  {
+   "slug": "mesolithic-ep4",
+   "url": "en/mesolithic-ep4/",
+   "title": "Mesolithic Iran — Episode 4 of the Mesolithic Season",
+   "season": "Mesolithic",
+   "score": 0.5318,
+   "same_season": true
+  },
+  {
+   "slug": "mesolithic-ep3",
+   "url": "en/mesolithic-ep3/",
+   "title": "Cemetery and Territory — Episode 3 of the Mesolithic Season",
+   "season": "Mesolithic",
+   "score": 0.4198,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep9",
+   "url": "en/paleo-ep9/",
+   "title": "Fishing — Episode 9 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.1386,
+   "same_season": false
+  }
+ ],
+ "en/mesolithic-ep3": [
+  {
+   "slug": "mesolithic-ep1",
+   "url": "en/mesolithic-ep1/",
+   "title": "The Forest Took the Place of the Ice — Episode 1 of the Mesolithic Season",
+   "season": "Mesolithic",
+   "score": 0.5452,
+   "same_season": true
+  },
+  {
+   "slug": "mesolithic-ep4",
+   "url": "en/mesolithic-ep4/",
+   "title": "Mesolithic Iran — Episode 4 of the Mesolithic Season",
+   "season": "Mesolithic",
+   "score": 0.4334,
+   "same_season": true
+  },
+  {
+   "slug": "mesolithic-ep2",
+   "url": "en/mesolithic-ep2/",
+   "title": "The Land the Sea Ate — Episode 2 of the Mesolithic Season",
+   "season": "Mesolithic",
+   "score": 0.4198,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep10",
+   "url": "en/neolithic-ep10/",
+   "title": "Farming Comes West — Episode 10 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.1792,
+   "same_season": false
+  }
+ ],
+ "en/mesolithic-ep4": [
+  {
+   "slug": "mesolithic-ep1",
+   "url": "en/mesolithic-ep1/",
+   "title": "The Forest Took the Place of the Ice — Episode 1 of the Mesolithic Season",
+   "season": "Mesolithic",
+   "score": 0.6052,
+   "same_season": true
+  },
+  {
+   "slug": "mesolithic-ep2",
+   "url": "en/mesolithic-ep2/",
+   "title": "The Land the Sea Ate — Episode 2 of the Mesolithic Season",
+   "season": "Mesolithic",
+   "score": 0.5318,
+   "same_season": true
+  },
+  {
+   "slug": "mesolithic-ep3",
+   "url": "en/mesolithic-ep3/",
+   "title": "Cemetery and Territory — Episode 3 of the Mesolithic Season",
+   "season": "Mesolithic",
+   "score": 0.4334,
+   "same_season": true
+  },
+  {
+   "slug": "paleo-ep9",
+   "url": "en/paleo-ep9/",
+   "title": "Fishing — Episode 9 of the Paleolithic Season",
+   "season": "Paleolithic",
+   "score": 0.1453,
+   "same_season": false
+  }
+ ],
+ "en/neolithic-ep1": [
+  {
+   "slug": "neolithic-ep3",
+   "url": "en/neolithic-ep3/",
+   "title": "The Seeds That Stayed — Episode 3 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.4801,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep2",
+   "url": "en/neolithic-ep2/",
+   "title": "The First Great Buildings — Episode 2 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.414,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep4",
+   "url": "en/neolithic-ep4/",
+   "title": "The First Herds — Episode 4 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.3327,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep7",
+   "url": "en/neolithic-ep7/",
+   "title": "The Toolbox — Episode 7 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.2699,
+   "same_season": true
+  }
+ ],
+ "en/neolithic-ep2": [
+  {
+   "slug": "neolithic-ep5",
+   "url": "en/neolithic-ep5/",
+   "title": "The First Villages — Episode 5 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.4604,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep1",
+   "url": "en/neolithic-ep1/",
+   "title": "The Ice Retreats — Episode 1 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.414,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep3",
+   "url": "en/neolithic-ep3/",
+   "title": "The Seeds That Stayed — Episode 3 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.317,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep4",
+   "url": "en/neolithic-ep4/",
+   "title": "The First Herds — Episode 4 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.2394,
+   "same_season": true
+  }
+ ],
+ "en/neolithic-ep3": [
+  {
+   "slug": "neolithic-ep6",
+   "url": "en/neolithic-ep6/",
+   "title": "Complexity — Episode 6 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.5564,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep1",
+   "url": "en/neolithic-ep1/",
+   "title": "The Ice Retreats — Episode 1 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.4801,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep4",
+   "url": "en/neolithic-ep4/",
+   "title": "The First Herds — Episode 4 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.3565,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep2",
+   "url": "en/neolithic-ep2/",
+   "title": "The First Great Buildings — Episode 2 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.317,
+   "same_season": true
+  }
+ ],
+ "en/neolithic-ep4": [
+  {
+   "slug": "neolithic-ep6",
+   "url": "en/neolithic-ep6/",
+   "title": "Complexity — Episode 6 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.4089,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep3",
+   "url": "en/neolithic-ep3/",
+   "title": "The Seeds That Stayed — Episode 3 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.3565,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep5",
+   "url": "en/neolithic-ep5/",
+   "title": "The First Villages — Episode 5 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.3354,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-iran",
+   "url": "en/neolithic-iran/",
+   "title": "Neolithic Iran — Special Episode of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.52,
+   "same_season": true
+  }
+ ],
+ "en/neolithic-ep5": [
+  {
+   "slug": "neolithic-ep2",
+   "url": "en/neolithic-ep2/",
+   "title": "The First Great Buildings — Episode 2 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.4604,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep4",
+   "url": "en/neolithic-ep4/",
+   "title": "The First Herds — Episode 4 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.3354,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep6",
+   "url": "en/neolithic-ep6/",
+   "title": "Complexity — Episode 6 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.3247,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep7",
+   "url": "en/neolithic-ep7/",
+   "title": "The Toolbox — Episode 7 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.2641,
+   "same_season": true
+  }
+ ],
+ "en/neolithic-ep6": [
+  {
+   "slug": "neolithic-ep3",
+   "url": "en/neolithic-ep3/",
+   "title": "The Seeds That Stayed — Episode 3 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.5564,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep4",
+   "url": "en/neolithic-ep4/",
+   "title": "The First Herds — Episode 4 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.4089,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep7",
+   "url": "en/neolithic-ep7/",
+   "title": "The Toolbox — Episode 7 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.3647,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep5",
+   "url": "en/neolithic-ep5/",
+   "title": "The First Villages — Episode 5 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.3247,
+   "same_season": true
+  }
+ ],
+ "en/neolithic-ep7": [
+  {
+   "slug": "neolithic-ep8",
+   "url": "en/neolithic-ep8/",
+   "title": "The Late Neolithic — Towards Bronze — Episode 8 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.3689,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep6",
+   "url": "en/neolithic-ep6/",
+   "title": "Complexity — Episode 6 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.3647,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep3",
+   "url": "en/neolithic-ep3/",
+   "title": "The Seeds That Stayed — Episode 3 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.3057,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep1",
+   "url": "en/neolithic-ep1/",
+   "title": "The Ice Retreats — Episode 1 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.2699,
+   "same_season": true
+  }
+ ],
+ "en/neolithic-ep8": [
+  {
+   "slug": "neolithic-ep7",
+   "url": "en/neolithic-ep7/",
+   "title": "The Toolbox — Episode 7 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.3689,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep1",
+   "url": "en/bronze-ep1/",
+   "title": "Sumer — The First Cities — Episode 1 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.3396,
+   "same_season": false
+  },
+  {
+   "slug": "neolithic-ep10",
+   "url": "en/neolithic-ep10/",
+   "title": "Farming Comes West — Episode 10 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.2432,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep4",
+   "url": "en/bronze-ep4/",
+   "title": "Bronze — The Metal That Bound the World Together — Episode 4 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.233,
+   "same_season": false
+  }
+ ],
+ "en/neolithic-ep9": [
+  {
+   "slug": "neolithic-ep10",
+   "url": "en/neolithic-ep10/",
+   "title": "Farming Comes West — Episode 10 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.3922,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep7",
+   "url": "en/neolithic-ep7/",
+   "title": "The Toolbox — Episode 7 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.2557,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep4",
+   "url": "en/neolithic-ep4/",
+   "title": "The First Herds — Episode 4 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.2178,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep6",
+   "url": "en/neolithic-ep6/",
+   "title": "Complexity — Episode 6 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.2144,
+   "same_season": true
+  }
+ ],
+ "en/neolithic-ep10": [
+  {
+   "slug": "neolithic-ep9",
+   "url": "en/neolithic-ep9/",
+   "title": "The Green Sahara — Episode 9 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.3922,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep5",
+   "url": "en/neolithic-ep5/",
+   "title": "The First Villages — Episode 5 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.2553,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep7",
+   "url": "en/neolithic-ep7/",
+   "title": "The Toolbox — Episode 7 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.2544,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep8",
+   "url": "en/neolithic-ep8/",
+   "title": "The Late Neolithic — Towards Bronze — Episode 8 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.2432,
+   "same_season": true
+  }
+ ],
+ "en/copper-ep1": [
+  {
+   "slug": "copper-ep4",
+   "url": "en/copper-ep4/",
+   "title": "The Iranian Plateau in Depth — Episode 4 of the Copper Age Season",
+   "season": "مس",
+   "score": 0.3135,
+   "same_season": true
+  },
+  {
+   "slug": "copper-ep3",
+   "url": "en/copper-ep3/",
+   "title": "Arslantepe and Kura–Araxes — Episode 3 of the Copper Age Season",
+   "season": "مس",
+   "score": 0.289,
+   "same_season": true
+  },
+  {
+   "slug": "copper-ep2",
+   "url": "en/copper-ep2/",
+   "title": "Ötzi, the Iceman — Episode 2 of the Copper Age Season",
+   "season": "مس",
+   "score": 0.2364,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep4",
+   "url": "en/bronze-ep4/",
+   "title": "Bronze — The Metal That Bound the World Together — Episode 4 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.2216,
+   "same_season": false
+  }
+ ],
+ "en/copper-ep2": [
+  {
+   "slug": "copper-ep3",
+   "url": "en/copper-ep3/",
+   "title": "Arslantepe and Kura–Araxes — Episode 3 of the Copper Age Season",
+   "season": "مس",
+   "score": 0.2876,
+   "same_season": true
+  },
+  {
+   "slug": "copper-ep4",
+   "url": "en/copper-ep4/",
+   "title": "The Iranian Plateau in Depth — Episode 4 of the Copper Age Season",
+   "season": "مس",
+   "score": 0.2804,
+   "same_season": true
+  },
+  {
+   "slug": "copper-ep1",
+   "url": "en/copper-ep1/",
+   "title": "The Ghassulian Levant — Episode 1 of the Copper Age Season",
+   "season": "مس",
+   "score": 0.2364,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep10",
+   "url": "en/neolithic-ep10/",
+   "title": "Farming Comes West — Episode 10 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.2082,
+   "same_season": false
+  }
+ ],
+ "en/copper-ep3": [
+  {
+   "slug": "copper-ep4",
+   "url": "en/copper-ep4/",
+   "title": "The Iranian Plateau in Depth — Episode 4 of the Copper Age Season",
+   "season": "مس",
+   "score": 0.3686,
+   "same_season": true
+  },
+  {
+   "slug": "copper-ep1",
+   "url": "en/copper-ep1/",
+   "title": "The Ghassulian Levant — Episode 1 of the Copper Age Season",
+   "season": "مس",
+   "score": 0.289,
+   "same_season": true
+  },
+  {
+   "slug": "copper-ep2",
+   "url": "en/copper-ep2/",
+   "title": "Ötzi, the Iceman — Episode 2 of the Copper Age Season",
+   "season": "مس",
+   "score": 0.2876,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep8",
+   "url": "en/neolithic-ep8/",
+   "title": "The Late Neolithic — Towards Bronze — Episode 8 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.1901,
+   "same_season": false
+  }
+ ],
+ "en/copper-ep4": [
+  {
+   "slug": "copper-ep3",
+   "url": "en/copper-ep3/",
+   "title": "Arslantepe and Kura–Araxes — Episode 3 of the Copper Age Season",
+   "season": "مس",
+   "score": 0.3686,
+   "same_season": true
+  },
+  {
+   "slug": "copper-ep1",
+   "url": "en/copper-ep1/",
+   "title": "The Ghassulian Levant — Episode 1 of the Copper Age Season",
+   "season": "مس",
+   "score": 0.3135,
+   "same_season": true
+  },
+  {
+   "slug": "copper-ep2",
+   "url": "en/copper-ep2/",
+   "title": "Ötzi, the Iceman — Episode 2 of the Copper Age Season",
+   "season": "مس",
+   "score": 0.2804,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep4",
+   "url": "en/bronze-ep4/",
+   "title": "Bronze — The Metal That Bound the World Together — Episode 4 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.221,
+   "same_season": false
+  }
+ ],
+ "en/bronze-ep1": [
+  {
+   "slug": "bronze-ep2",
+   "url": "en/bronze-ep2/",
+   "title": "Uruk — The Great City — Episode 2 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.8798,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep8",
+   "url": "en/neolithic-ep8/",
+   "title": "The Late Neolithic — Towards Bronze — Episode 8 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.3396,
+   "same_season": false
+  },
+  {
+   "slug": "bronze-ep5",
+   "url": "en/bronze-ep5/",
+   "title": "Gilgamesh — The Search for Immortality — Episode 5 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.2615,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep3",
+   "url": "en/bronze-ep3/",
+   "title": "The Wheel and Trade — Episode 3 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.2505,
+   "same_season": true
+  }
+ ],
+ "en/bronze-ep2": [
+  {
+   "slug": "bronze-ep1",
+   "url": "en/bronze-ep1/",
+   "title": "Sumer — The First Cities — Episode 1 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.8798,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep5",
+   "url": "en/bronze-ep5/",
+   "title": "Gilgamesh — The Search for Immortality — Episode 5 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.2684,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep8",
+   "url": "en/neolithic-ep8/",
+   "title": "The Late Neolithic — Towards Bronze — Episode 8 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.229,
+   "same_season": false
+  },
+  {
+   "slug": "bronze-special",
+   "url": "en/bronze-special/",
+   "title": "Shahr-e Sukhteh — Special Episode of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.227,
+   "same_season": true
+  }
+ ],
+ "en/bronze-ep3": [
+  {
+   "slug": "bronze-ep4",
+   "url": "en/bronze-ep4/",
+   "title": "Bronze — The Metal That Bound the World Together — Episode 4 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.5054,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-special",
+   "url": "en/bronze-special/",
+   "title": "Shahr-e Sukhteh — Special Episode of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.2548,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep1",
+   "url": "en/bronze-ep1/",
+   "title": "Sumer — The First Cities — Episode 1 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.2505,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep6",
+   "url": "en/bronze-ep6/",
+   "title": "The Royal Tombs of Ur — The Treasures of Ur — Episode 6 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.2455,
+   "same_season": true
+  }
+ ],
+ "en/bronze-ep4": [
+  {
+   "slug": "bronze-ep3",
+   "url": "en/bronze-ep3/",
+   "title": "The Wheel and Trade — Episode 3 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.5054,
+   "same_season": true
+  },
+  {
+   "slug": "neolithic-ep8",
+   "url": "en/neolithic-ep8/",
+   "title": "The Late Neolithic — Towards Bronze — Episode 8 of the Neolithic Season",
+   "season": "Neolithic",
+   "score": 0.233,
+   "same_season": false
+  },
+  {
+   "slug": "copper-ep1",
+   "url": "en/copper-ep1/",
+   "title": "The Ghassulian Levant — Episode 1 of the Copper Age Season",
+   "season": "مس",
+   "score": 0.2216,
+   "same_season": false
+  },
+  {
+   "slug": "copper-ep4",
+   "url": "en/copper-ep4/",
+   "title": "The Iranian Plateau in Depth — Episode 4 of the Copper Age Season",
+   "season": "مس",
+   "score": 0.221,
+   "same_season": false
+  }
+ ],
+ "en/bronze-ep5": [
+  {
+   "slug": "bronze-ep6",
+   "url": "en/bronze-ep6/",
+   "title": "The Royal Tombs of Ur — The Treasures of Ur — Episode 6 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4552,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep7",
+   "url": "en/bronze-ep7/",
+   "title": "Sargon — Episode 7 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.3601,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep9",
+   "url": "en/bronze-ep9/",
+   "title": "The Fall of Ur — Episode 9 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.2808,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep8",
+   "url": "en/bronze-ep8/",
+   "title": "Ur-Nammu — Episode 8 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.2792,
+   "same_season": true
+  }
+ ],
+ "en/bronze-ep6": [
+  {
+   "slug": "bronze-special",
+   "url": "en/bronze-special/",
+   "title": "Shahr-e Sukhteh — Special Episode of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4679,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep5",
+   "url": "en/bronze-ep5/",
+   "title": "Gilgamesh — The Search for Immortality — Episode 5 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4552,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep7",
+   "url": "en/bronze-ep7/",
+   "title": "Sargon — Episode 7 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.316,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep8",
+   "url": "en/bronze-ep8/",
+   "title": "Ur-Nammu — Episode 8 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.2643,
+   "same_season": true
+  }
+ ],
+ "en/bronze-ep7": [
+  {
+   "slug": "bronze-ep8",
+   "url": "en/bronze-ep8/",
+   "title": "Ur-Nammu — Episode 8 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.5545,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep9",
+   "url": "en/bronze-ep9/",
+   "title": "The Fall of Ur — Episode 9 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4999,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep12",
+   "url": "en/bronze-ep12/",
+   "title": "Samsu-iluna — Episode 12 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.3792,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep10",
+   "url": "en/bronze-ep10/",
+   "title": "Isin–Larsa — Episode 10 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.3707,
+   "same_season": true
+  }
+ ],
+ "en/bronze-ep8": [
+  {
+   "slug": "bronze-ep9",
+   "url": "en/bronze-ep9/",
+   "title": "The Fall of Ur — Episode 9 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.8204,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep7",
+   "url": "en/bronze-ep7/",
+   "title": "Sargon — Episode 7 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.5545,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep10",
+   "url": "en/bronze-ep10/",
+   "title": "Isin–Larsa — Episode 10 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4814,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep12",
+   "url": "en/bronze-ep12/",
+   "title": "Samsu-iluna — Episode 12 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4037,
+   "same_season": true
+  }
+ ],
+ "en/bronze-ep9": [
+  {
+   "slug": "bronze-ep8",
+   "url": "en/bronze-ep8/",
+   "title": "Ur-Nammu — Episode 8 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.8204,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep10",
+   "url": "en/bronze-ep10/",
+   "title": "Isin–Larsa — Episode 10 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.6518,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep7",
+   "url": "en/bronze-ep7/",
+   "title": "Sargon — Episode 7 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4999,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep12",
+   "url": "en/bronze-ep12/",
+   "title": "Samsu-iluna — Episode 12 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4055,
+   "same_season": true
+  }
+ ],
+ "en/bronze-ep10": [
+  {
+   "slug": "bronze-ep11",
+   "url": "en/bronze-ep11/",
+   "title": "Hammurabi — Episode 11 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.8207,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep9",
+   "url": "en/bronze-ep9/",
+   "title": "The Fall of Ur — Episode 9 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.6518,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep12",
+   "url": "en/bronze-ep12/",
+   "title": "Samsu-iluna — Episode 12 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.5498,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep8",
+   "url": "en/bronze-ep8/",
+   "title": "Ur-Nammu — Episode 8 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4814,
+   "same_season": true
+  }
+ ],
+ "en/bronze-ep11": [
+  {
+   "slug": "bronze-ep10",
+   "url": "en/bronze-ep10/",
+   "title": "Isin–Larsa — Episode 10 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.8207,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep12",
+   "url": "en/bronze-ep12/",
+   "title": "Samsu-iluna — Episode 12 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.7295,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep9",
+   "url": "en/bronze-ep9/",
+   "title": "The Fall of Ur — Episode 9 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4047,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep8",
+   "url": "en/bronze-ep8/",
+   "title": "Ur-Nammu — Episode 8 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.399,
+   "same_season": true
+  }
+ ],
+ "en/bronze-ep12": [
+  {
+   "slug": "bronze-ep11",
+   "url": "en/bronze-ep11/",
+   "title": "Hammurabi — Episode 11 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.7295,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep10",
+   "url": "en/bronze-ep10/",
+   "title": "Isin–Larsa — Episode 10 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.5498,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep9",
+   "url": "en/bronze-ep9/",
+   "title": "The Fall of Ur — Episode 9 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4055,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep8",
+   "url": "en/bronze-ep8/",
+   "title": "Ur-Nammu — Episode 8 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4037,
+   "same_season": true
+  }
+ ],
+ "en/bronze-ep13": [
+  {
+   "slug": "bronze-ep16",
+   "url": "en/bronze-ep16/",
+   "title": "Thutmose III — Episode 16 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.5554,
+   "same_season": true
+  },
+  {
+   "slug": "three-kings",
+   "url": "en/three-kings/",
+   "title": "The Three Kings — From the Nile to the Euphrates — Episode 14 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.5192,
+   "same_season": true
+  },
+  {
+   "slug": "hatshepsut",
+   "url": "en/hatshepsut/",
+   "title": "Hatshepsut — The Woman Who Became Pharaoh — Episode 15 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4083,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep12",
+   "url": "en/bronze-ep12/",
+   "title": "Samsu-iluna — Episode 12 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.3236,
+   "same_season": true
+  }
+ ],
+ "en/three-kings": [
+  {
+   "slug": "hatshepsut",
+   "url": "en/hatshepsut/",
+   "title": "Hatshepsut — The Woman Who Became Pharaoh — Episode 15 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.6847,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep13",
+   "url": "en/bronze-ep13/",
+   "title": "The Pharaoh Who Took Egypt Back — Episode 13 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.5192,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep16",
+   "url": "en/bronze-ep16/",
+   "title": "Thutmose III — Episode 16 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4702,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep12",
+   "url": "en/bronze-ep12/",
+   "title": "Samsu-iluna — Episode 12 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.242,
+   "same_season": true
+  }
+ ],
+ "en/hatshepsut": [
+  {
+   "slug": "three-kings",
+   "url": "en/three-kings/",
+   "title": "The Three Kings — From the Nile to the Euphrates — Episode 14 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.6847,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep16",
+   "url": "en/bronze-ep16/",
+   "title": "Thutmose III — Episode 16 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4763,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep13",
+   "url": "en/bronze-ep13/",
+   "title": "The Pharaoh Who Took Egypt Back — Episode 13 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4083,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep6",
+   "url": "en/bronze-ep6/",
+   "title": "The Royal Tombs of Ur — The Treasures of Ur — Episode 6 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.2196,
+   "same_season": true
+  }
+ ],
+ "en/bronze-ep16": [
+  {
+   "slug": "bronze-ep13",
+   "url": "en/bronze-ep13/",
+   "title": "The Pharaoh Who Took Egypt Back — Episode 13 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.5554,
+   "same_season": true
+  },
+  {
+   "slug": "hatshepsut",
+   "url": "en/hatshepsut/",
+   "title": "Hatshepsut — The Woman Who Became Pharaoh — Episode 15 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4763,
+   "same_season": true
+  },
+  {
+   "slug": "three-kings",
+   "url": "en/three-kings/",
+   "title": "The Three Kings — From the Nile to the Euphrates — Episode 14 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4702,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep12",
+   "url": "en/bronze-ep12/",
+   "title": "Samsu-iluna — Episode 12 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.2818,
+   "same_season": true
+  }
+ ],
+ "en/bronze-special": [
+  {
+   "slug": "bronze-ep6",
+   "url": "en/bronze-ep6/",
+   "title": "The Royal Tombs of Ur — The Treasures of Ur — Episode 6 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.4679,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep7",
+   "url": "en/bronze-ep7/",
+   "title": "Sargon — Episode 7 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.2664,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep3",
+   "url": "en/bronze-ep3/",
+   "title": "The Wheel and Trade — Episode 3 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.2548,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep2",
+   "url": "en/bronze-ep2/",
+   "title": "Uruk — The Great City — Episode 2 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.227,
+   "same_season": true
+  }
+ ],
+ "en/bronze-ep17": [
+  {
+   "slug": "bronze-special",
+   "url": "en/bronze-special/",
+   "title": "Shahr-e Sukhteh — Special Episode of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.62,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep9",
+   "url": "en/bronze-ep9/",
+   "title": "The Fall of Ur — Episode 9 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.58,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep11",
+   "url": "en/bronze-ep11/",
+   "title": "Hammurabi — Episode 11 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.55,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep4",
+   "url": "en/bronze-ep4/",
+   "title": "Bronze — The Metal That Bound the World Together — Episode 4 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.42,
+   "same_season": true
+  }
+ ],
+ "en/middle-kingdom": [
+  {
+   "slug": "old-kingdom",
+   "url": "en/old-kingdom/",
+   "title": "Old Kingdom of Egypt — Special Episode of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.62,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep13",
+   "url": "en/bronze-ep13/",
+   "title": "The Pharaoh Who Took Egypt Back — Episode 13 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.58,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep9",
+   "url": "en/bronze-ep9/",
+   "title": "The Fall of Ur — Episode 9 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.54,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep11",
+   "url": "en/bronze-ep11/",
+   "title": "Hammurabi — Episode 11 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.5,
+   "same_season": true
+  }
+ ],
+ "en/old-kingdom": [
+  {
+   "slug": "middle-kingdom",
+   "url": "en/middle-kingdom/",
+   "title": "The Middle Kingdom and the Hyksos — Special Episode of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.62,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep5",
+   "url": "en/bronze-ep5/",
+   "title": "Gilgamesh — The Search for Immortality — Episode 5 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.58,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep6",
+   "url": "en/bronze-ep6/",
+   "title": "The Royal Tombs of Ur — The Treasures of Ur — Episode 6 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.54,
+   "same_season": true
+  },
+  {
+   "slug": "bronze-ep13",
+   "url": "en/bronze-ep13/",
+   "title": "The Pharaoh Who Took Egypt Back — Episode 13 of the Bronze Season",
+   "season": "Bronze",
+   "score": 0.5,
+   "same_season": true
   }
  ]
 }

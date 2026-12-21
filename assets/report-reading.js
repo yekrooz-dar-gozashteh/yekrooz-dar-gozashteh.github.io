@@ -1,6 +1,7 @@
 /* Per-report config: window.RR_CONFIG set by the report page before this
    script. Every default below is the approved fire report (v16) behaviour,
    so a page without config renders exactly as before. */
+window.__rrEn = document.documentElement.lang === 'en';
 window.__rr = function (k, d) {
   var c = window.RR_CONFIG || {};
   return c[k] !== undefined ? c[k] : d;
@@ -669,6 +670,7 @@ window.__rr = function (k, d) {
   }
   heroText.appendChild(actions);
 
+  if (document.querySelector('.rr-cats')) return; /* pre-rendered EN blocks: do not duplicate */
   /* --- Curved parchment timeline band + plaque (D12–D15) ---
      Four real stations derived from the report's own timeline list. */
   var stationDefs = window.__rr('stations', [
@@ -824,7 +826,16 @@ window.__rr = function (k, d) {
   var cards = document.querySelector('.rr-cards');
   if (!main || !cards) return;
 
-  var CATS = window.__rr('cats', [
+  var CATS = window.__rr('cats', window.__rrEn ? [
+    { id: 'all', title: 'All sections', desc: 'The whole report, in order', sections: null },
+    { id: 'story', title: 'The story', desc: 'The episode, station by station', sections: ['episode', 'scenes'] },
+    { id: 'era', title: 'About the era', desc: 'Timeline, evidence and the simultaneous world',
+      sections: ['timeline', 'how', 'changed', 'world', 'consensus', 'reference', 'disputes', 'meanwhile'] },
+    { id: 'images', title: 'Images', desc: 'The documentary archive and real photographs', sections: ['archive'] },
+    { id: 'sources', title: 'Sites and sources', desc: 'Research sources and direct links', sections: ['sources'] },
+    { id: 'books', title: 'Books of this episode', desc: 'Books of the world and Iran, with covers', sections: ['books'] },
+    { id: 'quiz', title: 'Quiz', desc: 'Fact or myth?', sections: ['quiz'] }
+  ] : [
     { id: 'all', title: 'همه بخش‌ها', desc: 'کل گزارش، به ترتیب',
       sections: null },
     { id: 'story', title: 'داستان آتش', desc: 'پنج ایستگاه، از اخگر تا نیزه',
@@ -911,7 +922,7 @@ window.__rr = function (k, d) {
         cimg.loading = 'lazy';
         cimg.setAttribute('tabindex', '0');
         cimg.setAttribute('role', 'button');
-        cimg.setAttribute('aria-label', 'بزرگ‌نمایی تصویر: ' + (cimg.alt || ''));
+        cimg.setAttribute('aria-label', (window.__rrEn ? 'Enlarge image: ' : 'بزرگ‌نمایی تصویر: ') + (cimg.alt || ''));
         /* reuse the original figure's lightbox handler */
         cimg.addEventListener('click', function () { img.click(); });
         cimg.addEventListener('keydown', function (e) {
@@ -924,10 +935,15 @@ window.__rr = function (k, d) {
     var faNum = function (n) {
       return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; });
     };
-    gallery.innerHTML = '<h2 class="rr-gallery-title">گالری تصاویر مستند</h2>' +
-      '<p class="rr-gallery-sub">هر ' + faNum(galleryCount) +
-      ' عکس واقعی گزارش، کامل و بدون برش، با زیرنویس و اعتبار؛ ' +
-      'برای نمایش بزرگ روی هر عکس بزنید.</p>';
+    gallery.innerHTML = window.__rrEn
+      ? '<h2 class="rr-gallery-title">Documentary image gallery</h2>' +
+        '<p class="rr-gallery-sub">All ' + galleryCount +
+        ' real photographs of the report, complete and uncropped, with captions and credits; ' +
+        'tap any photograph to enlarge it.</p>'
+      : '<h2 class="rr-gallery-title">گالری تصاویر مستند</h2>' +
+        '<p class="rr-gallery-sub">هر ' + faNum(galleryCount) +
+        ' عکس واقعی گزارش، کامل و بدون برش، با زیرنویس و اعتبار؛ ' +
+        'برای نمایش بزرگ روی هر عکس بزنید.</p>';
     gallery.appendChild(grid);
     archiveSec.insertAdjacentElement('beforebegin', gallery);
     tagged.push(gallery);
@@ -937,14 +953,29 @@ window.__rr = function (k, d) {
   if (nums) { nums.setAttribute('data-rr-cat', 'story'); tagged.push(nums); }
   if (!tagged.length) return;
 
+  var staticCats = document.querySelector('.rr-cats');
+  if (staticCats) { /* pre-rendered EN section nav: wire its buttons, build no duplicate */
+    var sBtns = staticCats.querySelectorAll('button[data-cat]');
+    sBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var secs = (b.getAttribute('data-sections') || '').split(',').filter(Boolean);
+        sBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        main.querySelectorAll(':scope > section[id]').forEach(function (sec) {
+          sec.hidden = secs.length > 0 && secs.indexOf(sec.id) < 0;
+        });
+        if (gallery) gallery.hidden = b.getAttribute('data-cat') !== 'images';
+      });
+    });
+    return;
+  }
   /* Build the card row under the key-points/evidence cards */
   var nav = document.createElement('nav');
   nav.className = 'rr-cats';
   nav.id = 'report-categories';
-  nav.setAttribute('aria-label', 'دسته‌های گزارش');
+  nav.setAttribute('aria-label', window.__rrEn ? 'Report categories' : 'دسته‌های گزارش');
   nav.innerHTML =
-    '<h2 class="rr-cats-title">' + icon('all') + 'بخش‌های گزارش</h2>' +
-    '<div class="rr-cats-row" role="group" aria-label="انتخاب دسته"></div>' +
+    '<h2 class="rr-cats-title">' + icon('all') + (window.__rrEn ? 'Report sections' : 'بخش‌های گزارش') + '</h2>' +
+    '<div class="rr-cats-row" role="group" aria-label="' + (window.__rrEn ? 'Choose a category' : 'انتخاب دسته') + '"></div>' +
     '<p class="rr-cat-status" role="status"></p>';
   var row = nav.querySelector('.rr-cats-row');
   var status = nav.querySelector('.rr-cat-status');
@@ -977,10 +1008,13 @@ window.__rr = function (k, d) {
     });
     var cat = CATS.filter(function (c) { return c.id === id; })[0];
     if (id === 'all') {
-      status.innerHTML = 'همه‌ی بخش‌های گزارش به ترتیب دیده می‌شوند.';
+      status.innerHTML = window.__rrEn ? 'All sections of the report are shown in order.' : 'همه‌ی بخش‌های گزارش به ترتیب دیده می‌شوند.';
     } else {
-      status.innerHTML = 'فقط بخش <b></b> دیده می‌شود. ' +
-        '<button type="button" class="rr-cat-reset">نمایش همه بخش‌ها</button>';
+      status.innerHTML = window.__rrEn
+        ? 'Only the <b></b> section is shown. ' +
+          '<button type="button" class="rr-cat-reset">Show all sections</button>'
+        : 'فقط بخش <b></b> دیده می‌شود. ' +
+          '<button type="button" class="rr-cat-reset">نمایش همه بخش‌ها</button>';
       status.querySelector('b').textContent = cat.title;
       status.querySelector('.rr-cat-reset').addEventListener('click', function () {
         select('all', true);
