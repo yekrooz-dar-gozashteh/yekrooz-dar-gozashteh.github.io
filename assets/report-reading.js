@@ -713,6 +713,10 @@ window.__rr = function (k, d) {
   var stations = stationDefs.filter(function (d) {
     return tlItems.some(function (li) { return li.textContent.indexOf(d.match) > -1; });
   });
+  /* Reports whose timeline section is a plain list (no ol.tl) carry
+     their real stations in RR_CONFIG; show those instead of an
+     empty band (Neolithic Iran / Elam, FA+EN). */
+  if (!stations.length && !tlItems.length) stations = stationDefs;
   var band = document.createElement('section');
   band.className = 'rr-band';
   band.setAttribute('aria-label', bandTitle);
@@ -747,7 +751,8 @@ window.__rr = function (k, d) {
     'استفاده‌ی عادتی از آتش دیر آمد',
     'کهن‌ترین مدرک پخت غذا',
     'اجاق مرکزی غار قِسِم'
-  ]).map(consensusPoint).filter(Boolean);
+  ]).map(function (m) { return consensusPoint(m) || m; })
+    .filter(Boolean);
 
   var flintImg = null, flintCap = '';
   document.querySelectorAll('main figure img').forEach(function (img) {
@@ -794,7 +799,8 @@ window.__rr = function (k, d) {
   cards.querySelector('.rr-evidence-lead').textContent =
     window.__rr('evidenceLead', EN ? ['The central hearth of Qesem Cave',
       'The oldest evidence of cooking'] : ['اجاق مرکزی غار قِسِم',
-      'کهن‌ترین مدرک پخت غذا']).map(consensusPoint)
+      'کهن‌ترین مدرک پخت غذا'])
+      .map(function (m) { return consensusPoint(m) || m; })
       .filter(Boolean).join(' ');
   cards.querySelector('.rr-evidence-cap').textContent = flintCap;
   if (flintImg) {
@@ -1067,6 +1073,22 @@ window.__rr = function (k, d) {
     if (h.indexOf('cat-') === 0) { var cid = h.slice(4); select(cid === 'reel' ? 'story' : cid, false); return; }
     if (sectionCat[h] && current !== 'all' && sectionCat[h] !== current) {
       select(sectionCat[h], false);
+    }
+    /* Direct deep link (e.g. #books): the browser jumps before the
+       band/cards/categories are built, then layout shifts and the
+       target ends up off-screen on a blank dark area. Re-scroll to
+       the real section once built and mark it revealed. */
+    if (h && sectionCat[h]) {
+      var target = document.getElementById(h);
+      if (target) {
+        target.hidden = false;
+        target.classList.add('rr-in', 'in');
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            target.scrollIntoView({ block: 'start' });
+          });
+        });
+      }
     }
   }
   window.addEventListener('hashchange', fromHash);

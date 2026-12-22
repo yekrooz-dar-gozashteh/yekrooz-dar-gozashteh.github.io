@@ -508,6 +508,9 @@ html[data-theme="light"] .topnav.scrolled .lang-link{background:#fff8e6;color:#5
  .lang-link{padding:5px 7px!important;font-size:11px!important}
  .icon-btn{width:28px!important;height:28px!important}
 }
+.library .season-head{position:relative;z-index:2}
+.library{background:radial-gradient(ellipse 76% 30% at 50% 0%,var(--tint),transparent 60%)}
+.card-media img{background:linear-gradient(150deg,#3a2a16,#1d2a33)}
 </style>
 </head>
 <body><a class="aa-skip" href="#main-content">Skip to main content</a>
@@ -978,25 +981,46 @@ html[data-theme="light"] .topnav.scrolled .lang-link{background:#fff8e6;color:#5
      return score;
    }
    var seasonScore={};
+   cards.forEach(function(c,i){ if(!c.dataset.orig)c.dataset.orig=i; c.dataset.score=0; });
    cards.forEach(function(c){
      var inArchive=c.classList.contains('archive');
      var filterHit=!inArchive||activeFilter==='all'||c.getAttribute('data-season')===activeFilter;
      var kw=norm(c.getAttribute('data-kw'));var qHit=!q||q.split(' ').every(function(w){return kw.indexOf(w)>-1});
      var hit=filterHit&&qHit;
      var score=hit?rankScore(c,kw):0;
-     c.style.order=q?String(-score):'';
+     c.dataset.score=score;
+     c.style.order='';
+     if(hit&&q){c.classList.add('in');var im=c.querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';}
      var sec=c.closest('.season');
      if(sec&&hit)seasonScore[sec.id]=Math.max(seasonScore[sec.id]||0,score);
      c.classList.toggle('hidden-card',!hit);
      if(hit&&inArchive)shown++;
    });
+   /* DOM order follows the ranked visual order (screen readers hear
+      the best match first); clearing the search restores the
+      original order. */
+   document.querySelectorAll('.grid').forEach(function(g){
+     var kids=[].slice.call(g.children).filter(function(el){return el.classList&&el.classList.contains('card')});
+     kids.sort(function(a,b){
+       var d=q?((+b.dataset.score||0)-(+a.dataset.score||0)):0;
+       return d||((+a.dataset.orig||0)-(+b.dataset.orig||0));
+     });
+     kids.forEach(function(el){g.appendChild(el)});
+   });
    var mainEl=document.getElementById('main-content');
    if(mainEl){
-     mainEl.style.display=q?'flex':'';
-     if(q)mainEl.style.flexDirection='column';
-     [].forEach.call(mainEl.children,function(el){
-       el.style.order=(q&&el.classList.contains('season'))?String(-(seasonScore[el.id]||0)):'';
-     });
+     mainEl.style.display='';mainEl.style.flexDirection='';
+     var secs=[].slice.call(mainEl.children).filter(function(el){return el.classList&&el.classList.contains('season')});
+     secs.forEach(function(el,i){if(!el.dataset.orig)el.dataset.orig=i;el.style.order='';});
+     if(q){
+       var lib=document.getElementById('library');
+       secs.sort(function(a,b){return ((seasonScore[b.id]||0)-(seasonScore[a.id]||0))||((+a.dataset.orig)-(+b.dataset.orig))});
+       secs.forEach(function(el){if(lib)mainEl.insertBefore(el,lib);});
+     }else{
+       secs.sort(function(a,b){return (+a.dataset.orig)-(+b.dataset.orig)});
+       var lib2=document.getElementById('library');
+       secs.forEach(function(el){if(lib2)mainEl.insertBefore(el,lib2);});
+     }
    }
    document.querySelectorAll('.season').forEach(function(s){
      var any=[].some.call(s.querySelectorAll('.card'),function(c){return !c.classList.contains('hidden-card')});
