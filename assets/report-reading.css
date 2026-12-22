@@ -3460,3 +3460,40 @@ body.report-reading.rr-topic-paleolithic-iran .rr-evidence-fig img{
     min-height:180px;max-height:240px;
   }
 }
+
+/* 2026-12-22 mobile72: Elam + Paleolithic Iran phone fixes.
+   Timeline band background locked solid (stale cached CSS left it
+   transparent with dark labels on black); portrait figures shrink
+   to the image so no half-empty dark box or floating zoom chip. */
+body.report-reading.rr-topic-elam .rr-band,
+body.report-reading.rr-topic-paleolithic-iran .rr-band{
+  background:#E9D3A3!important;color:#2A1B0E;clip-path:none!important;
+}
+body.report-reading.rr-topic-elam .rr-station-when,
+body.report-reading.rr-topic-paleolithic-iran .rr-station-when{color:#2A1B0E!important}
+body.report-reading.rr-topic-elam .rr-station-label,
+body.report-reading.rr-topic-paleolithic-iran .rr-station-label{color:#3A2810!important}
+@media (max-width:760px){
+  body.report-reading.rr-topic-elam main figure,
+  body.report-reading.rr-topic-paleolithic-iran main figure{
+    width:fit-content;max-width:100%;margin-inline:auto;text-align:center;
+  }
+  body.report-reading.rr-topic-elam main figure img,
+  body.report-reading.rr-topic-paleolithic-iran main figure img{
+    width:auto;max-width:100%;max-height:68vh;margin-inline:auto;
+    background:transparent;
+  }
+  body.report-reading.rr-topic-elam main figure figcaption,
+  body.report-reading.rr-topic-paleolithic-iran main figure figcaption{
+    text-align:start;
+  }
+  /* Paleolithic Iran footer compact on phone */
+  body.report-reading.rr-topic-paleolithic-iran footer,
+  body.report-reading.rr-topic-paleolithic-iran .site-footer{
+    padding-block:18px 10px;
+  }
+  body.report-reading.rr-topic-paleolithic-iran footer ul,
+  body.report-reading.rr-topic-paleolithic-iran .site-footer ul{
+    display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;
+  }
+}
