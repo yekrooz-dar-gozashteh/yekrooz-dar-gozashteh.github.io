@@ -3260,3 +3260,91 @@ body.report-reading.rr-topic-neolithic-iran main footer p{color:#f0e6cc!importan
 html[data-theme="light"] body.report-reading.rr-topic-neolithic-iran main footer,
 html[data-theme="light"] body.report-reading.rr-topic-neolithic-iran main footer p{color:#33270f!important}
 body.report-reading.rr-topic-neolithic-iran .rr-reel-end-card h2{color:#f3c26b!important}
+
+/* 2026-12-22 continuation: Neolithic Iran + Elam design defects.
+   Scoped to the two topics so no other report moves. */
+body.report-reading.rr-topic-elam .rr-band,
+body.report-reading.rr-topic-neolithic-iran .rr-band,
+body.report-reading.rr-topic-elam .rr-cards,
+body.report-reading.rr-topic-neolithic-iran .rr-cards{
+  width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;
+}
+body.report-reading.rr-topic-elam .rr-cards,
+body.report-reading.rr-topic-neolithic-iran .rr-cards{padding-inline:16px}
+body.report-reading.rr-topic-elam .rr-card,
+body.report-reading.rr-topic-neolithic-iran .rr-card{min-width:0}
+/* book cards: readable text on the dark card, text block flexes */
+body.report-reading.rr-topic-elam .rr-book,
+body.report-reading.rr-topic-neolithic-iran .rr-book{
+  color:#f5edd8;align-items:flex-start;
+}
+body.report-reading.rr-topic-elam .rr-book>div,
+body.report-reading.rr-topic-neolithic-iran .rr-book>div{
+  flex:1 1 auto;min-width:0;
+}
+body.report-reading.rr-topic-elam .rr-book h3,
+body.report-reading.rr-topic-neolithic-iran .rr-book h3{color:#f6c877!important}
+body.report-reading.rr-topic-elam .rr-book p,
+body.report-reading.rr-topic-neolithic-iran .rr-book p{color:#f5edd8!important}
+body.report-reading.rr-topic-elam .rr-book-meta,
+body.report-reading.rr-topic-neolithic-iran .rr-book-meta{color:#e8b45a!important}
+body.report-reading.rr-topic-elam .rr-book-note,
+body.report-reading.rr-topic-neolithic-iran .rr-book-note{color:#e9dfc6!important;opacity:1}
+html[data-theme="light"] body.report-reading.rr-topic-elam .rr-book,
+html[data-theme="light"] body.report-reading.rr-topic-neolithic-iran .rr-book{color:#2f2416}
+html[data-theme="light"] body.report-reading.rr-topic-elam .rr-book h3,
+html[data-theme="light"] body.report-reading.rr-topic-neolithic-iran .rr-book h3{color:#33240f!important}
+html[data-theme="light"] body.report-reading.rr-topic-elam .rr-book p,
+html[data-theme="light"] body.report-reading.rr-topic-neolithic-iran .rr-book p{color:#2f2416!important}
+/* hero caption/credit: always inside the image, wraps, never clipped */
+body.report-reading.rr-topic-elam .hero-cover figcaption,
+body.report-reading.rr-topic-neolithic-iran .hero-cover figcaption{
+  box-sizing:border-box;overflow-wrap:anywhere;
+}
+/* English breadcrumb separators point forward */
+html[lang="en"] body.report-reading.rr-topic-elam .hero nav.breadcrumb li+li::before,
+html[lang="en"] body.report-reading.rr-topic-neolithic-iran .hero nav.breadcrumb li+li::before{
+  content:"\203A";
+}
+/* resume banner: below the header, never over meta/buttons */
+body.report-reading.rr-topic-elam .resume-banner,
+body.report-reading.rr-topic-neolithic-iran .resume-banner{
+  bottom:auto;top:calc(72px + env(safe-area-inset-top));
+  max-width:min(560px,calc(100vw - 24px));box-sizing:border-box;
+}
+/* books intro band: last line stays inside the curved edge */
+body.report-reading.rr-topic-neolithic-iran #books .rr-secbody>p:first-of-type,
+body.report-reading.rr-topic-elam #books .rr-secbody>p{
+  box-sizing:border-box;max-width:100%;padding-inline:6px;
+  overflow-wrap:anywhere;
+}
+@media (max-width:760px){
+  /* meta: two readable columns instead of four compressed ones */
+  body.report-reading.rr-topic-elam .hero-meta,
+  body.report-reading.rr-topic-neolithic-iran .hero-meta{
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;
+    width:100%;box-sizing:border-box;padding-inline:8px;
+  }
+  body.report-reading.rr-topic-elam .rr-meta-label,
+  body.report-reading.rr-topic-neolithic-iran .rr-meta-label{
+    font-size:.85rem;color:#f0a05a;
+  }
+  body.report-reading.rr-topic-elam .rr-meta-value,
+  body.report-reading.rr-topic-neolithic-iran .rr-meta-value{
+    font-size:.95rem;overflow-wrap:anywhere;
+  }
+  body.report-reading.rr-topic-elam .rr-stations li,
+  body.report-reading.rr-topic-neolithic-iran .rr-stations li{flex-basis:172px}
+  body.report-reading.rr-topic-elam .rr-book,
+  body.report-reading.rr-topic-neolithic-iran .rr-book{gap:12px;padding:14px}
+  body.report-reading.rr-topic-elam .hero-cover figcaption,
+  body.report-reading.rr-topic-neolithic-iran .hero-cover figcaption{
+    left:12px;right:12px;width:auto;max-width:calc(100% - 24px);
+  }
+}
+
+body.report-reading.rr-topic-elam .rr-book-nocover-label{
+  flex:0 0 84px;box-sizing:border-box;border:1px dashed rgba(216,164,65,.55);
+  border-radius:8px;padding:14px 8px;text-align:center;color:#e9dfc6;
+  font-size:.82rem;line-height:1.8;align-self:flex-start;
+}
