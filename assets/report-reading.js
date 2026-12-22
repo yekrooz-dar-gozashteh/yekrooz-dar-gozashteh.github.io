@@ -151,6 +151,13 @@ window.__rr = function (k, d) {
   /* ---- Lazy images below the fold (attributes only) ---- */
   var heroImg = document.querySelector('.hero-cover img');
   if (heroImg) { heroImg.loading = 'eager'; heroImg.fetchPriority = 'high'; }
+  /* Elam / Paleolithic Iran: the first documentary image is eager too,
+     never a blank area waiting on lazy load (issue #71). */
+  if (document.body.classList.contains('rr-topic-elam') ||
+      document.body.classList.contains('rr-topic-paleolithic-iran')) {
+    var firstFig = document.querySelector('main figure img');
+    if (firstFig) { firstFig.loading = 'eager'; firstFig.fetchPriority = 'high'; }
+  }
   document.querySelectorAll('img:not([loading])').forEach(function (img, i) {
     if (i > 1) { img.loading = 'lazy'; img.decoding = 'async'; }
   });
@@ -344,7 +351,11 @@ window.__rr = function (k, d) {
 
   /* Gentle reveal on scroll, respecting reduced motion */
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduced && 'IntersectionObserver' in window) {
+  /* Elam / Paleolithic Iran: band and cards are visible immediately,
+     never hidden behind the reveal observer (issue #71). */
+  var noReveal = document.body.classList.contains('rr-topic-elam') ||
+    document.body.classList.contains('rr-topic-paleolithic-iran');
+  if (!reduced && !noReveal && 'IntersectionObserver' in window) {
     var revealEls = document.querySelectorAll(
       'main section > figure, main .scene, main .note, main .pull, main .card');
     var ro = new IntersectionObserver(function (entries) {
@@ -452,8 +463,11 @@ window.__rr = function (k, d) {
     heroImg.style.transform = 'translate3d(0,-4%,0)';
   }
 
-  /* Cinematic entrance for cards/sections, staggered lightly, once */
-  if (!reduced && 'IntersectionObserver' in window) {
+  /* Cinematic entrance for cards/sections, staggered lightly, once.
+     Elam / Paleolithic Iran stay visible immediately (issue #71). */
+  var noReveal = document.body.classList.contains('rr-topic-elam') ||
+    document.body.classList.contains('rr-topic-paleolithic-iran');
+  if (!reduced && !noReveal && 'IntersectionObserver' in window) {
     var els = document.querySelectorAll(
       'main section[id], main .card, main .quiz .q, main ol.tl li, .nums, nav.toc');
     var io = new IntersectionObserver(function (entries) {
@@ -825,9 +839,13 @@ window.__rr = function (k, d) {
   }
   band.insertAdjacentElement('afterend', cards);
 
-  /* Gentle entrance for the new blocks, respecting reduced motion */
+  /* Gentle entrance for the new blocks, respecting reduced motion.
+     Elam / Paleolithic Iran: band and cards visible at first paint,
+     never hidden behind the observer (issue #71). */
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduced && 'IntersectionObserver' in window) {
+  var noReveal = document.body.classList.contains('rr-topic-elam') ||
+    document.body.classList.contains('rr-topic-paleolithic-iran');
+  if (!reduced && !noReveal && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('rr-in'); io.unobserve(en.target); }
