@@ -3406,3 +3406,57 @@ body.report-reading.rr-topic-paleolithic-iran .rr-book-nocover-label{
   border-radius:8px;padding:14px 8px;text-align:center;color:#e9dfc6;
   font-size:.82rem;line-height:1.8;align-self:flex-start;
 }
+
+/* 2026-12-22 mobile visibility: Elam + Paleolithic Iran only.
+   Scroll-reveal must never hide sections, museum images or book cards:
+   on the phone they stayed near-black until a pause, and invisible on
+   fast scroll / TOC jump. Content is visible immediately, always. */
+body.report-reading.rr-topic-elam .rr-reveal,
+body.report-reading.rr-topic-paleolithic-iran .rr-reveal,
+body.report-reading.rr-topic-elam .reveal-pending,
+body.report-reading.rr-topic-paleolithic-iran .reveal-pending,
+body.report-reading.rr-topic-elam main section[id],
+body.report-reading.rr-topic-paleolithic-iran main section[id],
+body.report-reading.rr-topic-elam .rr-cards,
+body.report-reading.rr-topic-paleolithic-iran .rr-cards,
+body.report-reading.rr-topic-elam .rr-band,
+body.report-reading.rr-topic-paleolithic-iran .rr-band{
+  opacity:1!important;transform:none!important;filter:none!important;
+  transition:none!important;animation:none!important;
+}
+/* hero image readable at first paint, not a black box */
+body.report-reading.rr-topic-elam .hero-cover img,
+body.report-reading.rr-topic-paleolithic-iran .hero-cover img{
+  opacity:1!important;filter:saturate(1.04) contrast(1.05) brightness(.94)!important;
+}
+/* resume banner in page flow after the hero: never fixed over the
+   heading or the content being scrolled */
+body.report-reading.rr-topic-elam .resume-banner.resume-banner-inflow,
+body.report-reading.rr-topic-paleolithic-iran .resume-banner.resume-banner-inflow{
+  position:static;top:auto;bottom:auto;z-index:auto;
+  margin:18px auto 4px;width:fit-content;
+  max-width:min(560px,calc(100vw - 32px));box-sizing:border-box;
+}
+/* anchor jumps land below the fixed header; books heading and intro
+   are never covered or cut by a panel */
+body.report-reading.rr-topic-elam main section[id],
+body.report-reading.rr-topic-paleolithic-iran main section[id]{
+  scroll-margin-top:84px;
+}
+body.report-reading.rr-topic-paleolithic-iran #books .rr-secbody>p:first-of-type,
+body.report-reading.rr-topic-elam #books .rr-secbody>p:first-of-type{
+  position:relative;z-index:1;box-sizing:border-box;max-width:100%;
+  padding:4px 6px 14px;overflow-wrap:anywhere;
+}
+/* evidence thumbnail always has real height and is visible */
+body.report-reading.rr-topic-elam .rr-evidence-fig img,
+body.report-reading.rr-topic-paleolithic-iran .rr-evidence-fig img{
+  display:block;width:100%;height:auto;min-height:160px;
+  max-height:300px;object-fit:cover;opacity:1!important;
+}
+@media (max-width:760px){
+  body.report-reading.rr-topic-elam .rr-evidence-fig img,
+  body.report-reading.rr-topic-paleolithic-iran .rr-evidence-fig img{
+    min-height:180px;max-height:240px;
+  }
+}
