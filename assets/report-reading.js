@@ -126,7 +126,18 @@ window.__rr = function (k, d) {
       '<span>' + L('Continue reading where you left off?', 'ادامه‌ی مطالعه از جایی که رها کرده بودی؟') + '</span>' +
       '<button type="button" data-resume>' + L('Continue', 'ادامه بده') + '</button>' +
       '<button type="button" class="resume-dismiss" data-resume-dismiss>' + L('Start over', 'از اول') + '</button>';
-    document.body.appendChild(banner);
+    /* Elam / Paleolithic Iran: the banner sits in the page flow right
+       after the hero, never fixed over the heading or content being
+       scrolled (mobile check 2026-12-22). Other reports unchanged. */
+    var inFlow = document.body.classList.contains('rr-topic-elam') ||
+      document.body.classList.contains('rr-topic-paleolithic-iran');
+    var heroEl = inFlow ? document.querySelector('.hero') : null;
+    if (heroEl) {
+      banner.classList.add('resume-banner-inflow');
+      heroEl.insertAdjacentElement('afterend', banner);
+    } else {
+      document.body.appendChild(banner);
+    }
     banner.querySelector('[data-resume]').addEventListener('click', function () {
       window.scrollTo({ top: saved, behavior: 'smooth' });
       banner.remove();
@@ -807,7 +818,9 @@ window.__rr = function (k, d) {
     var evImg = cards.querySelector('.rr-evidence-fig img');
     evImg.src = flintImg.currentSrc || flintImg.src;
     evImg.alt = flintImg.alt || '';
-    evImg.loading = 'lazy';
+    evImg.loading = (document.body.classList.contains('rr-topic-elam') ||
+      document.body.classList.contains('rr-topic-paleolithic-iran'))
+      ? 'eager' : 'lazy';
     evImg.decoding = 'async';
   }
   band.insertAdjacentElement('afterend', cards);
