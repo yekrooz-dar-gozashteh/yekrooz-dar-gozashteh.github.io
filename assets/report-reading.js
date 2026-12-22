@@ -13,8 +13,10 @@ window.__rr = function (k, d) {
 (function () {
   'use strict';
   var fa = function (n) {
-    return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; });
+    return window.__rrEn ? String(n) : String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; });
   };
+  var EN = window.__rrEn;
+  function L(en, faText) { return EN ? en : faText; }
 
   /* ---- Theme toggle (same storage key as the homepage) ---- */
   function currentTheme() {
@@ -32,7 +34,7 @@ window.__rr = function (k, d) {
     tocBtn.className = 'toc-toggle';
     tocBtn.setAttribute('aria-expanded', 'true');
     tocBtn.setAttribute('aria-controls', 'report-toc-list');
-    tocBtn.innerHTML = '<span class="toc-toggle-label">بستن</span>' +
+    tocBtn.innerHTML = '<span class="toc-toggle-label">' + L('Close', 'بستن') + '</span>' +
       '<span class="toc-chev" aria-hidden="true"></span>';
     var tocList = toc.querySelector('ol, ul');
     if (tocList && !tocList.id) tocList.id = 'report-toc-list';
@@ -50,7 +52,7 @@ window.__rr = function (k, d) {
       var collapsed = toc.classList.toggle('toc-collapsed');
       tocBtn.setAttribute('aria-expanded', String(!collapsed));
       tocBtn.querySelector('.toc-toggle-label').textContent =
-        collapsed ? 'نمایش' : 'بستن';
+        collapsed ? L('Show', 'نمایش') : L('Close', 'بستن');
     });
   }
 
@@ -58,11 +60,11 @@ window.__rr = function (k, d) {
   var bar = document.createElement('div');
   bar.className = 'reading-bar bar-hidden';
   bar.innerHTML =
-    '<button type="button" data-reading-toc>فهرست</button>' +
-    '<button type="button" data-reading-top aria-label="بازگشت به بالا">↑ بالا</button>' +
-    '<button type="button" class="bar-font" data-font-dec aria-label="کوچک‌تر کردن متن">A−</button>' +
-    '<button type="button" class="bar-font" data-font-inc aria-label="بزرگ‌تر کردن متن">A＋</button>' +
-    '<span class="bar-progress" data-reading-progress aria-hidden="true">۰٪</span>' +
+    '<button type="button" data-reading-toc>' + L('Contents', 'فهرست') + '</button>' +
+    '<button type="button" data-reading-top aria-label="' + L('Back to top', 'بازگشت به بالا') + '">↑ ' + L('Top', 'بالا') + '</button>' +
+    '<button type="button" class="bar-font" data-font-dec aria-label="' + L('Make text smaller', 'کوچک‌تر کردن متن') + '">A−</button>' +
+    '<button type="button" class="bar-font" data-font-inc aria-label="' + L('Make text larger', 'بزرگ‌تر کردن متن') + '">A＋</button>' +
+    '<span class="bar-progress" data-reading-progress aria-hidden="true">' + (EN ? '0%' : '۰٪') + '</span>' +
     '<button type="button" data-reading-theme></button>';
   document.body.appendChild(bar);
   bar.querySelector('[data-reading-toc]').addEventListener('click', function () {
@@ -74,9 +76,9 @@ window.__rr = function (k, d) {
   var themeBtn = bar.querySelector('[data-reading-theme]');
   function paintThemeBtn() {
     var light = currentTheme() === 'light';
-    themeBtn.textContent = light ? '☾ تاریک' : '☀ روشن';
+    themeBtn.textContent = light ? L('☾ Dark', '☾ تاریک') : L('☀ Light', '☀ روشن');
     themeBtn.setAttribute('aria-label',
-      light ? 'تغییر به حالت تاریک' : 'تغییر به حالت روشن');
+      light ? L('Switch to dark theme', 'تغییر به حالت تاریک') : L('Switch to light theme', 'تغییر به حالت روشن'));
   }
   themeBtn.addEventListener('click', function () {
     var next = currentTheme() === 'light' ? 'dark' : 'light';
@@ -121,9 +123,9 @@ window.__rr = function (k, d) {
     banner.className = 'resume-banner';
     banner.setAttribute('role', 'status');
     banner.innerHTML =
-      '<span>ادامه‌ی مطالعه از جایی که رها کرده بودی؟</span>' +
-      '<button type="button" data-resume>ادامه بده</button>' +
-      '<button type="button" class="resume-dismiss" data-resume-dismiss>از اول</button>';
+      '<span>' + L('Continue reading where you left off?', 'ادامه‌ی مطالعه از جایی که رها کرده بودی؟') + '</span>' +
+      '<button type="button" data-resume>' + L('Continue', 'ادامه بده') + '</button>' +
+      '<button type="button" class="resume-dismiss" data-resume-dismiss>' + L('Start over', 'از اول') + '</button>';
     document.body.appendChild(banner);
     banner.querySelector('[data-resume]').addEventListener('click', function () {
       window.scrollTo({ top: saved, behavior: 'smooth' });
@@ -167,7 +169,7 @@ window.__rr = function (k, d) {
     var mins = Math.max(1, Math.round(words / 160));
     var chip = document.createElement('span');
     chip.setAttribute('data-reading-time', '');
-    chip.innerHTML = 'زمان مطالعه: <b>حدود ' + fa(mins) + ' دقیقه</b>';
+    chip.innerHTML = EN ? 'Reading time: <b>about ' + mins + ' minutes</b>' : 'زمان مطالعه: <b>حدود ' + fa(mins) + ' دقیقه</b>';
     meta.appendChild(chip);
   }
 
@@ -178,16 +180,16 @@ window.__rr = function (k, d) {
     if (i === sections.length - 1) return;
     var nav = document.createElement('nav');
     nav.className = 'chapter-nav';
-    nav.setAttribute('aria-label', 'ناوبری میان فصل‌ها');
+    nav.setAttribute('aria-label', L('Chapter navigation', 'ناوبری میان فصل‌ها'));
     var prev = sections[i - 1], next = sections[i + 1];
     function titleOf(el) {
       var h = el.querySelector('h2');
       return h ? h.textContent.trim() : '';
     }
     nav.innerHTML =
-      (prev ? '<a class="prev" href="#' + prev.id + '">‹ فصل قبل: ' +
+      (prev ? '<a class="prev" href="#' + prev.id + '">‹ ' + L('Previous chapter: ', 'فصل قبل: ') +
         titleOf(prev) + '</a>' : '<span></span>') +
-      (next ? '<a class="next" href="#' + next.id + '">فصل بعد: ' +
+      (next ? '<a class="next" href="#' + next.id + '">' + L('Next chapter: ', 'فصل بعد: ') +
         titleOf(next) + ' ›</a>' : '');
     sec.appendChild(nav);
   });
@@ -200,7 +202,7 @@ window.__rr = function (k, d) {
   function paintBar() {
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var pct = max > 0 ? Math.round(Math.min(100, Math.max(0, window.scrollY / max * 100))) : 0;
-    if (progressLabel) progressLabel.textContent = fa(pct) + '٪';
+    if (progressLabel) progressLabel.textContent = EN ? pct + '%' : fa(pct) + '٪';
     var y = window.scrollY;
     /* Never over the hero or its start button: the bar stays hidden until
        the reader has scrolled well past the hero, then only reappears on
@@ -219,7 +221,7 @@ window.__rr = function (k, d) {
 
   /* Hero second action goes to the table of contents */
   var ghost = document.querySelector('.hero-cta .btn.ghost');
-  if (ghost && toc) { ghost.setAttribute('href', '#report-toc'); ghost.textContent = 'فهرست مطالب'; }
+  if (ghost && toc) { ghost.setAttribute('href', '#report-toc'); ghost.textContent = L('Table of contents', 'فهرست مطالب'); }
 
   /* Current section in the TOC */
   if (toc && 'IntersectionObserver' in window) {
@@ -271,8 +273,8 @@ window.__rr = function (k, d) {
   lightbox.className = 'rr-lightbox';
   lightbox.setAttribute('role', 'dialog');
   lightbox.setAttribute('aria-modal', 'true');
-  lightbox.setAttribute('aria-label', 'نمایش بزرگ تصویر');
-  lightbox.innerHTML = '<button type="button" class="rr-close" aria-label="بستن">✕</button>' +
+  lightbox.setAttribute('aria-label', L('Enlarge image', 'نمایش بزرگ تصویر'));
+  lightbox.innerHTML = '<button type="button" class="rr-close" aria-label="' + L('Close', 'بستن') + '">✕</button>' +
     '<figure><img alt=""><figcaption></figcaption></figure>';
   document.body.appendChild(lightbox);
   var lbImg = lightbox.querySelector('img');
@@ -291,7 +293,7 @@ window.__rr = function (k, d) {
   document.querySelectorAll('main figure img, .hero-cover img').forEach(function (img) {
     img.setAttribute('tabindex', '0');
     img.setAttribute('role', 'button');
-    img.setAttribute('aria-label', 'بزرگ‌نمایی تصویر: ' + (img.alt || ''));
+    img.setAttribute('aria-label', L('Enlarge image: ', 'بزرگ‌نمایی تصویر: ') + (img.alt || ''));
     function open() {
       lbImg.src = img.currentSrc || img.src;
       lbImg.alt = img.alt || '';
@@ -314,15 +316,15 @@ window.__rr = function (k, d) {
     var shareBtn = document.createElement('button');
     shareBtn.type = 'button';
     shareBtn.setAttribute('data-share-report', '');
-    shareBtn.textContent = 'اشتراک‌گذاری گزارش';
+    shareBtn.textContent = L('Share this report', 'اشتراک‌گذاری گزارش');
     shareBtn.addEventListener('click', function () {
       var data = { title: document.title, url: location.href };
       if (navigator.share) {
         navigator.share(data).catch(function () {});
       } else if (navigator.clipboard) {
         navigator.clipboard.writeText(location.href).then(function () {
-          shareBtn.textContent = 'پیوند گزارش کپی شد ✓';
-          setTimeout(function () { shareBtn.textContent = 'اشتراک‌گذاری گزارش'; }, 2600);
+          shareBtn.textContent = L('Report link copied ✓', 'پیوند گزارش کپی شد ✓');
+          setTimeout(function () { shareBtn.textContent = L('Share this report', 'اشتراک‌گذاری گزارش'); }, 2600);
         }).catch(function () {});
       }
     });
@@ -357,6 +359,8 @@ window.__rr = function (k, d) {
 (function () {
   'use strict';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EN = window.__rrEn;
+  function L(en, faText) { return EN ? en : faText; }
   var weak = (navigator.hardwareConcurrency || 8) <= 4 ||
     (navigator.connection && navigator.connection.saveData);
 
@@ -380,8 +384,8 @@ window.__rr = function (k, d) {
   var cta = document.querySelector('.hero-cta');
   if (meta) {
     var period = document.createElement('span');
-    period.innerHTML = icon('period') + 'دوره: <b>' +
-      window.__rr('period', 'پارینه‌سنگی') + '</b>';
+    period.innerHTML = icon('period') + L('Period: ', 'دوره: ') + '<b>' +
+      window.__rr('period', L('Paleolithic', 'پارینه‌سنگی')) + '</b>';
     meta.insertBefore(period, meta.firstChild);
     var names = ['calendar', 'film', 'sound', 'clock'];
     meta.querySelectorAll(':scope > span').forEach(function (span, i) {
@@ -391,7 +395,7 @@ window.__rr = function (k, d) {
     if (cta) {
       var primary = cta.querySelector('.btn:not(.ghost)');
       if (primary) {
-        primary.innerHTML = icon('book') + 'شروع مطالعه';
+        primary.innerHTML = icon('book') + L('Start reading', 'شروع مطالعه');
         var bar = document.createElement('div');
         bar.className = 'hero-cta';
         bar.appendChild(primary);
@@ -414,7 +418,7 @@ window.__rr = function (k, d) {
     var chip = document.createElement('span');
     chip.className = 'rr-zoom';
     chip.setAttribute('aria-hidden', 'true');
-    chip.innerHTML = icon('zoom') + 'نمایش تصویر بزرگ';
+    chip.innerHTML = icon('zoom') + L('Enlarge image', 'نمایش تصویر بزرگ');
     fig.appendChild(chip);
   });
 
@@ -477,7 +481,7 @@ window.__rr = function (k, d) {
   var crumb = document.querySelector('nav.breadcrumb');
   if (crumb && heroText) {
     var last = crumb.querySelector('li[aria-current]');
-    var crumbLast = window.__rr('crumbLast', 'تسخیر آتش');
+    var crumbLast = window.__rr('crumbLast', window.__rrEn ? 'The Conquest of Fire' : 'تسخیر آتش');
     if (last && crumbLast) last.textContent = crumbLast;
     heroText.insertBefore(crumb, heroText.firstChild);
   }
@@ -511,7 +515,7 @@ window.__rr = function (k, d) {
   var toc = document.querySelector('nav.toc');
   if (toc) {
     var tocH = toc.querySelector('h2');
-    if (tocH) { toc.setAttribute('aria-label', tocH.textContent.trim()); tocH.textContent = 'فهرست مطالب'; }
+    if (tocH) { toc.setAttribute('aria-label', tocH.textContent.trim()); tocH.textContent = window.__rrEn ? 'Table of contents' : 'فهرست مطالب'; }
     var ghost = document.querySelector('.hero-grid > .hero-cta .btn.ghost, .hero-cta .btn.ghost');
     if (ghost) { ghost.classList.add('rr-toc-ghost'); toc.appendChild(ghost); }
   }
@@ -608,9 +612,11 @@ window.__rr = function (k, d) {
     }
     return null;
   }
-  var period = pick('دوره');
-  var published = pick('انتشار');
-  var reading = pick('زمان مطالعه');
+  var EN = window.__rrEn;
+  function L(en, faText) { return EN ? en : faText; }
+  var period = pick(L('Period', 'دوره'));
+  var published = pick(L('Published', 'انتشار'));
+  var reading = pick(L('Reading time', 'زمان مطالعه'));
   function valueOf(item, strip) {
     if (!item) return '';
     var v = item.text;
@@ -623,9 +629,9 @@ window.__rr = function (k, d) {
     var nums = document.querySelectorAll('.nums .num');
     for (var i = 0; i < nums.length; i++) {
       var l = nums[i].querySelector('.l'), v = nums[i].querySelector('.v');
-      if (l && v && l.textContent.indexOf('تصویر واقعی') > -1) {
+      if (l && v && (l.textContent.indexOf('تصویر واقعی') > -1 || /real (images|photographs)/i.test(l.textContent))) {
         var n = v.getAttribute('data-count') || v.textContent.trim();
-        return n.replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }) + ' عکس واقعی';
+        return EN ? n + ' real photographs' : n.replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }) + ' عکس واقعی';
       }
     }
     var seen = {}, n = 0;
@@ -635,16 +641,31 @@ window.__rr = function (k, d) {
       var key = src.length + ':' + src.slice(-80);
       if (!seen[key]) { seen[key] = true; n++; }
     });
-    return n ? String(n).replace(/[0-9]/g, function (d) {
-      return '۰۱۲۳۴۵۶۷۸۹'[d]; }) + ' عکس واقعی' : '';
+    if (!n) return '';
+    return EN ? n + ' real photographs' : String(n).replace(/[0-9]/g, function (d) {
+      return '۰۱۲۳۴۵۶۷۸۹'[d]; }) + ' عکس واقعی';
   }
   var metaData = [
-    { label: 'دوره:', value: valueOf(period, ['دوره:']), ico: period && period.ico },
-    { label: 'انتشار', value: valueOf(published, ['انتشار گزارش:', 'انتشار قسمت:',
-      'انتشار مقدمه:', 'انتشار:', '، ساعت ۲۱:۰۰']), ico: published && published.ico },
-    { label: 'زمان مطالعه', value: valueOf(reading, ['زمان مطالعه:']), ico: reading && reading.ico },
-    { label: 'تصاویر مستند', value: docImages(), ico: '<svg class="rr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg>' }
+    { label: L('Period:', 'دوره:'), value: valueOf(period, ['دوره:', 'Period:']), ico: period && period.ico },
+    { label: L('Published', 'انتشار'), value: valueOf(published, ['انتشار گزارش:', 'انتشار قسمت:',
+      'انتشار مقدمه:', 'انتشار:', '، ساعت ۲۱:۰۰', 'Published:', 'Publication:']), ico: published && published.ico },
+    { label: L('Reading time', 'زمان مطالعه'), value: valueOf(reading, ['زمان مطالعه:', 'Reading time:']), ico: reading && reading.ico },
+    { label: L('Documentary images', 'تصاویر مستند'), value: docImages(), ico: '<svg class="rr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg>' }
   ];
+  /* Preserve any other real hero-meta items (antiquity, place in the
+     antiquity order, …) instead of dropping them in the rebuild. */
+  items.forEach(function (it) {
+    if (it === period || it === published || it === reading) return;
+    if (!it.text || it.span.classList.contains('hero-cta')) return;
+    var cut = it.text.indexOf(':');
+    if (cut > 0 && cut < 60) {
+      metaData.push({ label: it.text.slice(0, cut + 1),
+        value: it.text.slice(cut + 1).trim(), ico: it.ico });
+    } else {
+      metaData.push({ label: '', value: it.text, ico: it.ico });
+    }
+  });
+  metaData = metaData.filter(function (d) { return d.value; });
   var cta = meta.querySelector('.hero-cta');
   meta.innerHTML = '';
   metaData.forEach(function (d) {
@@ -665,7 +686,7 @@ window.__rr = function (k, d) {
   if (ghost) {
     ghost.classList.remove('rr-toc-ghost');
     ghost.setAttribute('href', '#report-toc');
-    ghost.innerHTML = LIST + 'فهرست مطالب';
+    ghost.innerHTML = LIST + L('Table of contents', 'فهرست مطالب');
     actions.appendChild(ghost);
   }
   heroText.appendChild(actions);
@@ -673,13 +694,18 @@ window.__rr = function (k, d) {
   if (document.querySelector('.rr-cats')) return; /* pre-rendered EN blocks: do not duplicate */
   /* --- Curved parchment timeline band + plaque (D12–D15) ---
      Four real stations derived from the report's own timeline list. */
-  var stationDefs = window.__rr('stations', [
+  var stationDefs = window.__rr('stations', EN ? [
+    { match: 'Wonderwerk', when: '~1,000,000 years ago', label: 'Wonderwerk Cave — the oldest secure evidence of burning' },
+    { match: 'Gesher Benot Ya', when: '~780,000 years ago', label: 'Gesher Benot Ya‘aqov — the oldest evidence of cooking' },
+    { match: 'Beeches Pit', when: '~400,000 years ago', label: 'Beeches Pit and Schöningen — the start of habitual use in Europe' },
+    { match: 'Qesem', when: '~300,000 years ago', label: 'Qesem Cave — a central hearth and repeated use' }
+  ] : [
     { match: 'واندرورک', when: '~۱٬۰۰۰٬۰۰۰ سال پیش', label: 'غار واندرورک — کهن‌ترین مدرک امن سوختن' },
     { match: 'گشر بنوت یعقوب', when: '~۷۸۰٬۰۰۰ سال پیش', label: 'گشر بنوت یعقوب — کهن‌ترین مدرک پخت غذا' },
     { match: 'بیچز پیت', when: '~۴۰۰٬۰۰۰ سال پیش', label: 'بیچز پیت و شونینگن — آغاز استفاده‌ی عادتی در اروپا' },
     { match: 'قِسِم', when: '~۳۰۰٬۰۰۰ سال پیش', label: 'غار قِسِم — اجاق مرکزی و استفاده‌ی مکرر' }
   ]);
-  var bandTitle = window.__rr('bandTitle', 'خط زمانی آتش');
+  var bandTitle = window.__rr('bandTitle', L('Fire timeline', 'خط زمانی آتش'));
   var BANDICON = window.__rr('bandIcon', 'flame') === 'flame' ? FLAME :
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' +
     '<path d="M3 21h18M4 18h16M6 18v-7M10 18v-7M14 18v-7M18 18v-7M2 11l10-7 10 7z"/></svg>';
@@ -713,7 +739,11 @@ window.__rr = function (k, d) {
     }
     return '';
   }
-  var points = window.__rr('keyPoints', [
+  var points = window.__rr('keyPoints', EN ? [
+    'Habitual use of fire came late',
+    'The oldest evidence of cooking',
+    'The central hearth of Qesem Cave'
+  ] : [
     'استفاده‌ی عادتی از آتش دیر آمد',
     'کهن‌ترین مدرک پخت غذا',
     'اجاق مرکزی غار قِسِم'
@@ -722,7 +752,7 @@ window.__rr = function (k, d) {
   var flintImg = null, flintCap = '';
   document.querySelectorAll('main figure img').forEach(function (img) {
     if (!flintImg && (img.alt || '').indexOf(
-        window.__rr('evidenceImgAlt', 'سنگ چخماق سوخته')) > -1) {
+        window.__rr('evidenceImgAlt', L('burnt flint', 'سنگ چخماق سوخته'))) > -1) {
       flintImg = img;
       var fig = img.closest('figure');
       var cap = fig ? fig.querySelector('figcaption') : null;
@@ -744,17 +774,17 @@ window.__rr = function (k, d) {
   cards.className = 'rr-cards';
   cards.innerHTML =
     '<article class="rr-card rr-card-key">' +
-      '<h2 class="rr-card-title">' + BANDICON + 'نکات کلیدی</h2>' +
+      '<h2 class="rr-card-title">' + BANDICON + L('Key points', 'نکات کلیدی') + '</h2>' +
       '<ul class="rr-points">' + points.map(function () {
         return '<li>' + CHECK + '<span></span></li>';
       }).join('') + '</ul></article>' +
     '<article class="rr-card rr-card-evidence">' +
       '<div class="rr-evidence-text">' +
-        '<h2 class="rr-card-title">شواهد تاریخی</h2>' +
+        '<h2 class="rr-card-title">' + L('Historical evidence', 'شواهد تاریخی') + '</h2>' +
         '<p class="rr-evidence-lead"></p>' +
         '<p class="rr-evidence-cap"></p>' +
         '<a class="rr-evidence-link" href="' +
-        window.__rr('evidenceLink', '#keepers') + '">مشاهده جزئیات ←</a>' +
+        window.__rr('evidenceLink', '#keepers') + '">' + L('View details →', 'مشاهده جزئیات ←') + '</a>' +
       '</div>' +
       '<figure class="rr-evidence-fig"><img alt=""></figure>' +
     '</article>';
@@ -762,7 +792,8 @@ window.__rr = function (k, d) {
     s.textContent = points[i];
   });
   cards.querySelector('.rr-evidence-lead').textContent =
-    window.__rr('evidenceLead', ['اجاق مرکزی غار قِسِم',
+    window.__rr('evidenceLead', EN ? ['The central hearth of Qesem Cave',
+      'The oldest evidence of cooking'] : ['اجاق مرکزی غار قِسِم',
       'کهن‌ترین مدرک پخت غذا']).map(consensusPoint)
       .filter(Boolean).join(' ');
   cards.querySelector('.rr-evidence-cap').textContent = flintCap;
@@ -816,7 +847,7 @@ window.__rr = function (k, d) {
         img.removeEventListener('error', once);
         if (original) img.src = original;
       });
-      img.src = '../images/logo-emblem.svg';
+      img.src = (window.__rrEn ? '../../' : '../') + 'images/logo-emblem.svg';
       img.removeAttribute('width');
       img.removeAttribute('height');
     });
@@ -1057,7 +1088,7 @@ window.__rr = function (k, d) {
    replacing the wide plain/sunset gathering frame. */
 (function () {
   'use strict';
-  if (!window.__rr('heroSwap', true)) return;
+  if (!window.__rr('heroSwap', !window.__rrEn)) return;
   var img = document.querySelector('.hero-cover img');
   if (!img) return;
   var original = img.getAttribute('src');
@@ -1083,7 +1114,7 @@ window.__rr = function (k, d) {
   /* 2) Alt text: brand emblem + any image missing alt gets its
         figcaption text (first sentence) so nothing is unlabelled */
   document.querySelectorAll('img.brand-logo').forEach(function (i) {
-    if (!i.alt) i.alt = 'نشان یه روز در گذشته';
+    if (!i.alt) i.alt = window.__rrEn ? 'A Day in the Past emblem' : 'نشان یه روز در گذشته';
   });
   document.querySelectorAll('figure img:not([alt]), figure img[alt=""]')
     .forEach(function (i) {
@@ -1095,7 +1126,7 @@ window.__rr = function (k, d) {
         replace with a clock */
   var metaItems = document.querySelectorAll('.rr-meta-item');
   metaItems.forEach(function (item) {
-    if (item.textContent.indexOf('زمان مطالعه') > -1) {
+    if (item.textContent.indexOf('زمان مطالعه') > -1 || item.textContent.indexOf('Reading time') > -1) {
       var svg = item.querySelector('svg');
       if (svg) svg.outerHTML =
         '<svg class="rr-ico" viewBox="0 0 24 24" fill="none" ' +
@@ -1110,11 +1141,11 @@ window.__rr = function (k, d) {
   var list = sec && sec.querySelector('ol.sources, ul.sources, ol, ul');
   if (list && !sec.querySelector('.rr-src-group')) {
     var groups = [
-      { id: 'research', title: 'منابع پژوهشی',
+      { id: 'research', title: window.__rrEn ? 'Research sources' : 'منابع پژوهشی',
         test: /PNAS|Nature|Science|Scientific Reports|Cell|PLOS|Journal|Antiquity|Documenta Praehistorica|Current Anthropology|e-Forschungsberichte|Arkeoloji|Vegetation History|Paléorient|Routledge|Knopf|Catching Fire|Kindred|World Before Us|DOI|Frontiers in Medicine|Serapis|Ancient Records|Oxford University Press|Cambridge University Press|Bloomsbury|Random House|ISBN|Minarova|Scepter of Egypt/i },
-      { id: 'institutes', title: 'نهادها، دانشگاه‌ها و موزه‌ها',
+      { id: 'institutes', title: window.__rrEn ? 'Institutions, universities and museums' : 'نهادها، دانشگاه‌ها و موزه‌ها',
         test: /National Museum|National Park Service|Bar-Ilan|Weizmann|Harvard|Natural History Museum|British Museum|Smithsonian Institution|UNESCO|University College|AAAS|Tübingen|University of Reading|University of Oxford|موزه‌ی|دانشگاه/i },
-      { id: 'media', title: 'گزارش‌های علمی و رسانه‌ای',
+      { id: 'media', title: window.__rrEn ? 'Science and media reports' : 'گزارش‌های علمی و رسانه‌ای',
         test: /National Geographic|Scientific American|New Scientist|Popular Archaeology|popular-archaeology|Smithsonian Magazine|History\.com|Phys\.org|Archaeology Magazine|ThoughtCo/i }
     ];
     var items = Array.prototype.slice.call(list.querySelectorAll(':scope > li'));
@@ -1129,12 +1160,12 @@ window.__rr = function (k, d) {
       li.querySelectorAll('a').forEach(function (a) {
         var host = '';
         try { host = new URL(a.href).hostname.replace(/^www\./, ''); } catch (e) {}
-        a.textContent = 'مشاهده منبع' + (host ? ' — ' + host : '');
-        a.setAttribute('aria-label', 'مشاهده منبع در ' + host);
+        a.textContent = (window.__rrEn ? 'View source' : 'مشاهده منبع') + (host ? ' — ' + host : '');
+        a.setAttribute('aria-label', (window.__rrEn ? 'View source at ' : 'مشاهده منبع در ') + host);
       });
     });
     if (buckets.other.length) {
-      groups.push({ id: 'other', title: 'منابع دیگر' });
+      groups.push({ id: 'other', title: window.__rrEn ? 'Other sources' : 'منابع دیگر' });
     }
     var frag = document.createDocumentFragment();
     groups.forEach(function (g) {
@@ -1151,13 +1182,17 @@ window.__rr = function (k, d) {
     /* Fourth category: image credits live with the gallery/archive */
     var h4 = document.createElement('h3');
     h4.className = 'rr-src-group';
-    h4.textContent = 'تصاویر و اعتبارها';
+    h4.textContent = window.__rrEn ? 'Images and credits' : 'تصاویر و اعتبارها';
     frag.appendChild(h4);
     var p = document.createElement('p');
     p.className = 'rr-src-images';
-    p.innerHTML = 'اعتبار هر عکس واقعی زیر همان عکس در بخش ' +
-      '<a href="#cat-images">تصاویر</a> و فهرست کامل اعتبارها در ' +
-      '<a href="#archive">آرشیو مستندات</a> آمده است.';
+    p.innerHTML = window.__rrEn
+      ? 'The credit for each real photograph appears beneath it in the ' +
+        '<a href="#cat-images">Images</a> section, with the full list of credits in the ' +
+        '<a href="#archive">documentary archive</a>.'
+      : 'اعتبار هر عکس واقعی زیر همان عکس در بخش ' +
+        '<a href="#cat-images">تصاویر</a> و فهرست کامل اعتبارها در ' +
+        '<a href="#archive">آرشیو مستندات</a> آمده است.';
     frag.appendChild(p);
     list.replaceWith(frag);
   }

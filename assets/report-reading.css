@@ -3194,3 +3194,69 @@ html[data-theme="light"] body.report-reading main.wrap>section.rr-reel-end a.rr-
 body.report-reading .rr-reel-end-card p{
   font-size:16px;line-height:1.9;font-weight:500;
 }
+
+/* Elam topic: copper, teal and gold over the same dark cinematic
+   family (Chogha Zanbil brick, Napir-Asu copper, Khuzestan plain). */
+body.report-reading.rr-topic-elam{
+  --rr-copper:#b87333; --rr-olive:#2e7d6b; --rr-burgundy:#8c5a1f;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(20,82,74,.42),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(184,115,51,.26),transparent 65%),
+    radial-gradient(800px 420px at 8% 900px,rgba(201,162,39,.16),transparent 65%),
+    linear-gradient(180deg,#07120f 0,var(--rr-char) 340px,#0a0d09 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-elam{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(46,125,107,.24),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(184,115,51,.20),transparent 65%),
+    linear-gradient(180deg,#e3e4cf 0,#d5d0b4 340px,#bfb894 100%);
+}
+body.report-reading.rr-topic-elam .hero::before{
+  background:
+    radial-gradient(760px 420px at 72% 88%,rgba(214,178,110,.16),transparent 64%),
+    radial-gradient(560px 340px at 24% 96%,rgba(20,82,74,.26),transparent 66%),
+    linear-gradient(to left,rgba(5,12,10,.74) 0%,rgba(5,12,10,.36) 46%,rgba(5,12,10,.08) 72%),
+    linear-gradient(180deg,rgba(5,12,10,.52) 0%,transparent 26%,transparent 52%,rgba(5,12,10,.88) 100%);
+}
+body.report-reading.rr-topic-elam .rr-card-key{
+  background:linear-gradient(180deg,#0e1d18,#0a140f 60%,#070d0a)}
+body.report-reading.rr-topic-elam .nums .num{
+  background:linear-gradient(170deg,#14231c,#0d1712)!important}
+body.report-reading.rr-topic-elam main footer,
+body.report-reading.rr-topic-elam main footer p{color:#f5ead2!important}
+html[data-theme="light"] body.report-reading.rr-topic-elam main footer,
+html[data-theme="light"] body.report-reading.rr-topic-elam main footer p{color:#173b33!important}
+body.report-reading.rr-topic-elam .rr-reel-end-card h2{color:#f7e3c8!important}
+
+/* Neolithic Iran topic: earth, wheat and pasture over the same
+   dark cinematic family (Zagros foothills, early farming). */
+body.report-reading.rr-topic-neolithic-iran{
+  --rr-copper:#a8643c; --rr-olive:#77813f; --rr-burgundy:#6b4a2a;
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(185,138,47,.20),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(119,129,63,.16),transparent 65%),
+    radial-gradient(800px 420px at 8% 900px,rgba(140,84,48,.18),transparent 65%),
+    linear-gradient(180deg,#171208 0,var(--rr-char) 340px,#100c06 100%);
+}
+html[data-theme="light"] body.report-reading.rr-topic-neolithic-iran{
+  background:
+    radial-gradient(1200px 520px at 50% -120px,rgba(185,138,47,.22),transparent 62%),
+    radial-gradient(900px 460px at 88% 420px,rgba(119,129,63,.18),transparent 65%),
+    linear-gradient(180deg,#efe2c0 0,#e2d0a2 340px,#d0ba84 100%);
+}
+body.report-reading.rr-topic-neolithic-iran .hero::before{
+  background:
+    radial-gradient(760px 420px at 72% 88%,rgba(214,164,90,.18),transparent 64%),
+    radial-gradient(560px 340px at 24% 96%,rgba(119,129,63,.22),transparent 66%),
+    linear-gradient(to left,rgba(13,9,4,.74) 0%,rgba(13,9,4,.36) 46%,rgba(13,9,4,.08) 72%),
+    linear-gradient(180deg,rgba(13,9,4,.52) 0%,transparent 26%,transparent 52%,rgba(13,9,4,.88) 100%);
+}
+body.report-reading.rr-topic-neolithic-iran .rr-card-key{
+  background:linear-gradient(180deg,#1c150a,#130e07 60%,#0d0905)}
+body.report-reading.rr-topic-neolithic-iran .nums .num{
+  background:linear-gradient(170deg,#20170c,#140e08)!important}
+body.report-reading.rr-topic-neolithic-iran main footer,
+body.report-reading.rr-topic-neolithic-iran main footer p{color:#f0e6cc!important}
+html[data-theme="light"] body.report-reading.rr-topic-neolithic-iran main footer,
+html[data-theme="light"] body.report-reading.rr-topic-neolithic-iran main footer p{color:#33270f!important}
+body.report-reading.rr-topic-neolithic-iran .rr-reel-end-card h2{color:#f3c26b!important}

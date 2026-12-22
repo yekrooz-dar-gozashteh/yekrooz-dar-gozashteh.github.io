@@ -18,6 +18,8 @@
     BASE = i >= 0 ? src.slice(0, i) : "";
   }
   var SITE = "https://yekrooz-dar-gozashteh.github.io/";
+  var IS_EN = document.documentElement.lang === "en" || /\/en\//.test(location.pathname);
+  function L(en, faText) { return IS_EN ? en : faText; }
   var INSTAGRAM = "https://www.instagram.com/yekrooz.dar.gozashteh";
   function url(p) { return BASE + p; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -106,29 +108,29 @@
     return html;
   }
   function openSearch() {
-    var overlay = el("div", "yk yk-overlay"); overlay.setAttribute("role", "dialog"); overlay.setAttribute("aria-modal", "true"); overlay.setAttribute("aria-label", "جست‌وجو در گزارش‌ها");
+    var overlay = el("div", "yk yk-overlay"); overlay.setAttribute("role", "dialog"); overlay.setAttribute("aria-modal", "true"); overlay.setAttribute("aria-label", L("Search the reports", "جست‌وجو در گزارش‌ها"));
     var dialog = el("div", "yk-dialog");
     var head = el("div", "yk-dialog-head");
-    var input = el("input", "yk-input"); input.type = "search"; input.placeholder = "جست‌وجو در متن گزارش‌ها…"; input.setAttribute("aria-label", "عبارت جست‌وجو");
-    var close = el("button", "yk-close", "×"); close.type = "button"; close.setAttribute("aria-label", "بستن جست‌وجو");
-    var status = el("div", "yk-status", "در حال بارگذاری نمایه‌ی جست‌وجو…");
+    var input = el("input", "yk-input"); input.type = "search"; input.placeholder = L("Search the full text of the reports…", "جست‌وجو در متن گزارش‌ها…"); input.setAttribute("aria-label", L("Search phrase", "عبارت جست‌وجو"));
+    var close = el("button", "yk-close", "×"); close.type = "button"; close.setAttribute("aria-label", L("Close search", "بستن جست‌وجو"));
+    var status = el("div", "yk-status", L("Loading the search index…", "در حال بارگذاری نمایه‌ی جست‌وجو…"));
     var results = el("div", "yk-results");
     head.appendChild(input); head.appendChild(close);
     dialog.appendChild(head); dialog.appendChild(status); dialog.appendChild(results); overlay.appendChild(dialog);
     document.body.appendChild(overlay); input.focus();
     var data = null, timer = null;
-    loadIndex().then(function (d) { data = d; status.textContent = "متن کامل " + d.count + " گزارش آماده است؛ واژه یا عبارت بنویسید."; run(); })
-      .catch(function () { status.textContent = "نمایه‌ی جست‌وجو بارگذاری نشد؛ اتصال اینترنت را بررسی و دوباره تلاش کنید."; });
+    loadIndex().then(function (d) { data = d; status.textContent = IS_EN ? "The full text of " + d.count + " reports is ready; type a word or phrase." : "متن کامل " + d.count + " گزارش آماده است؛ واژه یا عبارت بنویسید."; run(); })
+      .catch(function () { status.textContent = L("The search index could not be loaded; check your connection and try again.", "نمایه‌ی جست‌وجو بارگذاری نشد؛ اتصال اینترنت را بررسی و دوباره تلاش کنید."); });
     function run() {
       if (!data) return;
       var q = input.value.trim(); results.innerHTML = "";
-      if (!q) { status.textContent = "متن کامل " + data.count + " گزارش آماده است؛ واژه یا عبارت بنویسید."; return; }
+      if (!q) { status.textContent = IS_EN ? "The full text of " + data.count + " reports is ready; type a word or phrase." : "متن کامل " + data.count + " گزارش آماده است؛ واژه یا عبارت بنویسید."; return; }
       var found = search(data.docs, q);
-      status.textContent = found.length ? found.length + " گزارش پیدا شد." : "گزارشی با این عبارت پیدا نشد؛ شکل دیگری از واژه را امتحان کنید.";
+      status.textContent = IS_EN ? (found.length ? found.length + " reports found." : "No report found for this phrase; try another form of the word.") : (found.length ? found.length + " گزارش پیدا شد." : "گزارشی با این عبارت پیدا نشد؛ شکل دیگری از واژه را امتحان کنید.");
       found.forEach(function (r) {
         var a = el("a", "yk-result"); a.href = url(r.doc.url);
         a.appendChild(el("h3", null, r.doc.heading));
-        a.appendChild(el("span", "yk-season", "فصل " + r.doc.season));
+        a.appendChild(el("span", "yk-season", IS_EN ? r.doc.season + " Season" : "فصل " + r.doc.season));
         var p = el("p"); p.innerHTML = snippet(r); a.appendChild(p);
         results.appendChild(a);
       });
@@ -142,32 +144,32 @@
   }
   document.querySelectorAll("[data-yk-search]").forEach(function (mount) {
     mount.classList.add("yk");
-    var b = el("button", "yk-btn", "جست‌وجو در گزارش‌ها"); b.type = "button";
+    var b = el("button", "yk-btn", L("Search the reports", "جست‌وجو در گزارش‌ها")); b.type = "button";
     b.addEventListener("click", openSearch); mount.appendChild(b);
   });
 
   /* ---------- Share ---------- */
   document.querySelectorAll("[data-yk-share]").forEach(function (mount) {
     mount.classList.add("yk");
-    mount.appendChild(el("h2", "yk-title", "اشتراک‌گذاری این گزارش"));
+    mount.appendChild(el("h2", "yk-title", L("Share this report", "اشتراک‌گذاری این گزارش")));
     var row = el("div", "yk-row");
     var pageUrl = location.href.split("#")[0], title = document.title;
     var u = encodeURIComponent(pageUrl), t = encodeURIComponent(title);
     function link(label, href) { var a = el("a", "yk-btn", label); a.href = href; a.target = "_blank"; a.rel = "noopener"; row.appendChild(a); }
     if (navigator.share) {
-      var native = el("button", "yk-btn", "اشتراک‌گذاری…"); native.type = "button";
+      var native = el("button", "yk-btn", L("Share…", "اشتراک‌گذاری…")); native.type = "button";
       native.addEventListener("click", function () { navigator.share({ title: title, url: pageUrl }).catch(function () {}); });
       row.appendChild(native);
     }
-    link("تلگرام", "https://t.me/share/url?url=" + u + "&text=" + t);
-    link("واتس‌اپ", "https://wa.me/?text=" + t + "%20" + u);
-    link("ایکس", "https://twitter.com/intent/tweet?url=" + u + "&text=" + t);
-    link("فیسبوک", "https://www.facebook.com/sharer/sharer.php?u=" + u);
-    link("لینکدین", "https://www.linkedin.com/sharing/share-offsite/?url=" + u);
-    var mail = el("a", "yk-btn", "ایمیل"); mail.href = "mailto:?subject=" + t + "&body=" + u; row.appendChild(mail);
-    var copy = el("button", "yk-btn", "کپی پیوند"); copy.type = "button";
+    link(L("Telegram", "تلگرام"), "https://t.me/share/url?url=" + u + "&text=" + t);
+    link(L("WhatsApp", "واتس‌اپ"), "https://wa.me/?text=" + t + "%20" + u);
+    link(L("X", "ایکس"), "https://twitter.com/intent/tweet?url=" + u + "&text=" + t);
+    link(L("Facebook", "فیسبوک"), "https://www.facebook.com/sharer/sharer.php?u=" + u);
+    link(L("LinkedIn", "لینکدین"), "https://www.linkedin.com/sharing/share-offsite/?url=" + u);
+    var mail = el("a", "yk-btn", L("Email", "ایمیل")); mail.href = "mailto:?subject=" + t + "&body=" + u; row.appendChild(mail);
+    var copy = el("button", "yk-btn", L("Copy link", "کپی پیوند")); copy.type = "button";
     copy.addEventListener("click", function () {
-      function done() { copy.textContent = "پیوند کپی شد ✓"; setTimeout(function () { copy.textContent = "کپی پیوند"; }, 2000); }
+      function done() { copy.textContent = L("Link copied ✓", "پیوند کپی شد ✓"); setTimeout(function () { copy.textContent = L("Copy link", "کپی پیوند"); }, 2000); }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pageUrl).then(done).catch(function () { fallback(); });
       else fallback();
       function fallback() { var ta = el("textarea"); ta.value = pageUrl; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) { copy.textContent = pageUrl; } ta.remove(); }
@@ -198,18 +200,18 @@
   /* ---------- Follow: real RSS + real Instagram; NO email form ---------- */
   document.querySelectorAll("[data-yk-follow]").forEach(function (mount) {
     mount.classList.add("yk");
-    mount.appendChild(el("h2", "yk-title", "از قسمت تازه جا نمانید"));
+    mount.appendChild(el("h2", "yk-title", L("Do not miss the next episode", "از قسمت تازه جا نمانید")));
     var row = el("div", "yk-row");
-    var ig = el("a", "yk-btn", "دنبال‌کردن در اینستاگرام"); ig.href = INSTAGRAM; ig.target = "_blank"; ig.rel = "noopener"; row.appendChild(ig);
-    var rss = el("a", "yk-btn", "خوراک RSS گزارش‌ها"); rss.href = url("feed.xml"); row.appendChild(rss);
-    var copy = el("button", "yk-btn", "کپی نشانی RSS"); copy.type = "button";
+    var ig = el("a", "yk-btn", L("Follow on Instagram", "دنبال‌کردن در اینستاگرام")); ig.href = INSTAGRAM; ig.target = "_blank"; ig.rel = "noopener"; row.appendChild(ig);
+    var rss = el("a", "yk-btn", L("Reports RSS feed", "خوراک RSS گزارش‌ها")); rss.href = url("feed.xml"); row.appendChild(rss);
+    var copy = el("button", "yk-btn", L("Copy RSS address", "کپی نشانی RSS")); copy.type = "button";
     copy.addEventListener("click", function () {
       if (navigator.clipboard) navigator.clipboard.writeText(SITE + "feed.xml").then(function () {
-        copy.textContent = "نشانی RSS کپی شد ✓"; setTimeout(function () { copy.textContent = "کپی نشانی RSS"; }, 2000);
+        copy.textContent = L("RSS address copied ✓", "نشانی RSS کپی شد ✓"); setTimeout(function () { copy.textContent = L("Copy RSS address", "کپی نشانی RSS"); }, 2000);
       });
     });
     row.appendChild(copy); mount.appendChild(row);
-    mount.appendChild(el("p", "yk-note", "نشانی RSS را در هر برنامه‌ی خبرخوانی (مثل Feedly) اضافه کنید تا گزارش تازه خودکار به دستتان برسد. این سایت فرم ایمیل ندارد؛ نشانی ایمیل شما هیچ‌جا جمع نمی‌شود."));
+    mount.appendChild(el("p", "yk-note", L("Add the RSS address to any feed reader (such as Feedly) so new reports reach you automatically. This site has no email form; your email address is not collected anywhere.", "نشانی RSS را در هر برنامه‌ی خبرخوانی (مثل Feedly) اضافه کنید تا گزارش تازه خودکار به دستتان برسد. این سایت فرم ایمیل ندارد؛ نشانی ایمیل شما هیچ‌جا جمع نمی‌شود.")));
   });
 
 /* ---------- Comments: EchoThread guest comments + Persian UI layer ----------
@@ -392,7 +394,7 @@
   }
   var ET_SKIP = ".et-comment-text,.et-comment-author,.et-mention,.et-link-preview,.et-yt-card,.et-media-embed,.et-bell-item-preview,.et-profile-name,.et-profile-bio,.et-link-preview-title,.et-link-preview-desc";
   function localizeWidget(root) {
-    if (!root) return;
+    if (!root || IS_EN) return;
     root.querySelectorAll("[placeholder],[aria-label],[title],[data-placeholder]").forEach(function (node) {
       if (node.closest && node.closest(ET_SKIP)) return;
       ["placeholder", "aria-label", "title", "data-placeholder"].forEach(function (attr) {
@@ -420,18 +422,18 @@
   document.querySelectorAll("[data-yk-comments]").forEach(function (mount) {
     var slug = location.pathname.replace(/\/+$/, "").split("/").pop() || "home";
     mount.classList.add("yk", "yk-comments");
-    mount.setAttribute("dir", "rtl");
-    mount.appendChild(el("h2", "yk-title", "نظر و گفت‌وگو"));
-    mount.appendChild(el("p", "yk-note", "نظر بدون ساخت حساب و فقط با نامتان ثبت می‌شود و پس از تأیید نمایش داده می‌شود."));
+    mount.setAttribute("dir", IS_EN ? "ltr" : "rtl");
+    mount.appendChild(el("h2", "yk-title", L("Comments and discussion", "نظر و گفت‌وگو")));
+    mount.appendChild(el("p", "yk-note", L("You can comment as a guest with just your name — no account needed. Comments appear after approval.", "نظر بدون ساخت حساب و فقط با نامتان ثبت می‌شود و پس از تأیید نمایش داده می‌شود.")));
     var box = document.createElement("div");
     box.id = "echothread";
     box.setAttribute("data-shortname", ET.shortname);
     box.setAttribute("data-api-key", ET.key);
-    box.setAttribute("data-identifier", "fa-" + slug);
-    box.setAttribute("data-page-url", SITE + slug + "/");
+    box.setAttribute("data-identifier", (IS_EN ? "en-" : "fa-") + slug);
+    box.setAttribute("data-page-url", SITE + (IS_EN ? "en/" : "") + slug + "/");
     box.setAttribute("data-page-title", document.title);
     box.setAttribute("data-theme-source", "--yk-bg");
-    box.setAttribute("dir", "rtl");
+    box.setAttribute("dir", IS_EN ? "ltr" : "rtl");
     mount.appendChild(box);
     var observer = new MutationObserver(function () {
       observer.disconnect();
