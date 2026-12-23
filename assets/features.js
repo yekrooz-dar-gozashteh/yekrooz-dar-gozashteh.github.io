@@ -71,7 +71,9 @@
     });
     return indexPromise;
   }
-  function count(hay, needle) { var n = 0, i = 0; while ((i = hay.indexOf(needle, i)) >= 0) { n++; i += needle.length; } return n; }
+  function isWordChar(c) { return !!c && /[\p{L}\p{N}]/u.test(c); }
+  function wordIndex(hay, needle, from) { var i = from || 0; while ((i = hay.indexOf(needle, i)) >= 0) { if (!isWordChar(hay[i - 1])) return i; i += 1; } return -1; }
+  function count(hay, needle) { var n = 0, i = 0; while ((i = wordIndex(hay, needle, i)) >= 0) { n++; i += needle.length; } return n; }
   function search(docs, rawQuery) {
     var q = normalize(rawQuery); if (!q) return [];
     var terms = q.split(" ").filter(Boolean), out = [];
@@ -82,12 +84,25 @@
         var inTitle = count(d._title, term), inHead = count(d._head, term), inText = count(d._norm, term);
         if (!inTitle && !inHead && !inText) return; // AND semantics
         score += inTitle * 30 + inHead * 8 + Math.min(inText, 20);
-        var p = d._norm.indexOf(term); if (p >= 0 && (firstPos < 0 || p < firstPos)) firstPos = p;
+        var p = wordIndex(d._norm, term, 0); if (p >= 0 && (firstPos < 0 || p < firstPos)) firstPos = p;
       }
       if (terms.length > 1 && d._norm.indexOf(q) >= 0) score += 40; // exact phrase
       out.push({ doc: d, score: score, pos: firstPos, terms: terms });
     });
-    return out.sort(function (a, b) { return b.score - a.score; }).slice(0, 30);
+    /* «سند» alone is also the common word for "document" in nearly every
+       report; a bare query means the Indus, so keep only reports that use
+       it in a geographic phrase (دره‌ی سند / تمدن سند / هاراپا). */
+    if (q === "سند") {
+      var geo = out.filter(function (r) {
+        return /دره سند|دره ی سند|تمدن سند|رود سند|هاراپا/.test(r.doc._norm);
+      });
+      geo.forEach(function (r) {
+        r.score += count(r.doc._norm, "دره سند") * 50 + count(r.doc._norm, "دره ی سند") * 50 +
+                   count(r.doc._norm, "تمدن سند") * 50 + count(r.doc._norm, "هاراپا") * 20;
+      });
+      if (geo.length) out = geo;
+    }
+    return out.sort(function (a, b) { return b.score - a.score; }).slice(0, 12);
   }
   function snippet(r) {
     var d = r.doc; if (r.pos < 0) return esc(d.desc || d.text.slice(0, 180));
@@ -97,7 +112,7 @@
     var hits = [];
     r.terms.forEach(function (term) {
       var i = startN;
-      while ((i = d._norm.indexOf(term, i)) >= 0 && i < endN) { hits.push([d._map[i], (d._map[i + term.length - 1] || d._map[i]) + 1]); i += term.length; }
+      while ((i = wordIndex(d._norm, term, i)) >= 0 && i < endN) { hits.push([d._map[i], (d._map[i + term.length - 1] || d._map[i]) + 1]); i += term.length; }
     });
     hits.sort(function (a, b) { return a[0] - b[0]; });
     hits.forEach(function (h) {

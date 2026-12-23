@@ -1213,7 +1213,10 @@ window.__rr = function (k, d) {
       li.querySelectorAll('a').forEach(function (a) {
         var host = '';
         try { host = new URL(a.href).hostname.replace(/^www\./, ''); } catch (e) {}
-        a.textContent = (window.__rrEn ? 'View source' : 'مشاهده منبع') + (host ? ' — ' + host : '');
+        var label = a.textContent.trim();
+        if (!label || /^https?:\/\//i.test(label)) {
+          a.textContent = (window.__rrEn ? 'View source' : 'مشاهده منبع') + (host ? ' — ' + host : '');
+        }
         a.setAttribute('aria-label', (window.__rrEn ? 'View source at ' : 'مشاهده منبع در ') + host);
       });
     });
