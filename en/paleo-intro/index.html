@@ -220,7 +220,7 @@ html[data-theme="light"] .report-endnav .is-disabled{color:#4a3418;background:rg
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
-</head>
+<link rel="stylesheet" href="../../assets/features.css"></head>
 <body class="report-reading rr-topic-stone">
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
@@ -682,13 +682,9 @@ html[data-theme="light"] .report-endnav .is-disabled{color:#4a3418;background:rg
   </footer>
 </main>
 
-<nav class="report-endnav wrap" aria-label="End-of-report navigation">
-  <span class="btn is-disabled" aria-disabled="true">There is no previous report</span>
-  <a class="btn" href="../../archive/">Back to the archive (Persian)</a>
-  <a class="btn ghost" href="../eras/paleolithic/">Back to the Paleolithic era</a>
-  <a class="btn" href="../paleo-ep1/">Next report: Stone Tools →</a>
-</nav>
+<nav class="report-endnav wrap" aria-label="End-of-report navigation"><a class="btn btn-primary" href="../archive/">Back to archive</a><a class="btn btn-ghost" href="../eras/paleolithic/">Back to the era</a><a class="btn btn-ghost" href="../paleo-ep1/">Next report: Stone Tools →</a></nav>
 
+<section class="yk-features" aria-label="Related reports"><div data-yk-related></div></section>
 <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
@@ -850,5 +846,5 @@ html[data-theme="light"] .report-endnav .is-disabled{color:#4a3418;background:rg
   categories: all / story / era / images / sources / books / quiz
   (implemented statically above with the same section mapping).
 -->
-</body>
+<script>window.YEKROOZ_FEATURES={base:"../../"};</script><script src="../../assets/features.js?v=20261223-repair1"></script></body>
 </html>
