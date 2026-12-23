@@ -571,7 +571,7 @@ html[data-theme="light"] main.wrap a,html[data-theme="light"] .toc a,html[data-t
 html[data-theme="light"] .rr-cats,html[data-theme="light"] .rr-keypoints,html[data-theme="light"] .rr-band{background:#f7efdb}
 html[data-theme="light"] .rr-station-when{color:#33691e}
 @media (max-width:680px){.hero-grid,.footer-grid,.grid2{grid-template-columns:1fr!important}.nums{grid-template-columns:1fr 1fr!important}.gallery{grid-template-columns:1fr 1fr!important}body{overflow-x:hidden}.rr-cats,.rr-keypoints,.rr-band{padding:16px}}
-</style></head>
+</style><link rel="stylesheet" href="../../assets/features.css"></head>
 <body class="report-reading rr-topic-mesolithic"><!-- yekrooz-museum-shell v1 -->
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
@@ -957,13 +957,8 @@ if(lb)lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLb();setDrawer(false);}if(lb&&lb.classList.contains('open')){if(e.key==='ArrowLeft')showLb(cur-1);if(e.key==='ArrowRight')showLb(cur+1);}});
 })();
 </script>
-<nav class="report-endnav wrap" aria-label="End-of-report navigation">
-  <a class="btn ghost" href="../mesolithic-ep2/">← Previous report: The Land the Sea Ate</a>
-  <a class="btn" href="../../archive/">Back to the archive (Persian)</a>
-  <a class="btn ghost" href="../eras/mesolithic/">Back to the Mesolithic era</a>
-  <a class="btn" href="../mesolithic-ep4/">Next report: Mesolithic Iran →</a>
-  <a class="btn ghost" href="../../mesolithic-ep3/" lang="fa">نسخه فارسی</a>
-</nav><footer class="site-footer">
+<nav class="report-endnav wrap" aria-label="End-of-report navigation"><a class="btn btn-ghost" href="../mesolithic-ep2/">← Previous report: The Land the Sea Ate</a><a class="btn btn-primary" href="../archive/">Back to archive</a><a class="btn btn-ghost" href="../eras/mesolithic/">Back to the era</a><a class="btn btn-ghost" href="../mesolithic-ep4/">Next report: Mesolithic Iran →</a></nav><section class="yk-features" aria-label="Related reports"><div data-yk-related></div></section>
+<footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
       <a class="brand nav-brand" href="../">
@@ -1033,5 +1028,5 @@ window.RR_CONFIG = {
 
 -->
 
-</body>
+<script>window.YEKROOZ_FEATURES={base:"../../"};</script><script src="../../assets/features.js?v=20261223-repair1"></script></body>
 </html>
