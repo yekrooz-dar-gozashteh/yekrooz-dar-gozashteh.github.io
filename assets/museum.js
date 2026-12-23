@@ -73,7 +73,14 @@
   function matchesQuery(haystack, query) {
     var h = normalizeText(haystack), q = normalizeText(query);
     if (!q) return true;
-    return q.split(" ").every(function (word) { return h.indexOf(word) !== -1; });
+    return q.split(" ").every(function (word) {
+      var i = 0;
+      while ((i = h.indexOf(word, i)) !== -1) {
+        if (i === 0 || !/[\p{L}\p{N}]/u.test(h[i - 1])) return true;
+        i += 1;
+      }
+      return false;
+    });
   }
 
   /* ---------- Mobile drawer ---------- */
